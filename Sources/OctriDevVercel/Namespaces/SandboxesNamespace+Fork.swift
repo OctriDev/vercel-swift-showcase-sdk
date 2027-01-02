@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesNamespace {
+public extension SandboxesNamespace {
     /// Forks a named sandbox into a new named sandbox, copying its configuration and environment variables. Supply
     /// `name` to identify the source and `projectId` unless you authenticate with an OIDC token; request fields
     /// override values copied from the source. If the source has a snapshot, the fork starts from it; otherwise, it
@@ -18,11 +18,11 @@ extension SandboxesNamespace {
     /// fork — environment variables are copied from the source automatically (`interactive` is not). When the source
     /// has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided
     /// in the request body overrides the value copied from the source.
-    public func createByNameForkV2(
+    func createByNameForkV2(
         options: SandboxesMethods.CreateSandboxesByNameForkV2Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSandboxesByNameForkV2Response {
-        return try await SandboxesMethods.createSandboxesByNameForkV2(
+        try await SandboxesMethods.createSandboxesByNameForkV2(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -42,11 +42,11 @@ extension SandboxesNamespace {
     /// in the request body overrides the value copied from the source. Unlike v2, when neither the body nor the source
     /// provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent
     /// snapshot (`keepLastSnapshots: null` disables the limit).
-    public func createByNameForkV3(
+    func createByNameForkV3(
         options: SandboxesMethods.CreateSandboxesByNameForkV3Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSandboxesByNameForkV3Response {
-        return try await SandboxesMethods.createSandboxesByNameForkV3(
+        try await SandboxesMethods.createSandboxesByNameForkV3(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -15,10 +15,10 @@ public struct GetOrderResponseDomainsItemPurchaseErrorPriceChange: Codable, Send
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorPriceChange {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorPriceChange {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -34,10 +34,10 @@ public struct GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilDetai
     }
 }
 
-extension GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemTransferErrorCannotTransferInUntilDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.numDaysUntilTransferrable = try container.sdkDecodeRequired(.numDaysUntilTransferrable)
+        numDaysUntilTransferrable = try container.sdkDecodeRequired(.numDaysUntilTransferrable)
     }
 }
 
@@ -53,10 +53,10 @@ public struct GetOrderResponseDomainsItemPurchaseErrorCannotTransferInUntilDetai
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorCannotTransferInUntilDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorCannotTransferInUntilDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.numDaysUntilTransferrable = try container.sdkDecodeRequired(.numDaysUntilTransferrable)
+        numDaysUntilTransferrable = try container.sdkDecodeRequired(.numDaysUntilTransferrable)
     }
 }
 
@@ -72,10 +72,10 @@ public struct GetOrderResponseDomainsItemPurchaseErrorIncorrectLanguageCodeDetai
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorIncorrectLanguageCodeDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorIncorrectLanguageCodeDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
+        detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
     }
 }
 
@@ -97,11 +97,11 @@ public struct GetOrderResponseDomainsItemPurchaseErrorIncorrectLanguageCode: Cod
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorIncorrectLanguageCode {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorIncorrectLanguageCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeRequired(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeRequired(.details)
     }
 }
 
@@ -117,10 +117,10 @@ public struct GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeDet
     }
 }
 
-extension GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCodeDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
+        detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
     }
 }
 
@@ -136,10 +136,10 @@ public struct GetOrderResponseErrorTldOutageDetails: Codable, Sendable {
     }
 }
 
-extension GetOrderResponseErrorTldOutageDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseErrorTldOutageDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tlds = try container.sdkDecodeRequired(.tlds)
+        tlds = try container.sdkDecodeRequired(.tlds)
     }
 }
 
@@ -161,11 +161,11 @@ public struct GetOrderResponseDomainsItemPurchaseErrorUnsupportedLanguageCode: C
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorUnsupportedLanguageCode {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorUnsupportedLanguageCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeRequired(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeRequired(.details)
     }
 }
 
@@ -184,11 +184,11 @@ public struct GetOrderResponseErrorPriceMismatchDetails: Codable, Sendable {
     }
 }
 
-extension GetOrderResponseErrorPriceMismatchDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseErrorPriceMismatchDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expectedPrice = try container.sdkDecodeRequired(.expectedPrice)
-        self.actualPrice = try container.sdkDecodeIfPresent(.actualPrice)
+        expectedPrice = try container.sdkDecodeRequired(.expectedPrice)
+        actualPrice = try container.sdkDecodeIfPresent(.actualPrice)
     }
 }
 
@@ -204,10 +204,10 @@ public struct GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCodeDetail
     }
 }
 
-extension GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCodeDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCodeDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
+        detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
     }
 }
 
@@ -223,10 +223,10 @@ public struct GetOrderResponseDomainsItemPurchaseErrorAccountTransferRequired: C
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorAccountTransferRequired {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorAccountTransferRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -248,11 +248,11 @@ public struct GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCode: C
     }
 }
 
-extension GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCode {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemTransferErrorUnsupportedLanguageCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeRequired(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeRequired(.details)
     }
 }
 
@@ -289,46 +289,46 @@ public struct GetOrderResponseDomainsItemRenewal: Codable, Sendable {
         self.status = status
         self.price = price
         self.error = error
-            try sdkValidateRawEnum(
-                "purchaseType",
-                self.purchaseType,
-                GetOrderResponseDomainsItemRenewalPurchaseType.allCases.map(\.rawValue)
-            )
-            try validateRange(
-                "price",
-                Double(self.price),
-                min: 0.01,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum(
+            "purchaseType",
+            self.purchaseType,
+            GetOrderResponseDomainsItemRenewalPurchaseType.allCases.map(\.rawValue)
+        )
+        try validateRange(
+            "price",
+            Double(self.price),
+            min: 0.01,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension GetOrderResponseDomainsItemRenewal {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemRenewal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.purchaseType = try container.sdkDecodeRequired(.purchaseType)
-        self.years = try container.sdkDecodeRequired(.years)
-        self.domainName = try container.sdkDecodeRequired(.domainName)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.price = try container.sdkDecodeRequired(.price)
+        purchaseType = try container.sdkDecodeRequired(.purchaseType)
+        years = try container.sdkDecodeRequired(.years)
+        domainName = try container.sdkDecodeRequired(.domainName)
+        status = try container.sdkDecodeRequired(.status)
+        price = try container.sdkDecodeRequired(.price)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateRawEnum(
-                "purchaseType",
-                self.purchaseType,
-                GetOrderResponseDomainsItemRenewalPurchaseType.allCases.map(\.rawValue)
-            )
-            try validateRange(
-                "price",
-                Double(self.price),
-                min: 0.01,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum(
+            "purchaseType",
+            purchaseType,
+            GetOrderResponseDomainsItemRenewalPurchaseType.allCases.map(\.rawValue)
+        )
+        try validateRange(
+            "price",
+            Double(price),
+            min: 0.01,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -344,10 +344,10 @@ public struct GetOrderResponseDomainsItemRenewalErrorClientTransferProhibited: C
     }
 }
 
-extension GetOrderResponseDomainsItemRenewalErrorClientTransferProhibited {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemRenewalErrorClientTransferProhibited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -369,11 +369,11 @@ public struct GetOrderResponseDomainsItemPurchaseErrorInvalidContact: Codable, S
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorInvalidContact {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorInvalidContact {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeRequired(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeRequired(.details)
     }
 }
 
@@ -389,10 +389,10 @@ public struct GetOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCodeDeta
     }
 }
 
-extension GetOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCodeDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCodeDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
+        detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
     }
 }
 
@@ -408,10 +408,10 @@ public struct GetOrderResponseDomainsItemPurchaseErrorClaimsNoticeRequired: Coda
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorClaimsNoticeRequired {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorClaimsNoticeRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 

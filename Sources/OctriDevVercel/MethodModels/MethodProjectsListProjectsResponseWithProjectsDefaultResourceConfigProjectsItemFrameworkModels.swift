@@ -127,13 +127,13 @@ public struct UploadProjectAvatarResponseServicesItem: Codable, Sendable {
     }
 }
 
-extension UploadProjectAvatarResponseServicesItem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseServicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceName = try container.sdkDecodeRequired(.serviceName)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.serviceType = try container.sdkDecodeIfPresent(.serviceType)
+        serviceName = try container.sdkDecodeRequired(.serviceName)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        serviceType = try container.sdkDecodeIfPresent(.serviceType)
     }
 }
 
@@ -247,7 +247,6 @@ public indirect enum ListProjectsResponseWithProjectsItemServerlessFunctionRegio
 }
 
 extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreator: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -267,11 +266,14 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser(value): try container.encode(value)
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp(value): try container.encode(value)
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser(value): try container
+            .encode(value)
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp(value): try container
+            .encode(value)
         case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegration(value):
             try container.encode(value)
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem(value): try container.encode(value)
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem(value): try container
+            .encode(value)
         }
     }
 }
@@ -280,19 +282,19 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegration.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegration
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegration
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem
         )
     }
 }
@@ -302,22 +304,22 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUser(value)
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp(value)
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegration.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegration(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegration(value)
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorSystem(value)
         }
         return nil
     }
@@ -329,7 +331,6 @@ public indirect enum ListProjectsResponseItemLatestDeploymentsItemAliasAssigned:
 }
 
 extension ListProjectsResponseItemLatestDeploymentsItemAliasAssigned: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -380,24 +381,26 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     ) throws {
         self.app = app
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaAppType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaAppType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaApp {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.app = try container.sdkDecodeRequired(.app)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaAppType.allCases.map(\.rawValue)
-            )
+        app = try container.sdkDecodeRequired(.app)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaAppType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -448,27 +451,27 @@ public struct DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomat
         self.createdBy = createdBy
         self.integrationId = integrationId
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configurationId = try container.sdkDecodeRequired(.configurationId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        configurationId = try container.sdkDecodeRequired(.configurationId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -517,14 +520,14 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubCustomHostDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -539,19 +542,19 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
         case supportUntil
     }
 
-    public init(bucket: String, `default`: Bool? = nil, supportUntil: Double? = nil) {
+    public init(bucket: String, default: Bool? = nil, supportUntil: Double? = nil) {
         self.bucket = bucket
-        self.`default` = `default`
+        self.default = `default`
         self.supportUntil = supportUntil
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemIpBucketsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemIpBucketsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
     }
 }
 
@@ -567,9 +570,9 @@ public struct GetProjectsResponseJobsFlagDefinitionsPresent: Codable, Sendable {
     }
 }
 
-extension GetProjectsResponseJobsFlagDefinitionsPresent {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseJobsFlagDefinitionsPresent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targets = try container.sdkDecodeRequired(.targets)
+        targets = try container.sdkDecodeRequired(.targets)
     }
 }

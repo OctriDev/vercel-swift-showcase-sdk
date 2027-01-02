@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Retrieves the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
     /// `slug` to make the request on behalf of a team when needed.
     ///
@@ -16,7 +16,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfigSchema(
+    static func getEdgeConfigSchema(
         config: ClientConfig,
         edgeConfigId: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfigSchema", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfigSchema", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -42,7 +43,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func patchEdgeConfigSchema(
+    static func patchEdgeConfigSchema(
         config: ClientConfig,
         edgeConfigId: String,
         definition: JSONValue,
@@ -61,7 +62,8 @@ extension GlobalConfigMethods {
                 SdkQueryParameter("dryRun", value: dryRun),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "patchEdgeConfigSchema", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "patchEdgeConfigSchema", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -71,6 +73,6 @@ struct PatchEdgeConfigSchemaRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.definition, forKey: SdkCodingKey("definition"))
+        try keyedContainer.encode(definition, forKey: SdkCodingKey("definition"))
     }
 }

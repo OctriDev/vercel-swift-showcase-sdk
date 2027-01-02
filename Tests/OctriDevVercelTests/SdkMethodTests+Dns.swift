@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRecord")
         let actual = try await client.dns.createRecord(
-                    domain: "example.com",
-                    type: example.argument("type"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            type: example.argument("type"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -22,13 +22,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRecords")
         let actual = try await client.dns.getRecords(
-                    domain: "example.com",
-                    limit: "20",
-                    since: "1609499532000",
-                    until: "1612264332000",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            limit: "20",
+            since: "1609499532000",
+            until: "1612264332000",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -36,11 +36,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeRecord")
         let actual = try await client.dns.removeRecord(
-                    domain: "example.com",
-                    recordId: "rec_V0fra8eEgQwEpFhYG2vTzC3K",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            recordId: "rec_V0fra8eEgQwEpFhYG2vTzC3K",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -48,20 +48,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateRecord")
         let actual = try await client.dns.updateRecord(
-                    options: DnsMethods.UpdateRecordOptions(
-                        recordId: "rec_2qn7pzrx89yxy34vezpd31y9",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        name: "example-1",
-                        value: "google.com",
-                        type: example.argument("type"),
-                        ttl: 60,
-                        mxPriority: 1,
-                        srv: example.argument("srv"),
-                        https: example.argument("https"),
-                        comment: "used to verify ownership of domain"
-                    )
-                )
+            options: DnsMethods.UpdateRecordOptions(
+                recordId: "rec_2qn7pzrx89yxy34vezpd31y9",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                name: "example-1",
+                value: "google.com",
+                type: example.argument("type"),
+                ttl: 60,
+                mxPriority: 1,
+                srv: example.argument("srv"),
+                https: example.argument("https"),
+                comment: "used to verify ownership of domain"
+            )
+        )
         try example.expect(actual)
     }
 }

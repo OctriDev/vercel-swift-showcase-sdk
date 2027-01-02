@@ -15,8 +15,8 @@ public struct CreateApiKeysPermissionDeniedError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -37,11 +37,11 @@ public struct CreateApiKeysInternalServerErrorError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -66,13 +66,13 @@ public struct CreateApiKeysRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -88,8 +88,8 @@ public struct CreateApiKeysInternalServerError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -110,11 +110,11 @@ public struct CreateApiKeysPermissionDeniedErrorError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -217,24 +217,24 @@ public struct APIKey: Codable, Sendable {
     }
 }
 
-extension APIKey {
-    public init(from decoder: Decoder) throws {
+public extension APIKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.partialKey = try container.sdkDecodeRequired(.partialKey)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.purpose = try container.sdkDecodeRequired(.purpose)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.activeAt = try container.sdkDecodeRequired(.activeAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.leakedAt = try container.sdkDecodeIfPresent(.leakedAt)
-        self.leakedUrl = try container.sdkDecodeIfPresent(.leakedUrl)
-        self.createdByAppId = try container.sdkDecodeIfPresent(.createdByAppId)
-        self.quota = try container.sdkDecodeIfPresent(.quota)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        partialKey = try container.sdkDecodeRequired(.partialKey)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        purpose = try container.sdkDecodeRequired(.purpose)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        activeAt = try container.sdkDecodeRequired(.activeAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        leakedAt = try container.sdkDecodeIfPresent(.leakedAt)
+        leakedUrl = try container.sdkDecodeIfPresent(.leakedUrl)
+        createdByAppId = try container.sdkDecodeIfPresent(.createdByAppId)
+        quota = try container.sdkDecodeIfPresent(.quota)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -250,8 +250,8 @@ public struct CreateApiKeysRateLimitError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -269,8 +269,8 @@ public struct CreateApiKeysUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -343,20 +343,20 @@ public struct APIKeyQuota: Codable, Sendable {
     }
 }
 
-extension APIKeyQuota {
-    public init(from decoder: Decoder) throws {
+public extension APIKeyQuota {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.quotaEntityId = try container.sdkDecodeRequired(.quotaEntityId)
-        self.limitAmount = try container.sdkDecodeRequired(.limitAmount)
-        self.currentSpend = try container.sdkDecodeRequired(.currentSpend)
-        self.currentByokSpend = try container.sdkDecodeRequired(.currentByokSpend)
-        self.includeByokInQuota = try container.sdkDecodeRequired(.includeByokInQuota)
-        self.refreshPeriod = try container.sdkDecodeRequired(.refreshPeriod)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.archived = try container.sdkDecodeRequired(.archived)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
+        quotaEntityId = try container.sdkDecodeRequired(.quotaEntityId)
+        limitAmount = try container.sdkDecodeRequired(.limitAmount)
+        currentSpend = try container.sdkDecodeRequired(.currentSpend)
+        currentByokSpend = try container.sdkDecodeRequired(.currentByokSpend)
+        includeByokInQuota = try container.sdkDecodeRequired(.includeByokInQuota)
+        refreshPeriod = try container.sdkDecodeRequired(.refreshPeriod)
+        active = try container.sdkDecodeRequired(.active)
+        archived = try container.sdkDecodeRequired(.archived)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
     }
 }
 
@@ -375,11 +375,11 @@ public struct CreateApiKeysUnauthorizedErrorError: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -388,7 +388,6 @@ public indirect enum APIKeyQuotaRefreshPeriod: Sendable {
 }
 
 extension APIKeyQuotaRefreshPeriod: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

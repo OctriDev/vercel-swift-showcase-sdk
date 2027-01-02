@@ -20,10 +20,10 @@ public struct AddRepositoryPermissionResponse: Codable, Sendable {
     }
 }
 
-extension AddRepositoryPermissionResponse {
-    public init(from decoder: Decoder) throws {
+public extension AddRepositoryPermissionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.permission = try container.sdkDecodeRequired(.permission)
+        permission = try container.sdkDecodeRequired(.permission)
     }
 }
 
@@ -41,10 +41,10 @@ public struct GetRepositoryTagResponse: Codable, Sendable {
     }
 }
 
-extension GetRepositoryTagResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetRepositoryTagResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tag = try container.sdkDecodeRequired(.tag)
+        tag = try container.sdkDecodeRequired(.tag)
     }
 }
 
@@ -61,10 +61,10 @@ public struct CreateRepositoryResponse: Codable, Sendable {
     }
 }
 
-extension CreateRepositoryResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateRepositoryResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repository = try container.sdkDecodeRequired(.repository)
+        repository = try container.sdkDecodeRequired(.repository)
     }
 }
 
@@ -81,10 +81,10 @@ public struct GetRepositoryImageResponse: Codable, Sendable {
     }
 }
 
-extension GetRepositoryImageResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetRepositoryImageResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.image = try container.sdkDecodeRequired(.image)
+        image = try container.sdkDecodeRequired(.image)
     }
 }
 
@@ -103,11 +103,11 @@ public struct ListRepositoryTagsResponse: Codable, Sendable {
     }
 }
 
-extension ListRepositoryTagsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListRepositoryTagsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        tags = try container.sdkDecodeRequired(.tags)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }
 
@@ -124,10 +124,10 @@ public struct GetRepositoryResponse: Codable, Sendable {
     }
 }
 
-extension GetRepositoryResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetRepositoryResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repository = try container.sdkDecodeRequired(.repository)
+        repository = try container.sdkDecodeRequired(.repository)
     }
 }
 
@@ -185,20 +185,20 @@ public struct ListRepositoryTagsResponseTagsItem: Codable, Sendable {
     }
 }
 
-extension ListRepositoryTagsResponseTagsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListRepositoryTagsResponseTagsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.imageId = try container.sdkDecodeRequired(.imageId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
-        self.sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tag = try container.sdkDecodeRequired(.tag)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.arch = try container.sdkDecodeIfPresent(.arch)
-        self.platform = try container.sdkDecodeIfPresent(.platform)
-        self.pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        imageId = try container.sdkDecodeRequired(.imageId)
+        kind = try container.sdkDecodeRequired(.kind)
+        manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
+        sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
+        status = try container.sdkDecodeIfPresent(.status)
+        tag = try container.sdkDecodeRequired(.tag)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        arch = try container.sdkDecodeIfPresent(.arch)
+        platform = try container.sdkDecodeIfPresent(.platform)
+        pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
     }
 }
 
@@ -238,10 +238,10 @@ public struct GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse: Codabl
     }
 }
 
-extension GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.tags = try container.sdkDecodeRequired(.tags)
+        name = try container.sdkDecodeRequired(.name)
+        tags = try container.sdkDecodeRequired(.tags)
     }
 }

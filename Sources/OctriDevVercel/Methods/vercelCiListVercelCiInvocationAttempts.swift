@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Lists all attempts for a Vercel CI invocation. Use `invocationId` to identify the invocation and optionally pass
     /// `teamId` or `slug` to make the request on behalf of a team. The response includes attempt records and repository
     /// details.
@@ -17,7 +17,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listVercelCiInvocationAttempts(
+    static func listVercelCiInvocationAttempts(
         config: ClientConfig,
         invocationId: String,
         teamId: String? = nil,
@@ -39,8 +39,9 @@ extension VercelCiMethods {
                 "401": ListVercelCiInvocationAttemptsUnauthorizedError.self,
                 "403": ListVercelCiInvocationAttemptsPermissionDeniedError.self,
                 "429": ListVercelCiInvocationAttemptsRateLimitError.self,
-                "500": ListVercelCiInvocationAttemptsInternalServerError.self
-            ])
+                "500": ListVercelCiInvocationAttemptsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

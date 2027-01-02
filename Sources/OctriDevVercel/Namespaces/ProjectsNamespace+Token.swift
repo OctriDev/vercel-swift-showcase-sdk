@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Creates an OIDC token for a project identified by its ID or name. Provide the project identifier and optionally
     /// specify a `source` to identify what is calling the endpoint. The response contains the generated token.
     ///
     /// Generates an OIDC token for the project and returns it.
-    public func getToken(
+    func getToken(
         idOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
         source: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectTokenResponse {
-        return try await ProjectsMethods.getProjectToken(
+        try await ProjectsMethods.getProjectToken(
             config: config,
             idOrName: idOrName,
             teamId: teamId,

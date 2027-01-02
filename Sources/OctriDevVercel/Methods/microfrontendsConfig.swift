@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicrofrontendsMethods {
+public extension MicrofrontendsMethods {
     /// Retrieves the microfrontends configuration for a specific deployment. Supply the deployment identifier and, when
     /// needed, `teamId` or `slug` to scope the request to a team.
     ///
@@ -17,7 +17,7 @@ extension MicrofrontendsMethods {
     ///   - deploymentId: The unique deployment identifier
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getMicrofrontendsConfig(
+    static func getMicrofrontendsConfig(
         config: ClientConfig,
         deploymentId: String,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension MicrofrontendsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getMicrofrontendsConfig", options: requestOptions)
+            ], decoder: .json, operationId: "getMicrofrontendsConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

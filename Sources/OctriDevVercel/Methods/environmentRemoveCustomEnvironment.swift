@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnvironmentMethods {
+public extension EnvironmentMethods {
     /// Deletes a custom environment from a project. You can set `deleteUnassignedEnvironmentVariables` in the request
     /// body to also delete environment variables that are not assigned to any environments.
     ///
@@ -21,7 +21,7 @@ extension EnvironmentMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - deleteUnassignedEnvironmentVariables: Delete Environment Variables that
     ///     are not assigned to any environments.
-    public static func removeCustomEnvironment(
+    static func removeCustomEnvironment(
         config: ClientConfig,
         idOrName: String,
         environmentSlugOrId: String,
@@ -40,13 +40,14 @@ extension EnvironmentMethods {
                 "/v9/projects/",
                 sdkPathParameter("idOrName", idOrName),
                 "/custom-environments/",
-                sdkPathParameter("environmentSlugOrId", environmentSlugOrId)
+                sdkPathParameter("environmentSlugOrId", environmentSlugOrId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "removeCustomEnvironment", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "removeCustomEnvironment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -57,7 +58,7 @@ struct RemoveCustomEnvironmentRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.deleteUnassignedEnvironmentVariables,
+            deleteUnassignedEnvironmentVariables,
             forKey: SdkCodingKey("deleteUnassignedEnvironmentVariables")
         )
     }

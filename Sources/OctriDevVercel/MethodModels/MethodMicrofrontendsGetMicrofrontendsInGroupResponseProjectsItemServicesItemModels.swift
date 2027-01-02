@@ -38,13 +38,13 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemServicesItem: Codable,
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemServicesItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemServicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceName = try container.sdkDecodeRequired(.serviceName)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.serviceType = try container.sdkDecodeIfPresent(.serviceType)
+        serviceName = try container.sdkDecodeRequired(.serviceName)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        serviceType = try container.sdkDecodeIfPresent(.serviceType)
     }
 }
 
@@ -154,10 +154,10 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemJobsTypecheck: Codable
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemJobsTypecheck {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemJobsTypecheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targets = try container.sdkDecodeRequired(.targets)
+        targets = try container.sdkDecodeRequired(.targets)
     }
 }
 
@@ -201,13 +201,13 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemRollingRelease: Codabl
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.canaryResponseHeader = try container.sdkDecodeIfPresent(.canaryResponseHeader)
-        self.gate = try container.sdkDecodeIfPresent(.gate)
-        self.stages = try container.sdkDecodeIfPresent(.stages)
+        target = try container.sdkDecodeRequired(.target)
+        canaryResponseHeader = try container.sdkDecodeIfPresent(.canaryResponseHeader)
+        gate = try container.sdkDecodeIfPresent(.gate)
+        stages = try container.sdkDecodeIfPresent(.stages)
     }
 }
 
@@ -232,11 +232,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContent
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContentHint {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemInternalContentHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
-        self.type = try container.sdkDecodeRequired(.type)
+        encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -277,12 +277,12 @@ public struct GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingD
     }
 }
 
-extension GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopment {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingDevelopment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fallback = try container.sdkDecodeIfPresent(.fallback)
-        self.local = try container.sdkDecodeIfPresent(.local)
-        self.task = try container.sdkDecodeIfPresent(.task)
+        fallback = try container.sdkDecodeIfPresent(.fallback)
+        local = try container.sdkDecodeIfPresent(.local)
+        task = try container.sdkDecodeIfPresent(.task)
     }
 }
 
@@ -304,11 +304,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemPassport: Codable, Sen
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemPassport {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemPassport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorId = try container.sdkDecodeRequired(.connectorId)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        connectorId = try container.sdkDecodeRequired(.connectorId)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 
@@ -383,18 +383,18 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItem
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
-        self.currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
+        description = try container.sdkDecodeIfPresent(.description)
+        domains = try container.sdkDecodeIfPresent(.domains)
     }
 }
 
@@ -459,19 +459,19 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemAliasItem: Codable, Se
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemAliasItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemAliasItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.configuredBy = try container.sdkDecodeIfPresent(.configuredBy)
-        self.configuredChangedAt = try container.sdkDecodeIfPresent(.configuredChangedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        domain = try container.sdkDecodeRequired(.domain)
+        environment = try container.sdkDecodeRequired(.environment)
+        target = try container.sdkDecodeRequired(.target)
+        configuredBy = try container.sdkDecodeIfPresent(.configuredBy)
+        configuredChangedAt = try container.sdkDecodeIfPresent(.configuredChangedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
     }
 }
 
@@ -520,11 +520,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemA
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemAliasError {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -534,7 +534,6 @@ public indirect enum GetMicrofrontendsConfigResponseConfigApplicationsValueWithD
 }
 
 extension GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -592,11 +591,11 @@ public struct GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingR
     }
 }
 
-extension GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingRoutingItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigResponseConfigApplicationsValueWithRoutingRoutingItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.paths = try container.sdkDecodeRequired(.paths)
-        self.flag = try container.sdkDecodeIfPresent(.flag)
-        self.group = try container.sdkDecodeIfPresent(.group)
+        paths = try container.sdkDecodeRequired(.paths)
+        flag = try container.sdkDecodeIfPresent(.flag)
+        group = try container.sdkDecodeIfPresent(.group)
     }
 }

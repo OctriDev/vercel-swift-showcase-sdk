@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Submits prepayment credit balances for an installation. Send the latest balances at least daily, and ideally
     /// hourly, so the billing system can use their USD values to evaluate automatic purchase thresholds. Authorize the
     /// request with the installation's `credentials.access_token`.
@@ -19,7 +19,7 @@ extension MarketplaceMethods {
     ///   - timestamp: Server time of your integration, used to determine the most
     ///     recent data for race conditions & updates. Only the latest usage data for a
     ///     given day, week, and month will be kept.
-    public static func submitPrepaymentBalances(
+    static func submitPrepaymentBalances(
         config: ClientConfig,
         integrationConfigurationId: String,
         timestamp: Date,
@@ -35,7 +35,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/billing/balance"
+                "/billing/balance",
             ].joined(),
             config: config,
             body: requestBody,
@@ -64,7 +64,7 @@ extension MarketplaceMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func updateResourceSecrets(
+    static func updateResourceSecrets(
         config: ClientConfig,
         integrationConfigurationId: String,
         integrationProductIdOrSlug: String,
@@ -84,7 +84,7 @@ extension MarketplaceMethods {
                 sdkPathParameter("integrationProductIdOrSlug", integrationProductIdOrSlug),
                 "/resources/",
                 sdkPathParameter("resourceId", resourceId),
-                "/secrets"
+                "/secrets",
             ].joined(),
             config: config,
             body: requestBody,
@@ -102,8 +102,8 @@ struct SubmitPrepaymentBalancesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.timestamp, forKey: SdkCodingKey("timestamp"))
-        try keyedContainer.encode(self.balances, forKey: SdkCodingKey("balances"))
+        try keyedContainer.encode(timestamp, forKey: SdkCodingKey("timestamp"))
+        try keyedContainer.encode(balances, forKey: SdkCodingKey("balances"))
     }
 }
 
@@ -113,7 +113,7 @@ struct UpdateResourceSecretsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.secrets, forKey: SdkCodingKey("secrets"))
-        try keyedContainer.encodeIfPresent(self.partial, forKey: SdkCodingKey("partial"))
+        try keyedContainer.encode(secrets, forKey: SdkCodingKey("secrets"))
+        try keyedContainer.encodeIfPresent(partial, forKey: SdkCodingKey("partial"))
     }
 }

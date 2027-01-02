@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Deletes a microfrontends group from the team associated with its group identifier. Use `groupId` and `teamId` to
     /// identify the group and team.
     ///
@@ -17,7 +17,7 @@ extension TeamsMethods {
     ///   - groupId: The microfrontend group ID to delete.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteMicrofrontendsGroup(
+    static func deleteMicrofrontendsGroup(
         config: ClientConfig,
         groupId: String,
         teamId: String,
@@ -30,12 +30,13 @@ extension TeamsMethods {
                 "/v1/teams/",
                 sdkPathParameter("teamId", teamId),
                 "/microfrontends/",
-                sdkPathParameter("groupId", groupId)
+                sdkPathParameter("groupId", groupId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteMicrofrontendsGroup", options: requestOptions)
+            ], decoder: .json, operationId: "deleteMicrofrontendsGroup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

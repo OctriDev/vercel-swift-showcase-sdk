@@ -25,24 +25,26 @@ public struct ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationC
     ) throws {
         self.target = target
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryInternalType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryInternalType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryInternal {
-    public init(from decoder: Decoder) throws {
+public extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryInternal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryInternalType.allCases.map(\.rawValue)
-            )
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryInternalType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -58,7 +60,7 @@ public enum ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationCon
     CaseIterable,
     Codable,
     Sendable {
-    case `internal` = "internal"
+    case `internal`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)
@@ -87,10 +89,10 @@ public struct ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationC
     }
 }
 
-extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryOtlphttpEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryOtlphttpEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.traces = try container.sdkDecodeRequired(.traces)
+        traces = try container.sdkDecodeRequired(.traces)
     }
 }
 
@@ -133,43 +135,45 @@ public struct ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationC
         type: ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3Type,
         objectAcl: ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3ObjectAcl? =
             nil,
-        serverSideEncryption:
-                ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriDeliveryS3ServerSideEncryption? =
-                    nil) throws {
-            self.compression = compression
-            self.encoding = encoding
-            self.endpoint = endpoint
-            self.fileStructure = fileStructure
-            self.region = region
-            self.roleArn = roleArn
-            self.type = type
-            self.objectAcl = objectAcl
-            self.serverSideEncryption = serverSideEncryption
-                try sdkValidateRawEnum(
-                    "type",
-                    self.type,
-                    ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3Type.allCases.map(\.rawValue)
-                )
-        }
+        serverSideEncryption: ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriDeliveryS3ServerSideEncryption? =
+            nil
+    ) throws {
+        self.compression = compression
+        self.encoding = encoding
+        self.endpoint = endpoint
+        self.fileStructure = fileStructure
+        self.region = region
+        self.roleArn = roleArn
+        self.type = type
+        self.objectAcl = objectAcl
+        self.serverSideEncryption = serverSideEncryption
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3Type.allCases
+                .map(\.rawValue)
+        )
+    }
 }
 
-extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3 {
-    public init(from decoder: Decoder) throws {
+public extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.compression = try container.sdkDecodeRequired(.compression)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.fileStructure = try container.sdkDecodeRequired(.fileStructure)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.roleArn = try container.sdkDecodeRequired(.roleArn)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
-        self.serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3Type.allCases.map(\.rawValue)
-            )
+        compression = try container.sdkDecodeRequired(.compression)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        fileStructure = try container.sdkDecodeRequired(.fileStructure)
+        region = try container.sdkDecodeRequired(.region)
+        roleArn = try container.sdkDecodeRequired(.roleArn)
+        type = try container.sdkDecodeRequired(.type)
+        objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
+        serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemDeliveryS3Type.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -252,7 +256,6 @@ public indirect enum ListLogDrainsResponseObjectDrainsObjectListWithoutItemInteg
 }
 
 extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -272,9 +275,13 @@ extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfi
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed(value):
+        case let .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed(
+            value
+        ):
             try container.encode(value)
-        case let .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration(value):
+        case let .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -284,11 +291,11 @@ extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfi
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed.self,
-            as: Self.listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed
+            as: listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed
         )
         closest.offer(
             ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration.self,
-            as: Self.listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration
+            as: listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration
         )
     }
 }
@@ -298,12 +305,16 @@ extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfi
         if let value = try? container.decode(
             ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed.self
         ) {
-            return             .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed(value)
+            return .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceSelfServed(
+                value
+            )
         }
         if let value = try? container.decode(
             ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration.self
         ) {
-            return             .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration(value)
+            return .listLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemSourceIntegration(
+                value
+            )
         }
         return nil
     }
@@ -328,7 +339,6 @@ public indirect enum ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrat
 }
 
 extension ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDelivery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -350,13 +360,19 @@ extension ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigur
         switch self {
         case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryHttp(value):
             try container.encode(value)
-        case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp(value):
+        case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp(
+            value
+        ):
             try container.encode(value)
-        case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse(value):
+        case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse(
+            value
+        ):
             try container.encode(value)
         case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryS3(value):
             try container.encode(value)
-        case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal(value):
+        case let .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -366,23 +382,23 @@ extension ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigur
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryHttp.self,
-            as: Self.listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryHttp
+            as: listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryHttp
         )
         closest.offer(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp.self,
-            as: Self.listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp
+            as: listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp
         )
         closest.offer(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse.self,
-            as: Self.listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse
+            as: listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse
         )
         closest.offer(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryS3.self,
-            as: Self.listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryS3
+            as: listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryS3
         )
         closest.offer(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal.self,
-            as: Self.listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal
+            as: listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal
         )
     }
 }
@@ -392,27 +408,35 @@ extension ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigur
         if let value = try? container.decode(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryHttp.self
         ) {
-            return             .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryHttp(value)
+            return .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryHttp(
+                value
+            )
         }
         if let value = try? container.decode(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp.self
         ) {
-            return             .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp(value)
+            return .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryOtlphttp(
+                value
+            )
         }
         if let value = try? container.decode(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse.self
         ) {
-            return             .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse(value)
+            return .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryClickhouse(
+                value
+            )
         }
         if let value = try? container.decode(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryS3.self
         ) {
-            return             .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryS3(value)
+            return .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryS3(value)
         }
         if let value = try? container.decode(
             ListLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal.self
         ) {
-            return             .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal(value)
+            return .listLogDrainsResponseObjectDrainsObjectListWithItemIntegrationConfigurationUriItemDeliveryInternal(
+                value
+            )
         }
         return nil
     }
@@ -435,24 +459,26 @@ public struct ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationC
     ) throws {
         self.text = text
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdataType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdata {
-    public init(from decoder: Decoder) throws {
+public extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdataType.allCases.map(\.rawValue)
-            )
+        text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterOdataType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -478,8 +504,8 @@ public enum ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationCon
 
 public typealias ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriFilterV2FilterBasicLogSourcesList =
     [
-    ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriFilterV2FilterBasicLogSourcesItem
-]
+        ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriFilterV2FilterBasicLogSourcesItem
+    ]
 
 public struct ListLogDrainsResponseObjectDrainsObjectListWithoutIntegrationConfigurationUriFilterV2FilterBasicLogSourcesItem: SdkOpenEnum {
     public let rawValue: String
@@ -516,10 +542,10 @@ public struct ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationC
     }
 }
 
-extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterBasicLog {
-    public init(from decoder: Decoder) throws {
+public extension ListLogDrainsResponseObjectDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2FilterBasicLog {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.legacyExcludeCachedStaticAssetLogs = try container.sdkDecodeIfPresent(.legacyExcludeCachedStaticAssetLogs)
-        self.sources = try container.sdkDecodeIfPresent(.sources)
+        legacyExcludeCachedStaticAssetLogs = try container.sdkDecodeIfPresent(.legacyExcludeCachedStaticAssetLogs)
+        sources = try container.sdkDecodeIfPresent(.sources)
     }
 }

@@ -28,7 +28,7 @@ public final class BulkRedirectsNamespace: Sendable {
         redirects: [StageRedirectsRequestBodyRedirectsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StageRedirectsResponse {
-        return try await BulkRedirectsMethods.stageRedirects(
+        try await BulkRedirectsMethods.stageRedirects(
             config: config,
             projectId: projectId,
             teamId: teamId,
@@ -49,7 +49,7 @@ public final class BulkRedirectsNamespace: Sendable {
         options: BulkRedirectsMethods.GetRedirectsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRedirectsResponse {
-        return try await BulkRedirectsMethods.getRedirects(
+        try await BulkRedirectsMethods.getRedirects(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -69,7 +69,7 @@ public final class BulkRedirectsNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteRedirectsResponse {
-        return try await BulkRedirectsMethods.deleteRedirects(
+        try await BulkRedirectsMethods.deleteRedirects(
             config: config,
             projectId: projectId,
             redirects: redirects,
@@ -95,7 +95,7 @@ public final class BulkRedirectsNamespace: Sendable {
         restore: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EditRedirectResponse {
-        return try await BulkRedirectsMethods.editRedirect(
+        try await BulkRedirectsMethods.editRedirect(
             config: config,
             projectId: projectId,
             redirect: redirect,
@@ -121,7 +121,7 @@ public final class BulkRedirectsNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RestoreRedirectsResponse {
-        return try await BulkRedirectsMethods.restoreRedirects(
+        try await BulkRedirectsMethods.restoreRedirects(
             config: config,
             projectId: projectId,
             redirects: redirects,
@@ -142,7 +142,7 @@ public final class BulkRedirectsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVersionsResponse {
-        return try await BulkRedirectsMethods.getVersions(
+        try await BulkRedirectsMethods.getVersions(
             config: config,
             projectId: projectId,
             teamId: teamId,
@@ -164,7 +164,7 @@ public final class BulkRedirectsNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateVersionResponse {
-        return try await BulkRedirectsMethods.updateVersion(
+        try await BulkRedirectsMethods.updateVersion(
             config: config,
             projectId: projectId,
             id: id,

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
-    public struct AddBypassIpOptions: Codable, Sendable {
+public extension SecurityMethods {
+    struct AddBypassIpOptions: Codable, Sendable {
         public var projectId: String
         public var teamId: String?
         public var slug: String?
@@ -53,7 +53,7 @@ extension SecurityMethods {
     ///   - projectScope: If the specified bypass will apply to all domains for a
     ///     project.
     ///   - ttl: Time to live in milliseconds
-    public static func addBypassIp(
+    static func addBypassIp(
         config: ClientConfig,
         options: AddBypassIpOptions,
         requestOptions: RequestOptions? = nil
@@ -77,7 +77,8 @@ extension SecurityMethods {
                 SdkQueryParameter("projectId", value: options.projectId),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "addBypassIp", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "addBypassIp", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -92,20 +93,20 @@ struct AddBypassIpRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.domain, forKey: SdkCodingKey("domain"))
-        try keyedContainer.encodeIfPresent(self.projectScope, forKey: SdkCodingKey("projectScope"))
-        try keyedContainer.encodeIfPresent(self.sourceIp, forKey: SdkCodingKey("sourceIp"))
-        try keyedContainer.encodeIfPresent(self.allSources, forKey: SdkCodingKey("allSources"))
-        try keyedContainer.encodeIfPresent(self.ttl, forKey: SdkCodingKey("ttl"))
-        try keyedContainer.encodeIfPresent(self.note, forKey: SdkCodingKey("note"))
+        try keyedContainer.encodeIfPresent(domain, forKey: SdkCodingKey("domain"))
+        try keyedContainer.encodeIfPresent(projectScope, forKey: SdkCodingKey("projectScope"))
+        try keyedContainer.encodeIfPresent(sourceIp, forKey: SdkCodingKey("sourceIp"))
+        try keyedContainer.encodeIfPresent(allSources, forKey: SdkCodingKey("allSources"))
+        try keyedContainer.encodeIfPresent(ttl, forKey: SdkCodingKey("ttl"))
+        try keyedContainer.encodeIfPresent(note, forKey: SdkCodingKey("note"))
     }
 
     init(options: SecurityMethods.AddBypassIpOptions) {
-        self.domain = options.domain
-        self.projectScope = options.projectScope
-        self.sourceIp = options.sourceIp
-        self.allSources = options.allSources
-        self.ttl = options.ttl
-        self.note = options.note
+        domain = options.domain
+        projectScope = options.projectScope
+        sourceIp = options.sourceIp
+        allSources = options.allSources
+        ttl = options.ttl
+        note = options.note
     }
 }

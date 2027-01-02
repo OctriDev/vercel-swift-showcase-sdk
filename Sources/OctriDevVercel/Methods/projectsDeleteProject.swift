@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Deletes a project identified by its ID or name. Use the `teamId` or `slug` query parameter to make the request
     /// on behalf of a team. A 204 response confirms the project was removed.
     ///
@@ -17,7 +17,7 @@ extension ProjectsMethods {
     ///   - idOrName: The unique project identifier or the project name
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteProject(
+    static func deleteProject(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteProject", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

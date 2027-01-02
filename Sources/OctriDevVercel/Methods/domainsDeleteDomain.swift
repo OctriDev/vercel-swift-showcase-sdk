@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Deletes a registered domain from Vercel. Use `domain` to identify the domain to remove; deleting it also removes
     /// any aliases associated with it.
     ///
@@ -18,7 +18,7 @@ extension DomainsMethods {
     ///   - domain: The name of the domain.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteDomain(
+    static func deleteDomain(
         config: ClientConfig,
         domain: String,
         teamId: String? = nil,
@@ -32,7 +32,8 @@ extension DomainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteDomain", options: requestOptions)
+            ], decoder: .json, operationId: "deleteDomain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -11,7 +11,6 @@ public indirect enum GetVercelCiInvocationResponseInvocationSource: Sendable {
 }
 
 extension GetVercelCiInvocationResponseInvocationSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,11 +40,11 @@ extension GetVercelCiInvocationResponseInvocationSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetVercelCiInvocationResponseInvocationSourceVercelCi.self,
-            as: Self.getVercelCiInvocationResponseInvocationSourceVercelCi
+            as: getVercelCiInvocationResponseInvocationSourceVercelCi
         )
         closest.offer(
             GetVercelCiInvocationResponseInvocationSourceVercelNativeChecks.self,
-            as: Self.getVercelCiInvocationResponseInvocationSourceVercelNativeChecks
+            as: getVercelCiInvocationResponseInvocationSourceVercelNativeChecks
         )
     }
 }
@@ -55,12 +54,12 @@ extension GetVercelCiInvocationResponseInvocationSource {
         if let value = try? container.decode(
             GetVercelCiInvocationResponseInvocationSourceVercelCi.self
         ) {
-            return             .getVercelCiInvocationResponseInvocationSourceVercelCi(value)
+            return .getVercelCiInvocationResponseInvocationSourceVercelCi(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationResponseInvocationSourceVercelNativeChecks.self
         ) {
-            return             .getVercelCiInvocationResponseInvocationSourceVercelNativeChecks(value)
+            return .getVercelCiInvocationResponseInvocationSourceVercelNativeChecks(value)
         }
         return nil
     }
@@ -75,23 +74,23 @@ public struct GetVercelCiInvocationResponseInvocationSourceVercelCi: Codable, Se
 
     public init(type: GetVercelCiInvocationResponseInvocationSourceVercelCiType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetVercelCiInvocationResponseInvocationSourceVercelCiType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetVercelCiInvocationResponseInvocationSourceVercelCiType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiInvocationResponseInvocationSourceVercelCi {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationResponseInvocationSourceVercelCi {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetVercelCiInvocationResponseInvocationSourceVercelCiType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetVercelCiInvocationResponseInvocationSourceVercelCiType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -107,8 +106,8 @@ public struct GetVercelCiInvocationUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -137,26 +136,26 @@ public struct GetVercelCiInvocationResponseInvocationSourceVercelNativeChecks: C
         self.deploymentId = deploymentId
         self.projectId = projectId
         self.deploymentTargetSlug = deploymentTargetSlug
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetVercelCiInvocationResponseInvocationSourceVercelNativeChecksType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetVercelCiInvocationResponseInvocationSourceVercelNativeChecksType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiInvocationResponseInvocationSourceVercelNativeChecks {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationResponseInvocationSourceVercelNativeChecks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.deploymentTargetSlug = try container.sdkDecodeRequired(.deploymentTargetSlug)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetVercelCiInvocationResponseInvocationSourceVercelNativeChecksType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        deploymentTargetSlug = try container.sdkDecodeRequired(.deploymentTargetSlug)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetVercelCiInvocationResponseInvocationSourceVercelNativeChecksType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -181,13 +180,13 @@ public struct GetVercelCiInvocationRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -206,11 +205,11 @@ public struct GetVercelCiInvocationPermissionDeniedErrorError: Codable, Sendable
     }
 }
 
-extension GetVercelCiInvocationPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -229,11 +228,11 @@ public struct GetVercelCiInvocationInternalServerErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -252,11 +251,11 @@ public struct GetVercelCiInvocationUnauthorizedErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -272,8 +271,8 @@ public struct GetVercelCiInvocationPermissionDeniedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -291,8 +290,8 @@ public struct GetVercelCiInvocationRateLimitError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -310,8 +309,8 @@ public struct GetVercelCiInvocationInternalServerError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }

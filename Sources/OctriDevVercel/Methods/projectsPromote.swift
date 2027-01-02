@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Triggers a production promotion for a deployment in a project. Identify the project and deployment in the path,
     /// and use `teamId` or `slug` to select the team context when needed. Promotion does not rebuild the deployment;
     /// use the deployment creation operation when a rebuild is required.
@@ -18,7 +18,7 @@ extension ProjectsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func requestPromote(
+    static func requestPromote(
         config: ClientConfig,
         projectId: String,
         deploymentId: String,
@@ -32,13 +32,14 @@ extension ProjectsMethods {
                 "/v10/projects/",
                 sdkPathParameter("projectId", projectId),
                 "/promote/",
-                sdkPathParameter("deploymentId", deploymentId)
+                sdkPathParameter("deploymentId", deploymentId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "requestPromote", options: requestOptions)
+            ], decoder: .empty, operationId: "requestPromote", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

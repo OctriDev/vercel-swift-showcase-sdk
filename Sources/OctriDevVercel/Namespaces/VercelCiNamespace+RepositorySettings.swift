@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiNamespace {
+public extension VercelCiNamespace {
     /// Retrieves Vercel CI settings for a connected repository. Identify the repository with `provider`,
     /// `organizationId`, and `repository`; use `teamId` or `slug` to make the request on behalf of a team. The response
     /// includes whether Vercel CI is enabled and the associated timestamps.
     ///
     /// Get Repository Settings
-    public func getRepositorySettings(
+    func getRepositorySettings(
         provider: GetVercelCiRepositorySettingsProvider,
         organizationId: String,
         repository: String,
@@ -21,7 +21,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiRepositorySettingsResponse {
-        return try await VercelCiMethods.getVercelCiRepositorySettings(
+        try await VercelCiMethods.getVercelCiRepositorySettings(
             config: config,
             provider: provider,
             organizationId: organizationId,
@@ -37,7 +37,7 @@ extension VercelCiNamespace {
     /// the request on behalf of a team.
     ///
     /// Update Repository Settings
-    public func updateRepositorySettings(
+    func updateRepositorySettings(
         provider: UpdateVercelCiRepositorySettingsProvider,
         organizationId: String,
         repository: String,
@@ -46,7 +46,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateVercelCiRepositorySettingsResponse {
-        return try await VercelCiMethods.updateVercelCiRepositorySettings(
+        try await VercelCiMethods.updateVercelCiRepositorySettings(
             config: config,
             provider: provider,
             organizationId: organizationId,

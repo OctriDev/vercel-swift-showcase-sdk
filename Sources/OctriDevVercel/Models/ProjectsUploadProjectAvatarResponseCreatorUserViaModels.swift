@@ -9,7 +9,6 @@ public indirect enum UploadProjectAvatarResponseCreatorUserVia: Sendable {
 }
 
 extension UploadProjectAvatarResponseCreatorUserVia: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension UploadProjectAvatarResponseCreatorUserVia {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseCreatorUserViaApp.self,
-            as: Self.uploadProjectAvatarResponseCreatorUserViaApp
+            as: uploadProjectAvatarResponseCreatorUserViaApp
         )
         closest.offer(
             UploadProjectAvatarResponseCreatorUserViaIntegration.self,
-            as: Self.uploadProjectAvatarResponseCreatorUserViaIntegration
+            as: uploadProjectAvatarResponseCreatorUserViaIntegration
         )
     }
 }
@@ -53,12 +52,12 @@ extension UploadProjectAvatarResponseCreatorUserVia {
         if let value = try? container.decode(
             UploadProjectAvatarResponseCreatorUserViaApp.self
         ) {
-            return             .uploadProjectAvatarResponseCreatorUserViaApp(value)
+            return .uploadProjectAvatarResponseCreatorUserViaApp(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseCreatorUserViaIntegration.self
         ) {
-            return             .uploadProjectAvatarResponseCreatorUserViaIntegration(value)
+            return .uploadProjectAvatarResponseCreatorUserViaIntegration(value)
         }
         return nil
     }
@@ -88,14 +87,14 @@ public struct UploadProjectAvatarResponseLinkV0DeployHooksItem: Codable, Sendabl
     }
 }
 
-extension UploadProjectAvatarResponseLinkV0DeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseLinkV0DeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -108,23 +107,23 @@ public struct UploadProjectAvatarResponseCreatorSystem: Codable, Sendable {
 
     public init(type: UploadProjectAvatarResponseCreatorSystemType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseCreatorSystem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseCreatorSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -153,12 +152,12 @@ public struct UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesIt
     }
 }
 
-extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.namespace = try container.sdkDecodeRequired(.namespace)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.project = try container.sdkDecodeIfPresent(.project)
+        namespace = try container.sdkDecodeRequired(.namespace)
+        provider = try container.sdkDecodeRequired(.provider)
+        project = try container.sdkDecodeIfPresent(.project)
     }
 }
 
@@ -177,24 +176,24 @@ public struct UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHost: C
     ) throws {
         self.type = type
         self.value = value
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHost {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -253,34 +252,34 @@ public struct UploadProjectAvatarResponseLinkBitbucket: Codable, Sendable {
         self.createdAt = createdAt
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseLinkBitbucketType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseLinkBitbucketType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseLinkBitbucket {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseLinkBitbucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.workspaceUuid = try container.sdkDecodeRequired(.workspaceUuid)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseLinkBitbucketType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        name = try container.sdkDecodeRequired(.name)
+        owner = try container.sdkDecodeRequired(.owner)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        workspaceUuid = try container.sdkDecodeRequired(.workspaceUuid)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseLinkBitbucketType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -345,34 +344,34 @@ public struct UploadProjectAvatarResponseLinkGithubCustomHost: Codable, Sendable
         self.repoOwnerId = repoOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseLinkGithubCustomHost {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseLinkGithubCustomHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        host = try container.sdkDecodeRequired(.host)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -402,12 +401,12 @@ public struct UploadProjectAvatarResponseTrustedIpsWithAddresses: Codable, Senda
     }
 }
 
-extension UploadProjectAvatarResponseTrustedIpsWithAddresses {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseTrustedIpsWithAddresses {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addresses = try container.sdkDecodeRequired(.addresses)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
-        self.protectionMode = try container.sdkDecodeRequired(.protectionMode)
+        addresses = try container.sdkDecodeRequired(.addresses)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        protectionMode = try container.sdkDecodeRequired(.protectionMode)
     }
 }
 
@@ -426,24 +425,24 @@ public struct UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyT
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -499,23 +498,23 @@ public struct UploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofr
         self.freeProjectForLegacyLimits = freeProjectForLegacyLimits
         self.isDefaultApp = isDefaultApp
         self.routeObservabilityToThisProject = routeObservabilityToThisProject
-            try validateItems("groupIds", self.groupIds, min: 1, max: nil)
+        try validateItems("groupIds", self.groupIds, min: 1, max: nil)
     }
 }
 
-extension UploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.groupIds = try container.sdkDecodeRequired(.groupIds)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
-        self.doNotRouteWithMicrofrontendsRouting =
+        enabled = try container.sdkDecodeRequired(.enabled)
+        groupIds = try container.sdkDecodeRequired(.groupIds)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
+        doNotRouteWithMicrofrontendsRouting =
             try container.sdkDecodeIfPresent(.doNotRouteWithMicrofrontendsRouting)
-        self.freeProjectForLegacyLimits = try container.sdkDecodeIfPresent(.freeProjectForLegacyLimits)
-        self.isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
-        self.routeObservabilityToThisProject = try container.sdkDecodeIfPresent(.routeObservabilityToThisProject)
-            try validateItems("groupIds", self.groupIds, min: 1, max: nil)
+        freeProjectForLegacyLimits = try container.sdkDecodeIfPresent(.freeProjectForLegacyLimits)
+        isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
+        routeObservabilityToThisProject = try container.sdkDecodeIfPresent(.routeObservabilityToThisProject)
+        try validateItems("groupIds", groupIds, min: 1, max: nil)
     }
 }
 

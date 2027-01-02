@@ -84,23 +84,23 @@ public struct ConnectConnectorCreateDataTypeLinearApplication: Codable, Sendable
     }
 }
 
-extension ConnectConnectorCreateDataTypeLinearApplication {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataTypeLinearApplication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.developer = try container.sdkDecodeIfPresent(.developer)
-        self.developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
-        self.distribution = try container.sdkDecodeIfPresent(.distribution)
-        self.webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
-        self.webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
-        self.webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        developer = try container.sdkDecodeIfPresent(.developer)
+        developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
+        distribution = try container.sdkDecodeIfPresent(.distribution)
+        webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
+        webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
+        webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -305,59 +305,59 @@ public struct ConnectConnectorUpdateDataTypeOauthServerConfig: Codable, Sendable
     }
 }
 
-extension ConnectConnectorUpdateDataTypeOauthServerConfig {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeOauthServerConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issuer = try container.sdkDecodeIfPresent(.issuer)
-        self.authorizationEndpoint = try container.sdkDecodeIfPresent(.authorizationEndpoint)
-        self.tokenEndpoint = try container.sdkDecodeIfPresent(.tokenEndpoint)
-        self.userinfoEndpoint = try container.sdkDecodeIfPresent(.userinfoEndpoint)
-        self.jwksUri = try container.sdkDecodeIfPresent(.jwksUri)
-        self.jwks = try container.sdkDecodeIfPresent(.jwks)
-        self.revocationEndpoint = try container.sdkDecodeIfPresent(.revocationEndpoint)
-        self.introspectionEndpoint = try container.sdkDecodeIfPresent(.introspectionEndpoint)
-        self.endSessionEndpoint = try container.sdkDecodeIfPresent(.endSessionEndpoint)
-        self.deviceAuthorizationEndpoint = try container.sdkDecodeIfPresent(.deviceAuthorizationEndpoint)
-        self.registrationEndpoint = try container.sdkDecodeIfPresent(.registrationEndpoint)
-        self.responseTypesSupported = try container.sdkDecodeIfPresent(.responseTypesSupported)
-        self.tokenEndpointAuthMethodsSupported = try container.sdkDecodeIfPresent(.tokenEndpointAuthMethodsSupported)
-        self.tokenEndpointAuthSigningAlgValuesSupported = try container.sdkDecodeIfPresent(
+        issuer = try container.sdkDecodeIfPresent(.issuer)
+        authorizationEndpoint = try container.sdkDecodeIfPresent(.authorizationEndpoint)
+        tokenEndpoint = try container.sdkDecodeIfPresent(.tokenEndpoint)
+        userinfoEndpoint = try container.sdkDecodeIfPresent(.userinfoEndpoint)
+        jwksUri = try container.sdkDecodeIfPresent(.jwksUri)
+        jwks = try container.sdkDecodeIfPresent(.jwks)
+        revocationEndpoint = try container.sdkDecodeIfPresent(.revocationEndpoint)
+        introspectionEndpoint = try container.sdkDecodeIfPresent(.introspectionEndpoint)
+        endSessionEndpoint = try container.sdkDecodeIfPresent(.endSessionEndpoint)
+        deviceAuthorizationEndpoint = try container.sdkDecodeIfPresent(.deviceAuthorizationEndpoint)
+        registrationEndpoint = try container.sdkDecodeIfPresent(.registrationEndpoint)
+        responseTypesSupported = try container.sdkDecodeIfPresent(.responseTypesSupported)
+        tokenEndpointAuthMethodsSupported = try container.sdkDecodeIfPresent(.tokenEndpointAuthMethodsSupported)
+        tokenEndpointAuthSigningAlgValuesSupported = try container.sdkDecodeIfPresent(
             .tokenEndpointAuthSigningAlgValuesSupported
         )
-        self.scopesSupported = try container.sdkDecodeIfPresent(.scopesSupported)
-        self.grantTypesSupported = try container.sdkDecodeIfPresent(.grantTypesSupported)
-        self.authorizationGrantProfilesSupported =
+        scopesSupported = try container.sdkDecodeIfPresent(.scopesSupported)
+        grantTypesSupported = try container.sdkDecodeIfPresent(.grantTypesSupported)
+        authorizationGrantProfilesSupported =
             try container.sdkDecodeIfPresent(.authorizationGrantProfilesSupported)
-        self.identityChainingRequestedTokenTypesSupported = try container.sdkDecodeIfPresent(
+        identityChainingRequestedTokenTypesSupported = try container.sdkDecodeIfPresent(
             .identityChainingRequestedTokenTypesSupported
         )
-        self.responseModesSupported = try container.sdkDecodeIfPresent(.responseModesSupported)
-        self.subjectTypesSupported = try container.sdkDecodeIfPresent(.subjectTypesSupported)
-        self.idTokenSigningAlgValuesSupported = try container.sdkDecodeIfPresent(.idTokenSigningAlgValuesSupported)
-        self.idTokenEncryptionAlgValuesSupported =
+        responseModesSupported = try container.sdkDecodeIfPresent(.responseModesSupported)
+        subjectTypesSupported = try container.sdkDecodeIfPresent(.subjectTypesSupported)
+        idTokenSigningAlgValuesSupported = try container.sdkDecodeIfPresent(.idTokenSigningAlgValuesSupported)
+        idTokenEncryptionAlgValuesSupported =
             try container.sdkDecodeIfPresent(.idTokenEncryptionAlgValuesSupported)
-        self.idTokenEncryptionEncValuesSupported =
+        idTokenEncryptionEncValuesSupported =
             try container.sdkDecodeIfPresent(.idTokenEncryptionEncValuesSupported)
-        self.claimTypesSupported = try container.sdkDecodeIfPresent(.claimTypesSupported)
-        self.claimsSupported = try container.sdkDecodeIfPresent(.claimsSupported)
-        self.codeChallengeMethodsSupported = try container.sdkDecodeIfPresent(.codeChallengeMethodsSupported)
-        self.promptValuesSupported = try container.sdkDecodeIfPresent(.promptValuesSupported)
-        self.claimsParameterSupported = try container.sdkDecodeIfPresent(.claimsParameterSupported)
-        self.requestParameterSupported = try container.sdkDecodeIfPresent(.requestParameterSupported)
-        self.requestUriParameterSupported = try container.sdkDecodeIfPresent(.requestUriParameterSupported)
-        self.requireRequestUriRegistration = try container.sdkDecodeIfPresent(.requireRequestUriRegistration)
-        self.serviceDocumentation = try container.sdkDecodeIfPresent(.serviceDocumentation)
-        self.opPolicyUri = try container.sdkDecodeIfPresent(.opPolicyUri)
-        self.opTosUri = try container.sdkDecodeIfPresent(.opTosUri)
-        self.logoUri = try container.sdkDecodeIfPresent(.logoUri)
-        self.clientIdMetadataDocumentSupported = try container.sdkDecodeIfPresent(.clientIdMetadataDocumentSupported)
-        self.authorizationDetailsTypesSupported = try container.sdkDecodeIfPresent(.authorizationDetailsTypesSupported)
+        claimTypesSupported = try container.sdkDecodeIfPresent(.claimTypesSupported)
+        claimsSupported = try container.sdkDecodeIfPresent(.claimsSupported)
+        codeChallengeMethodsSupported = try container.sdkDecodeIfPresent(.codeChallengeMethodsSupported)
+        promptValuesSupported = try container.sdkDecodeIfPresent(.promptValuesSupported)
+        claimsParameterSupported = try container.sdkDecodeIfPresent(.claimsParameterSupported)
+        requestParameterSupported = try container.sdkDecodeIfPresent(.requestParameterSupported)
+        requestUriParameterSupported = try container.sdkDecodeIfPresent(.requestUriParameterSupported)
+        requireRequestUriRegistration = try container.sdkDecodeIfPresent(.requireRequestUriRegistration)
+        serviceDocumentation = try container.sdkDecodeIfPresent(.serviceDocumentation)
+        opPolicyUri = try container.sdkDecodeIfPresent(.opPolicyUri)
+        opTosUri = try container.sdkDecodeIfPresent(.opTosUri)
+        logoUri = try container.sdkDecodeIfPresent(.logoUri)
+        clientIdMetadataDocumentSupported = try container.sdkDecodeIfPresent(.clientIdMetadataDocumentSupported)
+        authorizationDetailsTypesSupported = try container.sdkDecodeIfPresent(.authorizationDetailsTypesSupported)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension ConnectConnectorUpdateDataTypeOauthServerConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ConnectConnectorUpdateDataTypeOauthServerConfig {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(issuer, forKey: .issuer)
@@ -437,13 +437,13 @@ public struct ConnectConnectorUpdateDataTypeApiKey: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataTypeApiKey {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toDelete = try container.sdkDecodeIfPresent(.toDelete)
-        self.toAdd = try container.sdkDecodeIfPresent(.toAdd)
-        self.toUpdate = try container.sdkDecodeIfPresent(.toUpdate)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
+        toDelete = try container.sdkDecodeIfPresent(.toDelete)
+        toAdd = try container.sdkDecodeIfPresent(.toAdd)
+        toUpdate = try container.sdkDecodeIfPresent(.toUpdate)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
     }
 }
 
@@ -472,11 +472,11 @@ public struct ConnectConnectorUpdateDataTypeApiKeyToUpdateItem: Codable, Sendabl
     }
 }
 
-extension ConnectConnectorUpdateDataTypeApiKeyToUpdateItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeApiKeyToUpdateItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }

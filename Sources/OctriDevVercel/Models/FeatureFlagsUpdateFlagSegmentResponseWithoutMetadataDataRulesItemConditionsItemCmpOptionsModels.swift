@@ -15,10 +15,10 @@ public struct UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsIte
     }
 }
 
-extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsItemCmpOptions {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsItemCmpOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ignoreCase = try container.sdkDecodeIfPresent(.ignoreCase)
+        ignoreCase = try container.sdkDecodeIfPresent(.ignoreCase)
     }
 }
 
@@ -40,12 +40,12 @@ public struct UpdateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern:
     }
 }
 
-extension UpdateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagSegmentRequestDataRulesItemConditionsItemRhsWithPattern {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.flags = try container.sdkDecodeRequired(.flags)
+        type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        flags = try container.sdkDecodeRequired(.flags)
     }
 }
 
@@ -68,12 +68,12 @@ public struct UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsIte
     }
 }
 
-extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeIfPresent(.label)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -86,23 +86,23 @@ public struct UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAll: C
 
     public init(type: UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAllType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAll {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateFlagSegmentResponseWithoutMetadataDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -168,22 +168,22 @@ public struct UpdateFlagSegmentResponseWithoutMetadata: Codable, Sendable {
     }
 }
 
-extension UpdateFlagSegmentResponseWithoutMetadata {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagSegmentResponseWithoutMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hint = try container.sdkDecodeRequired(.hint)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.typeName = try container.sdkDecodeRequired(.typeName)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.usedByFlags = try container.sdkDecodeIfPresent(.usedByFlags)
-        self.usedBySegments = try container.sdkDecodeIfPresent(.usedBySegments)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        hint = try container.sdkDecodeRequired(.hint)
+        id = try container.sdkDecodeRequired(.id)
+        label = try container.sdkDecodeRequired(.label)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        slug = try container.sdkDecodeRequired(.slug)
+        typeName = try container.sdkDecodeRequired(.typeName)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        description = try container.sdkDecodeIfPresent(.description)
+        usedByFlags = try container.sdkDecodeIfPresent(.usedByFlags)
+        usedBySegments = try container.sdkDecodeIfPresent(.usedBySegments)
     }
 }
 
@@ -213,13 +213,13 @@ public struct UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsIte
     }
 }
 
-extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagSegmentResponseWithoutMetadataDataRulesItemConditionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cmp = try container.sdkDecodeRequired(.cmp)
-        self.lhs = try container.sdkDecodeRequired(.lhs)
-        self.cmpOptions = try container.sdkDecodeIfPresent(.cmpOptions)
-        self.rhs = try container.sdkDecodeIfPresent(.rhs)
+        cmp = try container.sdkDecodeRequired(.cmp)
+        lhs = try container.sdkDecodeRequired(.lhs)
+        cmpOptions = try container.sdkDecodeIfPresent(.cmpOptions)
+        rhs = try container.sdkDecodeIfPresent(.rhs)
     }
 }
 

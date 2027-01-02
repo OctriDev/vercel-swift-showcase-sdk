@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Retrieves a specific invocation attempt and its repository details. Use `invocationId` and `attempt` to identify
     /// the attempt you want to inspect. The response includes the invocation record and associated repositories.
     ///
@@ -16,7 +16,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVercelCiInvocation(
+    static func getVercelCiInvocation(
         config: ClientConfig,
         invocationId: String,
         attempt: String,
@@ -30,7 +30,7 @@ extension VercelCiMethods {
                 "/v1/vercel-ci/invocations/",
                 sdkPathParameter("invocationId", invocationId),
                 "/attempts/",
-                sdkPathParameter("attempt", attempt)
+                sdkPathParameter("attempt", attempt),
             ].joined(),
             config: config,
             query: [
@@ -44,8 +44,9 @@ extension VercelCiMethods {
                 "401": GetVercelCiInvocationUnauthorizedError.self,
                 "403": GetVercelCiInvocationPermissionDeniedError.self,
                 "429": GetVercelCiInvocationRateLimitError.self,
-                "500": GetVercelCiInvocationInternalServerError.self
-            ])
+                "500": GetVercelCiInvocationInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func retryVercelCiInvocation(
+    static func retryVercelCiInvocation(
         config: ClientConfig,
         invocationId: String,
         attempt: String,
@@ -72,7 +73,7 @@ extension VercelCiMethods {
                 sdkPathParameter("invocationId", invocationId),
                 "/attempts/",
                 sdkPathParameter("attempt", attempt),
-                "/retry"
+                "/retry",
             ].joined(),
             config: config,
             query: [
@@ -86,8 +87,9 @@ extension VercelCiMethods {
                 "401": RetryVercelCiInvocationUnauthorizedError.self,
                 "403": RetryVercelCiInvocationPermissionDeniedError.self,
                 "429": RetryVercelCiInvocationRateLimitError.self,
-                "500": RetryVercelCiInvocationInternalServerError.self
-            ])
+                "500": RetryVercelCiInvocationInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

@@ -10,59 +10,59 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("connectIntegrationResourceToProject")
         _ = try await client.integrations.connectResourceToProject(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    envVarEnvironments: example.argument("envVarEnvironments"),
-                    makeEnvVarsSensitive: false
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            resourceId: "resource-1",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            envVarEnvironments: example.argument("envVarEnvironments"),
+            makeEnvVarsSensitive: false
+        )
     }
 
     func testCreateIntegrationStoreDirect() async throws {
         let client = try mockClient()
         let example = try MethodExample("createIntegrationStoreDirect")
         let actual = try await client.integrations.createStoreDirect(
-                    options: IntegrationsMethods.CreateIntegrationStoreDirectOptions(
-                        name: "my-dev-database",
-                        integrationConfigurationId: "icfg_cuwj0AdCdH3BwWT4LPijCC7t",
-                        integrationProductIdOrSlug: example.argument("integrationProductIdOrSlug"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        metadata: example.argument("metadata"),
-                        externalId: "dev-db-001",
-                        protocolSettings: example.argument("protocolSettings"),
-                        source: example.argument("source"),
-                        billingPlanId: "bp_abc123def456",
-                        paymentMethodId: "pm_1AbcDefGhiJklMno",
-                        prepaymentAmountCents: 5000
-                    )
-                )
+            options: IntegrationsMethods.CreateIntegrationStoreDirectOptions(
+                name: "my-dev-database",
+                integrationConfigurationId: "icfg_cuwj0AdCdH3BwWT4LPijCC7t",
+                integrationProductIdOrSlug: example.argument("integrationProductIdOrSlug"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                metadata: example.argument("metadata"),
+                externalId: "dev-db-001",
+                protocolSettings: example.argument("protocolSettings"),
+                source: example.argument("source"),
+                billingPlanId: "bp_abc123def456",
+                paymentMethodId: "pm_1AbcDefGhiJklMno",
+                prepaymentAmountCents: 5000
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteConfiguration() async throws {
         let client = try mockClient()
         _ = try await client.integrations.deleteConfiguration(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testGetBillingPlans() async throws {
         let client = try mockClient()
         let example = try MethodExample("getBillingPlans")
         let actual = try await client.integrations.getBillingPlans(
-                    integrationIdOrSlug: "integrationIdOrSlug",
-                    productIdOrSlug: "productIdOrSlug",
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    metadata: "metadata",
-                    source: example.argument("source"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            integrationIdOrSlug: "integrationIdOrSlug",
+            productIdOrSlug: "productIdOrSlug",
+            integrationConfigurationId: "integrationConfiguration-1",
+            metadata: "metadata",
+            source: example.argument("source"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -70,10 +70,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConfiguration")
         let actual = try await client.integrations.getConfiguration(
-                    id: "icfg_cuwj0AdCdH3BwWT4LPijCC7t",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "icfg_cuwj0AdCdH3BwWT4LPijCC7t",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -81,10 +81,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConfigurationProducts")
         let actual = try await client.integrations.getConfigurationProducts(
-                    id: "icfg_cuwj0AdCdH3BwWT4LPijCC7t",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "icfg_cuwj0AdCdH3BwWT4LPijCC7t",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -92,12 +92,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConfigurations")
         let actual = try await client.integrations.getConfigurations(
-                    view: example.argument("view"),
-                    installationType: example.argument("installationType"),
-                    integrationIdOrSlug: "integrationIdOrSlug",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            view: example.argument("view"),
+            installationType: example.argument("installationType"),
+            integrationIdOrSlug: "integrationIdOrSlug",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -105,10 +105,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gitNamespaces")
         let actual = try await client.integrations.gitNamespaces(
-                    host: "ghes-test.now.systems",
-                    provider: example.argument("provider"),
-                    viewerMetadata: false
-                )
+            host: "ghes-test.now.systems",
+            provider: example.argument("provider"),
+            viewerMetadata: false
+        )
         try example.expect(actual)
     }
 
@@ -116,14 +116,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchRepo")
         let actual = try await client.integrations.searchRepo(
-                    query: "query",
-                    namespaceId: example.argument("namespaceId"),
-                    provider: example.argument("provider"),
-                    installationId: "installation-1",
-                    host: "ghes-test.now.systems",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            query: "query",
+            namespaceId: example.argument("namespaceId"),
+            provider: example.argument("provider"),
+            installationId: "installation-1",
+            host: "ghes-test.now.systems",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("activateKmsSigningKey")
         let actual = try await client.kms.activateSigningKey(
-                    issuerId: "issuer-1",
-                    keyId: "key-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    revokePreviousAfterHours: 0
-                )
+            issuerId: "issuer-1",
+            keyId: "key-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            revokePreviousAfterHours: 0
+        )
         try example.expect(actual)
     }
 
@@ -23,17 +23,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createKmsIssuer")
         let actual = try await client.kms.createIssuer(
-                    options: KmsMethods.CreateKmsIssuerOptions(
-                        name: "Example Name",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        algorithm: example.argument("algorithm"),
-                        claimsSchema: example.argument("claimsSchema"),
-                        policy: example.argument("policy"),
-                        importKey: "importKey",
-                        importKeyId: "a"
-                    )
-                )
+            options: KmsMethods.CreateKmsIssuerOptions(
+                name: "Example Name",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                algorithm: example.argument("algorithm"),
+                claimsSchema: example.argument("claimsSchema"),
+                policy: example.argument("policy"),
+                importKey: "importKey",
+                importKeyId: "a"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -41,14 +41,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createKmsIssuerPolicy")
         let actual = try await client.kms.createIssuerPolicy(
-                    issuerId: "issuer-1",
-                    kind: example.argument("kind"),
-                    projectId: "project-1",
-                    environments: ["production"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    tokenClaims: example.argument("tokenClaims")
-                )
+            issuerId: "issuer-1",
+            kind: example.argument("kind"),
+            projectId: "project-1",
+            environments: ["production"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            tokenClaims: example.argument("tokenClaims")
+        )
         try example.expect(actual)
     }
 
@@ -56,49 +56,49 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createKmsSigningKey")
         let actual = try await client.kms.createSigningKey(
-                    options: KmsMethods.CreateKmsSigningKeyOptions(
-                        issuerId: "issuer-1",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        activation: example.argument("activation"),
-                        revokePreviousAfterHours: 0,
-                        revokePreviousAt: example.argument("revokePreviousAt"),
-                        importKey: "importKey",
-                        importKeyId: "a"
-                    )
-                )
+            options: KmsMethods.CreateKmsSigningKeyOptions(
+                issuerId: "issuer-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                activation: example.argument("activation"),
+                revokePreviousAfterHours: 0,
+                revokePreviousAt: example.argument("revokePreviousAt"),
+                importKey: "importKey",
+                importKeyId: "a"
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteKmsIssuer() async throws {
         let client = try mockClient()
         _ = try await client.kms.deleteIssuer(
-                    issuerId: "issuer-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            issuerId: "issuer-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteKmsIssuerPolicy() async throws {
         let client = try mockClient()
         let example = try MethodExample("deleteKmsIssuerPolicy")
         _ = try await client.kms.deleteIssuerPolicy(
-                    issuerId: "issuer-1",
-                    kind: example.argument("kind"),
-                    policyKey: "policyKey",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            issuerId: "issuer-1",
+            kind: example.argument("kind"),
+            policyKey: "policyKey",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testGetKmsIssuer() async throws {
         let client = try mockClient()
         let example = try MethodExample("getKmsIssuer")
         let actual = try await client.kms.getIssuer(
-                    issuerId: "issuer-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            issuerId: "issuer-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -106,11 +106,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listKmsIssuers")
         let actual = try await client.kms.listIssuers(
-                    limit: 1,
-                    next: "a",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            limit: 1,
+            next: "a",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -118,11 +118,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeKmsSigningKey")
         let actual = try await client.kms.revokeSigningKey(
-                    issuerId: "issuer-1",
-                    keyId: "key-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            issuerId: "issuer-1",
+            keyId: "key-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -130,9 +130,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signKmsMessage")
         let actual = try await client.kms.signMessage(
-                    issuerId: "issuer-1",
-                    message: "a"
-                )
+            issuerId: "issuer-1",
+            message: "a"
+        )
         try example.expect(actual)
     }
 
@@ -140,11 +140,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signKmsToken")
         let actual = try await client.kms.signToken(
-                    issuerId: "issuer-1",
-                    claims: example.argument("claims"),
-                    headers: example.argument("headers"),
-                    ttl: 300
-                )
+            issuerId: "issuer-1",
+            claims: example.argument("claims"),
+            headers: example.argument("headers"),
+            ttl: 300
+        )
         try example.expect(actual)
     }
 
@@ -152,12 +152,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateKmsIssuer")
         let actual = try await client.kms.updateIssuer(
-                    issuerId: "issuer-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "Example Name",
-                    claimsSchema: example.argument("claimsSchema")
-                )
+            issuerId: "issuer-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "Example Name",
+            claimsSchema: example.argument("claimsSchema")
+        )
         try example.expect(actual)
     }
 
@@ -165,14 +165,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateKmsIssuerPolicy")
         let actual = try await client.kms.updateIssuerPolicy(
-                    issuerId: "issuer-1",
-                    kind: example.argument("kind"),
-                    policyKey: "policyKey",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    environments: ["production"],
-                    tokenClaims: example.argument("tokenClaims")
-                )
+            issuerId: "issuer-1",
+            kind: example.argument("kind"),
+            policyKey: "policyKey",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            environments: ["production"],
+            tokenClaims: example.argument("tokenClaims")
+        )
         try example.expect(actual)
     }
 }

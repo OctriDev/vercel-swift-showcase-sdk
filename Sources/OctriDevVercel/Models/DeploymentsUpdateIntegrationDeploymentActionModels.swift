@@ -13,7 +13,6 @@ public indirect enum UpdateIntegrationDeploymentActionRequestOutcomesItem: Senda
 }
 
 extension UpdateIntegrationDeploymentActionRequestOutcomesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -43,11 +42,11 @@ extension UpdateIntegrationDeploymentActionRequestOutcomesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets.self,
-            as: Self.updateIntegrationDeploymentActionRequestOutcomesItemWithSecrets
+            as: updateIntegrationDeploymentActionRequestOutcomesItemWithSecrets
         )
         closest.offer(
             UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules.self,
-            as: Self.updateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules
+            as: updateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules
         )
     }
 }
@@ -57,12 +56,12 @@ extension UpdateIntegrationDeploymentActionRequestOutcomesItem {
         if let value = try? container.decode(
             UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets.self
         ) {
-            return             .updateIntegrationDeploymentActionRequestOutcomesItemWithSecrets(value)
+            return .updateIntegrationDeploymentActionRequestOutcomesItemWithSecrets(value)
         }
         if let value = try? container.decode(
             UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules.self
         ) {
-            return             .updateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules(value)
+            return .updateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules(value)
         }
         return nil
     }
@@ -87,11 +86,11 @@ public struct UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets: C
     }
 }
 
-extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets {
-    public init(from decoder: Decoder) throws {
+public extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecrets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.secrets = try container.sdkDecodeRequired(.secrets)
+        kind = try container.sdkDecodeRequired(.kind)
+        secrets = try container.sdkDecodeRequired(.secrets)
     }
 }
 
@@ -120,11 +119,11 @@ public struct UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules
     }
 }
 
-extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules {
-    public init(from decoder: Decoder) throws {
+public extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.claimRules = try container.sdkDecodeRequired(.claimRules)
+        kind = try container.sdkDecodeRequired(.kind)
+        claimRules = try container.sdkDecodeRequired(.claimRules)
     }
 }
 
@@ -150,11 +149,11 @@ public struct UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules
     }
 }
 
-extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.claims = try container.sdkDecodeRequired(.claims)
-        self.when = try container.sdkDecodeIfPresent(.when)
+        claims = try container.sdkDecodeRequired(.claims)
+        when = try container.sdkDecodeIfPresent(.when)
     }
 }
 
@@ -173,11 +172,11 @@ public struct UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecretsSec
     }
 }
 
-extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecretsSecretsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithSecretsSecretsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.value = try container.sdkDecodeRequired(.value)
+        name = try container.sdkDecodeRequired(.name)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -189,7 +188,6 @@ public indirect enum UpdateIntegrationDeploymentActionRequestOutcomesItemWithCla
 }
 
 extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemClaimsValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -263,15 +261,15 @@ public struct UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRules
     }
 }
 
-extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemWhen {
-    public init(from decoder: Decoder) throws {
+public extension UpdateIntegrationDeploymentActionRequestOutcomesItemWithClaimRulesClaimRulesItemWhen {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        if let value = self.role {
+        role = try container.sdkDecodeIfPresent(.role)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        if let value = role {
             try validateItems("role", value, min: 1, max: 32)
         }
-        if let value = self.environment {
+        if let value = environment {
             try validateItems("environment", value, min: 1, max: 32)
         }
     }

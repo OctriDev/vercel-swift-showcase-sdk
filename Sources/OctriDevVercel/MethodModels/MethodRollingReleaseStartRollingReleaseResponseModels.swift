@@ -22,10 +22,10 @@ public struct StartRollingReleaseResponse: Codable, Sendable {
     }
 }
 
-extension StartRollingReleaseResponse {
-    public init(from decoder: Decoder) throws {
+public extension StartRollingReleaseResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
+        rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
     }
 }
 
@@ -74,15 +74,15 @@ public struct GetRollingReleaseConfigResponseRollingReleaseGate: Codable, Sendab
     }
 }
 
-extension GetRollingReleaseConfigResponseRollingReleaseGate {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseConfigResponseRollingReleaseGate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.checks = try container.sdkDecodeRequired(.checks)
-        self.dryRun = try container.sdkDecodeRequired(.dryRun)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.failureThreshold = try container.sdkDecodeIfPresent(.failureThreshold)
-        self.windowSize = try container.sdkDecodeIfPresent(.windowSize)
+        action = try container.sdkDecodeRequired(.action)
+        checks = try container.sdkDecodeRequired(.checks)
+        dryRun = try container.sdkDecodeRequired(.dryRun)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        failureThreshold = try container.sdkDecodeIfPresent(.failureThreshold)
+        windowSize = try container.sdkDecodeIfPresent(.windowSize)
     }
 }
 
@@ -138,15 +138,15 @@ public struct ApproveRollingReleaseStageResponseRollingReleaseStagesItem: Codabl
     }
 }
 
-extension ApproveRollingReleaseStageResponseRollingReleaseStagesItem {
-    public init(from decoder: Decoder) throws {
+public extension ApproveRollingReleaseStageResponseRollingReleaseStagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
-        self.requireApproval = try container.sdkDecodeRequired(.requireApproval)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        index = try container.sdkDecodeRequired(.index)
+        isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
+        requireApproval = try container.sdkDecodeRequired(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
     }
 }
 
@@ -209,17 +209,17 @@ public struct CompleteRollingReleaseResponseRollingReleaseCurrentDeployment: Cod
     }
 }
 
-extension CompleteRollingReleaseResponseRollingReleaseCurrentDeployment {
-    public init(from decoder: Decoder) throws {
+public extension CompleteRollingReleaseResponseRollingReleaseCurrentDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.readyState = try container.sdkDecodeRequired(.readyState)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.readyStateAt = try container.sdkDecodeIfPresent(.readyStateAt)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.target = try container.sdkDecodeIfPresent(.target)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        readyState = try container.sdkDecodeRequired(.readyState)
+        url = try container.sdkDecodeRequired(.url)
+        readyStateAt = try container.sdkDecodeIfPresent(.readyStateAt)
+        source = try container.sdkDecodeIfPresent(.source)
+        target = try container.sdkDecodeIfPresent(.target)
     }
 }
 
@@ -354,21 +354,21 @@ public struct CompleteRollingReleaseResponseRollingRelease: Codable, Sendable {
     }
 }
 
-extension CompleteRollingReleaseResponseRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension CompleteRollingReleaseResponseRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeStage = try container.sdkDecodeIfPresent(.activeStage)
-        self.advancementType = try container.sdkDecodeRequired(.advancementType)
-        self.canaryDeployment = try container.sdkDecodeIfPresent(.canaryDeployment)
-        self.currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
-        self.nextStage = try container.sdkDecodeIfPresent(.nextStage)
-        self.queuedDeploymentId = try container.sdkDecodeIfPresent(.queuedDeploymentId)
-        self.stages = try container.sdkDecodeRequired(.stages)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.substate = try container.sdkDecodeIfPresent(.substate)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.currentCanaryPercentage = try container.sdkDecodeIfPresent(.currentCanaryPercentage)
+        activeStage = try container.sdkDecodeIfPresent(.activeStage)
+        advancementType = try container.sdkDecodeRequired(.advancementType)
+        canaryDeployment = try container.sdkDecodeIfPresent(.canaryDeployment)
+        currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
+        nextStage = try container.sdkDecodeIfPresent(.nextStage)
+        queuedDeploymentId = try container.sdkDecodeIfPresent(.queuedDeploymentId)
+        stages = try container.sdkDecodeRequired(.stages)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        state = try container.sdkDecodeRequired(.state)
+        substate = try container.sdkDecodeIfPresent(.substate)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        currentCanaryPercentage = try container.sdkDecodeIfPresent(.currentCanaryPercentage)
     }
 }
 
@@ -417,10 +417,10 @@ public struct ApproveRollingReleaseStageResponse: Codable, Sendable {
     }
 }
 
-extension ApproveRollingReleaseStageResponse {
-    public init(from decoder: Decoder) throws {
+public extension ApproveRollingReleaseStageResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
+        rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
     }
 }
 
@@ -466,14 +466,14 @@ public struct GetRollingReleaseResponseRollingReleaseActiveStage: Codable, Senda
     }
 }
 
-extension GetRollingReleaseResponseRollingReleaseActiveStage {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseResponseRollingReleaseActiveStage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
-        self.requireApproval = try container.sdkDecodeRequired(.requireApproval)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        index = try container.sdkDecodeRequired(.index)
+        isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
+        requireApproval = try container.sdkDecodeRequired(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
     }
 }

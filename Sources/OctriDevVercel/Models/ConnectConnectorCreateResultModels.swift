@@ -227,48 +227,48 @@ public struct ConnectConnectorCreateResult: Codable, Sendable, SdkResource {
     }
 }
 
-extension ConnectConnectorCreateResult {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.service = try container.sdkDecodeRequired(.service)
-        self.supportedSubjectTypes = try container.sdkDecodeRequired(.supportedSubjectTypes)
-        self.supportsIcon = try container.sdkDecodeRequired(.supportsIcon)
-        self.supportsInstallation = try container.sdkDecodeRequired(.supportsInstallation)
-        self.supportsRevocation = try container.sdkDecodeRequired(.supportsRevocation)
-        self.supportsTriggers = try container.sdkDecodeRequired(.supportsTriggers)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.typeName = try container.sdkDecodeRequired(.typeName)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.accentColor = try container.sdkDecodeIfPresent(.accentColor)
-        self.appTokens = try container.sdkDecodeIfPresent(.appTokens)
-        self.backgroundColor = try container.sdkDecodeIfPresent(.backgroundColor)
-        self.clientUrl = try container.sdkDecodeIfPresent(.clientUrl)
-        self.connectionMethod = try container.sdkDecodeIfPresent(.connectionMethod)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.creationMode = try container.sdkDecodeIfPresent(.creationMode)
-        self.defaultInstallationId = try container.sdkDecodeIfPresent(.defaultInstallationId)
-        self.devsite = try container.sdkDecodeIfPresent(.devsite)
-        self.docsite = try container.sdkDecodeIfPresent(.docsite)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        self.icon = try container.sdkDecodeIfPresent(.icon)
-        self.knownStale = try container.sdkDecodeIfPresent(.knownStale)
-        self.managed = try container.sdkDecodeIfPresent(.managed)
-        self.redirectUri = try container.sdkDecodeIfPresent(.redirectUri)
-        self.reinstallAt = try container.sdkDecodeIfPresent(.reinstallAt)
-        self.serviceIcon = try container.sdkDecodeIfPresent(.serviceIcon)
-        self.supportsManagedEjection = try container.sdkDecodeIfPresent(.supportsManagedEjection)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.triggerDestinations = try container.sdkDecodeIfPresent(.triggerDestinations)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
-        self.typeIcon = try container.sdkDecodeIfPresent(.typeIcon)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
-        self.userTokens = try container.sdkDecodeIfPresent(.userTokens)
-        self.website = try container.sdkDecodeIfPresent(.website)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        service = try container.sdkDecodeRequired(.service)
+        supportedSubjectTypes = try container.sdkDecodeRequired(.supportedSubjectTypes)
+        supportsIcon = try container.sdkDecodeRequired(.supportsIcon)
+        supportsInstallation = try container.sdkDecodeRequired(.supportsInstallation)
+        supportsRevocation = try container.sdkDecodeRequired(.supportsRevocation)
+        supportsTriggers = try container.sdkDecodeRequired(.supportsTriggers)
+        type = try container.sdkDecodeRequired(.type)
+        typeName = try container.sdkDecodeRequired(.typeName)
+        uid = try container.sdkDecodeRequired(.uid)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        accentColor = try container.sdkDecodeIfPresent(.accentColor)
+        appTokens = try container.sdkDecodeIfPresent(.appTokens)
+        backgroundColor = try container.sdkDecodeIfPresent(.backgroundColor)
+        clientUrl = try container.sdkDecodeIfPresent(.clientUrl)
+        connectionMethod = try container.sdkDecodeIfPresent(.connectionMethod)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        creationMode = try container.sdkDecodeIfPresent(.creationMode)
+        defaultInstallationId = try container.sdkDecodeIfPresent(.defaultInstallationId)
+        devsite = try container.sdkDecodeIfPresent(.devsite)
+        docsite = try container.sdkDecodeIfPresent(.docsite)
+        events = try container.sdkDecodeIfPresent(.events)
+        icon = try container.sdkDecodeIfPresent(.icon)
+        knownStale = try container.sdkDecodeIfPresent(.knownStale)
+        managed = try container.sdkDecodeIfPresent(.managed)
+        redirectUri = try container.sdkDecodeIfPresent(.redirectUri)
+        reinstallAt = try container.sdkDecodeIfPresent(.reinstallAt)
+        serviceIcon = try container.sdkDecodeIfPresent(.serviceIcon)
+        supportsManagedEjection = try container.sdkDecodeIfPresent(.supportsManagedEjection)
+        target = try container.sdkDecodeIfPresent(.target)
+        triggerDestinations = try container.sdkDecodeIfPresent(.triggerDestinations)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
+        typeIcon = try container.sdkDecodeIfPresent(.typeIcon)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        userTokens = try container.sdkDecodeIfPresent(.userTokens)
+        website = try container.sdkDecodeIfPresent(.website)
     }
 }
 
@@ -294,12 +294,12 @@ public struct ConnectConnectorCreateDataRequestTypeSlackSlackTeam: Codable, Send
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeSlackSlackTeam {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeSlackSlackTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        domain = try container.sdkDecodeIfPresent(.domain)
     }
 }
 
@@ -337,13 +337,13 @@ public struct ConnectConnectorCreateDataRequestTypeOauthClientAssertion: Codable
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeOauthClientAssertion {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeOauthClientAssertion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        if let value = self.ttl {
+        type = try container.sdkDecodeIfPresent(.type)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
@@ -374,24 +374,24 @@ public struct ConnectConnectorCreateResultCreatedByUser: Codable, Sendable {
     public init(id: String, type: ConnectConnectorCreateResultCreatedByUserType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ConnectConnectorCreateResultCreatedByUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ConnectConnectorCreateResultCreatedByUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ConnectConnectorCreateResultCreatedByUser {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateResultCreatedByUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ConnectConnectorCreateResultCreatedByUserType.allCases.map(\.rawValue)
-            )
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ConnectConnectorCreateResultCreatedByUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -413,7 +413,7 @@ public struct ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment: 
         self.customEnvironmentId = customEnvironmentId
         self.projectId = projectId
         self.path = path
-            try sdkValidatePattern("customEnvironmentId", self.customEnvironmentId, #"^env_"#)
+        try sdkValidatePattern("customEnvironmentId", self.customEnvironmentId, #"^env_"#)
         if let value = self.projectId {
             try validateLength("projectId", value, min: 1, max: nil)
         }
@@ -423,17 +423,17 @@ public struct ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment: 
     }
 }
 
-extension ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment {
-    public init(from decoder: Decoder) throws {
+public extension ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customEnvironmentId = try container.sdkDecodeRequired(.customEnvironmentId)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.path = try container.sdkDecodeIfPresent(.path)
-            try sdkValidatePattern("customEnvironmentId", self.customEnvironmentId, #"^env_"#)
-        if let value = self.projectId {
+        customEnvironmentId = try container.sdkDecodeRequired(.customEnvironmentId)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        path = try container.sdkDecodeIfPresent(.path)
+        try sdkValidatePattern("customEnvironmentId", customEnvironmentId, #"^env_"#)
+        if let value = projectId {
             try validateLength("projectId", value, min: 1, max: nil)
         }
-        if let value = self.path {
+        if let value = path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }

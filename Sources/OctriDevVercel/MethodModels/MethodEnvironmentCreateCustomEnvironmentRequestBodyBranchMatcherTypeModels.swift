@@ -74,18 +74,18 @@ public struct UpdateCustomEnvironmentResponse: Codable, Sendable {
     }
 }
 
-extension UpdateCustomEnvironmentResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCustomEnvironmentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
-        self.currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
+        description = try container.sdkDecodeIfPresent(.description)
+        domains = try container.sdkDecodeIfPresent(.domains)
     }
 }
 
@@ -106,7 +106,6 @@ public indirect enum CreateSharedEnvVariableResponseFailedItemErrorValue: Sendab
 }
 
 extension CreateSharedEnvVariableResponseFailedItemErrorValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -162,13 +161,13 @@ public struct GetCustomEnvironmentResponseDomainsItemVerificationItem: Codable, 
     }
 }
 
-extension GetCustomEnvironmentResponseDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension GetCustomEnvironmentResponseDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -197,13 +196,13 @@ public struct ListEnvironmentCustomResponseEnvironmentsItemDomainsItemVerificati
     }
 }
 
-extension ListEnvironmentCustomResponseEnvironmentsItemDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension ListEnvironmentCustomResponseEnvironmentsItemDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -262,18 +261,18 @@ public struct ListEnvironmentCustomResponseEnvironmentsItem: Codable, Sendable {
     }
 }
 
-extension ListEnvironmentCustomResponseEnvironmentsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListEnvironmentCustomResponseEnvironmentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
-        self.currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
+        description = try container.sdkDecodeIfPresent(.description)
+        domains = try container.sdkDecodeIfPresent(.domains)
     }
 }
 
@@ -413,30 +412,30 @@ public struct CreateSharedEnvVariableResponseCreatedItem: Codable, Sendable {
     }
 }
 
-extension CreateSharedEnvVariableResponseCreatedItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateSharedEnvVariableResponseCreatedItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.applyToAllCustomEnvironments = try container.sdkDecodeIfPresent(.applyToAllCustomEnvironments)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-        self.created = try container.sdkDecodeIfPresent(.created)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
-        self.decrypted = try container.sdkDecodeIfPresent(.decrypted)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.deletedBy = try container.sdkDecodeIfPresent(.deletedBy)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.lastEditedByDisplayName = try container.sdkDecodeIfPresent(.lastEditedByDisplayName)
-        self.lastEditedByPrincipal = try container.sdkDecodeIfPresent(.lastEditedByPrincipal)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        if let value = self.created {
+        applyToAllCustomEnvironments = try container.sdkDecodeIfPresent(.applyToAllCustomEnvironments)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        created = try container.sdkDecodeIfPresent(.created)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
+        decrypted = try container.sdkDecodeIfPresent(.decrypted)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        deletedBy = try container.sdkDecodeIfPresent(.deletedBy)
+        id = try container.sdkDecodeIfPresent(.id)
+        key = try container.sdkDecodeIfPresent(.key)
+        lastEditedByDisplayName = try container.sdkDecodeIfPresent(.lastEditedByDisplayName)
+        lastEditedByPrincipal = try container.sdkDecodeIfPresent(.lastEditedByPrincipal)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        target = try container.sdkDecodeIfPresent(.target)
+        type = try container.sdkDecodeIfPresent(.type)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        value = try container.sdkDecodeIfPresent(.value)
+        if let value = created {
             try sdkValidateDateTime("created", sdkWireString(value))
         }
     }

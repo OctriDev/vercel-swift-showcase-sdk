@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BulkRedirectsMethods {
+public extension BulkRedirectsMethods {
     /// Restores specified staged redirects to their values in the production version, or removes them from staging if
     /// no production version exists. Provide the redirect source paths in `redirects`; the response reports which paths
     /// were restored and which could not be restored.
@@ -20,7 +20,7 @@ extension BulkRedirectsMethods {
     ///     match the redirect to restore.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func restoreRedirects(
+    static func restoreRedirects(
         config: ClientConfig,
         projectId: String,
         redirects: [String],
@@ -31,7 +31,7 @@ extension BulkRedirectsMethods {
     ) async throws -> RestoreRedirectsResponse {
         try validateItems("redirects", redirects, min: 1, max: 100)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 256)
         }
 
@@ -45,7 +45,8 @@ extension BulkRedirectsMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "restoreRedirects", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "restoreRedirects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -56,7 +57,7 @@ struct RestoreRedirectsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.redirects, forKey: SdkCodingKey("redirects"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(redirects, forKey: SdkCodingKey("redirects"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

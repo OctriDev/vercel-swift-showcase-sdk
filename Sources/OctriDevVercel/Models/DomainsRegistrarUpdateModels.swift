@@ -11,7 +11,6 @@ public indirect enum UpdateDomainAutoRenewBadRequestError: Sendable {
 }
 
 extension UpdateDomainAutoRenewBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,19 +40,27 @@ extension UpdateDomainAutoRenewBadRequestError: Codable {
 
 extension UpdateDomainAutoRenewBadRequestError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DomainAlreadyRenewing.self, as: Self.domainAlreadyRenewing)
-        closest.offer(DomainNotRenewable.self, as: Self.domainNotRenewable)
-        closest.offer(DomainNotRegistered.self, as: Self.domainNotRegistered)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(DomainAlreadyRenewing.self, as: domainAlreadyRenewing)
+        closest.offer(DomainNotRenewable.self, as: domainNotRenewable)
+        closest.offer(DomainNotRegistered.self, as: domainNotRegistered)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension UpdateDomainAutoRenewBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(DomainAlreadyRenewing.self) { return .domainAlreadyRenewing(value) }
-        if let value = try? container.decode(DomainNotRenewable.self) { return .domainNotRenewable(value) }
-        if let value = try? container.decode(DomainNotRegistered.self) { return .domainNotRegistered(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(DomainAlreadyRenewing.self) {
+            return .domainAlreadyRenewing(value)
+        }
+        if let value = try? container.decode(DomainNotRenewable.self) {
+            return .domainNotRenewable(value)
+        }
+        if let value = try? container.decode(DomainNotRegistered.self) {
+            return .domainNotRegistered(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }
@@ -66,7 +73,6 @@ public indirect enum UpdateDomainAutoRenewPermissionDeniedError: Sendable {
 }
 
 extension UpdateDomainAutoRenewPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -94,9 +100,9 @@ extension UpdateDomainAutoRenewPermissionDeniedError: Codable {
 extension UpdateDomainAutoRenewPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        default: return nil
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        default: nil
         }
     }
 }
@@ -107,7 +113,6 @@ public indirect enum UpdateDomainNameserversBadRequestError: Sendable {
 }
 
 extension UpdateDomainNameserversBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -135,15 +140,19 @@ extension UpdateDomainNameserversBadRequestError: Codable {
 
 extension UpdateDomainNameserversBadRequestError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DomainNotRegistered.self, as: Self.domainNotRegistered)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(DomainNotRegistered.self, as: domainNotRegistered)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension UpdateDomainNameserversBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(DomainNotRegistered.self) { return .domainNotRegistered(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(DomainNotRegistered.self) {
+            return .domainNotRegistered(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }
@@ -156,7 +165,6 @@ public indirect enum UpdateDomainNameserversPermissionDeniedError: Sendable {
 }
 
 extension UpdateDomainNameserversPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -184,9 +192,9 @@ extension UpdateDomainNameserversPermissionDeniedError: Codable {
 extension UpdateDomainNameserversPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        default: return nil
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        default: nil
         }
     }
 }

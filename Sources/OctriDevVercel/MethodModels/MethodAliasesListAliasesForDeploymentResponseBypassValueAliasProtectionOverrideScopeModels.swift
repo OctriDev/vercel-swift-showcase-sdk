@@ -40,13 +40,13 @@ public indirect enum ListAliasesResponseAliasesItemMicrofrontendsApplications: S
 }
 
 extension ListAliasesResponseAliasesItemMicrofrontendsApplications: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
             [ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItem].self
         ) {
-            self = .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItemList(value)
+            self =
+                .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItemList(value)
             return
         }
         if let value = try? container.decode(
@@ -58,7 +58,10 @@ extension ListAliasesResponseAliasesItemMicrofrontendsApplications: Codable {
         if let value = try? container.decode(
             [ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItem].self
         ) {
-            self = .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItemList(value)
+            self =
+                .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItemList(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -67,11 +70,15 @@ extension ListAliasesResponseAliasesItemMicrofrontendsApplications: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItemList(value):
+        case let .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItemList(
+            value
+        ):
             try container.encode(value)
         case let .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchAliasItemList(value):
             try container.encode(value)
-        case let .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItemList(value):
+        case let .listAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItemList(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -101,26 +108,26 @@ public struct ListAliasesResponseAliasesItemProtectionBypassValueEmailInvite: Co
         self.lastUpdatedAt = lastUpdatedAt
         self.lastUpdatedBy = lastUpdatedBy
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListAliasesResponseAliasesItemProtectionBypassValueEmailInvite {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemProtectionBypassValueEmailInvite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
-        self.lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
+        lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            ListAliasesResponseAliasesItemProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -180,19 +187,19 @@ public struct ListAliasesForDeploymentResponseAliasesItem: Codable, Sendable {
         self.uid = uid
         self.protectionBypass = protectionBypass
         self.redirect = redirect
-            try sdkValidateDateTime("created", sdkWireString(self.created))
+        try sdkValidateDateTime("created", sdkWireString(self.created))
     }
 }
 
-extension ListAliasesForDeploymentResponseAliasesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesForDeploymentResponseAliasesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeRequired(.alias)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.protectionBypass = try container.sdkDecodeIfPresent(.protectionBypass)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-            try sdkValidateDateTime("created", sdkWireString(self.created))
+        alias = try container.sdkDecodeRequired(.alias)
+        created = try container.sdkDecodeRequired(.created)
+        uid = try container.sdkDecodeRequired(.uid)
+        protectionBypass = try container.sdkDecodeIfPresent(.protectionBypass)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        try sdkValidateDateTime("created", sdkWireString(created))
     }
 }
 
@@ -220,26 +227,26 @@ public struct ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueSh
         self.createdBy = createdBy
         self.scope = scope
         self.expires = expires
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.expires = try container.sdkDecodeIfPresent(.expires)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        expires = try container.sdkDecodeIfPresent(.expires)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -276,7 +283,6 @@ public indirect enum GetAliasResponseMicrofrontendsApplications: Sendable {
 }
 
 extension GetAliasResponseMicrofrontendsApplications: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
@@ -303,9 +309,12 @@ extension GetAliasResponseMicrofrontendsApplications: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getAliasResponseMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItemList(value): try container.encode(value)
-        case let .getAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchAliasItemList(value): try container.encode(value)
-        case let .getAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItemList(value): try container.encode(value)
+        case let .getAliasResponseMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItemList(value): try container
+            .encode(value)
+        case let .getAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchAliasItemList(value): try container
+            .encode(value)
+        case let .getAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItemList(value): try container
+            .encode(value)
         }
     }
 }
@@ -322,10 +331,10 @@ public struct ListAliasesResponseAliasesItemMicrofrontendsDefaultApp: Codable, S
     }
 }
 
-extension ListAliasesResponseAliasesItemMicrofrontendsDefaultApp {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemMicrofrontendsDefaultApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
+        projectId = try container.sdkDecodeRequired(.projectId)
     }
 }
 
@@ -349,7 +358,7 @@ public struct PatchUrlProtectionBypassRequestBodyWithTtl: Codable, Sendable {
                 "ttl",
                 Double(value),
                 min: nil,
-                max: 63072000,
+                max: 63_072_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -358,17 +367,17 @@ public struct PatchUrlProtectionBypassRequestBodyWithTtl: Codable, Sendable {
     }
 }
 
-extension PatchUrlProtectionBypassRequestBodyWithTtl {
-    public init(from decoder: Decoder) throws {
+public extension PatchUrlProtectionBypassRequestBodyWithTtl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.revoke = try container.sdkDecodeIfPresent(.revoke)
-        if let value = self.ttl {
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        revoke = try container.sdkDecodeIfPresent(.revoke)
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
                 min: nil,
-                max: 63072000,
+                max: 63_072_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -382,7 +391,6 @@ public indirect enum PatchUrlProtectionBypassRequestBodyWithScopeScopeChoice: Se
 }
 
 extension PatchUrlProtectionBypassRequestBodyWithScopeScopeChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -448,15 +456,15 @@ public struct ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectList
     }
 }
 
-extension ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItem {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.branchAlias = try container.sdkDecodeIfPresent(.branchAlias)
-        self.branchDeploymentId = try container.sdkDecodeIfPresent(.branchDeploymentId)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.fallbackDeploymentId = try container.sdkDecodeIfPresent(.fallbackDeploymentId)
-        self.fallbackHost = try container.sdkDecodeIfPresent(.fallbackHost)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        branchAlias = try container.sdkDecodeIfPresent(.branchAlias)
+        branchDeploymentId = try container.sdkDecodeIfPresent(.branchDeploymentId)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        fallbackDeploymentId = try container.sdkDecodeIfPresent(.fallbackDeploymentId)
+        fallbackHost = try container.sdkDecodeIfPresent(.fallbackHost)
     }
 }
 
@@ -544,27 +552,27 @@ public struct ListAliasesResponseAliasesItem: Codable, Sendable {
         self.redirect = redirect
         self.redirectStatusCode = redirectStatusCode
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created", sdkWireString(self.created))
+        try sdkValidateDateTime("created", sdkWireString(self.created))
     }
 }
 
-extension ListAliasesResponseAliasesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeRequired(.alias)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        self.microfrontends = try container.sdkDecodeIfPresent(.microfrontends)
-        self.protectionBypass = try container.sdkDecodeIfPresent(.protectionBypass)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateDateTime("created", sdkWireString(self.created))
+        alias = try container.sdkDecodeRequired(.alias)
+        created = try container.sdkDecodeRequired(.created)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        uid = try container.sdkDecodeRequired(.uid)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        microfrontends = try container.sdkDecodeIfPresent(.microfrontends)
+        protectionBypass = try container.sdkDecodeIfPresent(.protectionBypass)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateDateTime("created", sdkWireString(created))
     }
 }

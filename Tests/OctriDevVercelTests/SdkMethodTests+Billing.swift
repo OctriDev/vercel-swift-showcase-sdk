@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("buyCredits")
         let actual = try await client.billing.buyCredits(
-                    item: example.argument("item"),
-                    source: "source",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            item: example.argument("item"),
+            source: "source",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -22,11 +22,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBillingCharges")
         var events = try await client.billing.listCharges(
-                    from: "2025-01-01T00:00:00.000Z",
-                    to: "2025-01-31T00:00:00.000Z",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                ).makeAsyncIterator()
+            from: "2025-01-01T00:00:00.000Z",
+            to: "2025-01-31T00:00:00.000Z",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -36,9 +36,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContractCommitments")
         var events = try await client.billing.listContractCommitments(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                ).makeAsyncIterator()
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

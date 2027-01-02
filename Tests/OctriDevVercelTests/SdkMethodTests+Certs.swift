@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getCertById")
         let actual = try await client.certs.getById(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -21,9 +21,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getCerts")
         let actual = try await client.certs.get(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("issueCert")
         let actual = try await client.certs.issue(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    cns: ["cns"]
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            cns: ["cns"]
+        )
         try example.expect(actual)
     }
 
@@ -42,10 +42,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeCert")
         let actual = try await client.certs.remove(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -53,13 +53,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uploadCert")
         let actual = try await client.certs.upload(
-                    ca: "ca",
-                    key: "key",
-                    cert: "cert",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    skipValidation: false
-                )
+            ca: "ca",
+            key: "key",
+            cert: "cert",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            skipValidation: false
+        )
         try example.expect(actual)
     }
 }

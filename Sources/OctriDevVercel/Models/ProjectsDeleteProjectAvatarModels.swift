@@ -11,7 +11,6 @@ public indirect enum DeleteProjectAvatarResponseCreator: Sendable {
 }
 
 extension DeleteProjectAvatarResponseCreator: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,13 +40,13 @@ extension DeleteProjectAvatarResponseCreator: Codable {
 
 extension DeleteProjectAvatarResponseCreator {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DeleteProjectAvatarResponseCreatorUser.self, as: Self.deleteProjectAvatarResponseCreatorUser)
-        closest.offer(DeleteProjectAvatarResponseCreatorApp.self, as: Self.deleteProjectAvatarResponseCreatorApp)
+        closest.offer(DeleteProjectAvatarResponseCreatorUser.self, as: deleteProjectAvatarResponseCreatorUser)
+        closest.offer(DeleteProjectAvatarResponseCreatorApp.self, as: deleteProjectAvatarResponseCreatorApp)
         closest.offer(
             DeleteProjectAvatarResponseCreatorIntegration.self,
-            as: Self.deleteProjectAvatarResponseCreatorIntegration
+            as: deleteProjectAvatarResponseCreatorIntegration
         )
-        closest.offer(DeleteProjectAvatarResponseCreatorSystem.self, as: Self.deleteProjectAvatarResponseCreatorSystem)
+        closest.offer(DeleteProjectAvatarResponseCreatorSystem.self, as: deleteProjectAvatarResponseCreatorSystem)
     }
 }
 
@@ -56,22 +55,22 @@ extension DeleteProjectAvatarResponseCreator {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseCreatorUser.self
         ) {
-            return             .deleteProjectAvatarResponseCreatorUser(value)
+            return .deleteProjectAvatarResponseCreatorUser(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseCreatorApp.self
         ) {
-            return             .deleteProjectAvatarResponseCreatorApp(value)
+            return .deleteProjectAvatarResponseCreatorApp(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseCreatorIntegration.self
         ) {
-            return             .deleteProjectAvatarResponseCreatorIntegration(value)
+            return .deleteProjectAvatarResponseCreatorIntegration(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseCreatorSystem.self
         ) {
-            return             .deleteProjectAvatarResponseCreatorSystem(value)
+            return .deleteProjectAvatarResponseCreatorSystem(value)
         }
         return nil
     }
@@ -87,7 +86,6 @@ public indirect enum DeleteProjectAvatarResponseDeploymentPolicyDeploymentSource
 }
 
 extension DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -107,8 +105,10 @@ extension DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnviro
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -117,11 +117,11 @@ extension DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnviro
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self,
-            as: Self.deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
+            as: deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self,
-            as: Self.deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
+            as: deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -131,12 +131,12 @@ extension DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnviro
         if let value = try? container.decode(
             DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
+            return .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
+            return .deleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -152,7 +152,6 @@ public indirect enum DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEn
 }
 
 extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -172,8 +171,10 @@ extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsI
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -182,11 +183,11 @@ extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsI
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self,
-            as: Self.deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
+            as: deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self,
-            as: Self.deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
+            as: deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -196,12 +197,12 @@ extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsI
         if let value = try? container.decode(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
+            return .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
+            return .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -217,7 +218,6 @@ public indirect enum DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSo
 }
 
 extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -237,8 +237,10 @@ extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem: 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container.encode(value)
-        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container.encode(value)
+        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container
+            .encode(value)
+        case let .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container
+            .encode(value)
         }
     }
 }
@@ -247,11 +249,11 @@ extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self,
-            as: Self.deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
+            as: deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
         )
         closest.offer(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self,
-            as: Self.deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
+            as: deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
         )
     }
 }
@@ -261,12 +263,12 @@ extension DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self
         ) {
-            return             .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
+            return .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self
         ) {
-            return             .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
+            return .deleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
         }
         return nil
     }
@@ -282,7 +284,6 @@ public indirect enum DeleteProjectAvatarResponseDismissedToastsItemValue: Sendab
 }
 
 extension DeleteProjectAvatarResponseDismissedToastsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

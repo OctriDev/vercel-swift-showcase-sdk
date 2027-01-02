@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Renews a domain registered with Vercel for the specified number of years. Provide `years` and `expectedPrice`,
     /// and include `contactInformation` when updating the registrant details as part of the renewal. A 200 response
     /// includes the renewal order's `orderId` and links for related actions.
@@ -16,7 +16,7 @@ extension DomainsRegistrarMethods {
     ///
     /// - Parameters:
     ///   - years: The number of years to renew the domain for.
-    public static func renewDomain(
+    static func renewDomain(
         config: ClientConfig,
         domain: DomainName,
         years: Double,
@@ -50,8 +50,9 @@ extension DomainsRegistrarMethods {
                 "403": RenewDomainPermissionDeniedError.self,
                 "404": DomainNotFound.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -63,8 +64,8 @@ struct RenewDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.years, forKey: SdkCodingKey("years"))
-        try keyedContainer.encode(self.expectedPrice, forKey: SdkCodingKey("expectedPrice"))
-        try keyedContainer.encodeIfPresent(self.contactInformation, forKey: SdkCodingKey("contactInformation"))
+        try keyedContainer.encode(years, forKey: SdkCodingKey("years"))
+        try keyedContainer.encode(expectedPrice, forKey: SdkCodingKey("expectedPrice"))
+        try keyedContainer.encodeIfPresent(contactInformation, forKey: SdkCodingKey("contactInformation"))
     }
 }

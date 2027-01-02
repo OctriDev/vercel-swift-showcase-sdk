@@ -16,9 +16,11 @@ extension UserEventPayload {
         case let .userEventPayloadWithSiftRoute(value): try container.encode(value); return true
         case let .userEventPayloadWithNullableReason(value): try container.encode(value); return true
         case let .userEventPayloadWithBlockReasonWithoutSiftRoute(value): try container.encode(value); return true
-        case let .userEventPayloadWithCauseWithoutBlockReasonWithoutReason(value): try container.encode(value); return true
+        case let .userEventPayloadWithCauseWithoutBlockReasonWithoutReason(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithNextAllowUnsafeScriptSrcKeywords(value): try container.encode(value); return true
-        case let .userEventPayloadWithHeaderNameAndJustificationAndNonNullJustification(value): try container.encode(value); return true
+        case let .userEventPayloadWithHeaderNameAndJustificationAndNonNullJustification(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -28,7 +30,8 @@ extension UserEventPayload {
     func encodeBranchesFromUserEventPayloadWithNullableJustificationAndHeaderName(to encoder: Encoder) throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .userEventPayloadWithNullableJustificationAndHeaderName(value): try container.encode(value); return true
+        case let .userEventPayloadWithNullableJustificationAndHeaderName(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithConnectSrcCount(value): try container.encode(value); return true
         case let .userEventPayloadWithApprovalScope(value): try container.encode(value); return true
         case let .userEventPayloadScript(value): try container.encode(value); return true
@@ -39,7 +42,8 @@ extension UserEventPayload {
         case let .userEventPayloadWithOnlyNewNameAndOldName(value): try container.encode(value); return true
         case let .userEventPayloadWithConnectorId(value): try container.encode(value); return true
         case let .userEventPayloadWithNextPassportAndProjectId(value): try container.encode(value); return true
-        case let .userEventPayloadWithNextPassportAndOnlyNextAndPrevious(value): try container.encode(value); return true
+        case let .userEventPayloadWithNextPassportAndOnlyNextAndPrevious(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -56,7 +60,8 @@ extension UserEventPayload {
         case let .userEventPayloadAdminWithPreviousTeamSuffix(value): try container.encode(value); return true
         case let .userEventPayloadNetwork(value): try container.encode(value); return true
         case let .userEventPayloadProject(value): try container.encode(value); return true
-        case let .userEventPayloadProjectWithPrivateLinkEndpointWithoutPreviousEndpoint(value): try container.encode(value); return true
+        case let .userEventPayloadProjectWithPrivateLinkEndpointWithoutPreviousEndpoint(value): try container
+            .encode(value); return true
         case let .userEventPayloadNetworkWithCurrent(value): try container.encode(value); return true
         case let .userEventPayloadProjectWithCurrent(value): try container.encode(value); return true
         case let .userEventPayloadProjectWithPreviousEndpoint(value): try container.encode(value); return true
@@ -95,7 +100,8 @@ extension UserEventPayload {
         case let .userEventPayloadWithCertId(value): try container.encode(value); return true
         case let .userEventPayloadWithUpdated(value): try container.encode(value); return true
         case let .userEventPayloadWithOnlyProjectAndTeam(value): try container.encode(value); return true
-        case let .userEventPayloadWithOnlyProjectIdAndProjectNameAndOptionalProjectName(value): try container.encode(value); return true
+        case let .userEventPayloadWithOnlyProjectIdAndProjectNameAndOptionalProjectName(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithActionDisabledWithoutIsEnvVar(value): try container.encode(value); return true
         case let .userEventPayloadWithOnlyNameAndOwnerId(value): try container.encode(value); return true
         case let .userEventPayloadWithElasticConcurrencyEnabled(value): try container.encode(value); return true
@@ -136,11 +142,13 @@ extension UserEventPayload {
         var container = encoder.singleValueContainer()
         switch self {
         case let .userEventPayloadWithOnCommit(value): try container.encode(value); return true
-        case let .userEventPayloadWithDisableRepositoryDispatchEventsAndProjectId(value): try container.encode(value); return true
+        case let .userEventPayloadWithDisableRepositoryDispatchEventsAndProjectId(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithCreateDeployments(value): try container.encode(value); return true
         case let .userEventPayloadWithNullableRequireVerifiedCommits(value): try container.encode(value); return true
         case let .userEventPayloadWithOnlyRequireVerifiedCommits(value): try container.encode(value); return true
-        case let .userEventPayloadWithOnlyDisableRepositoryDispatchEvents(value): try container.encode(value); return true
+        case let .userEventPayloadWithOnlyDisableRepositoryDispatchEvents(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithGitCommitStatus(value): try container.encode(value); return true
         case let .userEventPayloadWithGitLfs(value): try container.encode(value); return true
         case let .userEventPayloadWithConsolidatedGitCommitStatus(value): try container.encode(value); return true
@@ -164,10 +172,12 @@ extension UserEventPayload {
         case let .userEventPayloadWithOnlyProject(value): try container.encode(value); return true
         case let .userEventPayloadWithRemovedMembership(value): try container.encode(value); return true
         case let .userEventPayloadWithProjectMembershipPreviousRole(value): try container.encode(value); return true
-        case let .userEventPayloadWithOriginAccountNameAndNewProjectName(value): try container.encode(value); return true
+        case let .userEventPayloadWithOriginAccountNameAndNewProjectName(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithNullableDestinationAccountName(value): try container.encode(value); return true
         case let .userEventPayloadWithDestinationAccountId(value): try container.encode(value); return true
-        case let .userEventPayloadWithPreviousProjectNameAndDestinationAccountName(value): try container.encode(value); return true
+        case let .userEventPayloadWithPreviousProjectNameAndDestinationAccountName(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -224,11 +234,13 @@ extension UserEventPayload {
         case let .userEventPayloadWithNextProject(value): try container.encode(value); return true
         case let .userEventPayloadWithAddedAddresses(value): try container.encode(value); return true
         case let .userEventPayloadWithAddedProjects(value): try container.encode(value); return true
-        case let .userEventPayloadWithReasonCodeWithoutReasonCodeBudgetReached(value): try container.encode(value); return true
+        case let .userEventPayloadWithReasonCodeWithoutReasonCodeBudgetReached(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithPrevProjectWebAnalytics(value): try container.encode(value); return true
         case let .userEventPayloadWithGitProviderGroupDescriptor(value): try container.encode(value); return true
         case let .userEventPayloadWithConnectionType(value): try container.encode(value); return true
-        case let .userEventPayloadAdminWithConnectionIdWithoutKeyIdWithoutCreated(value): try container.encode(value); return true
+        case let .userEventPayloadAdminWithConnectionIdWithoutKeyIdWithoutCreated(value): try container
+            .encode(value); return true
         case let .userEventPayloadAdminWithCreated(value): try container.encode(value); return true
         case let .userEventPayloadAdminWithKeyIdWithoutSigningEnabled(value): try container.encode(value); return true
         case let .userEventPayloadAdminWithSigningEnabled(value): try container.encode(value); return true
@@ -270,7 +282,8 @@ extension UserEventPayload {
         case let .userEventPayloadWithGitlabName(value): try container.encode(value); return true
         case let .userEventPayloadWithSampleRatePercent(value): try container.encode(value); return true
         case let .userEventPayloadWithBudgetBudgetItem(value): try container.encode(value); return true
-        case let .userEventPayloadWithWebhookUrlAndBudgetWithoutPrevBudget(value): try container.encode(value); return true
+        case let .userEventPayloadWithWebhookUrlAndBudgetWithoutPrevBudget(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithBudgetCreatedAtWithoutWebhookUrl(value): try container.encode(value); return true
         case let .userEventPayloadWithPrevBudget(value): try container.encode(value); return true
         case let .userEventPayloadWithWebhookUrlWithoutBudget(value): try container.encode(value); return true
@@ -309,7 +322,8 @@ extension UserEventPayload {
         case let .userEventPayloadWithNextBasic(value): try container.encode(value); return true
         case let .userEventPayloadWithBy(value): try container.encode(value); return true
         case let .userEventPayloadOrganizationWithEnabled(value): try container.encode(value); return true
-        case let .userEventPayloadWithNextDeploymentSourcesAndOnlyNextAndPrevious(value): try container.encode(value); return true
+        case let .userEventPayloadWithNextDeploymentSourcesAndOnlyNextAndPrevious(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithOnlyEnabledAndDomain(value): try container.encode(value); return true
         case let .userEventPayloadWithNullableEnabled(value): try container.encode(value); return true
         case let .userEventPayloadWithEnabledDefaultForce(value): try container.encode(value); return true
@@ -417,12 +431,14 @@ extension UserEventPayload {
         case let .userEventPayloadWithMfaEnabled(value): try container.encode(value); return true
         case let .userEventPayloadWithMfa(value): try container.encode(value); return true
         case let .userEventPayloadWithTotpVerified(value): try container.encode(value); return true
-        case let .userEventPayloadWithNextTotpVerifiedAndOnlyNextAndPrevious(value): try container.encode(value); return true
+        case let .userEventPayloadWithNextTotpVerifiedAndOnlyNextAndPrevious(value): try container
+            .encode(value); return true
         case let .userEventPayloadGoogle(value): try container.encode(value); return true
         case let .userEventPayloadWithOnlyEmailAndPrevEmail(value): try container.encode(value); return true
         case let .userEventPayloadAdminWithPrevEmail(value): try container.encode(value); return true
         case let .userEventPayloadAdminWithUsernameWithoutDeletedAt(value): try container.encode(value); return true
-        case let .userEventPayloadWithOnlyProjectIdAndProjectNameAndRepositoryName(value): try container.encode(value); return true
+        case let .userEventPayloadWithOnlyProjectIdAndProjectNameAndRepositoryName(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithDigest(value): try container.encode(value); return true
         default: return false
         }
@@ -435,7 +451,8 @@ extension UserEventPayload {
         switch self {
         case let .userEventPayloadWithReferenceWithoutDigest(value): try container.encode(value); return true
         case let .userEventPayloadWithSharedWithTeamSlug(value): try container.encode(value); return true
-        case let .userEventPayloadWithSharedWithTeamIdWithoutSharedWithTeamSlug(value): try container.encode(value); return true
+        case let .userEventPayloadWithSharedWithTeamIdWithoutSharedWithTeamSlug(value): try container
+            .encode(value); return true
         case let .userEventPayloadWithPublic(value): try container.encode(value); return true
         case let .userEventPayloadWithRemovedTeamIds(value): try container.encode(value); return true
         case let .userEventPayloadWithStringRuleName(value): try container.encode(value); return true

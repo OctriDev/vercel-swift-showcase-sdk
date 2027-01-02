@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Uploads a chunk of blob data to an in-progress Docker repository upload. The chunk is streamed to storage and
     /// hashed incrementally, so you can call this operation multiple times for a chunked upload. Supply the repository
     /// components and upload session `uuid`.
@@ -21,7 +21,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - uuid: Blob upload session identifier.
-    public static func updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    static func updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -51,7 +51,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/blobs/uploads/",
-                sdkPathParameter("uuid", uuid)
+                sdkPathParameter("uuid", uuid),
             ].joined(),
             config: config,
             decoder: .json,

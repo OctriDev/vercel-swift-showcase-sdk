@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Retrieves metadata for a specific Global Config token. Use `edgeConfigId` and `token` to identify the token
     /// whose metadata you need. The response includes a partially masked token representation and may include the full
     /// token for backwards compatibility.
@@ -17,7 +17,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfigToken(
+    static func getEdgeConfigToken(
         config: ClientConfig,
         edgeConfigId: String,
         token: String,
@@ -31,13 +31,14 @@ extension GlobalConfigMethods {
                 "/v1/global-config/",
                 sdkPathParameter("edgeConfigId", edgeConfigId),
                 "/token/",
-                sdkPathParameter("token", token)
+                sdkPathParameter("token", token),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfigToken", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfigToken", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -49,7 +50,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createEdgeConfigToken(
+    static func createEdgeConfigToken(
         config: ClientConfig,
         edgeConfigId: String,
         label: String,
@@ -70,7 +71,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createEdgeConfigToken", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createEdgeConfigToken", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -80,6 +82,6 @@ struct CreateEdgeConfigTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(label, forKey: SdkCodingKey("label"))
     }
 }

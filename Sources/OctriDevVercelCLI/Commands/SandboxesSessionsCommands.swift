@@ -32,7 +32,7 @@ enum SandboxesSessionsCommands: CommandGroup {
                 "--wait",
                 "--logs",
                 "--timeout",
-                "--attach-stdin"
+                "--attach-stdin",
             ],
             run: runRunSessionCommand
         ),
@@ -48,7 +48,7 @@ enum SandboxesSessionsCommands: CommandGroup {
                 "--wait",
                 "--logs",
                 "--timeout",
-                "--attach-stdin"
+                "--attach-stdin",
             ],
             run: runRunSessionCommandStream
         ),

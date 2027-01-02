@@ -84,52 +84,52 @@ public struct BuyDomainsRequestBodyContactInformation: Codable, Sendable {
     }
 }
 
-extension BuyDomainsRequestBodyContactInformation {
-    public init(from decoder: Decoder) throws {
+public extension BuyDomainsRequestBodyContactInformation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.firstName = try container.sdkDecodeRequired(.firstName)
-        self.lastName = try container.sdkDecodeRequired(.lastName)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.phone = try container.sdkDecodeRequired(.phone)
-        self.address1 = try container.sdkDecodeRequired(.address1)
-        self.city = try container.sdkDecodeRequired(.city)
-        self.state = try container.sdkDecodeRequired(.state)
+        firstName = try container.sdkDecodeRequired(.firstName)
+        lastName = try container.sdkDecodeRequired(.lastName)
+        email = try container.sdkDecodeRequired(.email)
+        phone = try container.sdkDecodeRequired(.phone)
+        address1 = try container.sdkDecodeRequired(.address1)
+        city = try container.sdkDecodeRequired(.city)
+        state = try container.sdkDecodeRequired(.state)
         self.zip = try container.sdkDecodeRequired(.zip)
-        self.country = try container.sdkDecodeRequired(.country)
-        self.address2 = try container.sdkDecodeIfPresent(.address2)
-        self.companyName = try container.sdkDecodeIfPresent(.companyName)
-        self.fax = try container.sdkDecodeIfPresent(.fax)
-        self.additional = try container.sdkDecodeIfPresent(.additional)
+        country = try container.sdkDecodeRequired(.country)
+        address2 = try container.sdkDecodeIfPresent(.address2)
+        companyName = try container.sdkDecodeIfPresent(.companyName)
+        fax = try container.sdkDecodeIfPresent(.fax)
+        additional = try container.sdkDecodeIfPresent(.additional)
         try sdkValidateConstraints()
     }
 }
 
 extension BuyDomainsRequestBodyContactInformation {
     func sdkValidateConstraints() throws {
-            try validateLength("firstName", sdkWireString(self.firstName), min: 1, max: nil)
-            try sdkValidatePattern("firstName", sdkWireString(self.firstName), #"^\S[\s\S]*\S$|^\S$|^$"#)
-            try validateLength("lastName", sdkWireString(self.lastName), min: 1, max: nil)
-            try sdkValidatePattern("lastName", sdkWireString(self.lastName), #"^\S[\s\S]*\S$|^\S$|^$"#)
-            try validateLength("email", sdkWireString(self.email), min: 1, max: nil)
-            try validateLength("phone", sdkWireString(self.phone), min: 1, max: nil)
-            try sdkValidatePattern("phone", sdkWireString(self.phone), #"^(?=(?:\D*\d){8,15}$)\+[1-9]\d{0,2}\.?\d+$"#)
-            try validateLength("address1", sdkWireString(self.address1), min: 1, max: nil)
-            try sdkValidatePattern("address1", sdkWireString(self.address1), #"^\S[\s\S]*\S$|^\S$|^$"#)
-            try validateLength("city", sdkWireString(self.city), min: 1, max: nil)
-            try sdkValidatePattern("city", sdkWireString(self.city), #"^\S[\s\S]*\S$|^\S$|^$"#)
-            try validateLength("state", sdkWireString(self.state), min: 1, max: nil)
-            try sdkValidatePattern("state", sdkWireString(self.state), #"^\S[\s\S]*\S$|^\S$|^$"#)
-            try validateLength("zip", sdkWireString(self.zip), min: 1, max: nil)
-            try sdkValidatePattern("zip", sdkWireString(self.zip), #"^\S[\s\S]*\S$|^\S$|^$"#)
-        if let value = self.address2 {
+        try validateLength("firstName", sdkWireString(firstName), min: 1, max: nil)
+        try sdkValidatePattern("firstName", sdkWireString(firstName), #"^\S[\s\S]*\S$|^\S$|^$"#)
+        try validateLength("lastName", sdkWireString(lastName), min: 1, max: nil)
+        try sdkValidatePattern("lastName", sdkWireString(lastName), #"^\S[\s\S]*\S$|^\S$|^$"#)
+        try validateLength("email", sdkWireString(email), min: 1, max: nil)
+        try validateLength("phone", sdkWireString(phone), min: 1, max: nil)
+        try sdkValidatePattern("phone", sdkWireString(phone), #"^(?=(?:\D*\d){8,15}$)\+[1-9]\d{0,2}\.?\d+$"#)
+        try validateLength("address1", sdkWireString(address1), min: 1, max: nil)
+        try sdkValidatePattern("address1", sdkWireString(address1), #"^\S[\s\S]*\S$|^\S$|^$"#)
+        try validateLength("city", sdkWireString(city), min: 1, max: nil)
+        try sdkValidatePattern("city", sdkWireString(city), #"^\S[\s\S]*\S$|^\S$|^$"#)
+        try validateLength("state", sdkWireString(state), min: 1, max: nil)
+        try sdkValidatePattern("state", sdkWireString(state), #"^\S[\s\S]*\S$|^\S$|^$"#)
+        try validateLength("zip", sdkWireString(self.zip), min: 1, max: nil)
+        try sdkValidatePattern("zip", sdkWireString(self.zip), #"^\S[\s\S]*\S$|^\S$|^$"#)
+        if let value = address2 {
             try validateLength("address2", sdkWireString(value), min: 1, max: nil)
             try sdkValidatePattern("address2", sdkWireString(value), #"^\S[\s\S]*\S$|^\S$|^$"#)
         }
-        if let value = self.companyName {
+        if let value = companyName {
             try validateLength("companyName", sdkWireString(value), min: 1, max: nil)
             try sdkValidatePattern("companyName", sdkWireString(value), #"^\S[\s\S]*\S$|^\S$|^$"#)
         }
-        if let value = self.fax {
+        if let value = fax {
             try validateLength("fax", sdkWireString(value), min: 1, max: nil)
             try sdkValidatePattern("fax", sdkWireString(value), #"^(?=(?:\D*\d){8,15}$)\+[1-9]\d{0,2}\.?\d+$"#)
         }
@@ -150,10 +150,10 @@ public struct GetTldResponse: Codable, Sendable {
     }
 }
 
-extension GetTldResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetTldResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.supportedLanguageCodes = try container.sdkDecodeRequired(.supportedLanguageCodes)
+        supportedLanguageCodes = try container.sdkDecodeRequired(.supportedLanguageCodes)
     }
 }
 
@@ -169,10 +169,10 @@ public struct GetBulkAvailabilityResponse: Codable, Sendable {
     }
 }
 
-extension GetBulkAvailabilityResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetBulkAvailabilityResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.results = try container.sdkDecodeRequired(.results)
+        results = try container.sdkDecodeRequired(.results)
     }
 }
 
@@ -202,13 +202,13 @@ public struct GetDomainPriceResponse: Codable, Sendable {
     }
 }
 
-extension GetDomainPriceResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetDomainPriceResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.years = try container.sdkDecodeRequired(.years)
-        self.purchasePrice = try container.sdkDecodeRequired(.purchasePrice)
-        self.renewalPrice = try container.sdkDecodeRequired(.renewalPrice)
-        self.transferPrice = try container.sdkDecodeRequired(.transferPrice)
+        years = try container.sdkDecodeRequired(.years)
+        purchasePrice = try container.sdkDecodeRequired(.purchasePrice)
+        renewalPrice = try container.sdkDecodeRequired(.renewalPrice)
+        transferPrice = try container.sdkDecodeRequired(.transferPrice)
     }
 }
 
@@ -227,11 +227,11 @@ public struct BuyDomainsResponseLinksValue: Codable, Sendable {
     }
 }
 
-extension BuyDomainsResponseLinksValue {
-    public init(from decoder: Decoder) throws {
+public extension BuyDomainsResponseLinksValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.href = try container.sdkDecodeRequired(.href)
-        self.method = try container.sdkDecodeRequired(.method)
+        href = try container.sdkDecodeRequired(.href)
+        method = try container.sdkDecodeRequired(.method)
     }
 }
 
@@ -253,7 +253,6 @@ public indirect enum GetDomainPriceResponseRenewalPrice: Sendable {
 }
 
 extension GetDomainPriceResponseRenewalPrice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -295,7 +294,6 @@ public indirect enum GetTldPriceResponseTransferPrice: Sendable {
 }
 
 extension GetTldPriceResponseTransferPrice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -347,11 +345,11 @@ public struct BuySingleDomainResponse: Codable, Sendable {
     }
 }
 
-extension BuySingleDomainResponse {
-    public init(from decoder: Decoder) throws {
+public extension BuySingleDomainResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.orderId = try container.sdkDecodeRequired(.orderId)
-        self.links = try container.sdkDecodeRequired(.links)
+        orderId = try container.sdkDecodeRequired(.orderId)
+        links = try container.sdkDecodeRequired(.links)
     }
 }
 
@@ -361,7 +359,6 @@ public indirect enum GetTldPriceResponsePurchasePrice: Sendable {
 }
 
 extension GetTldPriceResponsePurchasePrice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -403,7 +400,6 @@ public indirect enum GetDomainPriceResponsePurchasePrice: Sendable {
 }
 
 extension GetDomainPriceResponsePurchasePrice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {

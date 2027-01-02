@@ -23,7 +23,6 @@ public indirect enum UpdateFlagResponseEnvironmentsValueRulesItemOutcome: Sendab
 }
 
 extension UpdateFlagResponseEnvironmentsValueRulesItemOutcome: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -55,19 +54,19 @@ extension UpdateFlagResponseEnvironmentsValueRulesItemOutcome {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeVariant.self,
-            as: Self.updateFlagResponseEnvironmentsValueRulesItemOutcomeVariant
+            as: updateFlagResponseEnvironmentsValueRulesItemOutcomeVariant
         )
         closest.offer(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeSplit.self,
-            as: Self.updateFlagResponseEnvironmentsValueRulesItemOutcomeSplit
+            as: updateFlagResponseEnvironmentsValueRulesItemOutcomeSplit
         )
         closest.offer(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeRollout.self,
-            as: Self.updateFlagResponseEnvironmentsValueRulesItemOutcomeRollout
+            as: updateFlagResponseEnvironmentsValueRulesItemOutcomeRollout
         )
         closest.offer(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeExperiment.self,
-            as: Self.updateFlagResponseEnvironmentsValueRulesItemOutcomeExperiment
+            as: updateFlagResponseEnvironmentsValueRulesItemOutcomeExperiment
         )
     }
 }
@@ -77,22 +76,22 @@ extension UpdateFlagResponseEnvironmentsValueRulesItemOutcome {
         if let value = try? container.decode(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeVariant.self
         ) {
-            return             .updateFlagResponseEnvironmentsValueRulesItemOutcomeVariant(value)
+            return .updateFlagResponseEnvironmentsValueRulesItemOutcomeVariant(value)
         }
         if let value = try? container.decode(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeSplit.self
         ) {
-            return             .updateFlagResponseEnvironmentsValueRulesItemOutcomeSplit(value)
+            return .updateFlagResponseEnvironmentsValueRulesItemOutcomeSplit(value)
         }
         if let value = try? container.decode(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeRollout.self
         ) {
-            return             .updateFlagResponseEnvironmentsValueRulesItemOutcomeRollout(value)
+            return .updateFlagResponseEnvironmentsValueRulesItemOutcomeRollout(value)
         }
         if let value = try? container.decode(
             UpdateFlagResponseEnvironmentsValueRulesItemOutcomeExperiment.self
         ) {
-            return             .updateFlagResponseEnvironmentsValueRulesItemOutcomeExperiment(value)
+            return .updateFlagResponseEnvironmentsValueRulesItemOutcomeExperiment(value)
         }
         return nil
     }
@@ -132,15 +131,15 @@ public struct ListTeamFlagSettingsResponseObjectDataItemMetadata: Codable, Senda
     }
 }
 
-extension ListTeamFlagSettingsResponseObjectDataItemMetadata {
-    public init(from decoder: Decoder) throws {
+public extension ListTeamFlagSettingsResponseObjectDataItemMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeFlagCount = try container.sdkDecodeRequired(.activeFlagCount)
-        self.archivedFlagCount = try container.sdkDecodeRequired(.archivedFlagCount)
-        self.packSizeInBytes = try container.sdkDecodeRequired(.packSizeInBytes)
-        self.segmentCount = try container.sdkDecodeRequired(.segmentCount)
-        self.configUpdatedAt = try container.sdkDecodeIfPresent(.configUpdatedAt)
-        self.packRevision = try container.sdkDecodeIfPresent(.packRevision)
+        activeFlagCount = try container.sdkDecodeRequired(.activeFlagCount)
+        archivedFlagCount = try container.sdkDecodeRequired(.archivedFlagCount)
+        packSizeInBytes = try container.sdkDecodeRequired(.packSizeInBytes)
+        segmentCount = try container.sdkDecodeRequired(.segmentCount)
+        configUpdatedAt = try container.sdkDecodeIfPresent(.configUpdatedAt)
+        packRevision = try container.sdkDecodeIfPresent(.packRevision)
     }
 }
 
@@ -173,13 +172,13 @@ public struct UpdateFlagRequestBodyVariantsItem: Codable, Sendable {
     }
 }
 
-extension UpdateFlagRequestBodyVariantsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagRequestBodyVariantsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeIfPresent(.label)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -205,12 +204,12 @@ public struct ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItem
     }
 }
 
-extension ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItemOutcomeRolloutBase {
-    public init(from decoder: Decoder) throws {
+public extension ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItemOutcomeRolloutBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeRequired(.attribute)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.type = try container.sdkDecodeRequired(.type)
+        attribute = try container.sdkDecodeRequired(.attribute)
+        kind = try container.sdkDecodeRequired(.kind)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

@@ -31,12 +31,12 @@ public struct ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsRe
     }
 }
 
-extension ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsResourceConfigBuildMachineElasticTransition {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsResourceConfigBuildMachineElasticTransition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algorithmVersion = try container.sdkDecodeRequired(.algorithmVersion)
-        self.at = try container.sdkDecodeRequired(.at)
-        self.direction = try container.sdkDecodeRequired(.direction)
+        algorithmVersion = try container.sdkDecodeRequired(.algorithmVersion)
+        at = try container.sdkDecodeRequired(.at)
+        direction = try container.sdkDecodeRequired(.direction)
     }
 }
 
@@ -96,14 +96,14 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingReleaseGateChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingReleaseGateChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.excludePaths = try container.sdkDecodeIfPresent(.excludePaths)
-        self.excludeStatusCodes = try container.sdkDecodeIfPresent(.excludeStatusCodes)
-        self.ingestWatermarkSeconds = try container.sdkDecodeIfPresent(.ingestWatermarkSeconds)
-        self.significanceLevel = try container.sdkDecodeIfPresent(.significanceLevel)
+        type = try container.sdkDecodeRequired(.type)
+        excludePaths = try container.sdkDecodeIfPresent(.excludePaths)
+        excludeStatusCodes = try container.sdkDecodeIfPresent(.excludeStatusCodes)
+        ingestWatermarkSeconds = try container.sdkDecodeIfPresent(.ingestWatermarkSeconds)
+        significanceLevel = try container.sdkDecodeIfPresent(.significanceLevel)
     }
 }
 
@@ -134,12 +134,12 @@ public struct ListProjectsResponseItemAliasItemDeploymentBuildsItem: Codable, Se
     }
 }
 
-extension ListProjectsResponseItemAliasItemDeploymentBuildsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemAliasItemDeploymentBuildsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.use = try container.sdkDecodeRequired(.use)
-        self.dest = try container.sdkDecodeIfPresent(.dest)
-        self.src = try container.sdkDecodeIfPresent(.src)
+        use = try container.sdkDecodeRequired(.use)
+        dest = try container.sdkDecodeIfPresent(.dest)
+        src = try container.sdkDecodeIfPresent(.src)
     }
 }
 
@@ -165,12 +165,12 @@ public struct DeleteProjectAvatarResponseTrustedSourcesOidcProvidersValueItem: C
     }
 }
 
-extension DeleteProjectAvatarResponseTrustedSourcesOidcProvidersValueItem {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseTrustedSourcesOidcProvidersValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.claims = try container.sdkDecodeRequired(.claims)
-        self.label = try container.sdkDecodeIfPresent(.label)
+        to = try container.sdkDecodeRequired(.to)
+        claims = try container.sdkDecodeRequired(.claims)
+        label = try container.sdkDecodeIfPresent(.label)
     }
 }
 
@@ -241,33 +241,33 @@ public struct GetProjectTraceResponseTraceSpansItem: Codable, Sendable {
         self.traceFlags = traceFlags
         self.parentSpanId = parentSpanId
         self.traceState = traceState
-            try validateItems("duration", self.duration, min: 2, max: 2)
-            try validateItems("endTime", self.endTime, min: 2, max: 2)
-            try validateItems("startTime", self.startTime, min: 2, max: 2)
+        try validateItems("duration", self.duration, min: 2, max: 2)
+        try validateItems("endTime", self.endTime, min: 2, max: 2)
+        try validateItems("startTime", self.startTime, min: 2, max: 2)
     }
 }
 
-extension GetProjectTraceResponseTraceSpansItem {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectTraceResponseTraceSpansItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attributes = try container.sdkDecodeRequired(.attributes)
-        self.duration = try container.sdkDecodeRequired(.duration)
-        self.endTime = try container.sdkDecodeRequired(.endTime)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.library = try container.sdkDecodeRequired(.library)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.resource = try container.sdkDecodeRequired(.resource)
-        self.spanId = try container.sdkDecodeRequired(.spanId)
-        self.startTime = try container.sdkDecodeRequired(.startTime)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.traceFlags = try container.sdkDecodeRequired(.traceFlags)
-        self.parentSpanId = try container.sdkDecodeIfPresent(.parentSpanId)
-        self.traceState = try container.sdkDecodeIfPresent(.traceState)
-            try validateItems("duration", self.duration, min: 2, max: 2)
-            try validateItems("endTime", self.endTime, min: 2, max: 2)
-            try validateItems("startTime", self.startTime, min: 2, max: 2)
+        attributes = try container.sdkDecodeRequired(.attributes)
+        duration = try container.sdkDecodeRequired(.duration)
+        endTime = try container.sdkDecodeRequired(.endTime)
+        events = try container.sdkDecodeRequired(.events)
+        kind = try container.sdkDecodeRequired(.kind)
+        library = try container.sdkDecodeRequired(.library)
+        links = try container.sdkDecodeRequired(.links)
+        name = try container.sdkDecodeRequired(.name)
+        resource = try container.sdkDecodeRequired(.resource)
+        spanId = try container.sdkDecodeRequired(.spanId)
+        startTime = try container.sdkDecodeRequired(.startTime)
+        status = try container.sdkDecodeRequired(.status)
+        traceFlags = try container.sdkDecodeRequired(.traceFlags)
+        parentSpanId = try container.sdkDecodeIfPresent(.parentSpanId)
+        traceState = try container.sdkDecodeIfPresent(.traceState)
+        try validateItems("duration", duration, min: 2, max: 2)
+        try validateItems("endTime", endTime, min: 2, max: 2)
+        try validateItems("startTime", startTime, min: 2, max: 2)
     }
 }
 
@@ -302,12 +302,12 @@ public struct UpdateProjectResponseDeploymentPolicyGitSourcesItem: Codable, Send
     }
 }
 
-extension UpdateProjectResponseDeploymentPolicyGitSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseDeploymentPolicyGitSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.sources = try container.sdkDecodeRequired(.sources)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        environments = try container.sdkDecodeRequired(.environments)
+        sources = try container.sdkDecodeRequired(.sources)
     }
 }
 
@@ -328,10 +328,10 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemResourceConfigBuildQueue {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemResourceConfigBuildQueue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -356,24 +356,24 @@ public struct CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiToken:
     public init(storeId: String, type: CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiTokenType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiToken {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateProjectEnvResponseCreatedObjectContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -413,11 +413,11 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorIntegrationIntegration {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorIntegrationIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configurationId = try container.sdkDecodeRequired(.configurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
+        configurationId = try container.sdkDecodeRequired(.configurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
     }
 }
 
@@ -449,34 +449,34 @@ public struct UpdateProjectRequestBodyTracingSamplingRulesItem: Codable, Sendabl
         self.env = env
         self.requestPath = requestPath
         self.destination = destination
-            try validateRange(
-                "rate",
-                Double(self.rate),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "rate",
+            Double(self.rate),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension UpdateProjectRequestBodyTracingSamplingRulesItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectRequestBodyTracingSamplingRulesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rate = try container.sdkDecodeRequired(.rate)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.requestPath = try container.sdkDecodeIfPresent(.requestPath)
-        self.destination = try container.sdkDecodeIfPresent(.destination)
-            try validateRange(
-                "rate",
-                Double(self.rate),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        rate = try container.sdkDecodeRequired(.rate)
+        env = try container.sdkDecodeIfPresent(.env)
+        requestPath = try container.sdkDecodeIfPresent(.requestPath)
+        destination = try container.sdkDecodeIfPresent(.destination)
+        try validateRange(
+            "rate",
+            Double(rate),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -516,11 +516,11 @@ public struct CreateProjectResponseAliasItemDeploymentAliasError: Codable, Senda
     }
 }
 
-extension CreateProjectResponseAliasItemDeploymentAliasError {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseAliasItemDeploymentAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -536,24 +536,24 @@ public struct RemoveProjectEnvResponseWithoutSystemContentHintPostgresPassword: 
     public init(storeId: String, type: RemoveProjectEnvResponseWithoutSystemContentHintPostgresPasswordType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithoutSystemContentHintPostgresPasswordType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RemoveProjectEnvResponseWithoutSystemContentHintPostgresPasswordType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RemoveProjectEnvResponseWithoutSystemContentHintPostgresPassword {
-    public init(from decoder: Decoder) throws {
+public extension RemoveProjectEnvResponseWithoutSystemContentHintPostgresPassword {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithoutSystemContentHintPostgresPasswordType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RemoveProjectEnvResponseWithoutSystemContentHintPostgresPasswordType.allCases.map(\.rawValue)
+        )
     }
 }
 

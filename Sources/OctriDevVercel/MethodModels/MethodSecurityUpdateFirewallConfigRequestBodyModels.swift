@@ -43,7 +43,6 @@ public indirect enum UpdateFirewallConfigRequestBody: Sendable {
 }
 
 extension UpdateFirewallConfigRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -59,7 +58,8 @@ extension UpdateFirewallConfigRequestBody: Codable {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromUpdateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(from: container) {
+        if let value = Self
+            .decodeBranchesFromUpdateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(from: container) {
             self = value
             return
         }
@@ -67,8 +67,12 @@ extension UpdateFirewallConfigRequestBody: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromUpdateFirewallConfigRequestBodyFirewallEnabled(to: encoder) { return }
-        if try encodeBranchesFromUpdateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(to: encoder) { return }
+        if try encodeBranchesFromUpdateFirewallConfigRequestBodyFirewallEnabled(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromUpdateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(to: encoder) {
+            return
+        }
     }
 }
 
@@ -78,57 +82,57 @@ extension UpdateFirewallConfigRequestBody {
     ) {
         closest.offer(
             UpdateFirewallConfigRequestBodyFirewallEnabled.self,
-            as: Self.updateFirewallConfigRequestBodyFirewallEnabled
+            as: updateFirewallConfigRequestBodyFirewallEnabled
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyRulesInsert.self,
-            as: Self.updateFirewallConfigRequestBodyRulesInsert
+            as: updateFirewallConfigRequestBodyRulesInsert
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyRulesUpdate.self,
-            as: Self.updateFirewallConfigRequestBodyRulesUpdate
+            as: updateFirewallConfigRequestBodyRulesUpdate
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyRulesRemove.self,
-            as: Self.updateFirewallConfigRequestBodyRulesRemove
+            as: updateFirewallConfigRequestBodyRulesRemove
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyRulesPriority.self,
-            as: Self.updateFirewallConfigRequestBodyRulesPriority
+            as: updateFirewallConfigRequestBodyRulesPriority
         )
-        closest.offer(UpdateFirewallConfigRequestBodyCrsUpdate.self, as: Self.updateFirewallConfigRequestBodyCrsUpdate)
+        closest.offer(UpdateFirewallConfigRequestBodyCrsUpdate.self, as: updateFirewallConfigRequestBodyCrsUpdate)
         closest.offer(
             UpdateFirewallConfigRequestBodyCrsDisable.self,
-            as: Self.updateFirewallConfigRequestBodyCrsDisable
+            as: updateFirewallConfigRequestBodyCrsDisable
         )
-        closest.offer(UpdateFirewallConfigRequestBodyIpInsert.self, as: Self.updateFirewallConfigRequestBodyIpInsert)
+        closest.offer(UpdateFirewallConfigRequestBodyIpInsert.self, as: updateFirewallConfigRequestBodyIpInsert)
     }
 }
 
 extension UpdateFirewallConfigRequestBody {
     static func offerMembersFromUpdateFirewallConfigRequestBodyIpUpdate(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UpdateFirewallConfigRequestBodyIpUpdate.self, as: Self.updateFirewallConfigRequestBodyIpUpdate)
-        closest.offer(UpdateFirewallConfigRequestBodyIpRemove.self, as: Self.updateFirewallConfigRequestBodyIpRemove)
+        closest.offer(UpdateFirewallConfigRequestBodyIpUpdate.self, as: updateFirewallConfigRequestBodyIpUpdate)
+        closest.offer(UpdateFirewallConfigRequestBodyIpRemove.self, as: updateFirewallConfigRequestBodyIpRemove)
         closest.offer(
             UpdateFirewallConfigRequestBodyManagedRulesUpdate.self,
-            as: Self.updateFirewallConfigRequestBodyManagedRulesUpdate
+            as: updateFirewallConfigRequestBodyManagedRulesUpdate
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId.self,
-            as: Self.updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId
+            as: updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithStringValueAndStringActionAndId.self,
-            as: Self.updateFirewallConfigRequestBodyWithStringValueAndStringActionAndId
+            as: updateFirewallConfigRequestBodyWithStringValueAndStringActionAndId
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithNumberValue.self,
-            as: Self.updateFirewallConfigRequestBodyWithNumberValue
+            as: updateFirewallConfigRequestBodyWithNumberValue
         )
-        closest.offer(UpdateFirewallConfigRequestBodyWithIdSd.self, as: Self.updateFirewallConfigRequestBodyWithIdSd)
+        closest.offer(UpdateFirewallConfigRequestBodyWithIdSd.self, as: updateFirewallConfigRequestBodyWithIdSd)
         closest.offer(
             UpdateFirewallConfigRequestBodyWithStringValueAndOptionalId.self,
-            as: Self.updateFirewallConfigRequestBodyWithStringValueAndOptionalId
+            as: updateFirewallConfigRequestBodyWithStringValueAndOptionalId
         )
     }
 }
@@ -139,27 +143,27 @@ extension UpdateFirewallConfigRequestBody {
     ) {
         closest.offer(
             UpdateFirewallConfigRequestBodyWithValueHostnameAndOptionalId.self,
-            as: Self.updateFirewallConfigRequestBodyWithValueHostnameAndOptionalId
+            as: updateFirewallConfigRequestBodyWithValueHostnameAndOptionalId
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithValueHostnameAndId.self,
-            as: Self.updateFirewallConfigRequestBodyWithValueHostnameAndId
+            as: updateFirewallConfigRequestBodyWithValueHostnameAndId
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue.self,
-            as: Self.updateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue
+            as: updateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithObjectMapValue.self,
-            as: Self.updateFirewallConfigRequestBodyWithObjectMapValue
+            as: updateFirewallConfigRequestBodyWithObjectMapValue
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithBooleanValue.self,
-            as: Self.updateFirewallConfigRequestBodyWithBooleanValue
+            as: updateFirewallConfigRequestBodyWithBooleanValue
         )
         closest.offer(
             UpdateFirewallConfigRequestBodyWithChoiceValue.self,
-            as: Self.updateFirewallConfigRequestBodyWithChoiceValue
+            as: updateFirewallConfigRequestBodyWithChoiceValue
         )
     }
 }
@@ -171,62 +175,62 @@ extension UpdateFirewallConfigRequestBody {
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyFirewallEnabled.self
         ) {
-            return             .updateFirewallConfigRequestBodyFirewallEnabled(value)
+            return .updateFirewallConfigRequestBodyFirewallEnabled(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyRulesInsert.self
         ) {
-            return             .updateFirewallConfigRequestBodyRulesInsert(value)
+            return .updateFirewallConfigRequestBodyRulesInsert(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyRulesUpdate.self
         ) {
-            return             .updateFirewallConfigRequestBodyRulesUpdate(value)
+            return .updateFirewallConfigRequestBodyRulesUpdate(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyRulesRemove.self
         ) {
-            return             .updateFirewallConfigRequestBodyRulesRemove(value)
+            return .updateFirewallConfigRequestBodyRulesRemove(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyRulesPriority.self
         ) {
-            return             .updateFirewallConfigRequestBodyRulesPriority(value)
+            return .updateFirewallConfigRequestBodyRulesPriority(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyCrsUpdate.self
         ) {
-            return             .updateFirewallConfigRequestBodyCrsUpdate(value)
+            return .updateFirewallConfigRequestBodyCrsUpdate(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyCrsDisable.self
         ) {
-            return             .updateFirewallConfigRequestBodyCrsDisable(value)
+            return .updateFirewallConfigRequestBodyCrsDisable(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyIpInsert.self
         ) {
-            return             .updateFirewallConfigRequestBodyIpInsert(value)
+            return .updateFirewallConfigRequestBodyIpInsert(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyIpUpdate.self
         ) {
-            return             .updateFirewallConfigRequestBodyIpUpdate(value)
+            return .updateFirewallConfigRequestBodyIpUpdate(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyIpRemove.self
         ) {
-            return             .updateFirewallConfigRequestBodyIpRemove(value)
+            return .updateFirewallConfigRequestBodyIpRemove(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyManagedRulesUpdate.self
         ) {
-            return             .updateFirewallConfigRequestBodyManagedRulesUpdate(value)
+            return .updateFirewallConfigRequestBodyManagedRulesUpdate(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId(value)
+            return .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId(value)
         }
         return nil
     }
@@ -239,52 +243,52 @@ extension UpdateFirewallConfigRequestBody {
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithStringValueAndStringActionAndId.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(value)
+            return .updateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithNumberValue.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithNumberValue(value)
+            return .updateFirewallConfigRequestBodyWithNumberValue(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithIdSd.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithIdSd(value)
+            return .updateFirewallConfigRequestBodyWithIdSd(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithStringValueAndOptionalId.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithStringValueAndOptionalId(value)
+            return .updateFirewallConfigRequestBodyWithStringValueAndOptionalId(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithValueHostnameAndOptionalId.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithValueHostnameAndOptionalId(value)
+            return .updateFirewallConfigRequestBodyWithValueHostnameAndOptionalId(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithValueHostnameAndId.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithValueHostnameAndId(value)
+            return .updateFirewallConfigRequestBodyWithValueHostnameAndId(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue(value)
+            return .updateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithObjectMapValue.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithObjectMapValue(value)
+            return .updateFirewallConfigRequestBodyWithObjectMapValue(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithBooleanValue.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithBooleanValue(value)
+            return .updateFirewallConfigRequestBodyWithBooleanValue(value)
         }
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithChoiceValue.self
         ) {
-            return             .updateFirewallConfigRequestBodyWithChoiceValue(value)
+            return .updateFirewallConfigRequestBodyWithChoiceValue(value)
         }
         return nil
     }
@@ -305,7 +309,8 @@ extension UpdateFirewallConfigRequestBody {
         case let .updateFirewallConfigRequestBodyIpUpdate(value): try container.encode(value); return true
         case let .updateFirewallConfigRequestBodyIpRemove(value): try container.encode(value); return true
         case let .updateFirewallConfigRequestBodyManagedRulesUpdate(value): try container.encode(value); return true
-        case let .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId(value): try container.encode(value); return true
+        case let .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -316,13 +321,17 @@ extension UpdateFirewallConfigRequestBody {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(value): try container.encode(value); return true
+        case let .updateFirewallConfigRequestBodyWithStringValueAndStringActionAndId(value): try container
+            .encode(value); return true
         case let .updateFirewallConfigRequestBodyWithNumberValue(value): try container.encode(value); return true
         case let .updateFirewallConfigRequestBodyWithIdSd(value): try container.encode(value); return true
-        case let .updateFirewallConfigRequestBodyWithStringValueAndOptionalId(value): try container.encode(value); return true
-        case let .updateFirewallConfigRequestBodyWithValueHostnameAndOptionalId(value): try container.encode(value); return true
+        case let .updateFirewallConfigRequestBodyWithStringValueAndOptionalId(value): try container
+            .encode(value); return true
+        case let .updateFirewallConfigRequestBodyWithValueHostnameAndOptionalId(value): try container
+            .encode(value); return true
         case let .updateFirewallConfigRequestBodyWithValueHostnameAndId(value): try container.encode(value); return true
-        case let .updateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue(value): try container.encode(value); return true
+        case let .updateFirewallConfigRequestBodyWithIdAiBotsAndObjectValue(value): try container
+            .encode(value); return true
         case let .updateFirewallConfigRequestBodyWithObjectMapValue(value): try container.encode(value); return true
         case let .updateFirewallConfigRequestBodyWithBooleanValue(value): try container.encode(value); return true
         case let .updateFirewallConfigRequestBodyWithChoiceValue(value): try container.encode(value); return true
@@ -374,28 +383,28 @@ public struct PutFirewallConfigRequestBodyRulesetsObjectListItem: Codable, Senda
         self.action = action
         self.valid = valid
         self.validationErrors = validationErrors
-            try validateLength("name", self.name, min: nil, max: 160)
-            try validateItems("conditionGroup", self.conditionGroup, min: nil, max: 25)
+        try validateLength("name", self.name, min: nil, max: 160)
+        try validateItems("conditionGroup", self.conditionGroup, min: nil, max: 25)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 256)
         }
     }
 }
 
-extension PutFirewallConfigRequestBodyRulesetsObjectListItem {
-    public init(from decoder: Decoder) throws {
+public extension PutFirewallConfigRequestBodyRulesetsObjectListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.valid = try container.sdkDecodeIfPresent(.valid)
-        self.validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
-            try validateLength("name", self.name, min: nil, max: 160)
-            try validateItems("conditionGroup", self.conditionGroup, min: nil, max: 25)
-        if let value = self.description {
+        name = try container.sdkDecodeRequired(.name)
+        active = try container.sdkDecodeRequired(.active)
+        conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
+        id = try container.sdkDecodeIfPresent(.id)
+        description = try container.sdkDecodeIfPresent(.description)
+        action = try container.sdkDecodeIfPresent(.action)
+        valid = try container.sdkDecodeIfPresent(.valid)
+        validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
+        try validateLength("name", name, min: nil, max: 160)
+        try validateItems("conditionGroup", conditionGroup, min: nil, max: 25)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 256)
         }
     }
@@ -455,20 +464,20 @@ public struct GetSecurityFirewallConfigResponseVersionsItemCrs: Codable, Sendabl
     }
 }
 
-extension GetSecurityFirewallConfigResponseVersionsItemCrs {
-    public init(from decoder: Decoder) throws {
+public extension GetSecurityFirewallConfigResponseVersionsItemCrs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gen = try container.sdkDecodeRequired(.gen)
-        self.java = try container.sdkDecodeRequired(.java)
-        self.lfi = try container.sdkDecodeRequired(.lfi)
-        self.ma = try container.sdkDecodeRequired(.ma)
-        self.php = try container.sdkDecodeRequired(.php)
-        self.rce = try container.sdkDecodeRequired(.rce)
-        self.rfi = try container.sdkDecodeRequired(.rfi)
-        self.sd = try container.sdkDecodeRequired(.sd)
-        self.sf = try container.sdkDecodeRequired(.sf)
-        self.sqli = try container.sdkDecodeRequired(.sqli)
-        self.xss = try container.sdkDecodeRequired(.xss)
+        gen = try container.sdkDecodeRequired(.gen)
+        java = try container.sdkDecodeRequired(.java)
+        lfi = try container.sdkDecodeRequired(.lfi)
+        ma = try container.sdkDecodeRequired(.ma)
+        php = try container.sdkDecodeRequired(.php)
+        rce = try container.sdkDecodeRequired(.rce)
+        rfi = try container.sdkDecodeRequired(.rfi)
+        sd = try container.sdkDecodeRequired(.sd)
+        sf = try container.sdkDecodeRequired(.sf)
+        sqli = try container.sdkDecodeRequired(.sqli)
+        xss = try container.sdkDecodeRequired(.xss)
     }
 }
 
@@ -507,14 +516,14 @@ public struct UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdVal
     }
 }
 
-extension UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueConditionGroupItemConditionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.neg = try container.sdkDecodeIfPresent(.neg)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        type = try container.sdkDecodeRequired(.type)
+        op = try container.sdkDecodeRequired(.op)
+        neg = try container.sdkDecodeIfPresent(.neg)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 

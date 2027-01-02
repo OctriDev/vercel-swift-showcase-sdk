@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IntegrationsMethods {
+public extension IntegrationsMethods {
     /// Lists integration configurations for the authenticated user or team. Set `view` to `account` or `project` to
     /// choose the configuration scope, and use the optional filters to narrow results by installation type,
     /// integration, or team. The `project` view excludes configurations generated for the authorization flow.
@@ -19,7 +19,7 @@ extension IntegrationsMethods {
     ///   - integrationIdOrSlug: ID of the integration
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getConfigurations(
+    static func getConfigurations(
         config: ClientConfig,
         view: GetConfigurationsView,
         installationType: GetConfigurationsInstallationType? = nil,
@@ -38,7 +38,8 @@ extension IntegrationsMethods {
                 SdkQueryParameter("integrationIdOrSlug", value: integrationIdOrSlug),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getConfigurations", options: requestOptions)
+            ], decoder: .json, operationId: "getConfigurations", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

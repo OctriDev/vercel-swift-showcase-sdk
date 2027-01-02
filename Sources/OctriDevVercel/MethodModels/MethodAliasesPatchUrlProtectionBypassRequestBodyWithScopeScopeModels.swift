@@ -36,13 +36,13 @@ public struct PatchUrlProtectionBypassRequestBodyWithScopeScope: Codable, Sendab
     }
 }
 
-extension PatchUrlProtectionBypassRequestBodyWithScopeScope {
-    public init(from decoder: Decoder) throws {
+public extension PatchUrlProtectionBypassRequestBodyWithScopeScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.access = try container.sdkDecodeIfPresent(.access)
-        if let value = self.email {
+        userId = try container.sdkDecodeIfPresent(.userId)
+        email = try container.sdkDecodeIfPresent(.email)
+        access = try container.sdkDecodeIfPresent(.access)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }
@@ -76,11 +76,11 @@ public struct PatchUrlProtectionBypassRequestBodyWithOverrideOverride: Codable, 
     }
 }
 
-extension PatchUrlProtectionBypassRequestBodyWithOverrideOverride {
-    public init(from decoder: Decoder) throws {
+public extension PatchUrlProtectionBypassRequestBodyWithOverrideOverride {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.action = try container.sdkDecodeRequired(.action)
+        scope = try container.sdkDecodeRequired(.scope)
+        action = try container.sdkDecodeRequired(.action)
     }
 }
 
@@ -113,10 +113,10 @@ public struct DeleteAliasResponse: Codable, Sendable {
     }
 }
 
-extension DeleteAliasResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteAliasResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 
@@ -152,26 +152,26 @@ public struct GetAliasResponseProtectionBypassValueEmailInvite: Codable, Sendabl
         self.lastUpdatedAt = lastUpdatedAt
         self.lastUpdatedBy = lastUpdatedBy
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetAliasResponseProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            GetAliasResponseProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetAliasResponseProtectionBypassValueEmailInvite {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponseProtectionBypassValueEmailInvite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
-        self.lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetAliasResponseProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
+        lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            GetAliasResponseProtectionBypassValueEmailInviteScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -202,7 +202,6 @@ public indirect enum GetAliasResponseProtectionBypassValue: Sendable {
 }
 
 extension GetAliasResponseProtectionBypassValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -234,19 +233,19 @@ extension GetAliasResponseProtectionBypassValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetAliasResponseProtectionBypassValueShareableLink.self,
-            as: Self.getAliasResponseProtectionBypassValueShareableLink
+            as: getAliasResponseProtectionBypassValueShareableLink
         )
         closest.offer(
             GetAliasResponseProtectionBypassValueUser.self,
-            as: Self.getAliasResponseProtectionBypassValueUser
+            as: getAliasResponseProtectionBypassValueUser
         )
         closest.offer(
             GetAliasResponseProtectionBypassValueAliasProtectionOverride.self,
-            as: Self.getAliasResponseProtectionBypassValueAliasProtectionOverride
+            as: getAliasResponseProtectionBypassValueAliasProtectionOverride
         )
         closest.offer(
             GetAliasResponseProtectionBypassValueEmailInvite.self,
-            as: Self.getAliasResponseProtectionBypassValueEmailInvite
+            as: getAliasResponseProtectionBypassValueEmailInvite
         )
     }
 }
@@ -256,22 +255,22 @@ extension GetAliasResponseProtectionBypassValue {
         if let value = try? container.decode(
             GetAliasResponseProtectionBypassValueShareableLink.self
         ) {
-            return             .getAliasResponseProtectionBypassValueShareableLink(value)
+            return .getAliasResponseProtectionBypassValueShareableLink(value)
         }
         if let value = try? container.decode(
             GetAliasResponseProtectionBypassValueUser.self
         ) {
-            return             .getAliasResponseProtectionBypassValueUser(value)
+            return .getAliasResponseProtectionBypassValueUser(value)
         }
         if let value = try? container.decode(
             GetAliasResponseProtectionBypassValueAliasProtectionOverride.self
         ) {
-            return             .getAliasResponseProtectionBypassValueAliasProtectionOverride(value)
+            return .getAliasResponseProtectionBypassValueAliasProtectionOverride(value)
         }
         if let value = try? container.decode(
             GetAliasResponseProtectionBypassValueEmailInvite.self
         ) {
-            return             .getAliasResponseProtectionBypassValueEmailInvite(value)
+            return .getAliasResponseProtectionBypassValueEmailInvite(value)
         }
         return nil
     }
@@ -301,12 +300,12 @@ public struct ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectList
     }
 }
 
-extension ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchAliasItem {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithItemBranchAliasItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branchAlias = try container.sdkDecodeRequired(.branchAlias)
-        self.fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
+        branchAlias = try container.sdkDecodeRequired(.branchAlias)
+        fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
+        projectId = try container.sdkDecodeRequired(.projectId)
     }
 }
 
@@ -394,28 +393,28 @@ public struct GetAliasResponse: Codable, Sendable {
         self.redirect = redirect
         self.redirectStatusCode = redirectStatusCode
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created", sdkWireString(self.created))
+        try sdkValidateDateTime("created", sdkWireString(self.created))
     }
 }
 
-extension GetAliasResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeRequired(.alias)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        self.microfrontends = try container.sdkDecodeIfPresent(.microfrontends)
-        self.protectionBypass = try container.sdkDecodeIfPresent(.protectionBypass)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateDateTime("created", sdkWireString(self.created))
+        alias = try container.sdkDecodeRequired(.alias)
+        created = try container.sdkDecodeRequired(.created)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        uid = try container.sdkDecodeRequired(.uid)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        microfrontends = try container.sdkDecodeIfPresent(.microfrontends)
+        protectionBypass = try container.sdkDecodeIfPresent(.protectionBypass)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateDateTime("created", sdkWireString(created))
     }
 }
 
@@ -438,11 +437,11 @@ public struct GetAliasResponseMicrofrontends: Codable, Sendable {
     }
 }
 
-extension GetAliasResponseMicrofrontends {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponseMicrofrontends {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.applications = try container.sdkDecodeRequired(.applications)
-        self.defaultApp = try container.sdkDecodeRequired(.defaultApp)
+        applications = try container.sdkDecodeRequired(.applications)
+        defaultApp = try container.sdkDecodeRequired(.defaultApp)
     }
 }
 
@@ -453,7 +452,6 @@ public indirect enum PatchUrlProtectionBypassRequestBody: Sendable {
 }
 
 extension PatchUrlProtectionBypassRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -484,15 +482,15 @@ extension PatchUrlProtectionBypassRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             PatchUrlProtectionBypassRequestBodyWithTtl.self,
-            as: Self.patchUrlProtectionBypassRequestBodyWithTtl
+            as: patchUrlProtectionBypassRequestBodyWithTtl
         )
         closest.offer(
             PatchUrlProtectionBypassRequestBodyWithScope.self,
-            as: Self.patchUrlProtectionBypassRequestBodyWithScope
+            as: patchUrlProtectionBypassRequestBodyWithScope
         )
         closest.offer(
             PatchUrlProtectionBypassRequestBodyWithOverride.self,
-            as: Self.patchUrlProtectionBypassRequestBodyWithOverride
+            as: patchUrlProtectionBypassRequestBodyWithOverride
         )
     }
 }
@@ -502,17 +500,17 @@ extension PatchUrlProtectionBypassRequestBody {
         if let value = try? container.decode(
             PatchUrlProtectionBypassRequestBodyWithTtl.self
         ) {
-            return             .patchUrlProtectionBypassRequestBodyWithTtl(value)
+            return .patchUrlProtectionBypassRequestBodyWithTtl(value)
         }
         if let value = try? container.decode(
             PatchUrlProtectionBypassRequestBodyWithScope.self
         ) {
-            return             .patchUrlProtectionBypassRequestBodyWithScope(value)
+            return .patchUrlProtectionBypassRequestBodyWithScope(value)
         }
         if let value = try? container.decode(
             PatchUrlProtectionBypassRequestBodyWithOverride.self
         ) {
-            return             .patchUrlProtectionBypassRequestBodyWithOverride(value)
+            return .patchUrlProtectionBypassRequestBodyWithOverride(value)
         }
         return nil
     }
@@ -537,11 +535,11 @@ public struct ListAliasesResponseAliasesItemMicrofrontends: Codable, Sendable {
     }
 }
 
-extension ListAliasesResponseAliasesItemMicrofrontends {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemMicrofrontends {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.applications = try container.sdkDecodeRequired(.applications)
-        self.defaultApp = try container.sdkDecodeRequired(.defaultApp)
+        applications = try container.sdkDecodeRequired(.applications)
+        defaultApp = try container.sdkDecodeRequired(.defaultApp)
     }
 }
 
@@ -573,27 +571,27 @@ public struct GetAliasResponseProtectionBypassValueUser: Codable, Sendable {
         self.lastUpdatedAt = lastUpdatedAt
         self.lastUpdatedBy = lastUpdatedBy
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetAliasResponseProtectionBypassValueUserScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            GetAliasResponseProtectionBypassValueUserScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetAliasResponseProtectionBypassValueUser {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponseProtectionBypassValueUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.access = try container.sdkDecodeRequired(.access)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
-        self.lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetAliasResponseProtectionBypassValueUserScope.allCases.map(\.rawValue)
-            )
+        access = try container.sdkDecodeRequired(.access)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
+        lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            GetAliasResponseProtectionBypassValueUserScope.allCases.map(\.rawValue)
+        )
     }
 }
 

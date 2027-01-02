@@ -14,7 +14,6 @@ public indirect enum RenewDomainBadRequestError: Sendable {
 }
 
 extension RenewDomainBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -47,25 +46,39 @@ extension RenewDomainBadRequestError: Codable {
 
 extension RenewDomainBadRequestError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BadRequest.self, as: Self.badRequest)
-        closest.offer(DomainTooShort.self, as: Self.domainTooShort)
-        closest.offer(DomainNotRegistered.self, as: Self.domainNotRegistered)
-        closest.offer(ExpectedPriceMismatch.self, as: Self.expectedPriceMismatch)
-        closest.offer(DomainNotAvailable.self, as: Self.domainNotAvailable)
-        closest.offer(TldNotSupported.self, as: Self.tldNotSupported)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(BadRequest.self, as: badRequest)
+        closest.offer(DomainTooShort.self, as: domainTooShort)
+        closest.offer(DomainNotRegistered.self, as: domainNotRegistered)
+        closest.offer(ExpectedPriceMismatch.self, as: expectedPriceMismatch)
+        closest.offer(DomainNotAvailable.self, as: domainNotAvailable)
+        closest.offer(TldNotSupported.self, as: tldNotSupported)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension RenewDomainBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BadRequest.self) { return .badRequest(value) }
-        if let value = try? container.decode(DomainTooShort.self) { return .domainTooShort(value) }
-        if let value = try? container.decode(DomainNotRegistered.self) { return .domainNotRegistered(value) }
-        if let value = try? container.decode(ExpectedPriceMismatch.self) { return .expectedPriceMismatch(value) }
-        if let value = try? container.decode(DomainNotAvailable.self) { return .domainNotAvailable(value) }
-        if let value = try? container.decode(TldNotSupported.self) { return .tldNotSupported(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(BadRequest.self) {
+            return .badRequest(value)
+        }
+        if let value = try? container.decode(DomainTooShort.self) {
+            return .domainTooShort(value)
+        }
+        if let value = try? container.decode(DomainNotRegistered.self) {
+            return .domainNotRegistered(value)
+        }
+        if let value = try? container.decode(ExpectedPriceMismatch.self) {
+            return .expectedPriceMismatch(value)
+        }
+        if let value = try? container.decode(DomainNotAvailable.self) {
+            return .domainNotAvailable(value)
+        }
+        if let value = try? container.decode(TldNotSupported.self) {
+            return .tldNotSupported(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }
@@ -78,7 +91,6 @@ public indirect enum RenewDomainPermissionDeniedError: Sendable {
 }
 
 extension RenewDomainPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -106,9 +118,9 @@ extension RenewDomainPermissionDeniedError: Codable {
 extension RenewDomainPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        default: return nil
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        default: nil
         }
     }
 }

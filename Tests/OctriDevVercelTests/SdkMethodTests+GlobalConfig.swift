@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createEdgeConfig")
         let actual = try await client.globalConfig.createEdgeConfig(
-                    slug: "a",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug2: "my-team-url-slug",
-                    items: example.argument("items")
-                )
+            slug: "a",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug2: "my-team-url-slug",
+            items: example.argument("items")
+        )
         try example.expect(actual)
     }
 
@@ -22,51 +22,51 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createEdgeConfigToken")
         let actual = try await client.globalConfig.createEdgeConfigToken(
-                    edgeConfigId: "ecfg_",
-                    label: "label",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "ecfg_",
+            label: "label",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testDeleteEdgeConfig() async throws {
         let client = try mockClient()
         _ = try await client.globalConfig.deleteEdgeConfig(
-                    edgeConfigId: "edgeConfig-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteEdgeConfigSchema() async throws {
         let client = try mockClient()
         _ = try await client.globalConfig.deleteEdgeConfigSchema(
-                    edgeConfigId: "edgeConfig-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteEdgeConfigTokens() async throws {
         let client = try mockClient()
         _ = try await client.globalConfig.deleteEdgeConfigTokens(
-                    edgeConfigId: "ecfg_",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    tokens: ["tokens"],
-                    ids: ["ids"]
-                )
+            edgeConfigId: "ecfg_",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            tokens: ["tokens"],
+            ids: ["ids"]
+        )
     }
 
     func testGetEdgeConfig() async throws {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfig")
         let actual = try await client.globalConfig.getEdgeConfig(
-                    edgeConfigId: "edgeConfig-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -74,11 +74,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigBackup")
         let actual = try await client.globalConfig.getEdgeConfigBackup(
-                    edgeConfigId: "edgeConfig-1",
-                    edgeConfigBackupVersionId: "edgeConfigBackupVersion-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            edgeConfigBackupVersionId: "edgeConfigBackupVersion-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -86,13 +86,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigBackups")
         let actual = try await client.globalConfig.getEdgeConfigBackups(
-                    edgeConfigId: "edgeConfig-1",
-                    next: "next",
-                    limit: 0,
-                    metadata: "metadata",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            next: "next",
+            limit: 0,
+            metadata: "metadata",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -100,11 +100,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigItem")
         let actual = try await client.globalConfig.getEdgeConfigItem(
-                    edgeConfigId: "ecfg_",
-                    edgeConfigItemKey: "edgeConfigItemKey",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "ecfg_",
+            edgeConfigItemKey: "edgeConfigItemKey",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -112,10 +112,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigItems")
         let actual = try await client.globalConfig.getEdgeConfigItems(
-                    edgeConfigId: "ecfg_",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "ecfg_",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -123,9 +123,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigs")
         let actual = try await client.globalConfig.getEdgeConfigs(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -133,10 +133,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigSchema")
         let actual = try await client.globalConfig.getEdgeConfigSchema(
-                    edgeConfigId: "edgeConfig-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -144,11 +144,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigToken")
         let actual = try await client.globalConfig.getEdgeConfigToken(
-                    edgeConfigId: "edgeConfig-1",
-                    token: "token",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            token: "token",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -156,10 +156,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getEdgeConfigTokens")
         let actual = try await client.globalConfig.getEdgeConfigTokens(
-                    edgeConfigId: "edgeConfig-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -167,11 +167,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("patchEdgeConfigItems")
         let actual = try await client.globalConfig.patchEdgeConfigItems(
-                    edgeConfigId: "ecfg_",
-                    items: example.argument("items"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "ecfg_",
+            items: example.argument("items"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -179,12 +179,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("patchEdgeConfigSchema")
         let actual = try await client.globalConfig.patchEdgeConfigSchema(
-                    edgeConfigId: "edgeConfig-1",
-                    definition: example.argument("definition"),
-                    dryRun: "dryRun",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            definition: example.argument("definition"),
+            dryRun: "dryRun",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -192,11 +192,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("restoreEdgeConfigBackup")
         let actual = try await client.globalConfig.restoreEdgeConfigBackup(
-                    edgeConfigId: "ecfg_",
-                    edgeConfigBackupVersionId: "edgeConfigBackupVersion-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            edgeConfigId: "ecfg_",
+            edgeConfigBackupVersionId: "edgeConfigBackupVersion-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -204,11 +204,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateEdgeConfig")
         let actual = try await client.globalConfig.updateEdgeConfig(
-                    edgeConfigId: "edgeConfig-1",
-                    slug: "a",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug2: "my-team-url-slug"
-                )
+            edgeConfigId: "edgeConfig-1",
+            slug: "a",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug2: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

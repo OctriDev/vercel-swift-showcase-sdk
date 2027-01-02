@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the project identifier and
     /// request identifier to locate the trace. The response includes the trace spans and identifier, and may include
     /// resource data and a root span identifier.
     ///
     /// Returns the OTEL trace for a given Vercel CLI request.
-    public func getTrace(
+    func getTrace(
         projectId: String,
         requestId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectTraceResponse {
-        return try await ProjectsMethods.getProjectTrace(
+        try await ProjectsMethods.getProjectTrace(
             config: config,
             projectId: projectId,
             requestId: requestId,
@@ -36,14 +36,14 @@ extension ProjectsNamespace {
     ///
     /// Mints a short-lived HS256 JWT scoped to a deployment hostname. The Vercel CLI presents this JWT to the Vercel
     /// proxy on requests it wants traced.
-    public func createTraceSession(
+    func createTraceSession(
         projectId: String,
         hostname: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTraceSessionResponse {
-        return try await ProjectsMethods.createTraceSession(
+        try await ProjectsMethods.createTraceSession(
             config: config,
             projectId: projectId,
             hostname: hostname,

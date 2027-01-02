@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
-    public struct RunSessionCommandStreamOptions: Sendable {
+public extension SandboxesMethods {
+    struct RunSessionCommandStreamOptions: Sendable {
         public var sessionId: String
         public var cmdId: String
         public var command: String
@@ -88,7 +88,7 @@ extension SandboxesMethods {
     ///   - attachStdin: If true, keeps the command stdin open so it can be written to
     ///     with the stdin endpoint while the command runs. When false, the command
     ///     reads from an empty stdin.
-    public static func runSessionCommandStream(
+    static func runSessionCommandStream(
         config: ClientConfig,
         options: RunSessionCommandStreamOptions,
         requestOptions: RequestOptions? = nil
@@ -130,26 +130,26 @@ struct RunSessionCommandStreamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.command, forKey: SdkCodingKey("command"))
-        try keyedContainer.encodeIfPresent(self.args, forKey: SdkCodingKey("args"))
-        try keyedContainer.encodeIfPresent(self.cwd, forKey: SdkCodingKey("cwd"))
-        try keyedContainer.encodeIfPresent(self.env, forKey: SdkCodingKey("env"))
-        try keyedContainer.encodeIfPresent(self.sudo, forKey: SdkCodingKey("sudo"))
-        try keyedContainer.encodeIfPresent(self.wait, forKey: SdkCodingKey("wait"))
-        try keyedContainer.encodeIfPresent(self.logs, forKey: SdkCodingKey("logs"))
-        try keyedContainer.encodeIfPresent(self.timeout, forKey: SdkCodingKey("timeout"))
-        try keyedContainer.encodeIfPresent(self.attachStdin, forKey: SdkCodingKey("attachStdin"))
+        try keyedContainer.encode(command, forKey: SdkCodingKey("command"))
+        try keyedContainer.encodeIfPresent(args, forKey: SdkCodingKey("args"))
+        try keyedContainer.encodeIfPresent(cwd, forKey: SdkCodingKey("cwd"))
+        try keyedContainer.encodeIfPresent(env, forKey: SdkCodingKey("env"))
+        try keyedContainer.encodeIfPresent(sudo, forKey: SdkCodingKey("sudo"))
+        try keyedContainer.encodeIfPresent(wait, forKey: SdkCodingKey("wait"))
+        try keyedContainer.encodeIfPresent(logs, forKey: SdkCodingKey("logs"))
+        try keyedContainer.encodeIfPresent(timeout, forKey: SdkCodingKey("timeout"))
+        try keyedContainer.encodeIfPresent(attachStdin, forKey: SdkCodingKey("attachStdin"))
     }
 
     init(options: SandboxesMethods.RunSessionCommandStreamOptions) {
-        self.command = options.command
-        self.args = options.args
-        self.cwd = options.cwd
-        self.env = options.env
-        self.sudo = options.sudo
-        self.wait = options.wait
-        self.logs = options.logs
-        self.timeout = options.timeout
-        self.attachStdin = options.attachStdin
+        command = options.command
+        args = options.args
+        cwd = options.cwd
+        env = options.env
+        sudo = options.sudo
+        wait = options.wait
+        logs = options.logs
+        timeout = options.timeout
+        attachStdin = options.attachStdin
     }
 }

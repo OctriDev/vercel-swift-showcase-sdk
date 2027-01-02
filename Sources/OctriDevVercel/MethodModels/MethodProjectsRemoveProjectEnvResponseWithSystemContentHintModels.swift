@@ -60,7 +60,6 @@ public indirect enum RemoveProjectEnvResponseWithSystemContentHint: Sendable {
 }
 
 extension RemoveProjectEnvResponseWithSystemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -76,7 +75,8 @@ extension RemoveProjectEnvResponseWithSystemContentHint: Codable {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromRemoveProjectEnvResponseWithSystemContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromRemoveProjectEnvResponseWithSystemContentHintPostgresPassword(from: container) {
             self = value
             return
         }
@@ -84,8 +84,12 @@ extension RemoveProjectEnvResponseWithSystemContentHint: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromRemoveProjectEnvResponseWithSystemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromRemoveProjectEnvResponseWithSystemContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromRemoveProjectEnvResponseWithSystemContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromRemoveProjectEnvResponseWithSystemContentHintPostgresPassword(to: encoder) {
+            return
+        }
     }
 }
 
@@ -95,35 +99,35 @@ extension RemoveProjectEnvResponseWithSystemContentHint {
     ) {
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintRedisUrl.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintRedisUrl
+            as: removeProjectEnvResponseWithSystemContentHintRedisUrl
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintRedisRestApiUrl.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintRedisRestApiUrl
+            as: removeProjectEnvResponseWithSystemContentHintRedisRestApiUrl
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintRedisRestApiToken.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintRedisRestApiToken
+            as: removeProjectEnvResponseWithSystemContentHintRedisRestApiToken
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken
+            as: removeProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintBlobReadWriteToken
+            as: removeProjectEnvResponseWithSystemContentHintBlobReadWriteToken
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintBlobStoreId.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintBlobStoreId
+            as: removeProjectEnvResponseWithSystemContentHintBlobStoreId
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey
+            as: removeProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUrl.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresUrl
+            as: removeProjectEnvResponseWithSystemContentHintPostgresUrl
         )
     }
 }
@@ -134,35 +138,35 @@ extension RemoveProjectEnvResponseWithSystemContentHint {
     ) {
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling
+            as: removeProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrl.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresPrismaUrl
+            as: removeProjectEnvResponseWithSystemContentHintPostgresPrismaUrl
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUser.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresUser
+            as: removeProjectEnvResponseWithSystemContentHintPostgresUser
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresHost.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresHost
+            as: removeProjectEnvResponseWithSystemContentHintPostgresHost
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresPassword.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresPassword
+            as: removeProjectEnvResponseWithSystemContentHintPostgresPassword
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresDatabase
+            as: removeProjectEnvResponseWithSystemContentHintPostgresDatabase
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl
+            as: removeProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintIntegrationStoreSecret
+            as: removeProjectEnvResponseWithSystemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -173,7 +177,7 @@ extension RemoveProjectEnvResponseWithSystemContentHint {
     ) {
         closest.offer(
             RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString.self,
-            as: Self.removeProjectEnvResponseWithSystemContentHintFlagsConnectionString
+            as: removeProjectEnvResponseWithSystemContentHintFlagsConnectionString
         )
     }
 }
@@ -185,62 +189,62 @@ extension RemoveProjectEnvResponseWithSystemContentHint {
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintRedisUrl.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintRedisUrl(value)
+            return .removeProjectEnvResponseWithSystemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintRedisRestApiUrl.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintRedisRestApiUrl(value)
+            return .removeProjectEnvResponseWithSystemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintRedisRestApiToken.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintRedisRestApiToken(value)
+            return .removeProjectEnvResponseWithSystemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken(value)
+            return .removeProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintBlobReadWriteToken(value)
+            return .removeProjectEnvResponseWithSystemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintBlobStoreId.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintBlobStoreId(value)
+            return .removeProjectEnvResponseWithSystemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey(value)
+            return .removeProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUrl.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresUrl(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrl.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresPrismaUrl(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUser.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresUser(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresHost.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresHost(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -253,27 +257,27 @@ extension RemoveProjectEnvResponseWithSystemContentHint {
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresPassword.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresPassword(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresDatabase(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl(value)
+            return .removeProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintIntegrationStoreSecret(value)
+            return .removeProjectEnvResponseWithSystemContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString.self
         ) {
-            return             .removeProjectEnvResponseWithSystemContentHintFlagsConnectionString(value)
+            return .removeProjectEnvResponseWithSystemContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -284,17 +288,28 @@ extension RemoveProjectEnvResponseWithSystemContentHint {
         var container = encoder.singleValueContainer()
         switch self {
         case let .removeProjectEnvResponseWithSystemContentHintRedisUrl(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintRedisRestApiUrl(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintRedisRestApiToken(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintBlobReadWriteToken(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintBlobStoreId(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresUrl(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresPrismaUrl(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresUser(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresHost(value): try container.encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintRedisRestApiUrl(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintRedisRestApiToken(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintBlobReadWriteToken(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintBlobStoreId(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresUrl(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresPrismaUrl(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresUser(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresHost(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -305,11 +320,16 @@ extension RemoveProjectEnvResponseWithSystemContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresPassword(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresDatabase(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintIntegrationStoreSecret(value): try container.encode(value); return true
-        case let .removeProjectEnvResponseWithSystemContentHintFlagsConnectionString(value): try container.encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresPassword(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresDatabase(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintIntegrationStoreSecret(value): try container
+            .encode(value); return true
+        case let .removeProjectEnvResponseWithSystemContentHintFlagsConnectionString(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -334,12 +354,12 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemInternalRoutesItemWithStatus {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemInternalRoutesItemWithStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.src = try container.sdkDecodeRequired(.src)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.expiry = try container.sdkDecodeIfPresent(.expiry)
+        src = try container.sdkDecodeRequired(.src)
+        status = try container.sdkDecodeRequired(.status)
+        expiry = try container.sdkDecodeIfPresent(.expiry)
     }
 }
 
@@ -355,10 +375,10 @@ public struct UploadProjectAvatarResponseFeatures: Codable, Sendable {
     }
 }
 
-extension UploadProjectAvatarResponseFeatures {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseFeatures {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
+        webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
     }
 }
 
@@ -386,15 +406,15 @@ public struct UpdateProjectProtectionBypassRequestBodyGenerate: Codable, Sendabl
     }
 }
 
-extension UpdateProjectProtectionBypassRequestBodyGenerate {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectProtectionBypassRequestBodyGenerate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-        self.note = try container.sdkDecodeIfPresent(.note)
-        if let value = self.secret {
+        secret = try container.sdkDecodeIfPresent(.secret)
+        note = try container.sdkDecodeIfPresent(.note)
+        if let value = secret {
             try sdkValidatePattern("secret", value, #"^[a-zA-Z0-9]{32}$"#)
         }
-        if let value = self.note {
+        if let value = note {
             try validateLength("note", value, min: nil, max: 100)
         }
     }
@@ -402,5 +422,5 @@ extension UpdateProjectProtectionBypassRequestBodyGenerate {
 
 public typealias ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemBuildsList =
     [
-    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemBuildsItem
-]
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemBuildsItem
+    ]

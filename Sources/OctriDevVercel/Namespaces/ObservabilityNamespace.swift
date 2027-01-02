@@ -22,7 +22,7 @@ public final class ObservabilityNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetObservabilityConfigurationProjectsResponse {
-        return try await ObservabilityMethods.getObservabilityConfigurationProjects(
+        try await ObservabilityMethods.getObservabilityConfigurationProjects(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -41,7 +41,7 @@ public final class ObservabilityNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateObservabilityConfigurationProjectResponse {
-        return try await ObservabilityMethods.updateObservabilityConfigurationProject(
+        try await ObservabilityMethods.updateObservabilityConfigurationProject(
             config: config,
             projectIdOrName: projectIdOrName,
             disabled: disabled,
@@ -57,7 +57,7 @@ public final class ObservabilityNamespace: Sendable {
         options: ObservabilityMethods.CreateObservabilityQueryOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await ObservabilityMethods.createObservabilityQuery(
+        try await ObservabilityMethods.createObservabilityQuery(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -67,7 +67,7 @@ public final class ObservabilityNamespace: Sendable {
     /// Retrieves the available Observability metrics schema. Use the metric IDs and descriptions in the returned list
     /// to identify metrics for querying.
     public func getSchema(requestOptions: RequestOptions? = nil) async throws -> GetObservabilitySchemaResponse {
-        return try await ObservabilityMethods.getObservabilitySchema(config: config, requestOptions: requestOptions)
+        try await ObservabilityMethods.getObservabilitySchema(config: config, requestOptions: requestOptions)
     }
 
     /// Retrieves the Observability schema for a specific metric. Supply `metricId` to get the metric's supported
@@ -76,7 +76,7 @@ public final class ObservabilityNamespace: Sendable {
         metricId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GetObservabilitySchemaByMetricIdResponseItem] {
-        return try await ObservabilityMethods.getObservabilitySchemaByMetricId(
+        try await ObservabilityMethods.getObservabilitySchemaByMetricId(
             config: config,
             metricId: metricId,
             requestOptions: requestOptions

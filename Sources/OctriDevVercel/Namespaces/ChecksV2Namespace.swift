@@ -24,7 +24,7 @@ public final class ChecksV2Namespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProjectChecksResponse {
-        return try await ChecksV2Methods.listProjectChecks(
+        try await ChecksV2Methods.listProjectChecks(
             config: config,
             projectIdOrName: projectIdOrName,
             blocks: blocks,
@@ -43,7 +43,7 @@ public final class ChecksV2Namespace: Sendable {
         options: ChecksV2Methods.CreateProjectCheckOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateProjectCheckResponse {
-        return try await ChecksV2Methods.createProjectCheck(
+        try await ChecksV2Methods.createProjectCheck(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -61,7 +61,7 @@ public final class ChecksV2Namespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectCheckResponse {
-        return try await ChecksV2Methods.getProjectCheck(
+        try await ChecksV2Methods.getProjectCheck(
             config: config,
             projectIdOrName: projectIdOrName,
             checkId: checkId,
@@ -80,7 +80,7 @@ public final class ChecksV2Namespace: Sendable {
         options: ChecksV2Methods.UpdateProjectCheckOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateProjectCheckResponse {
-        return try await ChecksV2Methods.updateProjectCheck(
+        try await ChecksV2Methods.updateProjectCheck(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -98,7 +98,7 @@ public final class ChecksV2Namespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteProjectCheckResponse {
-        return try await ChecksV2Methods.deleteProjectCheck(
+        try await ChecksV2Methods.deleteProjectCheck(
             config: config,
             projectIdOrName: projectIdOrName,
             checkId: checkId,
@@ -119,7 +119,7 @@ public final class ChecksV2Namespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCheckRunsResponse {
-        return try await ChecksV2Methods.listCheckRuns(
+        try await ChecksV2Methods.listCheckRuns(
             config: config,
             projectIdOrName: projectIdOrName,
             checkId: checkId,
@@ -139,7 +139,7 @@ public final class ChecksV2Namespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDeploymentCheckRunsResponse {
-        return try await ChecksV2Methods.listDeploymentCheckRuns(
+        try await ChecksV2Methods.listDeploymentCheckRuns(
             config: config,
             deploymentId: deploymentId,
             teamId: teamId,
@@ -160,7 +160,7 @@ public final class ChecksV2Namespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateDeploymentCheckRunResponse {
-        return try await ChecksV2Methods.createDeploymentCheckRun(
+        try await ChecksV2Methods.createDeploymentCheckRun(
             config: config,
             deploymentId: deploymentId,
             checkId: checkId,
@@ -171,20 +171,20 @@ public final class ChecksV2Namespace: Sendable {
     }
 }
 
-extension ChecksV2Namespace {
+public extension ChecksV2Namespace {
     /// Retrieves a single check run for a deployment. Use the deployment and check run identifiers to select the
     /// record. The response includes the run details and supports both runs backed by a project-level check and Vercel
     /// CI runs without a parent check.
     ///
     /// Return a detailed response for a single check run.
-    public func getDeploymentCheckRun(
+    func getDeploymentCheckRun(
         deploymentId: String,
         checkRunId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDeploymentCheckRunResponse {
-        return try await ChecksV2Methods.getDeploymentCheckRun(
+        try await ChecksV2Methods.getDeploymentCheckRun(
             config: config,
             deploymentId: deploymentId,
             checkRunId: checkRunId,
@@ -199,11 +199,11 @@ extension ChecksV2Namespace {
     /// formats. The response returns the updated check run.
     ///
     /// Update an existing check run for a deployment.
-    public func updateDeploymentCheckRun(
+    func updateDeploymentCheckRun(
         options: ChecksV2Methods.UpdateDeploymentCheckRunOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateDeploymentCheckRunResponse {
-        return try await ChecksV2Methods.updateDeploymentCheckRun(
+        try await ChecksV2Methods.updateDeploymentCheckRun(
             config: config,
             options: options,
             requestOptions: requestOptions

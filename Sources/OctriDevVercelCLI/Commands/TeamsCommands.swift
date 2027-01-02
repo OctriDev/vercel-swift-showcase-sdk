@@ -16,7 +16,7 @@ enum TeamsCommands: CommandGroup {
                 "--role",
                 "--exclude-project",
                 "--eligible-members-for-project-id",
-                "--slug"
+                "--slug",
             ],
             run: runGetTeamMembers
         ),
@@ -70,7 +70,7 @@ enum TeamsCommands: CommandGroup {
                 "--strict-connectors",
                 "--nsnb-config",
                 "--default-project-jobs",
-                "--resource-config"
+                "--resource-config",
             ],
             run: runUpdateTeam
         ),

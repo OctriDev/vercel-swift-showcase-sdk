@@ -9,7 +9,7 @@ import Foundation
 
 public enum SecurityMethods {}
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// Updates whether Attack Challenge mode is enabled for a project. Supply `projectId` and `attackModeEnabled`;
     /// include `attackModeActiveUntil` when using the request variant that sets an active-until time. The response
     /// includes the updated setting and its update timestamp.
@@ -19,7 +19,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateAttackChallengeMode(
+    static func updateAttackChallengeMode(
         config: ClientConfig,
         body: [String: JSONValue],
         teamId: String? = nil,
@@ -34,10 +34,11 @@ extension SecurityMethods {
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "updateAttackChallengeMode",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

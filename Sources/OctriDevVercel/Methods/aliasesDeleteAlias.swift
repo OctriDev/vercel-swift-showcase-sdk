@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AliasesMethods {
+public extension AliasesMethods {
     /// Deletes an alias by its ID or alias name. Use `teamId` or `slug` to specify the team context for the request. A
     /// successful response confirms that the alias was removed.
     ///
@@ -17,7 +17,7 @@ extension AliasesMethods {
     ///   - aliasId: The ID or alias that will be removed
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteAlias(
+    static func deleteAlias(
         config: ClientConfig,
         aliasId: DeleteAliasParameter,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension AliasesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteAlias", options: requestOptions)
+            ], decoder: .json, operationId: "deleteAlias", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

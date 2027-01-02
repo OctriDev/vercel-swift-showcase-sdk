@@ -24,7 +24,7 @@ public final class LogsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRuntimeLogsResponse {
-        return try await LogsMethods.getRuntimeLogs(
+        try await LogsMethods.getRuntimeLogs(
             config: config,
             projectId: projectId,
             deploymentId: deploymentId,

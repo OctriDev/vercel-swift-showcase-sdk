@@ -9,7 +9,6 @@ public indirect enum GetAiGatewayVirtualModelConfigResponse: Sendable {
 }
 
 extension GetAiGatewayVirtualModelConfigResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension GetAiGatewayVirtualModelConfigResponse: Codable {
 
 extension GetAiGatewayVirtualModelConfigResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(AiGatewayVirtualModelConfig.self, as: Self.aiGatewayVirtualModelConfig)
-        closest.offer(AiGatewayVirtualModelConfigList.self, as: Self.aiGatewayVirtualModelConfigList)
+        closest.offer(AiGatewayVirtualModelConfig.self, as: aiGatewayVirtualModelConfig)
+        closest.offer(AiGatewayVirtualModelConfigList.self, as: aiGatewayVirtualModelConfigList)
     }
 }
 

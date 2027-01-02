@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArtifactsMethods {
+public extension ArtifactsMethods {
     /// Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote Cache. Use `teamId`
     /// or `slug` to select a team; subsequent builds repopulate the cache.
     ///
@@ -17,7 +17,7 @@ extension ArtifactsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteAllArtifacts(
+    static func deleteAllArtifacts(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -30,7 +30,8 @@ extension ArtifactsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteAllArtifacts", options: requestOptions)
+            ], decoder: .json, operationId: "deleteAllArtifacts", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

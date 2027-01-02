@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectRoutesMethods {
+public extension ProjectRoutesMethods {
     /// Updates a routing rule in a project by replacing it or restoring its value from the current production version.
     /// Supply `route` with the complete replacement rule, or set `restore` to restore the production value. The update
     /// stages a new routing-rule version.
@@ -21,7 +21,7 @@ extension ProjectRoutesMethods {
     ///   - route: The full route object to replace the existing route with
     ///   - restore: If true, restores the staged route to the value in the production
     ///     version.
-    public static func editRoute(
+    static func editRoute(
         config: ClientConfig,
         projectId: String,
         routeId: String,
@@ -39,13 +39,14 @@ extension ProjectRoutesMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectId", projectId),
                 "/routes/",
-                sdkPathParameter("routeId", routeId)
+                sdkPathParameter("routeId", routeId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "editRoute", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "editRoute", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -56,7 +57,7 @@ struct EditRouteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.route, forKey: SdkCodingKey("route"))
-        try keyedContainer.encodeIfPresent(self.restore, forKey: SdkCodingKey("restore"))
+        try keyedContainer.encodeIfPresent(route, forKey: SdkCodingKey("route"))
+        try keyedContainer.encodeIfPresent(restore, forKey: SdkCodingKey("restore"))
     }
 }

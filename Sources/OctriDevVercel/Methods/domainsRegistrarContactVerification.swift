@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Retrieves the registrant contact verification status for a domain. Use this after purchasing a domain to check
     /// whether its registrant contact has been verified. A 400 is returned if the domain was bought less than 30
     /// minutes before the request.
@@ -15,7 +15,7 @@ extension DomainsRegistrarMethods {
     /// Get the registrant contact verification status for a domain. Use this after purchasing a domain to determine
     /// whether the contact has been verified. Note that a bought_too_recently error will be returned if the domain was
     /// bought less than 30 minutes before the request.
-    public static func getDomainContactVerification(
+    static func getDomainContactVerification(
         config: ClientConfig,
         domain: DomainName,
         teamId: String? = nil,
@@ -37,8 +37,9 @@ extension DomainsRegistrarMethods {
                 "403": GetDomainContactVerificationPermissionDeniedError.self,
                 "404": DomainNotFound.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

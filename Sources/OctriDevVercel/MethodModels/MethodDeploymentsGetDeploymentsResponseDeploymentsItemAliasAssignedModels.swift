@@ -13,7 +13,6 @@ public indirect enum GetDeploymentsResponseDeploymentsItemAliasAssigned: Sendabl
 }
 
 extension GetDeploymentsResponseDeploymentsItemAliasAssigned: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -59,10 +58,10 @@ public struct CancelDeploymentResponseConfigResourceConfigBuildQueue: Codable, S
     }
 }
 
-extension CancelDeploymentResponseConfigResourceConfigBuildQueue {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseConfigResourceConfigBuildQueue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -112,14 +111,14 @@ public struct GetDeploymentsResponseDeploymentsItemSeatBlock: Codable, Sendable 
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemSeatBlock {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemSeatBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blockCode = try container.sdkDecodeRequired(.blockCode)
-        self.gitProvider = try container.sdkDecodeIfPresent(.gitProvider)
-        self.gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
-        self.isVerified = try container.sdkDecodeIfPresent(.isVerified)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        blockCode = try container.sdkDecodeRequired(.blockCode)
+        gitProvider = try container.sdkDecodeIfPresent(.gitProvider)
+        gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
+        isVerified = try container.sdkDecodeIfPresent(.isVerified)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -160,10 +159,10 @@ public struct GetDeploymentsResponseDeploymentsItemChecks: Codable, Sendable {
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemChecks {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemChecks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentAlias = try container.sdkDecodeRequired(.deploymentAlias)
+        deploymentAlias = try container.sdkDecodeRequired(.deploymentAlias)
     }
 }
 
@@ -179,10 +178,10 @@ public struct CancelDeploymentResponseFunctionsValueAffinity: Codable, Sendable 
     }
 }
 
-extension CancelDeploymentResponseFunctionsValueAffinity {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseFunctionsValueAffinity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 
@@ -212,12 +211,12 @@ public struct CancelDeploymentResponseBuildsItem: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseBuildsItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseBuildsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.use = try container.sdkDecodeRequired(.use)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.src = try container.sdkDecodeIfPresent(.src)
+        use = try container.sdkDecodeRequired(.use)
+        config = try container.sdkDecodeIfPresent(.config)
+        src = try container.sdkDecodeIfPresent(.src)
     }
 }
 
@@ -236,11 +235,11 @@ public struct CancelDeploymentResponseFlagsObjectDefinitionsValueOptionsItem: Co
     }
 }
 
-extension CancelDeploymentResponseFlagsObjectDefinitionsValueOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseFlagsObjectDefinitionsValueOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.label = try container.sdkDecodeIfPresent(.label)
+        value = try container.sdkDecodeIfPresent(.value)
+        label = try container.sdkDecodeIfPresent(.label)
     }
 }
 
@@ -418,60 +417,60 @@ extension GetDeploymentsResponseDeploymentsItem {
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItem {
+public extension GetDeploymentsResponseDeploymentsItem {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.created),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            creator: try container.sdkDecodeRequired(.creator),
-            inspectorUrl: try container.sdkDecodeIfPresent(.inspectorUrl),
-            name: try container.sdkDecodeRequired(.name),
-            projectId: try container.sdkDecodeRequired(.projectId),
-            readyState: try container.sdkDecodeRequired(.readyState),
-            type: try container.sdkDecodeRequired(.type),
-            uid: try container.sdkDecodeRequired(.uid),
-            url: try container.sdkDecodeRequired(.url)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.created),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            creator: container.sdkDecodeRequired(.creator),
+            inspectorUrl: container.sdkDecodeIfPresent(.inspectorUrl),
+            name: container.sdkDecodeRequired(.name),
+            projectId: container.sdkDecodeRequired(.projectId),
+            readyState: container.sdkDecodeRequired(.readyState),
+            type: container.sdkDecodeRequired(.type),
+            uid: container.sdkDecodeRequired(.uid),
+            url: container.sdkDecodeRequired(.url)
         )
-        self.aliasAssigned = try container.sdkDecodeIfPresent(.aliasAssigned)
-        self.aliasError = try container.sdkDecodeIfPresent(.aliasError)
-        self.attribution = try container.sdkDecodeIfPresent(.attribution)
-        self.buildingAt = try container.sdkDecodeIfPresent(.buildingAt)
-        self.checks = try container.sdkDecodeIfPresent(.checks)
-        self.checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
-        self.checksState = try container.sdkDecodeIfPresent(.checksState)
-        self.connectBuildsEnabled = try container.sdkDecodeIfPresent(.connectBuildsEnabled)
-        self.connectConfigurationId = try container.sdkDecodeIfPresent(.connectConfigurationId)
-        self.customEnvironment = try container.sdkDecodeIfPresent(.customEnvironment)
-        self.defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.errorCode = try container.sdkDecodeIfPresent(.errorCode)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.isRollbackCandidate = try container.sdkDecodeIfPresent(.isRollbackCandidate)
-        self.manualProvisioning = try container.sdkDecodeIfPresent(.manualProvisioning)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.oomReport = try container.sdkDecodeIfPresent(.oomReport)
-        self.passiveConnectConfigurationId = try container.sdkDecodeIfPresent(.passiveConnectConfigurationId)
-        self.platform = try container.sdkDecodeIfPresent(.platform)
-        self.prebuilt = try container.sdkDecodeIfPresent(.prebuilt)
-        self.projectSettings = try container.sdkDecodeIfPresent(.projectSettings)
-        self.proposedExpiration = try container.sdkDecodeIfPresent(.proposedExpiration)
-        self.ready = try container.sdkDecodeIfPresent(.ready)
-        self.readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
-        self.seatBlock = try container.sdkDecodeIfPresent(.seatBlock)
-        self.softDeletedByRetention = try container.sdkDecodeIfPresent(.softDeletedByRetention)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.undeleted = try container.sdkDecodeIfPresent(.undeleted)
+        aliasAssigned = try container.sdkDecodeIfPresent(.aliasAssigned)
+        aliasError = try container.sdkDecodeIfPresent(.aliasError)
+        attribution = try container.sdkDecodeIfPresent(.attribution)
+        buildingAt = try container.sdkDecodeIfPresent(.buildingAt)
+        checks = try container.sdkDecodeIfPresent(.checks)
+        checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
+        checksState = try container.sdkDecodeIfPresent(.checksState)
+        connectBuildsEnabled = try container.sdkDecodeIfPresent(.connectBuildsEnabled)
+        connectConfigurationId = try container.sdkDecodeIfPresent(.connectConfigurationId)
+        customEnvironment = try container.sdkDecodeIfPresent(.customEnvironment)
+        defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        errorCode = try container.sdkDecodeIfPresent(.errorCode)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        isRollbackCandidate = try container.sdkDecodeIfPresent(.isRollbackCandidate)
+        manualProvisioning = try container.sdkDecodeIfPresent(.manualProvisioning)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        oomReport = try container.sdkDecodeIfPresent(.oomReport)
+        passiveConnectConfigurationId = try container.sdkDecodeIfPresent(.passiveConnectConfigurationId)
+        platform = try container.sdkDecodeIfPresent(.platform)
+        prebuilt = try container.sdkDecodeIfPresent(.prebuilt)
+        projectSettings = try container.sdkDecodeIfPresent(.projectSettings)
+        proposedExpiration = try container.sdkDecodeIfPresent(.proposedExpiration)
+        ready = try container.sdkDecodeIfPresent(.ready)
+        readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
+        seatBlock = try container.sdkDecodeIfPresent(.seatBlock)
+        softDeletedByRetention = try container.sdkDecodeIfPresent(.softDeletedByRetention)
+        source = try container.sdkDecodeIfPresent(.source)
+        state = try container.sdkDecodeIfPresent(.state)
+        target = try container.sdkDecodeIfPresent(.target)
+        undeleted = try container.sdkDecodeIfPresent(.undeleted)
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItem {
+public extension GetDeploymentsResponseDeploymentsItem {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         created: Double,
         createdAt: Double,
         creator: GetDeploymentsResponseDeploymentsItemCreator,

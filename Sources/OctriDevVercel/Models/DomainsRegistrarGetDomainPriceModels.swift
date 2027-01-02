@@ -11,7 +11,6 @@ public indirect enum GetDomainPriceBadRequestError: Sendable {
 }
 
 extension GetDomainPriceBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,19 +40,27 @@ extension GetDomainPriceBadRequestError: Codable {
 
 extension GetDomainPriceBadRequestError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BadRequest.self, as: Self.badRequest)
-        closest.offer(DomainTooShort.self, as: Self.domainTooShort)
-        closest.offer(TldNotSupported.self, as: Self.tldNotSupported)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(BadRequest.self, as: badRequest)
+        closest.offer(DomainTooShort.self, as: domainTooShort)
+        closest.offer(TldNotSupported.self, as: tldNotSupported)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension GetDomainPriceBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BadRequest.self) { return .badRequest(value) }
-        if let value = try? container.decode(DomainTooShort.self) { return .domainTooShort(value) }
-        if let value = try? container.decode(TldNotSupported.self) { return .tldNotSupported(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(BadRequest.self) {
+            return .badRequest(value)
+        }
+        if let value = try? container.decode(DomainTooShort.self) {
+            return .domainTooShort(value)
+        }
+        if let value = try? container.decode(TldNotSupported.self) {
+            return .tldNotSupported(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }

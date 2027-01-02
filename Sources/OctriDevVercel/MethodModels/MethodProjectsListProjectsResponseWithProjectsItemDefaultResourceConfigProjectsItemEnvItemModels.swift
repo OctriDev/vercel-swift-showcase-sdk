@@ -112,31 +112,31 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-        self.configurationId = try container.sdkDecodeIfPresent(.configurationId)
-        self.contentHint = try container.sdkDecodeIfPresent(.contentHint)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
-        self.decrypted = try container.sdkDecodeIfPresent(.decrypted)
-        self.edgeConfigId = try container.sdkDecodeIfPresent(.edgeConfigId)
-        self.edgeConfigTokenId = try container.sdkDecodeIfPresent(.edgeConfigTokenId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.internalContentHint = try container.sdkDecodeIfPresent(.internalContentHint)
-        self.legacyValue = try container.sdkDecodeIfPresent(.legacyValue)
-        self.sunsetSecretId = try container.sdkDecodeIfPresent(.sunsetSecretId)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        self.vsmValue = try container.sdkDecodeIfPresent(.vsmValue)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        configurationId = try container.sdkDecodeIfPresent(.configurationId)
+        contentHint = try container.sdkDecodeIfPresent(.contentHint)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
+        decrypted = try container.sdkDecodeIfPresent(.decrypted)
+        edgeConfigId = try container.sdkDecodeIfPresent(.edgeConfigId)
+        edgeConfigTokenId = try container.sdkDecodeIfPresent(.edgeConfigTokenId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        id = try container.sdkDecodeIfPresent(.id)
+        internalContentHint = try container.sdkDecodeIfPresent(.internalContentHint)
+        legacyValue = try container.sdkDecodeIfPresent(.legacyValue)
+        sunsetSecretId = try container.sdkDecodeIfPresent(.sunsetSecretId)
+        target = try container.sdkDecodeIfPresent(.target)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        vsmValue = try container.sdkDecodeIfPresent(.vsmValue)
     }
 }
 
@@ -211,67 +211,63 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     public init(
         functionDefaultRegions: [String],
         buildMachineElasticLastUpdated: Double? = nil,
-        buildMachineElasticReason:
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticReason? =
-                    nil,
-                buildMachineElasticTransition:
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsResourceConfigBuildMachineElasticTransition? =
-                    nil,
-                buildMachineSelection:
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineSelection? =
-                    nil,
-                buildMachineType: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineType? =
-                    nil,
-                buildQueue: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildQueue? =
-                    nil,
-                elasticConcurrencyEnabled: Bool? = nil,
-                enableFunctionsBeta: Bool? = nil,
-                fluid: Bool? = nil,
-                functionDefaultMemoryType:
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemResourceConfigFunctionDefaultMemoryType? =
-                    nil,
-                functionDefaultTimeout: Double? = nil,
-                functionZeroConfigFailover: Bool? = nil,
-                isNsnbDisabled: Bool? = nil,
-                elasticBuildMachine:
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigElasticBuildMachine? =
-                    nil) {
-            self.functionDefaultRegions = functionDefaultRegions
-            self.buildMachineElasticLastUpdated = buildMachineElasticLastUpdated
-            self.buildMachineElasticReason = buildMachineElasticReason
-            self.buildMachineElasticTransition = buildMachineElasticTransition
-            self.buildMachineSelection = buildMachineSelection
-            self.buildMachineType = buildMachineType
-            self.buildQueue = buildQueue
-            self.elasticConcurrencyEnabled = elasticConcurrencyEnabled
-            self.enableFunctionsBeta = enableFunctionsBeta
-            self.fluid = fluid
-            self.functionDefaultMemoryType = functionDefaultMemoryType
-            self.functionDefaultTimeout = functionDefaultTimeout
-            self.functionZeroConfigFailover = functionZeroConfigFailover
-            self.isNsnbDisabled = isNsnbDisabled
-            self.elasticBuildMachine = elasticBuildMachine
-        }
+        buildMachineElasticReason: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticReason? =
+            nil,
+        buildMachineElasticTransition: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsResourceConfigBuildMachineElasticTransition? =
+            nil,
+        buildMachineSelection: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineSelection? =
+            nil,
+        buildMachineType: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineType? =
+            nil,
+        buildQueue: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildQueue? =
+            nil,
+        elasticConcurrencyEnabled: Bool? = nil,
+        enableFunctionsBeta: Bool? = nil,
+        fluid: Bool? = nil,
+        functionDefaultMemoryType: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemResourceConfigFunctionDefaultMemoryType? =
+            nil,
+        functionDefaultTimeout: Double? = nil,
+        functionZeroConfigFailover: Bool? = nil,
+        isNsnbDisabled: Bool? = nil,
+        elasticBuildMachine: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigElasticBuildMachine? =
+            nil
+    ) {
+        self.functionDefaultRegions = functionDefaultRegions
+        self.buildMachineElasticLastUpdated = buildMachineElasticLastUpdated
+        self.buildMachineElasticReason = buildMachineElasticReason
+        self.buildMachineElasticTransition = buildMachineElasticTransition
+        self.buildMachineSelection = buildMachineSelection
+        self.buildMachineType = buildMachineType
+        self.buildQueue = buildQueue
+        self.elasticConcurrencyEnabled = elasticConcurrencyEnabled
+        self.enableFunctionsBeta = enableFunctionsBeta
+        self.fluid = fluid
+        self.functionDefaultMemoryType = functionDefaultMemoryType
+        self.functionDefaultTimeout = functionDefaultTimeout
+        self.functionZeroConfigFailover = functionZeroConfigFailover
+        self.isNsnbDisabled = isNsnbDisabled
+        self.elasticBuildMachine = elasticBuildMachine
+    }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.functionDefaultRegions = try container.sdkDecodeRequired(.functionDefaultRegions)
-        self.buildMachineElasticLastUpdated = try container.sdkDecodeIfPresent(.buildMachineElasticLastUpdated)
-        self.buildMachineElasticReason = try container.sdkDecodeIfPresent(.buildMachineElasticReason)
-        self.buildMachineElasticTransition = try container.sdkDecodeIfPresent(.buildMachineElasticTransition)
-        self.buildMachineSelection = try container.sdkDecodeIfPresent(.buildMachineSelection)
-        self.buildMachineType = try container.sdkDecodeIfPresent(.buildMachineType)
-        self.buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
-        self.elasticConcurrencyEnabled = try container.sdkDecodeIfPresent(.elasticConcurrencyEnabled)
-        self.enableFunctionsBeta = try container.sdkDecodeIfPresent(.enableFunctionsBeta)
-        self.fluid = try container.sdkDecodeIfPresent(.fluid)
-        self.functionDefaultMemoryType = try container.sdkDecodeIfPresent(.functionDefaultMemoryType)
-        self.functionDefaultTimeout = try container.sdkDecodeIfPresent(.functionDefaultTimeout)
-        self.functionZeroConfigFailover = try container.sdkDecodeIfPresent(.functionZeroConfigFailover)
-        self.isNsnbDisabled = try container.sdkDecodeIfPresent(.isNsnbDisabled)
-        self.elasticBuildMachine = try container.sdkDecodeIfPresent(.elasticBuildMachine)
+        functionDefaultRegions = try container.sdkDecodeRequired(.functionDefaultRegions)
+        buildMachineElasticLastUpdated = try container.sdkDecodeIfPresent(.buildMachineElasticLastUpdated)
+        buildMachineElasticReason = try container.sdkDecodeIfPresent(.buildMachineElasticReason)
+        buildMachineElasticTransition = try container.sdkDecodeIfPresent(.buildMachineElasticTransition)
+        buildMachineSelection = try container.sdkDecodeIfPresent(.buildMachineSelection)
+        buildMachineType = try container.sdkDecodeIfPresent(.buildMachineType)
+        buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
+        elasticConcurrencyEnabled = try container.sdkDecodeIfPresent(.elasticConcurrencyEnabled)
+        enableFunctionsBeta = try container.sdkDecodeIfPresent(.enableFunctionsBeta)
+        fluid = try container.sdkDecodeIfPresent(.fluid)
+        functionDefaultMemoryType = try container.sdkDecodeIfPresent(.functionDefaultMemoryType)
+        functionDefaultTimeout = try container.sdkDecodeIfPresent(.functionDefaultTimeout)
+        functionZeroConfigFailover = try container.sdkDecodeIfPresent(.functionZeroConfigFailover)
+        isNsnbDisabled = try container.sdkDecodeIfPresent(.isNsnbDisabled)
+        elasticBuildMachine = try container.sdkDecodeIfPresent(.elasticBuildMachine)
     }
 }
 
@@ -329,7 +325,6 @@ public indirect enum RemoveProjectEnvResponseItemTarget: Sendable {
 }
 
 extension RemoveProjectEnvResponseItemTarget: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -384,12 +379,12 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTrustedSourcesOidcProvidersValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.claims = try container.sdkDecodeRequired(.claims)
-        self.label = try container.sdkDecodeIfPresent(.label)
+        to = try container.sdkDecodeRequired(.to)
+        claims = try container.sdkDecodeRequired(.claims)
+        label = try container.sdkDecodeIfPresent(.label)
     }
 }
 
@@ -405,10 +400,10 @@ public struct UpdateMicrofrontendsResponseProtectionConfig: Codable, Sendable {
     }
 }
 
-extension UpdateMicrofrontendsResponseProtectionConfig {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseProtectionConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sandboxUrls = try container.sdkDecodeIfPresent(.sandboxUrls)
+        sandboxUrls = try container.sdkDecodeIfPresent(.sandboxUrls)
     }
 }
 
@@ -427,11 +422,11 @@ public struct UpdateMicrofrontendsResponseSecurityRulesetsValueRedirect: Codable
     }
 }
 
-extension UpdateMicrofrontendsResponseSecurityRulesetsValueRedirect {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseSecurityRulesetsValueRedirect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.permanent = try container.sdkDecodeRequired(.permanent)
+        location = try container.sdkDecodeRequired(.location)
+        permanent = try container.sdkDecodeRequired(.permanent)
     }
 }
 
@@ -457,11 +452,11 @@ public struct UpdateProjectResponseDeploymentPolicy: Codable, Sendable {
     }
 }
 
-extension UpdateProjectResponseDeploymentPolicy {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseDeploymentPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentSources = try container.sdkDecodeIfPresent(.deploymentSources)
-        self.gitSources = try container.sdkDecodeIfPresent(.gitSources)
+        deploymentSources = try container.sdkDecodeIfPresent(.deploymentSources)
+        gitSources = try container.sdkDecodeIfPresent(.gitSources)
     }
 }
 
@@ -476,19 +471,19 @@ public struct UpdateMicrofrontendsResponseIpBucketsItem: Codable, Sendable {
         case supportUntil
     }
 
-    public init(bucket: String, `default`: Bool? = nil, supportUntil: Double? = nil) {
+    public init(bucket: String, default: Bool? = nil, supportUntil: Double? = nil) {
         self.bucket = bucket
-        self.`default` = `default`
+        self.default = `default`
         self.supportUntil = supportUntil
     }
 }
 
-extension UpdateMicrofrontendsResponseIpBucketsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseIpBucketsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
     }
 }
 
@@ -510,12 +505,12 @@ public struct UpdateMicrofrontendsResponseAliasItemDeploymentBuildsItem: Codable
     }
 }
 
-extension UpdateMicrofrontendsResponseAliasItemDeploymentBuildsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseAliasItemDeploymentBuildsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.use = try container.sdkDecodeRequired(.use)
-        self.dest = try container.sdkDecodeIfPresent(.dest)
-        self.src = try container.sdkDecodeIfPresent(.src)
+        use = try container.sdkDecodeRequired(.use)
+        dest = try container.sdkDecodeIfPresent(.dest)
+        src = try container.sdkDecodeIfPresent(.src)
     }
 }
 
@@ -534,11 +529,11 @@ public struct ListProjectsResponseItemAliasItemDeploymentAliasError: Codable, Se
     }
 }
 
-extension ListProjectsResponseItemAliasItemDeploymentAliasError {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemAliasItemDeploymentAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -578,12 +573,12 @@ public struct UpdateMicrofrontendsResponseRollingRelease: Codable, Sendable {
     }
 }
 
-extension UpdateMicrofrontendsResponseRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.canaryResponseHeader = try container.sdkDecodeIfPresent(.canaryResponseHeader)
-        self.gate = try container.sdkDecodeIfPresent(.gate)
-        self.stages = try container.sdkDecodeIfPresent(.stages)
+        target = try container.sdkDecodeRequired(.target)
+        canaryResponseHeader = try container.sdkDecodeIfPresent(.canaryResponseHeader)
+        gate = try container.sdkDecodeIfPresent(.gate)
+        stages = try container.sdkDecodeIfPresent(.stages)
     }
 }

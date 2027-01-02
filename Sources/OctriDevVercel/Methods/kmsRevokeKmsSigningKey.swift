@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
+public extension KmsMethods {
     /// Revokes a signing key immediately when it is already scheduled for revocation. Identify the issuer and key with
     /// `issuerId` and `keyId`. The response contains the updated issuer and its signing keys.
     ///
@@ -19,7 +19,7 @@ extension KmsMethods {
     ///     already be scheduled for revocation.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func revokeKmsSigningKey(
+    static func revokeKmsSigningKey(
         config: ClientConfig,
         issuerId: String,
         keyId: String,
@@ -34,13 +34,14 @@ extension KmsMethods {
                 sdkPathParameter("issuerId", issuerId),
                 "/keys/",
                 sdkPathParameter("keyId", keyId),
-                "/revoke"
+                "/revoke",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "revokeKmsSigningKey", options: requestOptions)
+            ], decoder: .json, operationId: "revokeKmsSigningKey", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -56,7 +57,7 @@ extension KmsMethods {
     ///   - issuerId: The ID of the issuer.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getKmsIssuer(
+    static func getKmsIssuer(
         config: ClientConfig,
         issuerId: String,
         teamId: String? = nil,
@@ -70,7 +71,8 @@ extension KmsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getKmsIssuer", options: requestOptions)
+            ], decoder: .json, operationId: "getKmsIssuer", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

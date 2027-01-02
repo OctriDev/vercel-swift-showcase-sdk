@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GetProjectsResponsePermissions {
+public extension GetProjectsResponsePermissions {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         accessGroup: [ACLAction]? = nil,
         agent: [ACLAction]? = nil,
         aiGatewayApiKey: [ACLAction]? = nil,

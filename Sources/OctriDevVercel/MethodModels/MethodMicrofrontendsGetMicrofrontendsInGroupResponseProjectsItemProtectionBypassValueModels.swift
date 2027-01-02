@@ -17,7 +17,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemProtectionBypas
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,7 +38,8 @@ extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValue: Cod
         switch self {
         case let .getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass(value):
             try container.encode(value)
-        case let .getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass(value): try container.encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass(value): try container
+            .encode(value)
         }
     }
 }
@@ -48,11 +48,11 @@ extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass
+            as: getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass
+            as: getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass
         )
     }
 }
@@ -62,12 +62,12 @@ extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValue {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass(value)
         }
         return nil
     }
@@ -135,22 +135,22 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTargetsValueOidcTokenC
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTargetsValueOidcTokenClaims {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTargetsValueOidcTokenClaims {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aud = try container.sdkDecodeRequired(.aud)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.iss = try container.sdkDecodeRequired(.iss)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.sub = try container.sdkDecodeRequired(.sub)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
+        aud = try container.sdkDecodeRequired(.aud)
+        environment = try container.sdkDecodeRequired(.environment)
+        iss = try container.sdkDecodeRequired(.iss)
+        owner = try container.sdkDecodeRequired(.owner)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        project = try container.sdkDecodeRequired(.project)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        scope = try container.sdkDecodeRequired(.scope)
+        sub = try container.sdkDecodeRequired(.sub)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
+        plan = try container.sdkDecodeIfPresent(.plan)
     }
 }
 
@@ -176,12 +176,12 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProv
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.claims = try container.sdkDecodeRequired(.claims)
-        self.label = try container.sdkDecodeIfPresent(.label)
+        to = try container.sdkDecodeRequired(.to)
+        claims = try container.sdkDecodeRequired(.claims)
+        label = try container.sdkDecodeIfPresent(.label)
     }
 }
 
@@ -257,24 +257,24 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemSecurity: Codable, Sen
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemSecurity {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemSecurity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attackModeActiveUntil = try container.sdkDecodeIfPresent(.attackModeActiveUntil)
-        self.attackModeEnabled = try container.sdkDecodeIfPresent(.attackModeEnabled)
-        self.attackModeUpdatedAt = try container.sdkDecodeIfPresent(.attackModeUpdatedAt)
-        self.botIdEnabled = try container.sdkDecodeIfPresent(.botIdEnabled)
-        self.firewallBypassIps = try container.sdkDecodeIfPresent(.firewallBypassIps)
-        self.firewallConfigVersion = try container.sdkDecodeIfPresent(.firewallConfigVersion)
-        self.firewallEnabled = try container.sdkDecodeIfPresent(.firewallEnabled)
-        self.firewallSeawallEnabled = try container.sdkDecodeIfPresent(.firewallSeawallEnabled)
-        self.firewallUpdatedAt = try container.sdkDecodeIfPresent(.firewallUpdatedAt)
-        self.ja3Enabled = try container.sdkDecodeIfPresent(.ja3Enabled)
-        self.ja4Enabled = try container.sdkDecodeIfPresent(.ja4Enabled)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.managedRules = try container.sdkDecodeIfPresent(.managedRules)
-        self.pageIntegrityEnabled = try container.sdkDecodeIfPresent(.pageIntegrityEnabled)
-        self.rulesets = try container.sdkDecodeIfPresent(.rulesets)
+        attackModeActiveUntil = try container.sdkDecodeIfPresent(.attackModeActiveUntil)
+        attackModeEnabled = try container.sdkDecodeIfPresent(.attackModeEnabled)
+        attackModeUpdatedAt = try container.sdkDecodeIfPresent(.attackModeUpdatedAt)
+        botIdEnabled = try container.sdkDecodeIfPresent(.botIdEnabled)
+        firewallBypassIps = try container.sdkDecodeIfPresent(.firewallBypassIps)
+        firewallConfigVersion = try container.sdkDecodeIfPresent(.firewallConfigVersion)
+        firewallEnabled = try container.sdkDecodeIfPresent(.firewallEnabled)
+        firewallSeawallEnabled = try container.sdkDecodeIfPresent(.firewallSeawallEnabled)
+        firewallUpdatedAt = try container.sdkDecodeIfPresent(.firewallUpdatedAt)
+        ja3Enabled = try container.sdkDecodeIfPresent(.ja3Enabled)
+        ja4Enabled = try container.sdkDecodeIfPresent(.ja4Enabled)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        managedRules = try container.sdkDecodeIfPresent(.managedRules)
+        pageIntegrityEnabled = try container.sdkDecodeIfPresent(.pageIntegrityEnabled)
+        rulesets = try container.sdkDecodeIfPresent(.rulesets)
     }
 }
 
@@ -291,10 +291,10 @@ public struct GetMicrofrontendsConfigResponse: Codable, Sendable {
     }
 }
 
-extension GetMicrofrontendsConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -328,13 +328,13 @@ public struct GetMicrofrontendsConfigResponseConfig: Codable, Sendable {
     }
 }
 
-extension GetMicrofrontendsConfigResponseConfig {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigResponseConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.applications = try container.sdkDecodeRequired(.applications)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        applications = try container.sdkDecodeRequired(.applications)
+        schema = try container.sdkDecodeIfPresent(.schema)
+        options = try container.sdkDecodeIfPresent(.options)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -353,7 +353,6 @@ public indirect enum GetMicrofrontendsConfigForProjectResponseConfigApplications
 }
 
 extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -399,7 +398,6 @@ public indirect enum GetMicrofrontendsConfigResponseConfigApplicationsValue: Sen
 }
 
 extension GetMicrofrontendsConfigResponseConfigApplicationsValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -419,7 +417,8 @@ extension GetMicrofrontendsConfigResponseConfigApplicationsValue: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment(value): try container.encode(value)
+        case let .getMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment(value): try container
+            .encode(value)
         case let .getMicrofrontendsConfigResponseConfigApplicationsValueWithRouting(value): try container.encode(value)
         }
     }
@@ -429,11 +428,11 @@ extension GetMicrofrontendsConfigResponseConfigApplicationsValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment.self,
-            as: Self.getMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment
+            as: getMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment
         )
         closest.offer(
             GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting.self,
-            as: Self.getMicrofrontendsConfigResponseConfigApplicationsValueWithRouting
+            as: getMicrofrontendsConfigResponseConfigApplicationsValueWithRouting
         )
     }
 }
@@ -443,12 +442,12 @@ extension GetMicrofrontendsConfigResponseConfigApplicationsValue {
         if let value = try? container.decode(
             GetMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment.self
         ) {
-            return             .getMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment(value)
+            return .getMicrofrontendsConfigResponseConfigApplicationsValueWithDevelopment(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting.self
         ) {
-            return             .getMicrofrontendsConfigResponseConfigApplicationsValueWithRouting(value)
+            return .getMicrofrontendsConfigResponseConfigApplicationsValueWithRouting(value)
         }
         return nil
     }
@@ -474,11 +473,11 @@ public struct GetMicrofrontendsConfigForProjectResponseConfigOptions: Codable, S
     }
 }
 
-extension GetMicrofrontendsConfigForProjectResponseConfigOptions {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigForProjectResponseConfigOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.disableOverrides = try container.sdkDecodeIfPresent(.disableOverrides)
-        self.localProxyPort = try container.sdkDecodeIfPresent(.localProxyPort)
+        disableOverrides = try container.sdkDecodeIfPresent(.disableOverrides)
+        localProxyPort = try container.sdkDecodeIfPresent(.localProxyPort)
     }
 }
 
@@ -508,12 +507,12 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTracing: Codable, Send
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTracing {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTracing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
-        self.ignorePaths = try container.sdkDecodeIfPresent(.ignorePaths)
-        self.samplingRules = try container.sdkDecodeIfPresent(.samplingRules)
+        domains = try container.sdkDecodeIfPresent(.domains)
+        ignorePaths = try container.sdkDecodeIfPresent(.ignorePaths)
+        samplingRules = try container.sdkDecodeIfPresent(.samplingRules)
     }
 }
 
@@ -559,17 +558,17 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsI
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildsEnabled = try container.sdkDecodeRequired(.buildsEnabled)
-        self.connectConfigurationId = try container.sdkDecodeRequired(.connectConfigurationId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.envId = try container.sdkDecodeRequired(.envId)
-        self.passive = try container.sdkDecodeRequired(.passive)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.aws = try container.sdkDecodeIfPresent(.aws)
-        self.dc = try container.sdkDecodeIfPresent(.dc)
+        buildsEnabled = try container.sdkDecodeRequired(.buildsEnabled)
+        connectConfigurationId = try container.sdkDecodeRequired(.connectConfigurationId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        envId = try container.sdkDecodeRequired(.envId)
+        passive = try container.sdkDecodeRequired(.passive)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        aws = try container.sdkDecodeIfPresent(.aws)
+        dc = try container.sdkDecodeIfPresent(.dc)
     }
 }
 

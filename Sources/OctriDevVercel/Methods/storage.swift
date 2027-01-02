@@ -24,9 +24,11 @@ public enum StorageMethods {
             query: [
                 SdkQueryParameter("skip-metadata", value: skipMetadata),
                 SdkQueryParameter("include-guides", value: includeGuides),
-            ], decoder: .json, operationId: "getStorageStoresById", options: requestOptions)
+            ], decoder: .json, operationId: "getStorageStoresById", options: requestOptions
+        )
         return responseEnvelope.data
     }
+
     /// Creates a Blob store with a name and optional region, access setting, and project association. Choose a
     /// supported region and set `access` to `public` or `private`; access defaults to public when omitted. The response
     /// includes the created store and its configuration.
@@ -40,7 +42,7 @@ public enum StorageMethods {
     ) async throws -> CreateStorageStoresBlobResponse {
         try validateLength("name", name, max: 70)
 
-        if let projectId = projectId {
+        if let projectId {
             try validateLength("projectId", projectId, max: 50)
         }
 
@@ -62,6 +64,7 @@ public enum StorageMethods {
         )
         return responseEnvelope.data
     }
+
     /// Deletes a Blob store by its identifier. Use the returned identifier to confirm which store was deleted. The
     /// store must be accessible to the authenticated user.
     public static func deleteStorageStoresBlobById(
@@ -125,9 +128,9 @@ struct CreateStorageStoresBlobRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.access, forKey: SdkCodingKey("access"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(access, forKey: SdkCodingKey("access"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("projectId"))
     }
 }

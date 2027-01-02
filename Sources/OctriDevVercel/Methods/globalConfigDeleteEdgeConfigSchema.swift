@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Deletes the schema associated with a Global Config. Use `edgeConfigId` to select the config and `teamId` or
     /// `slug` to make the request on behalf of a team when needed.
     ///
@@ -16,7 +16,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteEdgeConfigSchema(
+    static func deleteEdgeConfigSchema(
         config: ClientConfig,
         edgeConfigId: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteEdgeConfigSchema", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteEdgeConfigSchema", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

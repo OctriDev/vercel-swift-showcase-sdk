@@ -9,7 +9,7 @@ import Foundation
 
 public enum KmsMethods {}
 
-extension KmsMethods {
+public extension KmsMethods {
     /// Signs a base64-encoded message with an issuer's active KMS signing key. Authenticate with a Vercel OIDC token in
     /// the `Authorization` header, and ensure the issuer's policies allow the workload to sign. The response identifies
     /// the signing key and provides the standard-base64 signature over the decoded message bytes.
@@ -22,7 +22,7 @@ extension KmsMethods {
     /// - Parameters:
     ///   - issuerId: The ID of the issuer.
     ///   - message: Base64-encoded message to be signed.
-    public static func signKmsMessage(
+    static func signKmsMessage(
         config: ClientConfig,
         issuerId: String,
         message: String,
@@ -58,7 +58,7 @@ extension KmsMethods {
     ///   - claims: The claims to include in the token.
     ///   - headers: Additional headers to include in the token.
     ///   - ttl: The time-to-live for the token, in seconds.
-    public static func signKmsToken(
+    static func signKmsToken(
         config: ClientConfig,
         issuerId: String,
         claims: [String: JSONValue]? = nil,
@@ -91,9 +91,9 @@ extension KmsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.claims, forKey: SdkCodingKey("claims"))
-            try keyedContainer.encodeIfPresent(self.headers, forKey: SdkCodingKey("headers"))
-            try keyedContainer.encodeIfPresent(self.ttl, forKey: SdkCodingKey("ttl"))
+            try keyedContainer.encodeIfPresent(claims, forKey: SdkCodingKey("claims"))
+            try keyedContainer.encodeIfPresent(headers, forKey: SdkCodingKey("headers"))
+            try keyedContainer.encodeIfPresent(ttl, forKey: SdkCodingKey("ttl"))
         }
     }
 }
@@ -103,6 +103,6 @@ struct SignKmsMessageRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
     }
 }

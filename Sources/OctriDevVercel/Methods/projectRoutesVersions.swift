@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectRoutesMethods {
+public extension ProjectRoutesMethods {
     /// Lists the version history for a project's routing rules. The results include the staging version, when one
     /// exists, followed by production versions in descending recency. Use `isStaging` to identify the staged version
     /// and `isLive` to identify the current production version.
@@ -19,7 +19,7 @@ extension ProjectRoutesMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRouteVersions(
+    static func getRouteVersions(
         config: ClientConfig,
         projectId: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension ProjectRoutesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRouteVersions", options: requestOptions)
+            ], decoder: .json, operationId: "getRouteVersions", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -48,7 +49,7 @@ extension ProjectRoutesMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateRouteVersions(
+    static func updateRouteVersions(
         config: ClientConfig,
         projectId: String,
         id: String,
@@ -66,7 +67,8 @@ extension ProjectRoutesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateRouteVersions", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateRouteVersions", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -87,7 +89,7 @@ struct UpdateRouteVersionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
     }
 }

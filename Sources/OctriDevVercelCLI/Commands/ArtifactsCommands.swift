@@ -22,7 +22,7 @@ enum ArtifactsCommands: CommandGroup {
                 "--x-artifact-client-interactive",
                 "--x-artifact-tag",
                 "--x-artifact-sha",
-                "--x-artifact-dirty-hash"
+                "--x-artifact-dirty-hash",
             ],
             run: runUploadArtifact
         ),
@@ -33,7 +33,7 @@ enum ArtifactsCommands: CommandGroup {
                 "--slug",
                 "--x-artifact-client-ci",
                 "--x-artifact-client-interactive",
-                "--output-file"
+                "--output-file",
             ],
             run: runDownloadArtifact
         ),

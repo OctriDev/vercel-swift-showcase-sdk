@@ -9,7 +9,7 @@ import Foundation
 
 public enum BulkRedirectsMethods {}
 
-extension BulkRedirectsMethods {
+public extension BulkRedirectsMethods {
     /// Stages a new version of bulk redirects for a project. Supply `projectId` and `teamId` in the request body;
     /// `redirects` defaults to an empty array when omitted. A successful response includes the staged version and its
     /// alias.
@@ -19,7 +19,7 @@ extension BulkRedirectsMethods {
     /// - Parameters:
     ///   - teamId2: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func stageRedirects(
+    static func stageRedirects(
         config: ClientConfig,
         projectId: String,
         teamId: String,
@@ -30,7 +30,7 @@ extension BulkRedirectsMethods {
         redirects: [StageRedirectsRequestBodyRedirectsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StageRedirectsResponse {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 256)
         }
 
@@ -49,7 +49,8 @@ extension BulkRedirectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId2),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "stageRedirects", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "stageRedirects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -63,10 +64,10 @@ struct StageRedirectsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encode(self.teamId, forKey: SdkCodingKey("teamId"))
-        try keyedContainer.encodeIfPresent(self.overwrite, forKey: SdkCodingKey("overwrite"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.redirects, forKey: SdkCodingKey("redirects"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(teamId, forKey: SdkCodingKey("teamId"))
+        try keyedContainer.encodeIfPresent(overwrite, forKey: SdkCodingKey("overwrite"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(redirects, forKey: SdkCodingKey("redirects"))
     }
 }

@@ -9,8 +9,8 @@ import Foundation
 
 public enum ChecksMethods {}
 
-extension ChecksMethods {
-    public struct CreateCheckOptions: Codable, Sendable {
+public extension ChecksMethods {
+    struct CreateCheckOptions: Codable, Sendable {
         public var deploymentId: String
         public var name: String
         public var blocking: Bool
@@ -64,7 +64,7 @@ extension ChecksMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func createCheck(
+    static func createCheck(
         config: ClientConfig,
         options: CreateCheckOptions,
         requestOptions: RequestOptions? = nil
@@ -84,7 +84,8 @@ extension ChecksMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createCheck", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -99,20 +100,20 @@ struct CreateCheckRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.blocking, forKey: SdkCodingKey("blocking"))
-        try keyedContainer.encodeIfPresent(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.detailsUrl, forKey: SdkCodingKey("detailsUrl"))
-        try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("externalId"))
-        try keyedContainer.encodeIfPresent(self.rerequestable, forKey: SdkCodingKey("rerequestable"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(blocking, forKey: SdkCodingKey("blocking"))
+        try keyedContainer.encodeIfPresent(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(detailsUrl, forKey: SdkCodingKey("detailsUrl"))
+        try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("externalId"))
+        try keyedContainer.encodeIfPresent(rerequestable, forKey: SdkCodingKey("rerequestable"))
     }
 
     init(options: ChecksMethods.CreateCheckOptions) {
-        self.name = options.name
-        self.blocking = options.blocking
-        self.path = options.path
-        self.detailsUrl = options.detailsUrl
-        self.externalId = options.externalId
-        self.rerequestable = options.rerequestable
+        name = options.name
+        blocking = options.blocking
+        path = options.path
+        detailsUrl = options.detailsUrl
+        externalId = options.externalId
+        rerequestable = options.rerequestable
     }
 }

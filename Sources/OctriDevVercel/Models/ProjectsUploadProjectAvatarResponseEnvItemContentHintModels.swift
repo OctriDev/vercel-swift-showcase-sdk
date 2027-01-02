@@ -56,7 +56,6 @@ public indirect enum UploadProjectAvatarResponseEnvItemContentHint: Sendable {
 }
 
 extension UploadProjectAvatarResponseEnvItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -72,7 +71,8 @@ extension UploadProjectAvatarResponseEnvItemContentHint: Codable {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromUploadProjectAvatarResponseEnvItemContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromUploadProjectAvatarResponseEnvItemContentHintPostgresPassword(from: container) {
             self = value
             return
         }
@@ -80,8 +80,12 @@ extension UploadProjectAvatarResponseEnvItemContentHint: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromUploadProjectAvatarResponseEnvItemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromUploadProjectAvatarResponseEnvItemContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromUploadProjectAvatarResponseEnvItemContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromUploadProjectAvatarResponseEnvItemContentHintPostgresPassword(to: encoder) {
+            return
+        }
     }
 }
 
@@ -91,35 +95,35 @@ extension UploadProjectAvatarResponseEnvItemContentHint {
     ) {
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintRedisUrl.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintRedisUrl
+            as: uploadProjectAvatarResponseEnvItemContentHintRedisUrl
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl
+            as: uploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken
+            as: uploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken
+            as: uploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken
+            as: uploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintBlobStoreId.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintBlobStoreId
+            as: uploadProjectAvatarResponseEnvItemContentHintBlobStoreId
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey
+            as: uploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUrl.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresUrl
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresUrl
         )
     }
 }
@@ -130,35 +134,35 @@ extension UploadProjectAvatarResponseEnvItemContentHint {
     ) {
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUser.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresUser
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresUser
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresHost.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresHost
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresHost
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresPassword.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresPassword
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresPassword
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresDatabase.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresDatabase
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresDatabase
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl
+            as: uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret
+            as: uploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -169,7 +173,7 @@ extension UploadProjectAvatarResponseEnvItemContentHint {
     ) {
         closest.offer(
             UploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString.self,
-            as: Self.uploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString
+            as: uploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString
         )
     }
 }
@@ -181,62 +185,62 @@ extension UploadProjectAvatarResponseEnvItemContentHint {
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintRedisUrl.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintRedisUrl(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintBlobStoreId.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintBlobStoreId(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUrl.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresUrl(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUser.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresUser(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresHost.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresHost(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -249,27 +253,27 @@ extension UploadProjectAvatarResponseEnvItemContentHint {
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresPassword.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresPassword(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresDatabase.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresDatabase(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString.self
         ) {
-            return             .uploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value)
+            return .uploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -280,17 +284,28 @@ extension UploadProjectAvatarResponseEnvItemContentHint {
         var container = encoder.singleValueContainer()
         switch self {
         case let .uploadProjectAvatarResponseEnvItemContentHintRedisUrl(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintBlobStoreId(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUrl(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUser(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresHost(value): try container.encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintBlobStoreId(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUrl(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUser(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresHost(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -301,11 +316,16 @@ extension UploadProjectAvatarResponseEnvItemContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresPassword(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresDatabase(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value): try container.encode(value); return true
-        case let .uploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value): try container.encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresPassword(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresDatabase(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value): try container
+            .encode(value); return true
+        case let .uploadProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -317,7 +337,6 @@ public indirect enum UploadProjectAvatarResponseExpiration: Sendable {
 }
 
 extension UploadProjectAvatarResponseExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -347,11 +366,11 @@ extension UploadProjectAvatarResponseExpiration {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseExpirationWithExpiresAt.self,
-            as: Self.uploadProjectAvatarResponseExpirationWithExpiresAt
+            as: uploadProjectAvatarResponseExpirationWithExpiresAt
         )
         closest.offer(
             UploadProjectAvatarResponseExpirationWithLockedAt.self,
-            as: Self.uploadProjectAvatarResponseExpirationWithLockedAt
+            as: uploadProjectAvatarResponseExpirationWithLockedAt
         )
     }
 }
@@ -361,12 +380,12 @@ extension UploadProjectAvatarResponseExpiration {
         if let value = try? container.decode(
             UploadProjectAvatarResponseExpirationWithExpiresAt.self
         ) {
-            return             .uploadProjectAvatarResponseExpirationWithExpiresAt(value)
+            return .uploadProjectAvatarResponseExpirationWithExpiresAt(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseExpirationWithLockedAt.self
         ) {
-            return             .uploadProjectAvatarResponseExpirationWithLockedAt(value)
+            return .uploadProjectAvatarResponseExpirationWithLockedAt(value)
         }
         return nil
     }
@@ -380,7 +399,6 @@ public indirect enum UploadProjectAvatarResponseInternalRoutesItem: Sendable {
 }
 
 extension UploadProjectAvatarResponseInternalRoutesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -410,11 +428,11 @@ extension UploadProjectAvatarResponseInternalRoutesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseInternalRoutesItemWithStatus.self,
-            as: Self.uploadProjectAvatarResponseInternalRoutesItemWithStatus
+            as: uploadProjectAvatarResponseInternalRoutesItemWithStatus
         )
         closest.offer(
             UploadProjectAvatarResponseInternalRoutesItemWithHas.self,
-            as: Self.uploadProjectAvatarResponseInternalRoutesItemWithHas
+            as: uploadProjectAvatarResponseInternalRoutesItemWithHas
         )
     }
 }
@@ -424,12 +442,12 @@ extension UploadProjectAvatarResponseInternalRoutesItem {
         if let value = try? container.decode(
             UploadProjectAvatarResponseInternalRoutesItemWithStatus.self
         ) {
-            return             .uploadProjectAvatarResponseInternalRoutesItemWithStatus(value)
+            return .uploadProjectAvatarResponseInternalRoutesItemWithStatus(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseInternalRoutesItemWithHas.self
         ) {
-            return             .uploadProjectAvatarResponseInternalRoutesItemWithHas(value)
+            return .uploadProjectAvatarResponseInternalRoutesItemWithHas(value)
         }
         return nil
     }
@@ -447,7 +465,6 @@ public indirect enum UploadProjectAvatarResponseLink: Sendable {
 }
 
 extension UploadProjectAvatarResponseLink: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -481,22 +498,22 @@ extension UploadProjectAvatarResponseLink: Codable {
 
 extension UploadProjectAvatarResponseLink {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UploadProjectAvatarResponseLinkGithub.self, as: Self.uploadProjectAvatarResponseLinkGithub)
+        closest.offer(UploadProjectAvatarResponseLinkGithub.self, as: uploadProjectAvatarResponseLinkGithub)
         closest.offer(
             UploadProjectAvatarResponseLinkGithubLimited.self,
-            as: Self.uploadProjectAvatarResponseLinkGithubLimited
+            as: uploadProjectAvatarResponseLinkGithubLimited
         )
         closest.offer(
             UploadProjectAvatarResponseLinkGithubCustomHost.self,
-            as: Self.uploadProjectAvatarResponseLinkGithubCustomHost
+            as: uploadProjectAvatarResponseLinkGithubCustomHost
         )
-        closest.offer(UploadProjectAvatarResponseLinkGitlab.self, as: Self.uploadProjectAvatarResponseLinkGitlab)
-        closest.offer(UploadProjectAvatarResponseLinkBitbucket.self, as: Self.uploadProjectAvatarResponseLinkBitbucket)
-        closest.offer(UploadProjectAvatarResponseLinkVercel.self, as: Self.uploadProjectAvatarResponseLinkVercel)
-        closest.offer(UploadProjectAvatarResponseLinkV0.self, as: Self.uploadProjectAvatarResponseLinkV0)
+        closest.offer(UploadProjectAvatarResponseLinkGitlab.self, as: uploadProjectAvatarResponseLinkGitlab)
+        closest.offer(UploadProjectAvatarResponseLinkBitbucket.self, as: uploadProjectAvatarResponseLinkBitbucket)
+        closest.offer(UploadProjectAvatarResponseLinkVercel.self, as: uploadProjectAvatarResponseLinkVercel)
+        closest.offer(UploadProjectAvatarResponseLinkV0.self, as: uploadProjectAvatarResponseLinkV0)
         closest.offer(
             UploadProjectAvatarResponseLinkCursorOrigin.self,
-            as: Self.uploadProjectAvatarResponseLinkCursorOrigin
+            as: uploadProjectAvatarResponseLinkCursorOrigin
         )
     }
 }
@@ -506,32 +523,32 @@ extension UploadProjectAvatarResponseLink {
         if let value = try? container.decode(
             UploadProjectAvatarResponseLinkGithub.self
         ) {
-            return             .uploadProjectAvatarResponseLinkGithub(value)
+            return .uploadProjectAvatarResponseLinkGithub(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseLinkGithubLimited.self
         ) {
-            return             .uploadProjectAvatarResponseLinkGithubLimited(value)
+            return .uploadProjectAvatarResponseLinkGithubLimited(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseLinkGithubCustomHost.self
         ) {
-            return             .uploadProjectAvatarResponseLinkGithubCustomHost(value)
+            return .uploadProjectAvatarResponseLinkGithubCustomHost(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseLinkGitlab.self
         ) {
-            return             .uploadProjectAvatarResponseLinkGitlab(value)
+            return .uploadProjectAvatarResponseLinkGitlab(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseLinkBitbucket.self
         ) {
-            return             .uploadProjectAvatarResponseLinkBitbucket(value)
+            return .uploadProjectAvatarResponseLinkBitbucket(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseLinkVercel.self
         ) {
-            return             .uploadProjectAvatarResponseLinkVercel(value)
+            return .uploadProjectAvatarResponseLinkVercel(value)
         }
         if let value = try? container.decode(UploadProjectAvatarResponseLinkV0.self) {
             return .uploadProjectAvatarResponseLinkV0(value)
@@ -539,7 +556,7 @@ extension UploadProjectAvatarResponseLink {
         if let value = try? container.decode(
             UploadProjectAvatarResponseLinkCursorOrigin.self
         ) {
-            return             .uploadProjectAvatarResponseLinkCursorOrigin(value)
+            return .uploadProjectAvatarResponseLinkCursorOrigin(value)
         }
         return nil
     }

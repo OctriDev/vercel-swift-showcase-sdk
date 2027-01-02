@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
     /// and `limit` to control the number of domains returned; the response includes pagination metadata.
     ///
@@ -20,7 +20,7 @@ extension DomainsMethods {
     ///   - until: Get domains created before this JavaScript timestamp.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listDomains(
+    static func listDomains(
         config: ClientConfig,
         limit: Double? = nil,
         since: Double? = nil,
@@ -39,7 +39,8 @@ extension DomainsMethods {
                 SdkQueryParameter("until", value: until),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listDomains", options: requestOptions)
+            ], decoder: .json, operationId: "listDomains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -55,7 +56,7 @@ extension DomainsMethods {
     ///   - until: Get domains created before this JavaScript timestamp.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listDomainsPaginated(
+    static func listDomainsPaginated(
         config: ClientConfig,
         limit: Double? = nil,
         since: Double? = nil,
@@ -77,13 +78,13 @@ extension DomainsMethods {
         ) { $0.items }
     }
 
-    public struct ListDomainsPage: Sendable {
+    struct ListDomainsPage: Sendable {
         public let data: ListDomainsResponse
         public let items: [ListDomainsResponseDomainsItem]
         public let hasMore: Bool
     }
 
-    public static func listDomainsPages(
+    static func listDomainsPages(
         config: ClientConfig,
         limit: Double? = nil,
         since: Double? = nil,
@@ -92,7 +93,7 @@ extension DomainsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListDomainsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = until
             while true {
                 let pageResponse = try await listDomains(
@@ -105,11 +106,17 @@ extension DomainsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.domains
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.pagination.next != nil
                 pageContinuation.yield(ListDomainsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

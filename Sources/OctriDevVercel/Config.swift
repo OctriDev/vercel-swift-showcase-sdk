@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-internal let piiKeys: Set<String> = [
+let piiKeys: Set<String> = [
     "authorization",
     "cookie",
     "set_cookie",
@@ -79,7 +79,7 @@ internal let piiKeys: Set<String> = [
     "requestbody",
 ]
 /// Word runs matched anywhere inside a key (`billingEmail`, `stripe_secret_key`).
-internal let piiSegments: [String] = [
+let piiSegments: [String] = [
     "_password_",
     "_passwd_",
     "_passphrase_",
@@ -124,10 +124,10 @@ internal let piiSegments: [String] = [
     "_birthdate_",
     "_dob_",
 ]
-internal let piiRedactionMarker = "[REDACTED]"
+let piiRedactionMarker = "[REDACTED]"
 
 /// `stripeSecretKey`, `API-Key` and `first name` become `stripe_secret_key`, `api_key`, `first_name`.
-internal func normalizePiiKey(_ key: String) -> String {
+func normalizePiiKey(_ key: String) -> String {
     var out = ""
     var previous: Character?
     for char in key {
@@ -140,16 +140,20 @@ internal func normalizePiiKey(_ key: String) -> String {
     return out
 }
 
-internal func isPiiKey(_ key: String) -> Bool {
+func isPiiKey(_ key: String) -> Bool {
     let normalized = normalizePiiKey(key)
-    if piiKeys.contains(normalized) { return true }
+    if piiKeys.contains(normalized) {
+        return true
+    }
     let padded = "_" + normalized + "_"
     return piiSegments.contains { segment in padded.contains(segment) }
 }
 
 /// Recursively redacts common credential and direct-identifier fields.
-internal func sanitizeTelemetry(_ value: Any, enabled: Bool) -> Any {
-    guard enabled else { return value }
+func sanitizeTelemetry(_ value: Any, enabled: Bool) -> Any {
+    guard enabled else {
+        return value
+    }
     if let dictionary = value as? [String: Any] {
         var output: [String: Any] = [:]
         for (key, item) in dictionary {
@@ -217,7 +221,6 @@ public struct LoggingConfig: Sendable {
 }
 
 public struct ClientAuthConfig: Sendable {
-
     public var bearerToken: String?
 
     public var oauth2: OAuth2Auth?
@@ -226,12 +229,10 @@ public struct ClientAuthConfig: Sendable {
     public var headers: [String: String]?
 
     public init(
-
         bearerToken: String? = nil,
         oauth2: OAuth2Auth? = nil,
         headers: [String: String]? = nil
     ) {
-
         self.bearerToken = bearerToken
 
         self.oauth2 = oauth2
@@ -488,9 +489,9 @@ public struct ClientConfig: Sendable {
 
 // MARK: - Client Configuration
 
-// `logging` is seeded (not left nil) so the baked reporting endpoint is present
-// from the start — it stays inert because `enabled` is false until the consumer
-// opts in. `timeout` carries the SDK Studio reliability default.
+/// `logging` is seeded (not left nil) so the baked reporting endpoint is present
+/// from the start — it stays inert because `enabled` is false until the consumer
+/// opts in. `timeout` carries the SDK Studio reliability default.
 let sdkDefaultBaseUrl = "https://api.vercel.com"
 
 private let sharedConfig = SdkLocked(ClientConfig(
@@ -502,21 +503,37 @@ private let sharedConfig = SdkLocked(ClientConfig(
 public func configureClient(_ config: ClientConfig? = nil) -> ClientConfig {
     sharedConfig.update { merged in
         if let overrides = config {
-            if let baseUrl = overrides.baseUrl { merged.baseUrl = baseUrl }
-            if let auth = overrides.auth { merged.auth = auth }
-            if let logging = overrides.logging { merged.logging = logging }
-            if let retry = overrides.retry { merged.retry = retry }
-            if let idempotency = overrides.idempotency { merged.idempotency = idempotency }
-            if let timeout = overrides.timeout { merged.timeout = timeout }
-            if let onResponse = overrides.onResponse { merged.onResponse = onResponse }
-            if !overrides.middleware.isEmpty { merged.middleware = overrides.middleware }
+            if let baseUrl = overrides.baseUrl {
+                merged.baseUrl = baseUrl
+            }
+            if let auth = overrides.auth {
+                merged.auth = auth
+            }
+            if let logging = overrides.logging {
+                merged.logging = logging
+            }
+            if let retry = overrides.retry {
+                merged.retry = retry
+            }
+            if let idempotency = overrides.idempotency {
+                merged.idempotency = idempotency
+            }
+            if let timeout = overrides.timeout {
+                merged.timeout = timeout
+            }
+            if let onResponse = overrides.onResponse {
+                merged.onResponse = onResponse
+            }
+            if !overrides.middleware.isEmpty {
+                merged.middleware = overrides.middleware
+            }
         }
         return merged
     }
 }
 
 public func getClientConfig() -> ClientConfig {
-    return sharedConfig.value
+    sharedConfig.value
 }
 
 /// Turns SDK logging on and configures it in one call.
@@ -540,12 +557,24 @@ extension ClientConfig {
     mutating func changeLogging(_ changes: LoggingConfig?) -> LoggingConfig {
         var current = logging ?? LoggingConfig()
         if let changes {
-            if let endpoint = changes.endpoint { current.endpoint = endpoint }
-            if let apiKey = changes.apiKey { current.apiKey = apiKey }
-            if let environment = changes.environment { current.environment = environment }
-            if let release = changes.release { current.release = release }
-            if let user = changes.user { current.user = user }
-            if let tags = changes.tags { current.tags = tags }
+            if let endpoint = changes.endpoint {
+                current.endpoint = endpoint
+            }
+            if let apiKey = changes.apiKey {
+                current.apiKey = apiKey
+            }
+            if let environment = changes.environment {
+                current.environment = environment
+            }
+            if let release = changes.release {
+                current.release = release
+            }
+            if let user = changes.user {
+                current.user = user
+            }
+            if let tags = changes.tags {
+                current.tags = tags
+            }
             current.filterPii = changes.filterPii
         }
         current.enabled = changes?.enabled ?? true

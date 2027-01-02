@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Updates a project's deployment protection automation bypass settings. Use `generate` to create a bypass,
     /// `revoke` to revoke one and optionally regenerate it, or `update` to change an existing bypass. If none of these
     /// actions is provided, the API generates a new random secret.
@@ -23,7 +23,7 @@ extension ProjectsMethods {
     ///   - generate: Generate a new secret. If neither generate or revoke are
     ///     provided, a new random secret will be generated.
     ///   - update: Update an existing bypass
-    public static func updateProjectProtectionBypass(
+    static func updateProjectProtectionBypass(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -42,7 +42,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateProjectProtectionBypass", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateProjectProtectionBypass", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -54,8 +55,8 @@ struct UpdateProjectProtectionBypassRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.revoke, forKey: SdkCodingKey("revoke"))
-        try keyedContainer.encodeIfPresent(self.generate, forKey: SdkCodingKey("generate"))
-        try keyedContainer.encodeIfPresent(self.update, forKey: SdkCodingKey("update"))
+        try keyedContainer.encodeIfPresent(revoke, forKey: SdkCodingKey("revoke"))
+        try keyedContainer.encodeIfPresent(generate, forKey: SdkCodingKey("generate"))
+        try keyedContainer.encodeIfPresent(update, forKey: SdkCodingKey("update"))
     }
 }

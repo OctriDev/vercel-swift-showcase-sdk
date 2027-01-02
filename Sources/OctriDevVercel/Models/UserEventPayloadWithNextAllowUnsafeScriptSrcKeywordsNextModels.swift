@@ -62,21 +62,21 @@ public struct UserEventPayloadWithNextAllowUnsafeScriptSrcKeywordsNext: Codable,
     }
 }
 
-extension UserEventPayloadWithNextAllowUnsafeScriptSrcKeywordsNext {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextAllowUnsafeScriptSrcKeywordsNext {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowUnsafeScriptSrcKeywords = try container.sdkDecodeRequired(.allowUnsafeScriptSrcKeywords)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.enforcePercentage = try container.sdkDecodeRequired(.enforcePercentage)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.newResourceBlockingPolicy = try container.sdkDecodeRequired(.newResourceBlockingPolicy)
-        self.computedConnectSrc = try container.sdkDecodeIfPresent(.computedConnectSrc)
-        self.computedConnectSrcPreview = try container.sdkDecodeIfPresent(.computedConnectSrcPreview)
-        self.computedScriptSrc = try container.sdkDecodeIfPresent(.computedScriptSrc)
-        self.computedScriptSrcPreview = try container.sdkDecodeIfPresent(.computedScriptSrcPreview)
-        self.connectSrcNotificationsEnabled = try container.sdkDecodeIfPresent(.connectSrcNotificationsEnabled)
-        self.enforcementScope = try container.sdkDecodeIfPresent(.enforcementScope)
-        self.omitScriptNonce = try container.sdkDecodeIfPresent(.omitScriptNonce)
+        allowUnsafeScriptSrcKeywords = try container.sdkDecodeRequired(.allowUnsafeScriptSrcKeywords)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        enforcePercentage = try container.sdkDecodeRequired(.enforcePercentage)
+        mode = try container.sdkDecodeRequired(.mode)
+        newResourceBlockingPolicy = try container.sdkDecodeRequired(.newResourceBlockingPolicy)
+        computedConnectSrc = try container.sdkDecodeIfPresent(.computedConnectSrc)
+        computedConnectSrcPreview = try container.sdkDecodeIfPresent(.computedConnectSrcPreview)
+        computedScriptSrc = try container.sdkDecodeIfPresent(.computedScriptSrc)
+        computedScriptSrcPreview = try container.sdkDecodeIfPresent(.computedScriptSrcPreview)
+        connectSrcNotificationsEnabled = try container.sdkDecodeIfPresent(.connectSrcNotificationsEnabled)
+        enforcementScope = try container.sdkDecodeIfPresent(.enforcementScope)
+        omitScriptNonce = try container.sdkDecodeIfPresent(.omitScriptNonce)
     }
 }
 
@@ -114,15 +114,15 @@ public struct UserEventPayloadProjectWithCurrentPrev: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadProjectWithCurrentPrev {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadProjectWithCurrentPrev {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.awsServiceName = try container.sdkDecodeRequired(.awsServiceName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.vercelRegion = try container.sdkDecodeRequired(.vercelRegion)
-        self.privateDnsNames = try container.sdkDecodeIfPresent(.privateDnsNames)
+        awsServiceName = try container.sdkDecodeRequired(.awsServiceName)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        vercelRegion = try container.sdkDecodeRequired(.vercelRegion)
+        privateDnsNames = try container.sdkDecodeIfPresent(.privateDnsNames)
     }
 }
 
@@ -150,12 +150,12 @@ public struct UserEventPayloadWithReasonCodeWithoutReasonCodeBudgetReached: Coda
     }
 }
 
-extension UserEventPayloadWithReasonCodeWithoutReasonCodeBudgetReached {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithReasonCodeWithoutReasonCodeBudgetReached {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeIfPresent(.projectName)
-        self.reasonCode = try container.sdkDecodeIfPresent(.reasonCode)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeIfPresent(.projectName)
+        reasonCode = try container.sdkDecodeIfPresent(.reasonCode)
     }
 }
 
@@ -178,12 +178,12 @@ public struct UserEventPayloadWithOnCommit: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithOnCommit {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOnCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.onCommit = try container.sdkDecodeRequired(.onCommit)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
+        onCommit = try container.sdkDecodeRequired(.onCommit)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
     }
 }
 
@@ -209,13 +209,13 @@ public struct UserEventPayloadWithActive: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithActive {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithActive {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.rulesetName = try container.sdkDecodeRequired(.rulesetName)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        active = try container.sdkDecodeRequired(.active)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        rulesetName = try container.sdkDecodeRequired(.rulesetName)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -241,13 +241,13 @@ public struct UserEventPayloadWithZeitAccountAndGithubLogin: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithZeitAccountAndGithubLogin {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithZeitAccountAndGithubLogin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.githubLogin = try container.sdkDecodeRequired(.githubLogin)
-        self.zeitAccount = try container.sdkDecodeRequired(.zeitAccount)
-        self.zeitAccountType = try container.sdkDecodeRequired(.zeitAccountType)
+        email = try container.sdkDecodeRequired(.email)
+        githubLogin = try container.sdkDecodeRequired(.githubLogin)
+        zeitAccount = try container.sdkDecodeRequired(.zeitAccount)
+        zeitAccountType = try container.sdkDecodeRequired(.zeitAccountType)
     }
 }
 
@@ -414,55 +414,55 @@ public struct UserEventPayloadWithChoiceJobJobGitlabPush: Codable, Sendable {
         self.target = target
         self.url = url
         self.withCache = withCache
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UserEventPayloadWithChoiceJobJobGitlabPushType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UserEventPayloadWithChoiceJobJobGitlabPushType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UserEventPayloadWithChoiceJobJobGitlabPush {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithChoiceJobJobGitlabPush {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.headInfo = try container.sdkDecodeRequired(.headInfo)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.authorized = try container.sdkDecodeIfPresent(.authorized)
-        self.authorizedBy = try container.sdkDecodeIfPresent(.authorizedBy)
-        self.commit = try container.sdkDecodeIfPresent(.commit)
-        self.commitVerification = try container.sdkDecodeIfPresent(.commitVerification)
-        self.connectedProjectCount = try container.sdkDecodeIfPresent(.connectedProjectCount)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customEnvId = try container.sdkDecodeIfPresent(.customEnvId)
-        self.deployHook = try container.sdkDecodeIfPresent(.deployHook)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.eventful = try container.sdkDecodeIfPresent(.eventful)
-        self.forceNew = try container.sdkDecodeIfPresent(.forceNew)
-        self.gitComments = try container.sdkDecodeIfPresent(.gitComments)
-        self.gitHashtagVercel = try container.sdkDecodeIfPresent(.gitHashtagVercel)
-        self.isManualGitDeploy = try container.sdkDecodeIfPresent(.isManualGitDeploy)
-        self.jobPairs = try container.sdkDecodeIfPresent(.jobPairs)
-        self.jobProjectIds = try container.sdkDecodeIfPresent(.jobProjectIds)
-        self.linkedProjectId = try container.sdkDecodeIfPresent(.linkedProjectId)
-        self.nsnbSideEffect = try container.sdkDecodeIfPresent(.nsnbSideEffect)
-        self.prId = try container.sdkDecodeIfPresent(.prId)
-        self.prIdOrZero = try container.sdkDecodeIfPresent(.prIdOrZero)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.repoPushedAt = try container.sdkDecodeIfPresent(.repoPushedAt)
-        self.silent = try container.sdkDecodeIfPresent(.silent)
-        self.skippedJobPairs = try container.sdkDecodeIfPresent(.skippedJobPairs)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.withCache = try container.sdkDecodeIfPresent(.withCache)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UserEventPayloadWithChoiceJobJobGitlabPushType.allCases.map(\.rawValue)
-            )
+        headInfo = try container.sdkDecodeRequired(.headInfo)
+        project = try container.sdkDecodeRequired(.project)
+        provider = try container.sdkDecodeRequired(.provider)
+        ref = try container.sdkDecodeRequired(.ref)
+        sha = try container.sdkDecodeRequired(.sha)
+        type = try container.sdkDecodeRequired(.type)
+        authorized = try container.sdkDecodeIfPresent(.authorized)
+        authorizedBy = try container.sdkDecodeIfPresent(.authorizedBy)
+        commit = try container.sdkDecodeIfPresent(.commit)
+        commitVerification = try container.sdkDecodeIfPresent(.commitVerification)
+        connectedProjectCount = try container.sdkDecodeIfPresent(.connectedProjectCount)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customEnvId = try container.sdkDecodeIfPresent(.customEnvId)
+        deployHook = try container.sdkDecodeIfPresent(.deployHook)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        eventful = try container.sdkDecodeIfPresent(.eventful)
+        forceNew = try container.sdkDecodeIfPresent(.forceNew)
+        gitComments = try container.sdkDecodeIfPresent(.gitComments)
+        gitHashtagVercel = try container.sdkDecodeIfPresent(.gitHashtagVercel)
+        isManualGitDeploy = try container.sdkDecodeIfPresent(.isManualGitDeploy)
+        jobPairs = try container.sdkDecodeIfPresent(.jobPairs)
+        jobProjectIds = try container.sdkDecodeIfPresent(.jobProjectIds)
+        linkedProjectId = try container.sdkDecodeIfPresent(.linkedProjectId)
+        nsnbSideEffect = try container.sdkDecodeIfPresent(.nsnbSideEffect)
+        prId = try container.sdkDecodeIfPresent(.prId)
+        prIdOrZero = try container.sdkDecodeIfPresent(.prIdOrZero)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        repoPushedAt = try container.sdkDecodeIfPresent(.repoPushedAt)
+        silent = try container.sdkDecodeIfPresent(.silent)
+        skippedJobPairs = try container.sdkDecodeIfPresent(.skippedJobPairs)
+        target = try container.sdkDecodeIfPresent(.target)
+        url = try container.sdkDecodeIfPresent(.url)
+        withCache = try container.sdkDecodeIfPresent(.withCache)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UserEventPayloadWithChoiceJobJobGitlabPushType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -487,11 +487,11 @@ public struct UserEventPayloadWithNextIncludeDrafts: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithNextIncludeDrafts {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextIncludeDrafts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.next = try container.sdkDecodeRequired(.next)
-        self.previous = try container.sdkDecodeIfPresent(.previous)
+        next = try container.sdkDecodeRequired(.next)
+        previous = try container.sdkDecodeIfPresent(.previous)
     }
 }
 
@@ -511,11 +511,11 @@ public struct UserEventPayloadWithOnlyProjectIdAndProjectNameAndOptionalProjectN
     }
 }
 
-extension UserEventPayloadWithOnlyProjectIdAndProjectNameAndOptionalProjectName {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOnlyProjectIdAndProjectNameAndOptionalProjectName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeIfPresent(.projectName)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeIfPresent(.projectName)
     }
 }
 
@@ -525,7 +525,6 @@ public indirect enum UserEventPayloadWithOnlyConfigVersionConfigVersion: Sendabl
 }
 
 extension UserEventPayloadWithOnlyConfigVersionConfigVersion: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

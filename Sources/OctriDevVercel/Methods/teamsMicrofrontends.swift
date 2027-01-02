@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Updates the settings of a microfrontends group in a team. Supply any of `name`, `fallbackEnvironment`, or
     /// `enablePolyrepoBranchRouting` to change that setting; fields you omit are not specified for update.
     ///
@@ -22,7 +22,7 @@ extension TeamsMethods {
     ///     from the default app.
     ///   - enablePolyrepoBranchRouting: Whether Preview Deployments can link to
     ///     branches with the same name in other Git repositories.
-    public static func updateMicrofrontendsGroup(
+    static func updateMicrofrontendsGroup(
         config: ClientConfig,
         groupId: String,
         teamId: String,
@@ -44,12 +44,13 @@ extension TeamsMethods {
                 "/v1/teams/",
                 sdkPathParameter("teamId", teamId),
                 "/microfrontends/",
-                sdkPathParameter("groupId", groupId)
+                sdkPathParameter("groupId", groupId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateMicrofrontendsGroup", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateMicrofrontendsGroup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -61,10 +62,10 @@ struct UpdateMicrofrontendsGroupRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.fallbackEnvironment, forKey: SdkCodingKey("fallbackEnvironment"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(fallbackEnvironment, forKey: SdkCodingKey("fallbackEnvironment"))
         try keyedContainer.encodeIfPresent(
-            self.enablePolyrepoBranchRouting,
+            enablePolyrepoBranchRouting,
             forKey: SdkCodingKey("enablePolyrepoBranchRouting")
         )
     }

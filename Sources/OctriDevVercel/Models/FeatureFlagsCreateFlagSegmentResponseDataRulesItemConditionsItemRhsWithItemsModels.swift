@@ -21,11 +21,11 @@ public struct CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItems: 
     }
 }
 
-extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItems {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItems {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.type = try container.sdkDecodeRequired(.type)
+        items = try container.sdkDecodeRequired(.items)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -39,7 +39,6 @@ public indirect enum CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithI
 }
 
 extension CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -71,11 +70,11 @@ extension CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsIt
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue.self,
-            as: Self.createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue
+            as: createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue
         )
         closest.offer(
             CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue.self,
-            as: Self.createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue
+            as: createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue
         )
     }
 }
@@ -85,12 +84,12 @@ extension CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsIt
         if let value = try? container.decode(
             CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue.self
         ) {
-            return             .createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value)
+            return .createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value)
         }
         if let value = try? container.decode(
             CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue.self
         ) {
-            return             .createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value)
+            return .createFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value)
         }
         return nil
     }
@@ -108,10 +107,10 @@ public struct CreateFlagSegmentRequestDataRulesItemOutcomeWithOnlyType: Codable,
     }
 }
 
-extension CreateFlagSegmentRequestDataRulesItemOutcomeWithOnlyType {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentRequestDataRulesItemOutcomeWithOnlyType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -133,12 +132,12 @@ public struct CreateFlagSegmentRequestDataRulesItemOutcomeWithBaseBase: Codable,
     }
 }
 
-extension CreateFlagSegmentRequestDataRulesItemOutcomeWithBaseBase {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentRequestDataRulesItemOutcomeWithBaseBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.attribute = try container.sdkDecodeRequired(.attribute)
+        type = try container.sdkDecodeRequired(.type)
+        kind = try container.sdkDecodeRequired(.kind)
+        attribute = try container.sdkDecodeRequired(.attribute)
     }
 }
 
@@ -151,23 +150,23 @@ public struct CreateFlagSegmentResponseDataRulesItemOutcomeAll: Codable, Sendabl
 
     public init(type: CreateFlagSegmentResponseDataRulesItemOutcomeAllType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateFlagSegmentResponseDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateFlagSegmentResponseDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateFlagSegmentResponseDataRulesItemOutcomeAll {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentResponseDataRulesItemOutcomeAll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateFlagSegmentResponseDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateFlagSegmentResponseDataRulesItemOutcomeAllType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -190,12 +189,12 @@ public struct CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsIt
     }
 }
 
-extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeIfPresent(.label)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -217,12 +216,12 @@ public struct CreateFlagSegmentRequestDataRulesItemOutcomeWithBase: Codable, Sen
     }
 }
 
-extension CreateFlagSegmentRequestDataRulesItemOutcomeWithBase {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentRequestDataRulesItemOutcomeWithBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.passPromille = try container.sdkDecodeRequired(.passPromille)
+        type = try container.sdkDecodeRequired(.type)
+        base = try container.sdkDecodeRequired(.base)
+        passPromille = try container.sdkDecodeRequired(.passPromille)
     }
 }
 
@@ -245,12 +244,12 @@ public struct CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsIte
     }
 }
 
-extension CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeIfPresent(.label)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -264,7 +263,6 @@ public indirect enum CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWith
 }
 
 extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -296,11 +294,11 @@ extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsI
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue.self,
-            as: Self.createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue
+            as: createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue
         )
         closest.offer(
             CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue.self,
-            as: Self.createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue
+            as: createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue
         )
     }
 }
@@ -310,12 +308,12 @@ extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsI
         if let value = try? container.decode(
             CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue.self
         ) {
-            return             .createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value)
+            return .createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value)
         }
         if let value = try? container.decode(
             CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue.self
         ) {
-            return             .createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value)
+            return .createFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value)
         }
         return nil
     }
@@ -333,10 +331,10 @@ public struct CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithOnlyType
     }
 }
 
-extension CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithOnlyType {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentRequestDataRulesItemConditionsItemLhsWithOnlyType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -359,25 +357,25 @@ public struct CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntity: Cod
         self.attribute = attribute
         self.kind = kind
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntity {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeRequired(.attribute)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityType.allCases.map(\.rawValue)
-            )
+        attribute = try container.sdkDecodeRequired(.attribute)
+        kind = try container.sdkDecodeRequired(.kind)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateFlagSegmentResponseDataRulesItemConditionsItemLhsEntityType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -400,12 +398,12 @@ public struct CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsIte
     }
 }
 
-extension CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentRequestDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeIfPresent(.label)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -431,12 +429,12 @@ public struct CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegex: Coda
     }
 }
 
-extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegex {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsRegex {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.flags = try container.sdkDecodeRequired(.flags)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        flags = try container.sdkDecodeRequired(.flags)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -458,12 +456,12 @@ public struct CreateFlagSegmentResponseDataRulesItemOutcomeSplitBase: Codable, S
     }
 }
 
-extension CreateFlagSegmentResponseDataRulesItemOutcomeSplitBase {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentResponseDataRulesItemOutcomeSplitBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeRequired(.attribute)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.type = try container.sdkDecodeRequired(.type)
+        attribute = try container.sdkDecodeRequired(.attribute)
+        kind = try container.sdkDecodeRequired(.kind)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -486,12 +484,12 @@ public struct CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsIt
     }
 }
 
-extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentResponseDataRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeIfPresent(.label)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 

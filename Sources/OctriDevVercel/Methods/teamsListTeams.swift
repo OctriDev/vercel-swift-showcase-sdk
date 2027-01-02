@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to cap the number of
     /// teams and `since` or `until` to filter by creation time in milliseconds.
     ///
@@ -19,7 +19,7 @@ extension TeamsMethods {
     ///     then.
     ///   - until: Timestamp (in milliseconds) to only include Teams created until
     ///     then.
-    public static func listTeams(
+    static func listTeams(
         config: ClientConfig,
         limit: Double? = nil,
         since: Double? = nil,
@@ -34,7 +34,8 @@ extension TeamsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("since", value: since),
                 SdkQueryParameter("until", value: until),
-            ], decoder: .json, operationId: "listTeams", options: requestOptions)
+            ], decoder: .json, operationId: "listTeams", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension TeamsMethods {
     ///     then.
     ///   - until: Timestamp (in milliseconds) to only include Teams created until
     ///     then.
-    public static func listTeamsPaginated(
+    static func listTeamsPaginated(
         config: ClientConfig,
         limit: Double? = nil,
         since: Double? = nil,
@@ -61,20 +62,20 @@ extension TeamsMethods {
         ) { $0.items }
     }
 
-    public struct ListTeamsPage: Sendable {
+    struct ListTeamsPage: Sendable {
         public let data: ListTeamsResponse
         public let items: [ListTeamsResponseTeamsItem]
         public let hasMore: Bool
     }
 
-    public static func listTeamsPages(
+    static func listTeamsPages(
         config: ClientConfig,
         limit: Double? = nil,
         since: Double? = nil,
         until: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListTeamsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = until
             while true {
                 let pageResponse = try await listTeams(
@@ -85,11 +86,17 @@ extension TeamsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.teams
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.pagination.next != nil
                 pageContinuation.yield(ListTeamsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

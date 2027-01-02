@@ -16,9 +16,9 @@ public struct AiGatewayBudgetDefaultList: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayBudgetDefaultList {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayBudgetDefaultList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaults = try container.sdkDecodeRequired(.defaults)
+        defaults = try container.sdkDecodeRequired(.defaults)
     }
 }

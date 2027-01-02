@@ -14,13 +14,17 @@ struct AuthResolved {
 
 /// The credentials of the caller, or the ones in the environment variables this
 /// API names when the caller gives none at all.
-internal func credentials(of given: ClientAuthConfig?, callHeaders: [String]) -> ClientAuthConfig? {
-    if carriesCredential(callHeaders) { return given }
+func credentials(of given: ClientAuthConfig?, callHeaders: [String]) -> ClientAuthConfig? {
+    if carriesCredential(callHeaders) {
+        return given
+    }
     if let given {
         let isGiven = carriesCredential(Array((given.headers ?? [:]).keys))
             || given.bearerToken?.isEmpty == false
             || given.oauth2 != nil
-        if isGiven { return given }
+        if isGiven {
+            return given
+        }
     }
     var found = ClientAuthConfig()
     found.bearerToken = environmentValue("VERCEL_TOKEN")
@@ -28,31 +32,31 @@ internal func credentials(of given: ClientAuthConfig?, callHeaders: [String]) ->
 }
 
 /// A variable of the environment. An empty one counts as not set.
-internal func environmentValue(_ name: String) -> String? {
+func environmentValue(_ name: String) -> String? {
     Foundation.ProcessInfo.processInfo.environment[name].flatMap { $0.isEmpty ? nil : $0 }
 }
 
 /// Whether the caller sends a credential in a header. A cookie can be one of the
 /// operation itself.
-internal func carriesCredential(_ headers: [String]) -> Bool {
+func carriesCredential(_ headers: [String]) -> Bool {
     let credentials = Set(sdkCredentialHeaders.map { $0.lowercased() }).subtracting(["cookie"])
     return headers.contains { credentials.contains($0.lowercased()) }
 }
 
 func resolveAuth(_ config: ClientConfig, operationId: String, callHeaders: [String]) async throws -> AuthResolved {
-
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
     guard let auth = credentials(of: config.auth, callHeaders: callHeaders) else {
         return AuthResolved(headers: headers, query: query)
     }
 
-    if let v = auth.bearerToken { headers["Authorization"] = "Bearer " + v }
+    if let v = auth.bearerToken {
+        headers["Authorization"] = "Bearer " + v
+    }
 
     if let v = auth.oauth2 {
-        let token: String
-        if let provider = v.provider {
-            token = try await providerAccessToken(
+        let token: String = if let provider = v.provider {
+            try await providerAccessToken(
                 provider,
                 operationId: operationId,
                 scheme: "oauth2",
@@ -60,11 +64,10 @@ func resolveAuth(_ config: ClientConfig, operationId: String, callHeaders: [Stri
                 refreshUrl: "https://api.vercel.com/oauth/access_token"
             )
         } else {
-            token = try await resolveOAuth2Token(v, defaultTokenUrl: "https://api.vercel.com/oauth/access_token")
+            try await resolveOAuth2Token(v, defaultTokenUrl: "https://api.vercel.com/oauth/access_token")
         }
         headers["Authorization"] = "Bearer " + token
     }
 
     return AuthResolved(headers: headers, query: query)
-
 }

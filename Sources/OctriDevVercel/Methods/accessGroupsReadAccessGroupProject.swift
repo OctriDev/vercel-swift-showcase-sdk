@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccessGroupsMethods {
+public extension AccessGroupsMethods {
     /// Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and `projectId` to identify
     /// the association you want to read.
     ///
@@ -16,7 +16,7 @@ extension AccessGroupsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func readAccessGroupProject(
+    static func readAccessGroupProject(
         config: ClientConfig,
         accessGroupIdOrName: String,
         projectId: String,
@@ -30,13 +30,14 @@ extension AccessGroupsMethods {
                 "/v1/access-groups/",
                 sdkPathParameter("accessGroupIdOrName", accessGroupIdOrName),
                 "/projects/",
-                sdkPathParameter("projectId", projectId)
+                sdkPathParameter("projectId", projectId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "readAccessGroupProject", options: requestOptions)
+            ], decoder: .json, operationId: "readAccessGroupProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension AccessGroupsMethods {
     ///   - role: The project role that will be added to this Access Group.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateAccessGroupProject(
+    static func updateAccessGroupProject(
         config: ClientConfig,
         accessGroupIdOrName: String,
         projectId: String,
@@ -66,13 +67,14 @@ extension AccessGroupsMethods {
                 "/v1/access-groups/",
                 sdkPathParameter("accessGroupIdOrName", accessGroupIdOrName),
                 "/projects/",
-                sdkPathParameter("projectId", projectId)
+                sdkPathParameter("projectId", projectId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateAccessGroupProject", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateAccessGroupProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -93,6 +95,6 @@ struct UpdateAccessGroupProjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

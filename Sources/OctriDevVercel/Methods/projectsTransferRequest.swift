@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Creates a request to transfer a project from one team to another. Use `idOrName` to identify the project, and
     /// optionally provide callback details to receive a signed webhook when the transfer is accepted. The response
     /// includes a transfer code that remains valid for 24 hours and can be used by another team to accept the request.
@@ -26,7 +26,7 @@ extension ProjectsMethods {
     ///   - callbackUrl: The URL to send a webhook to when the transfer is accepted.
     ///   - callbackSecret: The secret to use to sign the webhook payload with
     ///     HMAC-SHA256.
-    public static func createProjectTransferRequest(
+    static func createProjectTransferRequest(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -47,7 +47,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createProjectTransferRequest", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createProjectTransferRequest", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -58,7 +59,7 @@ struct CreateProjectTransferRequestRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.callbackUrl, forKey: SdkCodingKey("callbackUrl"))
-        try keyedContainer.encodeIfPresent(self.callbackSecret, forKey: SdkCodingKey("callbackSecret"))
+        try keyedContainer.encodeIfPresent(callbackUrl, forKey: SdkCodingKey("callbackUrl"))
+        try keyedContainer.encodeIfPresent(callbackSecret, forKey: SdkCodingKey("callbackSecret"))
     }
 }

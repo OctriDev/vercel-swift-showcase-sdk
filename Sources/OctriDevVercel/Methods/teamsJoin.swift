@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Joins the authenticated user to a team using the team identifier and, when applicable, an invite code. Include
     /// `inviteCode` in the request body when joining with a code. The response identifies the team the user joined and
     /// the source of the join.
@@ -16,7 +16,7 @@ extension TeamsMethods {
     ///
     /// - Parameters:
     ///   - inviteCode: The invite code to join the team.
-    public static func joinTeam(
+    static func joinTeam(
         config: ClientConfig,
         teamId: String,
         inviteCode: String? = nil,
@@ -42,6 +42,6 @@ struct JoinTeamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.inviteCode, forKey: SdkCodingKey("inviteCode"))
+        try keyedContainer.encodeIfPresent(inviteCode, forKey: SdkCodingKey("inviteCode"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LogDrainsMethods {
+public extension LogDrainsMethods {
     /// Lists integration log drains defined for the authenticated user or team. When you use an OAuth2 token, the
     /// results are limited to log drains created by the authenticated integration. Use `teamId` or `slug` to scope the
     /// request to a team.
@@ -18,7 +18,7 @@ extension LogDrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getIntegrationLogDrains(
+    static func getIntegrationLogDrains(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -31,7 +31,8 @@ extension LogDrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getIntegrationLogDrains", options: requestOptions)
+            ], decoder: .json, operationId: "getIntegrationLogDrains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

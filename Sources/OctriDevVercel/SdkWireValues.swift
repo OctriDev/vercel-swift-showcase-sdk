@@ -90,7 +90,7 @@ public extension SdkWireConvertible where Self: RawRepresentable, Self.RawValue 
     var sdkWireValue: String { rawValue }
 }
 
-public func sdkWireString<T>(_ value: T) -> String {
+public func sdkWireString(_ value: some Any) -> String {
     if let convertible = value as? SdkWireConvertible {
         return convertible.sdkWireValue
     }
@@ -122,13 +122,13 @@ func sdkTimestampFormatters() -> (precise: ISO8601DateFormatter, plain: ISO8601D
 /// HTTP header, or Unix time in seconds (10 digits) or milliseconds (13). No zone means UTC.
 struct SdkDateReader {
     /// Go writes the zone twice, as in `+0200 CEST`.
-    internal static let isoPattern = #"^(\d{4}-\d\d-\d\d|\d{8}(?=[Tt]))"#
+    static let isoPattern = #"^(\d{4}-\d\d-\d\d|\d{8}(?=[Tt]))"#
         + #"(?:[Tt ](\d\d):?(\d\d)(?::?([0-5]\d|60)(?:\.(\d+))?)?"#
         + #" ?(?:[Zz]|UTC|GMT|([+-]\d\d):?(\d\d)?)?(?: [A-Z]+)?)?$"#
 
-    internal let iso = try? NSRegularExpression(pattern: isoPattern)
-    internal let calendar: Foundation.Calendar
-    internal let headerDates = DateFormatter()
+    let iso = try? NSRegularExpression(pattern: isoPattern)
+    let calendar: Foundation.Calendar
+    let headerDates = DateFormatter()
 
     init() {
         var calendar = Foundation.Calendar(identifier: .gregorian)
@@ -140,8 +140,8 @@ struct SdkDateReader {
 
     func date(from text: String) -> Date? {
         if text.count == 10 || text.count == 13,
-            text.allSatisfy({ ("0" ... "9").contains($0) }),
-            let time = Double(text) {
+           text.allSatisfy({ ("0" ... "9").contains($0) }),
+           let time = Double(text) {
             return Date(timeIntervalSince1970: text.count == 13 ? time / 1000 : time)
         }
         guard let match = iso?.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) else {
@@ -155,7 +155,9 @@ struct SdkDateReader {
             year: Int(day.prefix(4)), month: Int(day.dropFirst(4).prefix(2)), day: Int(day.suffix(2)),
             hour: Int(parts[2]) ?? 0, minute: Int(parts[3]) ?? 0
         )
-        guard components.isValidDate(in: calendar), let minute = calendar.date(from: components) else { return nil }
+        guard components.isValidDate(in: calendar), let minute = calendar.date(from: components) else {
+            return nil
+        }
         let offset = (Double(parts[6]) ?? 0) * 3600 + (Double(parts[6].prefix(1) + parts[7]) ?? 0) * 60
         return minute.addingTimeInterval((Double("\(parts[4]).\(parts[5])") ?? 0) - offset)
     }

@@ -58,23 +58,32 @@ public indirect enum FilterProjectEnvsResponseWithPaginationEnvsItemContentHint:
 }
 
 extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
             Self.offerMembersFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(to: &closest)
-            Self.offerMembersFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling(to: &closest)
-            Self.offerMembersFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString(to: &closest)
+            Self
+                .offerMembersFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString(
+                    to: &closest
+                )
             if let member = closest.member {
                 self = member
                 return
             }
         }
-        if let value = Self.decodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(from: container) {
+        if let value = Self
+            .decodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(from: container) {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(
+                from: container
+            ) {
             self = value
             return
         }
@@ -82,8 +91,14 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(
+            to: encoder
+        ) {
+            return
+        }
     }
 }
 
@@ -93,35 +108,35 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
     ) {
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl
         )
     }
 }
@@ -132,35 +147,35 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
     ) {
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -171,7 +186,7 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
     ) {
         closest.offer(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString.self,
-            as: Self.filterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString
+            as: filterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString
         )
     }
 }
@@ -183,62 +198,62 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -251,27 +266,27 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString.self
         ) {
-            return             .filterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString(value)
+            return .filterProjectEnvsResponseWithPaginationEnvsItemContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -282,8 +297,10 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(value): try container.encode(value); return true
-        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl(value): try container.encode(value); return true
+        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisUrl(value): try container
+            .encode(value); return true
+        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiUrl(value): try container
+            .encode(value); return true
         case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintRedisRestApiToken(value):
             try container.encode(value)
             return true
@@ -293,26 +310,32 @@ extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
         case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobReadWriteToken(value):
             try container.encode(value)
             return true
-        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId(value): try container.encode(value); return true
+        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId(value): try container
+            .encode(value); return true
         case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobWebhookPublicKey(value):
             try container.encode(value)
             return true
-        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl(value): try container.encode(value); return true
+        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrl(value): try container
+            .encode(value); return true
         case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUrlNonPooling(value):
             try container.encode(value)
             return true
         case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPrismaUrl(value):
             try container.encode(value)
             return true
-        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser(value): try container.encode(value); return true
-        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost(value): try container.encode(value); return true
+        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser(value): try container
+            .encode(value); return true
+        case let .filterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresHost(value): try container
+            .encode(value); return true
         default: return false
         }
     }
 }
 
 extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHint {
-    func encodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(to encoder: Encoder)
+    func encodeBranchesFromFilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresPassword(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
@@ -348,24 +371,24 @@ public struct FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionString: 
     public init(projectId: String, type: FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionStringType) throws {
         self.projectId = projectId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionString {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithKeyContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -389,10 +412,10 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCount: Codable, Se
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCount {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.envs = try container.sdkDecodeRequired(.envs)
-        self.hiddenProductionEnvCount = try container.sdkDecodeRequired(.hiddenProductionEnvCount)
+        envs = try container.sdkDecodeRequired(.envs)
+        hiddenProductionEnvCount = try container.sdkDecodeRequired(.hiddenProductionEnvCount)
     }
 }

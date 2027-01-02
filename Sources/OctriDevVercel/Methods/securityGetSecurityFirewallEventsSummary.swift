@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
-    public struct GetSecurityFirewallEventsSummaryOptions: Codable, Sendable {
+public extension SecurityMethods {
+    struct GetSecurityFirewallEventsSummaryOptions: Codable, Sendable {
         public var projectId: String
         public var startTimestamp: Double?
         public var endTimestamp: Double?
@@ -61,7 +61,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSecurityFirewallEventsSummary(
+    static func getSecurityFirewallEventsSummary(
         config: ClientConfig,
         options: GetSecurityFirewallEventsSummaryOptions,
         requestOptions: RequestOptions? = nil
@@ -103,7 +103,8 @@ extension SecurityMethods {
                 SdkQueryParameter("ruleId", values: options.ruleId, style: "form", explode: true),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "getSecurityFirewallEventsSummary", options: requestOptions)
+            ], decoder: .json, operationId: "getSecurityFirewallEventsSummary", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

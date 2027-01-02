@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LogDrainsMethods {
+public extension LogDrainsMethods {
     /// Lists log drains owned by the authenticated account. Use `projectId` or `projectIdOrName` to scope the list to a
     /// project, and `includeMetadata` to control whether project metadata is included; this deprecated operation
     /// requires an account AccessToken.
@@ -19,7 +19,7 @@ extension LogDrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listLogDrains(
+    static func listLogDrains(
         config: ClientConfig,
         projectId: String? = nil,
         projectIdOrName: String? = nil,
@@ -28,7 +28,7 @@ extension LogDrainsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListLogDrainsResponse {
-        if let projectId = projectId {
+        if let projectId {
             try sdkValidatePattern("projectId", projectId, #"^[a-zA-z0-9_]+$"#)
         }
 
@@ -42,7 +42,8 @@ extension LogDrainsMethods {
                 SdkQueryParameter("includeMetadata", value: includeMetadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listLogDrains", options: requestOptions)
+            ], decoder: .json, operationId: "listLogDrains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

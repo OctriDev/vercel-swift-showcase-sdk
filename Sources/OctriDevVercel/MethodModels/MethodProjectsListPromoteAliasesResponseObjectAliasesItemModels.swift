@@ -25,12 +25,12 @@ public struct ListPromoteAliasesResponseObjectAliasesItem: Codable, Sendable {
     }
 }
 
-extension ListPromoteAliasesResponseObjectAliasesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListPromoteAliasesResponseObjectAliasesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeRequired(.alias)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
+        alias = try container.sdkDecodeRequired(.alias)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 
@@ -59,14 +59,14 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentCreator {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
-        self.gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
+        email = try container.sdkDecodeRequired(.email)
+        uid = try container.sdkDecodeRequired(.uid)
+        username = try container.sdkDecodeRequired(.username)
+        githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
+        gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
     }
 }
 
@@ -82,24 +82,24 @@ public struct RemoveProjectEnvResponseWithoutSystemContentHintRedisUrl: Codable,
     public init(storeId: String, type: RemoveProjectEnvResponseWithoutSystemContentHintRedisUrlType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithoutSystemContentHintRedisUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RemoveProjectEnvResponseWithoutSystemContentHintRedisUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RemoveProjectEnvResponseWithoutSystemContentHintRedisUrl {
-    public init(from decoder: Decoder) throws {
+public extension RemoveProjectEnvResponseWithoutSystemContentHintRedisUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithoutSystemContentHintRedisUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RemoveProjectEnvResponseWithoutSystemContentHintRedisUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -138,11 +138,11 @@ public struct GetProjectsResponseCustomEnvironmentsItemBranchMatcher: Codable, S
     }
 }
 
-extension GetProjectsResponseCustomEnvironmentsItemBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseCustomEnvironmentsItemBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -183,13 +183,13 @@ public struct ListProjectsResponseItemSecurityFirewallRoutesItemTransformsItem: 
     }
 }
 
-extension ListProjectsResponseItemSecurityFirewallRoutesItemTransformsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemSecurityFirewallRoutesItemTransformsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.args = try container.sdkDecodeRequired(.args)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
+        args = try container.sdkDecodeRequired(.args)
+        op = try container.sdkDecodeRequired(.op)
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -233,12 +233,12 @@ public struct ListProjectsResponseProjectsDefaultResourceConfigProjectsDefaultRe
     }
 }
 
-extension ListProjectsResponseProjectsDefaultResourceConfigProjectsDefaultResourceConfigBuildMachineElasticTransition {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseProjectsDefaultResourceConfigProjectsDefaultResourceConfigBuildMachineElasticTransition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algorithmVersion = try container.sdkDecodeRequired(.algorithmVersion)
-        self.at = try container.sdkDecodeRequired(.at)
-        self.direction = try container.sdkDecodeRequired(.direction)
+        algorithmVersion = try container.sdkDecodeRequired(.algorithmVersion)
+        at = try container.sdkDecodeRequired(.at)
+        direction = try container.sdkDecodeRequired(.direction)
     }
 }
 
@@ -266,11 +266,11 @@ public struct UpdateMicrofrontendsResponseSecurityManagedRulesBotFilter: Codable
     }
 }
 
-extension UpdateMicrofrontendsResponseSecurityManagedRulesBotFilter {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseSecurityManagedRulesBotFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -308,14 +308,14 @@ public struct CreateProjectResponseLatestDeploymentsItemCreator: Codable, Sendab
     }
 }
 
-extension CreateProjectResponseLatestDeploymentsItemCreator {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseLatestDeploymentsItemCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
-        self.gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
+        email = try container.sdkDecodeRequired(.email)
+        uid = try container.sdkDecodeRequired(.uid)
+        username = try container.sdkDecodeRequired(.username)
+        githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
+        gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
     }
 }
 
@@ -335,11 +335,11 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentAliasError {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -361,11 +361,11 @@ public struct UpdateMicrofrontendsResponseLatestDeploymentsItemBuildsItem: Codab
     }
 }
 
-extension UpdateMicrofrontendsResponseLatestDeploymentsItemBuildsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLatestDeploymentsItemBuildsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.use = try container.sdkDecodeRequired(.use)
-        self.dest = try container.sdkDecodeIfPresent(.dest)
-        self.src = try container.sdkDecodeIfPresent(.src)
+        use = try container.sdkDecodeRequired(.use)
+        dest = try container.sdkDecodeIfPresent(.dest)
+        src = try container.sdkDecodeIfPresent(.src)
     }
 }

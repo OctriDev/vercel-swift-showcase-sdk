@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
-    public struct CreateFlagOptions: Codable, Sendable {
+public extension FeatureFlagsMethods {
+    struct CreateFlagOptions: Codable, Sendable {
         public var projectIdOrName: String
         public var slug: String
         public var kind: CreateFlagRequestBodyKind
@@ -77,7 +77,7 @@ extension FeatureFlagsMethods {
     ///   - permanent: Whether this flag is marked as permanent, indicating it should
     ///     not be removed
     ///   - tags: Tags for categorizing the flag
-    public static func createFlag(
+    static func createFlag(
         config: ClientConfig,
         options: CreateFlagOptions,
         requestOptions: RequestOptions? = nil
@@ -85,7 +85,7 @@ extension FeatureFlagsMethods {
         try sdkValidatePattern("slug", options.slug, #"^[a-zA-Z0-9_-]{1,512}$"#)
 
         if let seed = options.seed {
-            try validateRange("seed", Double(seed), min: 0, max: 100000)
+            try validateRange("seed", Double(seed), min: 0, max: 100_000)
         }
 
         if let maintainerIds = options.maintainerIds {
@@ -103,13 +103,14 @@ extension FeatureFlagsMethods {
             [
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", options.projectIdOrName),
-                "/feature-flags/flags"
+                "/feature-flags/flags",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug2),
-            ], body: requestBody, decoder: .json, operationId: "createFlag", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createFlag", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -149,28 +150,28 @@ struct CreateFlagRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.slug, forKey: SdkCodingKey("slug"))
-        try keyedContainer.encode(self.kind, forKey: SdkCodingKey("kind"))
-        try keyedContainer.encode(self.environments, forKey: SdkCodingKey("environments"))
-        try keyedContainer.encodeIfPresent(self.variants, forKey: SdkCodingKey("variants"))
-        try keyedContainer.encodeIfPresent(self.seed, forKey: SdkCodingKey("seed"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.maintainerIds, forKey: SdkCodingKey("maintainerIds"))
-        try keyedContainer.encodeIfPresent(self.permanent, forKey: SdkCodingKey("permanent"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(slug, forKey: SdkCodingKey("slug"))
+        try keyedContainer.encode(kind, forKey: SdkCodingKey("kind"))
+        try keyedContainer.encode(environments, forKey: SdkCodingKey("environments"))
+        try keyedContainer.encodeIfPresent(variants, forKey: SdkCodingKey("variants"))
+        try keyedContainer.encodeIfPresent(seed, forKey: SdkCodingKey("seed"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(maintainerIds, forKey: SdkCodingKey("maintainerIds"))
+        try keyedContainer.encodeIfPresent(permanent, forKey: SdkCodingKey("permanent"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
     }
 
     init(options: FeatureFlagsMethods.CreateFlagOptions) {
-        self.slug = options.slug
-        self.kind = options.kind
-        self.environments = options.environments
-        self.variants = options.variants
-        self.seed = options.seed
-        self.description = options.description
-        self.state = options.state
-        self.maintainerIds = options.maintainerIds
-        self.permanent = options.permanent
-        self.tags = options.tags
+        slug = options.slug
+        kind = options.kind
+        environments = options.environments
+        variants = options.variants
+        seed = options.seed
+        description = options.description
+        state = options.state
+        maintainerIds = options.maintainerIds
+        permanent = options.permanent
+        tags = options.tags
     }
 }

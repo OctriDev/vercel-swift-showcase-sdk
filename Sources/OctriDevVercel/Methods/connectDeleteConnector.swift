@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
+public extension ConnectMethods {
     /// Deletes a connector and its project connections and installation records. Use this operation when you want to
     /// remove the connector and its associated connections and installations from the team.
     ///
@@ -24,7 +24,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func deleteConnector(
+    static func deleteConnector(
         config: ClientConfig,
         connector: String,
         teamId: String? = nil,
@@ -50,8 +50,9 @@ extension ConnectMethods {
                 "409": ConnectError.self,
                 "410": ConnectError.self,
                 "422": ConnectError.self,
-                "502": ConnectError.self
-            ])
+                "502": ConnectError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

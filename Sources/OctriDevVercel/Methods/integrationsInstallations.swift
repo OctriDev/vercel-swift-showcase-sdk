@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IntegrationsMethods {
+public extension IntegrationsMethods {
     /// Connects a provisioned integration resource to a project. Supply `projectId` in the request body to establish
     /// the connection, and optionally choose which environments receive environment variables or mark those variables
     /// as sensitive. Use this operation for a resource that has already been provisioned through an integration.
@@ -19,7 +19,7 @@ extension IntegrationsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func connectIntegrationResourceToProject(
+    static func connectIntegrationResourceToProject(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
@@ -43,7 +43,7 @@ extension IntegrationsMethods {
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/resources/",
                 sdkPathParameter("resourceId", resourceId),
-                "/connections"
+                "/connections",
             ].joined(),
             config: config,
             query: [
@@ -53,7 +53,8 @@ extension IntegrationsMethods {
             body: requestBody,
             decoder: .empty,
             operationId: "connectIntegrationResourceToProject",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -65,8 +66,8 @@ struct ConnectIntegrationResourceToProjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encodeIfPresent(self.envVarEnvironments, forKey: SdkCodingKey("envVarEnvironments"))
-        try keyedContainer.encodeIfPresent(self.makeEnvVarsSensitive, forKey: SdkCodingKey("makeEnvVarsSensitive"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encodeIfPresent(envVarEnvironments, forKey: SdkCodingKey("envVarEnvironments"))
+        try keyedContainer.encodeIfPresent(makeEnvVarsSensitive, forKey: SdkCodingKey("makeEnvVarsSensitive"))
     }
 }

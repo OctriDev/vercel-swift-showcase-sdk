@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Checks whether a manifest exists in a Docker repository by its tag or digest reference. Docker clients use this
     /// check during a push to determine whether the manifest or a referenced config blob is already present. Supply the
     /// repository components and a valid `reference`.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - reference: Manifest reference: a tag or digest.
-    public static func headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    static func headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -54,7 +54,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/manifests/",
-                sdkPathParameter("reference", reference)
+                sdkPathParameter("reference", reference),
             ].joined(),
             config: config,
             decoder: .empty,

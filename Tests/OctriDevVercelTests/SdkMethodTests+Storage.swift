@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createStorageStoresBlob")
         let actual = try await client.storage.createStoresBlob(
-                    name: "Example Name",
-                    region: example.argument("region"),
-                    access: example.argument("access"),
-                    projectId: "project-1"
-                )
+            name: "Example Name",
+            region: example.argument("region"),
+            access: example.argument("access"),
+            projectId: "project-1"
+        )
         try example.expect(actual)
     }
 
@@ -22,8 +22,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteStorageStoresBlobById")
         let actual = try await client.storage.deleteStoresBlobById(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getStorageStoresById")
         let actual = try await client.storage.getStoresById(
-                    id: "id-1",
-                    skipMetadata: false,
-                    includeGuides: false
-                )
+            id: "id-1",
+            skipMetadata: false,
+            includeGuides: false
+        )
         try example.expect(actual)
     }
 }

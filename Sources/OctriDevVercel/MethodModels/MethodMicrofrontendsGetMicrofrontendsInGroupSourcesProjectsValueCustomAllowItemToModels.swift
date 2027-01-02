@@ -17,7 +17,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesP
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,9 +36,13 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValu
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs(value):
+        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs(
+            value
+        ):
             try container.encode(value)
-        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset(value):
+        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -49,11 +52,11 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValu
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset
         )
     }
 }
@@ -63,12 +66,16 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValu
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithSlugs(
+                value
+            )
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset(
+                value
+            )
         }
         return nil
     }
@@ -84,7 +91,6 @@ public indirect enum GetMicrofrontendsConfigForProjectResponseConfigApplications
 }
 
 extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -104,8 +110,10 @@ extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue: Coda
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment(value): try container.encode(value)
-        case let .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting(value): try container.encode(value)
+        case let .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment(value): try container
+            .encode(value)
+        case let .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting(value): try container
+            .encode(value)
         }
     }
 }
@@ -114,11 +122,11 @@ extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment.self,
-            as: Self.getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment
+            as: getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment
         )
         closest.offer(
             GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting.self,
-            as: Self.getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting
+            as: getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting
         )
     }
 }
@@ -128,12 +136,12 @@ extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue {
         if let value = try? container.decode(
             GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment.self
         ) {
-            return             .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment(value)
+            return .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting.self
         ) {
-            return             .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting(value)
+            return .getMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting(value)
         }
         return nil
     }
@@ -154,11 +162,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueR
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRedirect {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValueRedirect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.permanent = try container.sdkDecodeRequired(.permanent)
+        location = try container.sdkDecodeRequired(.location)
+        permanent = try container.sdkDecodeRequired(.permanent)
     }
 }
 
@@ -182,11 +190,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemB
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -222,11 +230,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjects
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 
@@ -261,12 +269,12 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSou
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.sources = try container.sdkDecodeRequired(.sources)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        environments = try container.sdkDecodeRequired(.environments)
+        sources = try container.sdkDecodeRequired(.sources)
     }
 }
 
@@ -304,13 +312,13 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseStagesIt
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseStagesItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemRollingReleaseStagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
-        self.requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
     }
 }
 
@@ -352,16 +360,16 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemAnalytics: Codable, Se
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemAnalytics {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemAnalytics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.disabledAt = try container.sdkDecodeRequired(.disabledAt)
-        self.enabledAt = try container.sdkDecodeRequired(.enabledAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
-        self.paidAt = try container.sdkDecodeIfPresent(.paidAt)
-        self.sampleRatePercent = try container.sdkDecodeIfPresent(.sampleRatePercent)
-        self.spendLimitInDollars = try container.sdkDecodeIfPresent(.spendLimitInDollars)
+        disabledAt = try container.sdkDecodeRequired(.disabledAt)
+        enabledAt = try container.sdkDecodeRequired(.enabledAt)
+        id = try container.sdkDecodeRequired(.id)
+        canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
+        paidAt = try container.sdkDecodeIfPresent(.paidAt)
+        sampleRatePercent = try container.sdkDecodeIfPresent(.sampleRatePercent)
+        spendLimitInDollars = try container.sdkDecodeIfPresent(.spendLimitInDollars)
     }
 }
 
@@ -382,11 +390,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemGitComments: Codable, 
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemGitComments {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemGitComments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.onCommit = try container.sdkDecodeRequired(.onCommit)
-        self.onPullRequest = try container.sdkDecodeRequired(.onPullRequest)
+        onCommit = try container.sdkDecodeRequired(.onCommit)
+        onPullRequest = try container.sdkDecodeRequired(.onPullRequest)
     }
 }
 
@@ -452,22 +460,22 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemO
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemOidcTokenClaims {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItemOidcTokenClaims {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aud = try container.sdkDecodeRequired(.aud)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.iss = try container.sdkDecodeRequired(.iss)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.sub = try container.sdkDecodeRequired(.sub)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
+        aud = try container.sdkDecodeRequired(.aud)
+        environment = try container.sdkDecodeRequired(.environment)
+        iss = try container.sdkDecodeRequired(.iss)
+        owner = try container.sdkDecodeRequired(.owner)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        project = try container.sdkDecodeRequired(.project)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        scope = try container.sdkDecodeRequired(.scope)
+        sub = try container.sdkDecodeRequired(.sub)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
+        plan = try container.sdkDecodeIfPresent(.plan)
     }
 }
 
@@ -494,11 +502,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProv
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.preset = try container.sdkDecodeRequired(.preset)
-        self.slugs = try container.sdkDecodeIfPresent(.slugs)
+        preset = try container.sdkDecodeRequired(.preset)
+        slugs = try container.sdkDecodeIfPresent(.slugs)
     }
 }
 
@@ -522,10 +530,10 @@ public struct GetMicrofrontendsInGroupResponse: Codable, Sendable {
     }
 }
 
-extension GetMicrofrontendsInGroupResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
+        projects = try container.sdkDecodeRequired(.projects)
     }
 }
 
@@ -535,7 +543,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemTargetsValueAli
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemTargetsValueAliasAssigned: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {

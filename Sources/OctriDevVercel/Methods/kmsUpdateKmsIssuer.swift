@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
+public extension KmsMethods {
     /// Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass `null` for
     /// `claimsSchema` to remove the schema. The response contains the updated issuer.
     ///
@@ -20,7 +20,7 @@ extension KmsMethods {
     ///   - name: The name of the issuer.
     ///   - claimsSchema: A JSON Schema used to validate the resolved token claims
     ///     when signing tokens for this issuer. Pass null to remove it.
-    public static func updateKmsIssuer(
+    static func updateKmsIssuer(
         config: ClientConfig,
         issuerId: String,
         teamId: String? = nil,
@@ -38,7 +38,8 @@ extension KmsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateKmsIssuer", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateKmsIssuer", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -52,8 +53,8 @@ extension KmsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.claimsSchema, forKey: SdkCodingKey("claimsSchema"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(claimsSchema, forKey: SdkCodingKey("claimsSchema"))
         }
     }
 
@@ -66,7 +67,7 @@ extension KmsMethods {
     ///   - issuerId: The ID of the issuer.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteKmsIssuer(
+    static func deleteKmsIssuer(
         config: ClientConfig,
         issuerId: String,
         teamId: String? = nil,
@@ -80,7 +81,8 @@ extension KmsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteKmsIssuer", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteKmsIssuer", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

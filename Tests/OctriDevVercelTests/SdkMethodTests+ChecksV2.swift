@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDeploymentCheckRun")
         let actual = try await client.checksV2.createDeploymentCheckRun(
-                    deploymentId: "deployment-1",
-                    checkId: "check-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "deployment-1",
+            checkId: "check-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -22,19 +22,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createProjectCheck")
         let actual = try await client.checksV2.createProjectCheck(
-                    options: ChecksV2Methods.CreateProjectCheckOptions(
-                        projectIdOrName: "Example Name",
-                        name: "Example Name",
-                        requires: example.argument("requires"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        isRerequestable: false,
-                        targets: ["targets"],
-                        blocks: example.argument("blocks"),
-                        source: example.argument("source"),
-                        timeout: 300
-                    )
-                )
+            options: ChecksV2Methods.CreateProjectCheckOptions(
+                projectIdOrName: "Example Name",
+                name: "Example Name",
+                requires: example.argument("requires"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                isRerequestable: false,
+                targets: ["targets"],
+                blocks: example.argument("blocks"),
+                source: example.argument("source"),
+                timeout: 300
+            )
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteProjectCheck")
         let actual = try await client.checksV2.deleteProjectCheck(
-                    projectIdOrName: "Example Name",
-                    checkId: "check-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            checkId: "check-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -54,11 +54,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDeploymentCheckRun")
         let actual = try await client.checksV2.getDeploymentCheckRun(
-                    deploymentId: "deployment-1",
-                    checkRunId: "ckr_89ha9sdhh9a9",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "deployment-1",
+            checkRunId: "ckr_89ha9sdhh9a9",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -66,11 +66,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectCheck")
         let actual = try await client.checksV2.getProjectCheck(
-                    projectIdOrName: "Example Name",
-                    checkId: "stf_89ha9sdhh9a9",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            checkId: "stf_89ha9sdhh9a9",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -78,11 +78,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCheckRuns")
         let actual = try await client.checksV2.listCheckRuns(
-                    projectIdOrName: "Example Name",
-                    checkId: "ckr_89ha9sdhh9a9",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            checkId: "ckr_89ha9sdhh9a9",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -90,10 +90,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDeploymentCheckRuns")
         let actual = try await client.checksV2.listDeploymentCheckRuns(
-                    deploymentId: "deployment-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "deployment-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -101,11 +101,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectChecks")
         let actual = try await client.checksV2.listProjectChecks(
-                    projectIdOrName: "Example Name",
-                    blocks: example.argument("blocks"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            blocks: example.argument("blocks"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -113,20 +113,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDeploymentCheckRun")
         let actual = try await client.checksV2.updateDeploymentCheckRun(
-                    options: ChecksV2Methods.UpdateDeploymentCheckRunOptions(
-                        deploymentId: "deployment-1",
-                        checkRunId: "checkRun-1",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        externalId: "external-1",
-                        externalUrl: "https://example.com",
-                        status: example.argument("status"),
-                        output: example.argument("output"),
-                        completedAt: 1,
-                        conclusion: example.argument("conclusion"),
-                        conclusionText: "conclusionText"
-                    )
-                )
+            options: ChecksV2Methods.UpdateDeploymentCheckRunOptions(
+                deploymentId: "deployment-1",
+                checkRunId: "checkRun-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                externalId: "external-1",
+                externalUrl: "https://example.com",
+                status: example.argument("status"),
+                output: example.argument("output"),
+                completedAt: 1,
+                conclusion: example.argument("conclusion"),
+                conclusionText: "conclusionText"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -134,19 +134,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProjectCheck")
         let actual = try await client.checksV2.updateProjectCheck(
-                    options: ChecksV2Methods.UpdateProjectCheckOptions(
-                        projectIdOrName: "Example Name",
-                        checkId: "check-1",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        name: "Example Name",
-                        isRerequestable: false,
-                        requires: example.argument("requires"),
-                        targets: ["targets"],
-                        blocks: example.argument("blocks"),
-                        timeout: 300
-                    )
-                )
+            options: ChecksV2Methods.UpdateProjectCheckOptions(
+                projectIdOrName: "Example Name",
+                checkId: "check-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                name: "Example Name",
+                isRerequestable: false,
+                requires: example.argument("requires"),
+                targets: ["targets"],
+                blocks: example.argument("blocks"),
+                timeout: 300
+            )
+        )
         try example.expect(actual)
     }
 }

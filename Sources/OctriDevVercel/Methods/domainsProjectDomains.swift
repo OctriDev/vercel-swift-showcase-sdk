@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Lists project domains associated with an apex domain owned by the authenticated user's account. Use `limit` to
     /// control the maximum number of results and `since` or `until` to filter by creation time using JavaScript
     /// timestamps. The response includes pagination metadata and the matching project domains.
@@ -21,7 +21,7 @@ extension DomainsMethods {
     ///   - until: Get project domains created before this JavaScript timestamp.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDomainProjectDomains(
+    static func getDomainProjectDomains(
         config: ClientConfig,
         domain: String,
         limit: Double? = nil,
@@ -41,7 +41,8 @@ extension DomainsMethods {
                 SdkQueryParameter("until", value: until),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDomainProjectDomains", options: requestOptions)
+            ], decoder: .json, operationId: "getDomainProjectDomains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -58,7 +59,7 @@ extension DomainsMethods {
     ///   - until: Get project domains created before this JavaScript timestamp.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDomainProjectDomainsPaginated(
+    static func getDomainProjectDomainsPaginated(
         config: ClientConfig,
         domain: String,
         limit: Double? = nil,
@@ -82,13 +83,13 @@ extension DomainsMethods {
         ) { $0.items }
     }
 
-    public struct GetDomainProjectDomainsPage: Sendable {
+    struct GetDomainProjectDomainsPage: Sendable {
         public let data: GetDomainProjectDomainsResponse
         public let items: [GetDomainProjectDomainsResponseProjectDomainsItem]
         public let hasMore: Bool
     }
 
-    public static func getDomainProjectDomainsPages(
+    static func getDomainProjectDomainsPages(
         config: ClientConfig,
         domain: String,
         limit: Double? = nil,
@@ -98,7 +99,7 @@ extension DomainsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetDomainProjectDomainsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = until
             while true {
                 let pageResponse = try await getDomainProjectDomains(
@@ -112,13 +113,19 @@ extension DomainsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.projectDomains
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.pagination.next != nil
                 pageContinuation.yield(
                     GetDomainProjectDomainsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

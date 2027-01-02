@@ -9,7 +9,7 @@ import Foundation
 
 public enum GlobalConfigMethods {}
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Lists all Global Configs available to the authenticated user. Use `teamId` or `slug` to perform the request on
     /// behalf of a team. Each result includes its identifier, name, digest, item count, size, and timestamps.
     ///
@@ -18,7 +18,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfigs(
+    static func getEdgeConfigs(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -31,7 +31,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfigs", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfigs", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -43,7 +44,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug2: The Team slug to perform the request on behalf of.
-    public static func createEdgeConfig(
+    static func createEdgeConfig(
         config: ClientConfig,
         slug: String,
         teamId: String? = nil,
@@ -63,7 +64,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug2),
-            ], body: requestBody, decoder: .json, operationId: "createEdgeConfig", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createEdgeConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -74,7 +76,7 @@ struct CreateEdgeConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.slug, forKey: SdkCodingKey("slug"))
-        try keyedContainer.encodeIfPresent(self.items, forKey: SdkCodingKey("items"))
+        try keyedContainer.encode(slug, forKey: SdkCodingKey("slug"))
+        try keyedContainer.encodeIfPresent(items, forKey: SdkCodingKey("items"))
     }
 }

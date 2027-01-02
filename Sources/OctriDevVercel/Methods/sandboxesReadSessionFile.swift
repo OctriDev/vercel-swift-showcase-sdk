@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Retrieves a file from a session's filesystem. Supply `path` to identify the file and optionally use `cwd` to
     /// resolve a relative path from a different base directory. The file is returned as a binary stream for download.
     ///
@@ -22,7 +22,7 @@ extension SandboxesMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - cwd: The base directory for resolving relative paths. If not specified,
     ///     paths are resolved from the sandbox home directory.
-    public static func readSessionFile(
+    static func readSessionFile(
         config: ClientConfig,
         sessionId: String,
         path: String,
@@ -40,7 +40,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .bytes, operationId: "readSessionFile", options: requestOptions)
+            ], body: requestBody, decoder: .bytes, operationId: "readSessionFile", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -51,7 +52,7 @@ struct ReadSessionFileRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.cwd, forKey: SdkCodingKey("cwd"))
+        try keyedContainer.encode(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(cwd, forKey: SdkCodingKey("cwd"))
     }
 }

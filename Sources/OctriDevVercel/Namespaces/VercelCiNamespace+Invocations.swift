@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiNamespace {
+public extension VercelCiNamespace {
     /// Lists Vercel CI invocations for a team, with optional filters for repository, branch, commit, status,
     /// conclusion, source, author, and creation time. Use `cursor` to continue from a previous response and `limit` to
     /// set the page size. The response includes invocation records, repository details, and pagination metadata.
     ///
     /// List Invocations
-    public func listInvocations(
+    func listInvocations(
         options: VercelCiMethods.ListVercelCiInvocationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiInvocationsResponse {
-        return try await VercelCiMethods.listVercelCiInvocations(
+        try await VercelCiMethods.listVercelCiInvocations(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -29,13 +29,13 @@ extension VercelCiNamespace {
     /// details.
     ///
     /// List Invocation Attempts
-    public func listInvocationAttempts(
+    func listInvocationAttempts(
         invocationId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiInvocationAttemptsResponse {
-        return try await VercelCiMethods.listVercelCiInvocationAttempts(
+        try await VercelCiMethods.listVercelCiInvocationAttempts(
             config: config,
             invocationId: invocationId,
             teamId: teamId,
@@ -54,7 +54,7 @@ extension VercelCiNamespace {
     /// immediately and again whenever it changes, and a final `{"type":"end","reason":...}` event is sent when the
     /// attempt finishes (`completed`) or the stream reaches its maximum duration (`timeout`), after which clients
     /// should reconnect.
-    public func getInvocationTree(
+    func getInvocationTree(
         invocationId: String,
         attempt: String? = nil,
         follow: Int? = nil,
@@ -62,7 +62,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiInvocationTreeResponse {
-        return try await VercelCiMethods.getVercelCiInvocationTree(
+        try await VercelCiMethods.getVercelCiInvocationTree(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -77,14 +77,14 @@ extension VercelCiNamespace {
     /// the attempt you want to inspect. The response includes the invocation record and associated repositories.
     ///
     /// Get Invocation
-    public func getInvocation(
+    func getInvocation(
         invocationId: String,
         attempt: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiInvocationResponse {
-        return try await VercelCiMethods.getVercelCiInvocation(
+        try await VercelCiMethods.getVercelCiInvocation(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -98,14 +98,14 @@ extension VercelCiNamespace {
     /// attempt to retry. The response confirms that the retry was scheduled and provides the new attempt number.
     ///
     /// Retry Invocation
-    public func retryInvocation(
+    func retryInvocation(
         invocationId: String,
         attempt: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RetryVercelCiInvocationResponse {
-        return try await VercelCiMethods.retryVercelCiInvocation(
+        try await VercelCiMethods.retryVercelCiInvocation(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -120,14 +120,14 @@ extension VercelCiNamespace {
     /// command, and creation time.
     ///
     /// List Job Definitions
-    public func listJobDefinitions(
+    func listJobDefinitions(
         invocationId: String,
         attempt: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiJobDefinitionsResponse {
-        return try await VercelCiMethods.listVercelCiJobDefinitions(
+        try await VercelCiMethods.listVercelCiJobDefinitions(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -142,7 +142,7 @@ extension VercelCiNamespace {
     /// and creation time.
     ///
     /// Get Job Definition
-    public func getJobDefinition(
+    func getJobDefinition(
         invocationId: String,
         attempt: String,
         jobDefinitionId: String,
@@ -150,7 +150,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiJobDefinitionResponse {
-        return try await VercelCiMethods.getVercelCiJobDefinition(
+        try await VercelCiMethods.getVercelCiJobDefinition(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -166,7 +166,7 @@ extension VercelCiNamespace {
     /// number and creation time, with start and completion details when available.
     ///
     /// List Job Runs
-    public func listJobRuns(
+    func listJobRuns(
         invocationId: String,
         attempt: String,
         jobDefinitionId: String,
@@ -174,7 +174,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiJobRunsResponse {
-        return try await VercelCiMethods.listVercelCiJobRuns(
+        try await VercelCiMethods.listVercelCiJobRuns(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -186,13 +186,13 @@ extension VercelCiNamespace {
     }
 }
 
-extension VercelCiNamespace {
+public extension VercelCiNamespace {
     /// Retrieves a specific run attempt for a job definition. Use `invocationId`, `attempt`, `jobDefinitionId`, and
     /// `runAttempt` to identify the run. The response contains the run's creation time and any available start and
     /// completion details.
     ///
     /// Get Job Run
-    public func getJobRun(
+    func getJobRun(
         invocationId: String,
         attempt: String,
         jobDefinitionId: String,
@@ -201,7 +201,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiJobRunResponse {
-        return try await VercelCiMethods.getVercelCiJobRun(
+        try await VercelCiMethods.getVercelCiJobRun(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -218,7 +218,7 @@ extension VercelCiNamespace {
     /// dependencies, and creation time.
     ///
     /// List Task Definitions
-    public func listTaskDefinitions(
+    func listTaskDefinitions(
         invocationId: String,
         attempt: String,
         jobDefinitionId: String,
@@ -227,7 +227,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiTaskDefinitionsResponse {
-        return try await VercelCiMethods.listVercelCiTaskDefinitions(
+        try await VercelCiMethods.listVercelCiTaskDefinitions(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -244,7 +244,7 @@ extension VercelCiNamespace {
     /// identifiers, the attempt number, creation time, and available start, completion, and deployment binding details.
     ///
     /// List Task Runs
-    public func listTaskRuns(
+    func listTaskRuns(
         invocationId: String,
         attempt: String,
         jobDefinitionId: String,
@@ -254,7 +254,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiTaskRunsResponse {
-        return try await VercelCiMethods.listVercelCiTaskRuns(
+        try await VercelCiMethods.listVercelCiTaskRuns(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -271,7 +271,7 @@ extension VercelCiNamespace {
     /// levels, such as `warn` or `error`. Each returned line includes its level, timestamp, and message.
     ///
     /// Get Invocation Logs
-    public func getInvocationLogs(
+    func getInvocationLogs(
         invocationId: String,
         attempt: String,
         level: [GetVercelCiInvocationLogsLevel]? = nil,
@@ -279,7 +279,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiInvocationLogsResponse {
-        return try await VercelCiMethods.getVercelCiInvocationLogs(
+        try await VercelCiMethods.getVercelCiInvocationLogs(
             config: config,
             invocationId: invocationId,
             attempt: attempt,
@@ -297,11 +297,11 @@ extension VercelCiNamespace {
     /// Returns log lines for the tasks of an invocation attempt in a single request, grouped by task. Tasks can be
     /// narrowed by name and by conclusion, for example `conclusion=failed` to fetch only the logs of failed tasks. With
     /// `search`, every matching task is searched at once and only tasks with matching lines are returned.
-    public func getTaskLogs(
+    func getTaskLogs(
         options: VercelCiMethods.GetVercelCiTaskLogsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiTaskLogsResponse {
-        return try await VercelCiMethods.getVercelCiTaskLogs(
+        try await VercelCiMethods.getVercelCiTaskLogs(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -312,11 +312,11 @@ extension VercelCiNamespace {
     /// to retrieve lines from a specified point. Set `follow` to 1 to request ongoing log output.
     ///
     /// Get Job Run Logs
-    public func getJobRunLogs(
+    func getJobRunLogs(
         options: VercelCiMethods.GetVercelCiJobRunLogsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiJobRunLogsResponse {
-        return try await VercelCiMethods.getVercelCiJobRunLogs(
+        try await VercelCiMethods.getVercelCiJobRunLogs(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -329,11 +329,11 @@ extension VercelCiNamespace {
     ///
     /// Get Task Run Logs With `follow=1` the response is a newline-delimited JSON stream of log lines that ends once
     /// the task run has finished and its logs are flushed, or when the stream reaches its maximum duration.
-    public func getTaskRunLogs(
+    func getTaskRunLogs(
         options: VercelCiMethods.GetVercelCiTaskRunLogsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiTaskRunLogsResponse {
-        return try await VercelCiMethods.getVercelCiTaskRunLogs(
+        try await VercelCiMethods.getVercelCiTaskRunLogs(
             config: config,
             options: options,
             requestOptions: requestOptions

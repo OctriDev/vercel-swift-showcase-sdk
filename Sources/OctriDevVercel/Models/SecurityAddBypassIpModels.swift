@@ -9,7 +9,6 @@ public indirect enum AddBypassIpResponse: Sendable {
 }
 
 extension AddBypassIpResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension AddBypassIpResponse: Codable {
 
 extension AddBypassIpResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(AddBypassIpResponseWithPagination.self, as: Self.addBypassIpResponseWithPagination)
-        closest.offer(AddBypassIpResponseWithOnlyOkAndResult.self, as: Self.addBypassIpResponseWithOnlyOkAndResult)
+        closest.offer(AddBypassIpResponseWithPagination.self, as: addBypassIpResponseWithPagination)
+        closest.offer(AddBypassIpResponseWithOnlyOkAndResult.self, as: addBypassIpResponseWithOnlyOkAndResult)
     }
 }
 
@@ -50,7 +49,7 @@ extension AddBypassIpResponse {
         if let value = try? container.decode(
             AddBypassIpResponseWithOnlyOkAndResult.self
         ) {
-            return             .addBypassIpResponseWithOnlyOkAndResult(value)
+            return .addBypassIpResponseWithOnlyOkAndResult(value)
         }
         return nil
     }
@@ -74,12 +73,12 @@ public struct AddBypassIpResponseWithPagination: Codable, Sendable {
     }
 }
 
-extension AddBypassIpResponseWithPagination {
-    public init(from decoder: Decoder) throws {
+public extension AddBypassIpResponseWithPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ok = try container.sdkDecodeRequired(.ok)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
-        self.result = try container.sdkDecodeRequired(.result)
+        ok = try container.sdkDecodeRequired(.ok)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
+        result = try container.sdkDecodeRequired(.result)
     }
 }
 
@@ -98,11 +97,11 @@ public struct AddBypassIpResponseWithOnlyOkAndResult: Codable, Sendable {
     }
 }
 
-extension AddBypassIpResponseWithOnlyOkAndResult {
-    public init(from decoder: Decoder) throws {
+public extension AddBypassIpResponseWithOnlyOkAndResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ok = try container.sdkDecodeRequired(.ok)
-        self.result = try container.sdkDecodeIfPresent(.result)
+        ok = try container.sdkDecodeRequired(.ok)
+        result = try container.sdkDecodeIfPresent(.result)
     }
 }
 
@@ -172,23 +171,23 @@ public struct AddBypassIpResponseWithOnlyOkAndResultResultItem: Codable, Sendabl
     }
 }
 
-extension AddBypassIpResponseWithOnlyOkAndResultResultItem {
-    public init(from decoder: Decoder) throws {
+public extension AddBypassIpResponseWithOnlyOkAndResultResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ip = try container.sdkDecodeRequired(.ip)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.updatedAtHour = try container.sdkDecodeRequired(.updatedAtHour)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.isProjectRule = try container.sdkDecodeIfPresent(.isProjectRule)
-        self.note = try container.sdkDecodeIfPresent(.note)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        domain = try container.sdkDecodeRequired(.domain)
+        id = try container.sdkDecodeRequired(.id)
+        ip = try container.sdkDecodeRequired(.ip)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        updatedAtHour = try container.sdkDecodeRequired(.updatedAtHour)
+        action = try container.sdkDecodeIfPresent(.action)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        isProjectRule = try container.sdkDecodeIfPresent(.isProjectRule)
+        note = try container.sdkDecodeIfPresent(.note)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
     }
 }
 
@@ -230,16 +229,16 @@ public struct AddBypassIpResponseWithPaginationResultItem: Codable, Sendable {
     }
 }
 
-extension AddBypassIpResponseWithPaginationResultItem {
-    public init(from decoder: Decoder) throws {
+public extension AddBypassIpResponseWithPaginationResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isProjectRule = try container.sdkDecodeRequired(.isProjectRule)
-        self.note = try container.sdkDecodeRequired(.note)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
+        domain = try container.sdkDecodeRequired(.domain)
+        id = try container.sdkDecodeRequired(.id)
+        isProjectRule = try container.sdkDecodeRequired(.isProjectRule)
+        note = try container.sdkDecodeRequired(.note)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        ip = try container.sdkDecodeIfPresent(.ip)
     }
 }
 

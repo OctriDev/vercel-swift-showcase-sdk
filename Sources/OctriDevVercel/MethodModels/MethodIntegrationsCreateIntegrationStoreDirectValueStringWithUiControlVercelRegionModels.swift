@@ -57,7 +57,7 @@ public struct CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaProp
         type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionType,
         uiControl: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiControl,
         uiOptions: CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiOptionsList,
-        `default`: String? = nil,
+        default: String? = nil,
         description: String? = nil,
         maxLength: Double? = nil,
         minLength: Double? = nil,
@@ -66,54 +66,54 @@ public struct CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaProp
             nil,
         uiDisabled: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiDisabled? =
             nil,
-        uiFormattedValue:
-                CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiFormattedValue? =
-                    nil,
-                uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden? =
-                    nil,
-                uiLabel: String? = nil,
-                uiPaidOnly: Bool? = nil,
-                uiPlaceholder: String? = nil,
-                uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly? =
-                    nil) {
-            self.type = type
-            self.uiControl = uiControl
-            self.uiOptions = uiOptions
-            self.`default` = `default`
-            self.description = description
-            self.maxLength = maxLength
-            self.minLength = minLength
-            self.pattern = pattern
-            self.uiDescription = uiDescription
-            self.uiDisabled = uiDisabled
-            self.uiFormattedValue = uiFormattedValue
-            self.uiHidden = uiHidden
-            self.uiLabel = uiLabel
-            self.uiPaidOnly = uiPaidOnly
-            self.uiPlaceholder = uiPlaceholder
-            self.uiReadOnly = uiReadOnly
-        }
+        uiFormattedValue: CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelRegionUiFormattedValue? =
+            nil,
+        uiHidden: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiHidden? =
+            nil,
+        uiLabel: String? = nil,
+        uiPaidOnly: Bool? = nil,
+        uiPlaceholder: String? = nil,
+        uiReadOnly: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelRegionUiReadOnly? =
+            nil
+    ) {
+        self.type = type
+        self.uiControl = uiControl
+        self.uiOptions = uiOptions
+        self.default = `default`
+        self.description = description
+        self.maxLength = maxLength
+        self.minLength = minLength
+        self.pattern = pattern
+        self.uiDescription = uiDescription
+        self.uiDisabled = uiDisabled
+        self.uiFormattedValue = uiFormattedValue
+        self.uiHidden = uiHidden
+        self.uiLabel = uiLabel
+        self.uiPaidOnly = uiPaidOnly
+        self.uiPlaceholder = uiPlaceholder
+        self.uiReadOnly = uiReadOnly
+    }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlVercelRegion {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueStringWithUiControlVercelRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.uiControl = try container.sdkDecodeRequired(.uiControl)
-        self.uiOptions = try container.sdkDecodeRequired(.uiOptions)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.maxLength = try container.sdkDecodeIfPresent(.maxLength)
-        self.minLength = try container.sdkDecodeIfPresent(.minLength)
-        self.pattern = try container.sdkDecodeIfPresent(.pattern)
-        self.uiDescription = try container.sdkDecodeIfPresent(.uiDescription)
-        self.uiDisabled = try container.sdkDecodeIfPresent(.uiDisabled)
-        self.uiFormattedValue = try container.sdkDecodeIfPresent(.uiFormattedValue)
-        self.uiHidden = try container.sdkDecodeIfPresent(.uiHidden)
-        self.uiLabel = try container.sdkDecodeIfPresent(.uiLabel)
-        self.uiPaidOnly = try container.sdkDecodeIfPresent(.uiPaidOnly)
-        self.uiPlaceholder = try container.sdkDecodeIfPresent(.uiPlaceholder)
-        self.uiReadOnly = try container.sdkDecodeIfPresent(.uiReadOnly)
+        type = try container.sdkDecodeRequired(.type)
+        uiControl = try container.sdkDecodeRequired(.uiControl)
+        uiOptions = try container.sdkDecodeRequired(.uiOptions)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        description = try container.sdkDecodeIfPresent(.description)
+        maxLength = try container.sdkDecodeIfPresent(.maxLength)
+        minLength = try container.sdkDecodeIfPresent(.minLength)
+        pattern = try container.sdkDecodeIfPresent(.pattern)
+        uiDescription = try container.sdkDecodeIfPresent(.uiDescription)
+        uiDisabled = try container.sdkDecodeIfPresent(.uiDisabled)
+        uiFormattedValue = try container.sdkDecodeIfPresent(.uiFormattedValue)
+        uiHidden = try container.sdkDecodeIfPresent(.uiHidden)
+        uiLabel = try container.sdkDecodeIfPresent(.uiLabel)
+        uiPaidOnly = try container.sdkDecodeIfPresent(.uiPaidOnly)
+        uiPlaceholder = try container.sdkDecodeIfPresent(.uiPlaceholder)
+        uiReadOnly = try container.sdkDecodeIfPresent(.uiReadOnly)
     }
 }
 
@@ -146,10 +146,10 @@ public struct GetConfigurationProductsResponseProductsItemMetadataSchemaProperti
     }
 }
 
-extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiReadOnlyObject {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiReadOnlyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expr = try container.sdkDecodeRequired(.expr)
+        expr = try container.sdkDecodeRequired(.expr)
     }
 }
 
@@ -162,13 +162,16 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreProductMetadataSch
 }
 
 extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabled: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
-            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject.self
+            CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject
+                .self
         ) {
-            self = .createIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject(value)
+            self =
+                .createIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject(
+                    value
+                )
             return
         }
         if let value = try? container.decode(Bool.self) {
@@ -185,7 +188,9 @@ extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStr
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject(value):
+        case let .createIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject(
+            value
+        ):
             try container.encode(value)
         case let .boolValue(value): try container.encode(value)
         case let .stringValue(value): try container.encode(value)
@@ -210,10 +215,10 @@ public struct CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValu
     }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlDomainUiDisabledObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expr = try container.sdkDecodeRequired(.expr)
+        expr = try container.sdkDecodeRequired(.expr)
     }
 }
 
@@ -230,10 +235,10 @@ public struct CreateIntegrationStoreDirectResponseStoreProductMetadataValueStrin
     }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiReadOnlyObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiReadOnlyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expr = try container.sdkDecodeRequired(.expr)
+        expr = try container.sdkDecodeRequired(.expr)
     }
 }
 
@@ -246,13 +251,15 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreProductMetadataSch
 }
 
 extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnly: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
             CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnlyObject.self
         ) {
-            self = .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnlyObject(value)
+            self =
+                .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnlyObject(
+                    value
+                )
             return
         }
         if let value = try? container.decode(Bool.self) {
@@ -269,7 +276,9 @@ extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaProperti
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnlyObject(value):
+        case let .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiReadOnlyObject(
+            value
+        ):
             try container.encode(value)
         case let .boolValue(value): try container.encode(value)
         case let .stringValue(value): try container.encode(value)
@@ -302,14 +311,14 @@ public struct CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValu
 
     public init(
         type: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueArrayWithUiControlMultiSelectItemsType,
-        `default`: String? = nil,
+        default: String? = nil,
         description: String? = nil,
         maxLength: Double? = nil,
         minLength: Double? = nil,
         pattern: String? = nil
     ) {
         self.type = type
-        self.`default` = `default`
+        self.default = `default`
         self.description = description
         self.maxLength = maxLength
         self.minLength = minLength
@@ -317,15 +326,15 @@ public struct CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValu
     }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueArrayWithUiControlMultiSelectItems {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueArrayWithUiControlMultiSelectItems {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.maxLength = try container.sdkDecodeIfPresent(.maxLength)
-        self.minLength = try container.sdkDecodeIfPresent(.minLength)
-        self.pattern = try container.sdkDecodeIfPresent(.pattern)
+        type = try container.sdkDecodeRequired(.type)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        description = try container.sdkDecodeIfPresent(.description)
+        maxLength = try container.sdkDecodeIfPresent(.maxLength)
+        minLength = try container.sdkDecodeIfPresent(.minLength)
+        pattern = try container.sdkDecodeIfPresent(.pattern)
     }
 }
 
@@ -371,15 +380,15 @@ public struct GetConfigurationProductsResponseProductsItem: Codable, Sendable {
     }
 }
 
-extension GetConfigurationProductsResponseProductsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationProductsResponseProductsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.metadataSchema = try container.sdkDecodeRequired(.metadataSchema)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.protocols = try container.sdkDecodeRequired(.protocols)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.primaryProtocol = try container.sdkDecodeIfPresent(.primaryProtocol)
+        id = try container.sdkDecodeRequired(.id)
+        metadataSchema = try container.sdkDecodeRequired(.metadataSchema)
+        name = try container.sdkDecodeRequired(.name)
+        protocols = try container.sdkDecodeRequired(.protocols)
+        slug = try container.sdkDecodeRequired(.slug)
+        primaryProtocol = try container.sdkDecodeIfPresent(.primaryProtocol)
     }
 }
 
@@ -411,13 +420,16 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreProductMetadataSch
 }
 
 extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlRadioButtonUiHidden: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
-            CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiHiddenObject.self
+            CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiHiddenObject
+                .self
         ) {
-            self = .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiHiddenObject(value)
+            self =
+                .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiHiddenObject(
+                    value
+                )
             return
         }
         if let value = try? container.decode(Bool.self) {
@@ -434,7 +446,9 @@ extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStr
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiHiddenObject(value):
+        case let .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlRadioButtonUiHiddenObject(
+            value
+        ):
             try container.encode(value)
         case let .boolValue(value): try container.encode(value)
         case let .stringValue(value): try container.encode(value)
@@ -459,10 +473,10 @@ public struct GetConfigurationProductsResponseProductsItemMetadataSchemaValueStr
     }
 }
 
-extension GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiFormattedValue {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationProductsResponseProductsItemMetadataSchemaValueStringWithUiControlSelectUiFormattedValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expr = try container.sdkDecodeRequired(.expr)
+        expr = try container.sdkDecodeRequired(.expr)
     }
 }
 
@@ -472,7 +486,6 @@ public indirect enum SearchRepoResponseWithGitAccountProviderBitbucketReposItemO
 }
 
 extension SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

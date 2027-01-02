@@ -20,7 +20,6 @@ public indirect enum CancelDeploymentResponseFunctionsValueExperimentalTriggersI
 }
 
 extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -40,9 +39,12 @@ extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItem: Codabl
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta(value): try container.encode(value)
-        case let .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta(value): try container.encode(value)
-        case let .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta(value): try container.encode(value)
+        case let .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta(value): try container
+            .encode(value)
+        case let .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta(value): try container
+            .encode(value)
+        case let .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta(value): try container
+            .encode(value)
         }
     }
 }
@@ -51,15 +53,15 @@ extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta.self,
-            as: Self.cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta
+            as: cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta
         )
         closest.offer(
             CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta.self,
-            as: Self.cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta
+            as: cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta
         )
         closest.offer(
             CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta.self,
-            as: Self.cancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta
+            as: cancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta
         )
     }
 }
@@ -69,17 +71,17 @@ extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItem {
         if let value = try? container.decode(
             CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta.self
         ) {
-            return             .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta(value)
+            return .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV1beta(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta.self
         ) {
-            return             .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta(value)
+            return .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta.self
         ) {
-            return             .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta(value)
+            return .cancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta(value)
         }
         return nil
     }
@@ -108,12 +110,12 @@ public struct CancelDeploymentResponseChecksDeploymentAlias: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseChecksDeploymentAlias {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseChecksDeploymentAlias {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        state = try container.sdkDecodeRequired(.state)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
     }
 }
 
@@ -133,7 +135,6 @@ public indirect enum UploadFileResponse: Sendable {
 }
 
 extension UploadFileResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(UploadFileResponseObject.self) {
@@ -202,17 +203,17 @@ public struct CancelDeploymentResponseConfig: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseConfig {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.functionMemoryType = try container.sdkDecodeRequired(.functionMemoryType)
-        self.functionTimeout = try container.sdkDecodeIfPresent(.functionTimeout)
-        self.functionType = try container.sdkDecodeRequired(.functionType)
-        self.secureComputeFallbackRegion = try container.sdkDecodeIfPresent(.secureComputeFallbackRegion)
-        self.secureComputePrimaryRegion = try container.sdkDecodeIfPresent(.secureComputePrimaryRegion)
-        self.isUsingActiveCpu = try container.sdkDecodeIfPresent(.isUsingActiveCpu)
-        self.resourceConfig = try container.sdkDecodeIfPresent(.resourceConfig)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        functionMemoryType = try container.sdkDecodeRequired(.functionMemoryType)
+        functionTimeout = try container.sdkDecodeIfPresent(.functionTimeout)
+        functionType = try container.sdkDecodeRequired(.functionType)
+        secureComputeFallbackRegion = try container.sdkDecodeIfPresent(.secureComputeFallbackRegion)
+        secureComputePrimaryRegion = try container.sdkDecodeIfPresent(.secureComputePrimaryRegion)
+        isUsingActiveCpu = try container.sdkDecodeIfPresent(.isUsingActiveCpu)
+        resourceConfig = try container.sdkDecodeIfPresent(.resourceConfig)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -250,10 +251,10 @@ public struct CancelDeploymentResponseFlagsObject: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseFlagsObject {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseFlagsObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.definitions = try container.sdkDecodeRequired(.definitions)
+        definitions = try container.sdkDecodeRequired(.definitions)
     }
 }
 
@@ -276,11 +277,11 @@ public struct CancelDeploymentResponseManualProvisioning: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseManualProvisioning {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseManualProvisioning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        state = try container.sdkDecodeRequired(.state)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
     }
 }
 
@@ -301,7 +302,6 @@ public indirect enum GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId: Se
 }
 
 extension GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -358,13 +358,13 @@ public struct CancelDeploymentResponseAliasWarning: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseAliasWarning {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseAliasWarning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.link = try container.sdkDecodeIfPresent(.link)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        action = try container.sdkDecodeIfPresent(.action)
+        link = try container.sdkDecodeIfPresent(.link)
     }
 }
 
@@ -404,14 +404,14 @@ public struct CancelDeploymentResponseSeatBlock: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseSeatBlock {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseSeatBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blockCode = try container.sdkDecodeRequired(.blockCode)
-        self.gitProvider = try container.sdkDecodeIfPresent(.gitProvider)
-        self.gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
-        self.isVerified = try container.sdkDecodeIfPresent(.isVerified)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        blockCode = try container.sdkDecodeRequired(.blockCode)
+        gitProvider = try container.sdkDecodeIfPresent(.gitProvider)
+        gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
+        isVerified = try container.sdkDecodeIfPresent(.isVerified)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -498,21 +498,21 @@ public struct CancelDeploymentResponseFunctionsValue: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseFunctionsValue {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseFunctionsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.affinity = try container.sdkDecodeIfPresent(.affinity)
-        self.architecture = try container.sdkDecodeIfPresent(.architecture)
-        self.excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
-        self.experimentalTriggers = try container.sdkDecodeIfPresent(.experimentalTriggers)
-        self.functionFailoverRegions = try container.sdkDecodeIfPresent(.functionFailoverRegions)
-        self.includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDuration = try container.sdkDecodeIfPresent(.maxDuration)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.supportsCancellation = try container.sdkDecodeIfPresent(.supportsCancellation)
+        affinity = try container.sdkDecodeIfPresent(.affinity)
+        architecture = try container.sdkDecodeIfPresent(.architecture)
+        excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
+        experimentalTriggers = try container.sdkDecodeIfPresent(.experimentalTriggers)
+        functionFailoverRegions = try container.sdkDecodeIfPresent(.functionFailoverRegions)
+        includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDuration = try container.sdkDecodeIfPresent(.maxDuration)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        supportsCancellation = try container.sdkDecodeIfPresent(.supportsCancellation)
     }
 }
 
@@ -552,12 +552,12 @@ public struct CancelDeploymentResponseConfigResourceConfig: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseConfigResourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseConfigResourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
-        self.elasticConcurrency = try container.sdkDecodeIfPresent(.elasticConcurrency)
-        self.buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
+        buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
+        elasticConcurrency = try container.sdkDecodeIfPresent(.elasticConcurrency)
+        buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
     }
 }
 

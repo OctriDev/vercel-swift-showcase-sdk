@@ -22,11 +22,11 @@ public struct ListCheckRunsResponseRunsItemWithCheckIdSourceVercelNativeCheck: C
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithCheckIdSourceVercelNativeCheck {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithCheckIdSourceVercelNativeCheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeIfPresent(.origin)
-        self.subKind = try container.sdkDecodeIfPresent(.subKind)
+        origin = try container.sdkDecodeIfPresent(.origin)
+        subKind = try container.sdkDecodeIfPresent(.subKind)
     }
 }
 
@@ -45,11 +45,11 @@ public struct ListCheckRunsResponseRunsItemWithCheckIdSourceWebhook: Codable, Se
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithCheckIdSourceWebhook {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithCheckIdSourceWebhook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.webhookId = try container.sdkDecodeIfPresent(.webhookId)
+        kind = try container.sdkDecodeRequired(.kind)
+        webhookId = try container.sdkDecodeIfPresent(.webhookId)
     }
 }
 
@@ -76,12 +76,12 @@ public struct ListCheckRunsResponseRunsItemWithCheckIdSourceApi: Codable, Sendab
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithCheckIdSourceApi {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithCheckIdSourceApi {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.selection = try container.sdkDecodeRequired(.selection)
-        self.subKind = try container.sdkDecodeRequired(.subKind)
+        origin = try container.sdkDecodeRequired(.origin)
+        selection = try container.sdkDecodeRequired(.selection)
+        subKind = try container.sdkDecodeRequired(.subKind)
     }
 }
 
@@ -113,27 +113,27 @@ public struct ListCheckRunsResponseRunsItemWithoutCheckIdSourceConfig: Codable, 
         self.origin = origin
         self.subKind = subKind
         self.invocationAttempt = invocationAttempt
-            try sdkValidateRawEnum(
-                "origin",
-                self.origin,
-                ListCheckRunsResponseRunsItemWithoutCheckIdSourceConfigOrigin.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "origin",
+            self.origin,
+            ListCheckRunsResponseRunsItemWithoutCheckIdSourceConfigOrigin.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithoutCheckIdSourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithoutCheckIdSourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invocationId = try container.sdkDecodeRequired(.invocationId)
-        self.jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.subKind = try container.sdkDecodeRequired(.subKind)
-        self.invocationAttempt = try container.sdkDecodeIfPresent(.invocationAttempt)
-            try sdkValidateRawEnum(
-                "origin",
-                self.origin,
-                ListCheckRunsResponseRunsItemWithoutCheckIdSourceConfigOrigin.allCases.map(\.rawValue)
-            )
+        invocationId = try container.sdkDecodeRequired(.invocationId)
+        jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
+        origin = try container.sdkDecodeRequired(.origin)
+        subKind = try container.sdkDecodeRequired(.subKind)
+        invocationAttempt = try container.sdkDecodeIfPresent(.invocationAttempt)
+        try sdkValidateRawEnum(
+            "origin",
+            origin,
+            ListCheckRunsResponseRunsItemWithoutCheckIdSourceConfigOrigin.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -167,14 +167,14 @@ public struct ListCheckRunsResponseRunsItemWithCheckIdSourceIntegration: Codable
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithCheckIdSourceIntegration {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithCheckIdSourceIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        kind = try container.sdkDecodeRequired(.kind)
+        externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
     }
 }
 
@@ -282,32 +282,32 @@ public struct ListCheckRunsResponseRunsItemWithoutCheckId: Codable, Sendable {
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithoutCheckId {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithoutCheckId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.blocks = try container.sdkDecodeIfPresent(.blocks)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.conclusionText = try container.sdkDecodeIfPresent(.conclusionText)
-        self.expectationRef = try container.sdkDecodeIfPresent(.expectationRef)
-        self.expectationRevision = try container.sdkDecodeIfPresent(.expectationRevision)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.requires = try container.sdkDecodeIfPresent(.requires)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.targets = try container.sdkDecodeIfPresent(.targets)
-        self.taskSummary = try container.sdkDecodeIfPresent(.taskSummary)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        status = try container.sdkDecodeRequired(.status)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        source = try container.sdkDecodeRequired(.source)
+        blocks = try container.sdkDecodeIfPresent(.blocks)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        conclusionText = try container.sdkDecodeIfPresent(.conclusionText)
+        expectationRef = try container.sdkDecodeIfPresent(.expectationRef)
+        expectationRevision = try container.sdkDecodeIfPresent(.expectationRevision)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
+        output = try container.sdkDecodeIfPresent(.output)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        requires = try container.sdkDecodeIfPresent(.requires)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        targets = try container.sdkDecodeIfPresent(.targets)
+        taskSummary = try container.sdkDecodeIfPresent(.taskSummary)
     }
 }
 
@@ -323,24 +323,24 @@ public struct ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJob: Cod
     public init(job: String, kind: ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJobKind) throws {
         self.job = job
         self.kind = kind
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJobKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJobKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJob {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.job = try container.sdkDecodeRequired(.job)
-        self.kind = try container.sdkDecodeRequired(.kind)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJobKind.allCases.map(\.rawValue)
-            )
+        job = try container.sdkDecodeRequired(.job)
+        kind = try container.sdkDecodeRequired(.kind)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionJobKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -353,23 +353,23 @@ public struct ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocati
 
     public init(kind: ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocationKind) throws {
         self.kind = kind
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocationKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocation {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocationKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionInvocationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -389,24 +389,24 @@ public struct ListCheckRunsResponseRunsItemWithoutCheckIdSourcePlatform: Codable
     ) throws {
         self.origin = origin
         self.subKind = subKind
-            try sdkValidateRawEnum(
-                "origin",
-                self.origin,
-                ListCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "origin",
+            self.origin,
+            ListCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithoutCheckIdSourcePlatform {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithoutCheckIdSourcePlatform {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.subKind = try container.sdkDecodeRequired(.subKind)
-            try sdkValidateRawEnum(
-                "origin",
-                self.origin,
-                ListCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
-            )
+        origin = try container.sdkDecodeRequired(.origin)
+        subKind = try container.sdkDecodeRequired(.subKind)
+        try sdkValidateRawEnum(
+            "origin",
+            origin,
+            ListCheckRunsResponseRunsItemWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -437,27 +437,27 @@ public struct ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionTurborep
         self.kind = kind
         self.task = task
         self.failIfNoMatch = failIfNoMatch
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionTurborepoKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionTurborepoKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionTurborepo {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionTurborepo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filters = try container.sdkDecodeRequired(.filters)
-        self.job = try container.sdkDecodeRequired(.job)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.task = try container.sdkDecodeRequired(.task)
-        self.failIfNoMatch = try container.sdkDecodeIfPresent(.failIfNoMatch)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionTurborepoKind.allCases.map(\.rawValue)
-            )
+        filters = try container.sdkDecodeRequired(.filters)
+        job = try container.sdkDecodeRequired(.job)
+        kind = try container.sdkDecodeRequired(.kind)
+        task = try container.sdkDecodeRequired(.task)
+        failIfNoMatch = try container.sdkDecodeIfPresent(.failIfNoMatch)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListCheckRunsResponseRunsItemWithCheckIdSourceApiSelectionTurborepoKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -482,13 +482,13 @@ public struct ListCheckRunsResponseRunsItemWithoutCheckIdExpectationRef: Codable
     }
 }
 
-extension ListCheckRunsResponseRunsItemWithoutCheckIdExpectationRef {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponseRunsItemWithoutCheckIdExpectationRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
-        self.invocationId = try container.sdkDecodeRequired(.invocationId)
-        self.jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
-        self.jobRunAttempt = try container.sdkDecodeRequired(.jobRunAttempt)
+        invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
+        invocationId = try container.sdkDecodeRequired(.invocationId)
+        jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
+        jobRunAttempt = try container.sdkDecodeRequired(.jobRunAttempt)
     }
 }
 

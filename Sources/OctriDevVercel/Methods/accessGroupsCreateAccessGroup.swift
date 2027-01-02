@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccessGroupsMethods {
+public extension AccessGroupsMethods {
     /// Creates an access group for a team, optionally assigning projects and adding members. Provide a `name` that
     /// matches the allowed character pattern and is no longer than 50 characters.
     ///
@@ -18,7 +18,7 @@ extension AccessGroupsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - membersToAdd: List of members to add to the access group.
-    public static func createAccessGroup(
+    static func createAccessGroup(
         config: ClientConfig,
         name: String,
         teamId: String? = nil,
@@ -39,7 +39,8 @@ extension AccessGroupsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createAccessGroup", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createAccessGroup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -51,8 +52,8 @@ struct CreateAccessGroupRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.projects, forKey: SdkCodingKey("projects"))
-        try keyedContainer.encodeIfPresent(self.membersToAdd, forKey: SdkCodingKey("membersToAdd"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(projects, forKey: SdkCodingKey("projects"))
+        try keyedContainer.encodeIfPresent(membersToAdd, forKey: SdkCodingKey("membersToAdd"))
     }
 }

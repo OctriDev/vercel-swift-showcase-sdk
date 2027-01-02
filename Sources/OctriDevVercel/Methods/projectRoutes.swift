@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectRoutesMethods {}
 
-extension ProjectRoutesMethods {
+public extension ProjectRoutesMethods {
     /// Lists routing rules for a project, with options to search, filter by route type, or compare staged changes with
     /// production. Use `q` to search by name, ID, or pattern, and `filter` to select a route type. Set `diff` to
     /// compare changes; the response can include a diff count and version information.
@@ -20,7 +20,7 @@ extension ProjectRoutesMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRoutes(
+    static func getRoutes(
         config: ClientConfig,
         projectId: String,
         versionId: String? = nil,
@@ -42,7 +42,8 @@ extension ProjectRoutesMethods {
                 SdkQueryParameter("diff", value: diff),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRoutes", options: requestOptions)
+            ], decoder: .json, operationId: "getRoutes", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -56,7 +57,7 @@ extension ProjectRoutesMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func stageRoutes(
+    static func stageRoutes(
         config: ClientConfig,
         projectId: String,
         teamId: String? = nil,
@@ -74,7 +75,8 @@ extension ProjectRoutesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "stageRoutes", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "stageRoutes", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -85,7 +87,7 @@ struct StageRoutesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.overwrite, forKey: SdkCodingKey("overwrite"))
-        try keyedContainer.encodeIfPresent(self.routes, forKey: SdkCodingKey("routes"))
+        try keyedContainer.encodeIfPresent(overwrite, forKey: SdkCodingKey("overwrite"))
+        try keyedContainer.encodeIfPresent(routes, forKey: SdkCodingKey("routes"))
     }
 }

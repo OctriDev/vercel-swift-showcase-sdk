@@ -22,7 +22,7 @@ public final class ConnectNamespace: Sendable {
         options: ConnectMethods.ListConnectorsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectConnectorList {
-        return try await ConnectMethods.listConnectors(config: config, options: options, requestOptions: requestOptions)
+        try await ConnectMethods.listConnectors(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists connectors that belong to a team and returns them in cursor-paginated pages. Use filters such as
@@ -34,7 +34,7 @@ public final class ConnectNamespace: Sendable {
         options: ConnectMethods.ListConnectorsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ConnectConnector, Swift.Error> {
-        return ConnectMethods.listConnectorsPaginated(config: config, options: options, requestOptions: requestOptions)
+        ConnectMethods.listConnectorsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester, or a deployment's
@@ -48,7 +48,7 @@ public final class ConnectNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectConnector {
-        return try await ConnectMethods.getConnector(
+        try await ConnectMethods.getConnector(
             config: config,
             connector: connector,
             teamId: teamId,
@@ -68,7 +68,7 @@ public final class ConnectNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ConnectMethods.deleteConnector(
+        try await ConnectMethods.deleteConnector(
             config: config,
             connector: connector,
             teamId: teamId,
@@ -87,7 +87,7 @@ public final class ConnectNamespace: Sendable {
         options: ConnectMethods.CreateConnectorOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectConnectorCreateResult {
-        return try await ConnectMethods.createConnector(
+        try await ConnectMethods.createConnector(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -103,7 +103,7 @@ public final class ConnectNamespace: Sendable {
         options: ConnectMethods.UpdateConnectorOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectConnectorUpdateResult {
-        return try await ConnectMethods.updateConnector(
+        try await ConnectMethods.updateConnector(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -121,7 +121,7 @@ public final class ConnectNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectConnector {
-        return try await ConnectMethods.replaceConnectorTriggerDestinations(
+        try await ConnectMethods.replaceConnectorTriggerDestinations(
             config: config,
             connector: connector,
             destinations: destinations,
@@ -140,7 +140,7 @@ public final class ConnectNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectConnector {
-        return try await ConnectMethods.ejectManagedConnector(
+        try await ConnectMethods.ejectManagedConnector(
             config: config,
             connector: connector,
             slug: slug,
@@ -149,9 +149,9 @@ public final class ConnectNamespace: Sendable {
     }
 }
 
-extension ConnectNamespace {
+public extension ConnectNamespace {
     /// List the projects connected to a connector and the environments where each connection is available.
-    public func listConnectorProjectConnections(
+    func listConnectorProjectConnections(
         connector: String,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -159,7 +159,7 @@ extension ConnectNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectConnectorProjectConnectionList {
-        return try await ConnectMethods.listConnectorProjectConnections(
+        try await ConnectMethods.listConnectorProjectConnections(
             config: config,
             connector: connector,
             limit: limit,
@@ -171,7 +171,7 @@ extension ConnectNamespace {
     }
 
     /// List the projects connected to a connector and the environments where each connection is available.
-    public func listConnectorProjectConnectionsPaginated(
+    func listConnectorProjectConnectionsPaginated(
         connector: String,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -179,7 +179,7 @@ extension ConnectNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ConnectProjectConnection, Swift.Error> {
-        return ConnectMethods.listConnectorProjectConnectionsPaginated(
+        ConnectMethods.listConnectorProjectConnectionsPaginated(
             config: config,
             connector: connector,
             limit: limit,
@@ -191,14 +191,14 @@ extension ConnectNamespace {
     }
 
     /// Get the configuration that connects a connector to a project.
-    public func getConnectorProjectConnection(
+    func getConnectorProjectConnection(
         connector: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectProjectConnection {
-        return try await ConnectMethods.getConnectorProjectConnection(
+        try await ConnectMethods.getConnectorProjectConnection(
             config: config,
             connector: connector,
             projectId: projectId,
@@ -209,7 +209,7 @@ extension ConnectNamespace {
     }
 
     /// Connect a connector to a project, or replace the environments on an existing project connection.
-    public func upsertConnectorProjectConnection(
+    func upsertConnectorProjectConnection(
         connector: String,
         projectId: String,
         environments: [String],
@@ -217,7 +217,7 @@ extension ConnectNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectProjectConnection {
-        return try await ConnectMethods.upsertConnectorProjectConnection(
+        try await ConnectMethods.upsertConnectorProjectConnection(
             config: config,
             connector: connector,
             projectId: projectId,
@@ -234,14 +234,14 @@ extension ConnectNamespace {
     ///
     /// Disconnect a connector from a project.
     @discardableResult
-    public func deleteConnectorProjectConnection(
+    func deleteConnectorProjectConnection(
         connector: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ConnectMethods.deleteConnectorProjectConnection(
+        try await ConnectMethods.deleteConnectorProjectConnection(
             config: config,
             connector: connector,
             projectId: projectId,
@@ -252,7 +252,7 @@ extension ConnectNamespace {
     }
 
     /// List the connectors connected to a project and the environments where each connection is available.
-    public func listProjectConnectorConnections(
+    func listProjectConnectorConnections(
         projectId: String,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -260,7 +260,7 @@ extension ConnectNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectProjectConnectorConnectionList {
-        return try await ConnectMethods.listProjectConnectorConnections(
+        try await ConnectMethods.listProjectConnectorConnections(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -272,7 +272,7 @@ extension ConnectNamespace {
     }
 
     /// List the connectors connected to a project and the environments where each connection is available.
-    public func listProjectConnectorConnectionsPaginated(
+    func listProjectConnectorConnectionsPaginated(
         projectId: String,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -280,7 +280,7 @@ extension ConnectNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ConnectProjectConnection, Swift.Error> {
-        return ConnectMethods.listProjectConnectorConnectionsPaginated(
+        ConnectMethods.listProjectConnectorConnectionsPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -296,11 +296,11 @@ extension ConnectNamespace {
     /// `scopes`, `resources`, or `audience`. Use the returned token and expiration details to access the connector.
     ///
     /// Get an access token for a connector identified by the path parameter and scoped to the requester.
-    public func getConnectorToken(
+    func getConnectorToken(
         options: ConnectMethods.GetConnectorTokenOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConnectorTokenResponse {
-        return try await ConnectMethods.getConnectorToken(
+        try await ConnectMethods.getConnectorToken(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -308,7 +308,7 @@ extension ConnectNamespace {
     }
 }
 
-extension ConnectNamespace {
+public extension ConnectNamespace {
     /// Creates an authorization request for a connector and returns the URL and verifier details needed to complete the
     /// authorization flow. Supply the connector identifier and, if needed, settings such as `subject`, `scopes`,
     /// `returnUrl`, or `deviceCode`. Use the returned `url` and `verifier` to continue the connector authorization
@@ -316,11 +316,11 @@ extension ConnectNamespace {
     ///
     /// Create an authorization request for a connector and return the URL and verifier details needed to complete the
     /// flow.
-    public func createConnectorAuthorizationRequest(
+    func createConnectorAuthorizationRequest(
         options: ConnectMethods.CreateConnectorAuthorizationRequestOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateConnectorAuthorizationRequestResponse {
-        return try await ConnectMethods.createConnectorAuthorizationRequest(
+        try await ConnectMethods.createConnectorAuthorizationRequest(
             config: config,
             options: options,
             requestOptions: requestOptions

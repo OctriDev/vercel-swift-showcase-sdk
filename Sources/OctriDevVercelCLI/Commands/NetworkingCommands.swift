@@ -13,7 +13,7 @@ enum NetworkingCommands: CommandGroup {
                 "--include-projects",
                 "--search",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListNetworks
         ),

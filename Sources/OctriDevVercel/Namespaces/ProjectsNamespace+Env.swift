@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Lists environment variables for a project, identified by its project ID or name. Use `gitBranch` to filter
     /// preview-target variables by branch, or select a custom environment with `customEnvironmentId` or
     /// `customEnvironmentSlug`.
     ///
     /// Retrieve the environment variables for a given project by passing either the project `id` or `name` in the URL.
-    public func filterEnvs(
+    func filterEnvs(
         options: ProjectsMethods.FilterProjectEnvsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> FilterProjectEnvsResponse {
-        return try await ProjectsMethods.filterProjectEnvs(
+        try await ProjectsMethods.filterProjectEnvs(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -31,7 +31,7 @@ extension ProjectsNamespace {
     /// specifying the project by either passing the project `id` or `name` in the URL. If you include `upsert=true` as
     /// a query parameter, a new environment variable will not be created if it already exists but, the existing
     /// variable's value will be updated.
-    public func createEnv(
+    func createEnv(
         idOrName: String,
         body: CreateProjectEnvRequestBody,
         upsert: String? = nil,
@@ -39,7 +39,7 @@ extension ProjectsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateProjectEnvResponse {
-        return try await ProjectsMethods.createProjectEnv(
+        try await ProjectsMethods.createProjectEnv(
             config: config,
             idOrName: idOrName,
             body: body,
@@ -54,14 +54,14 @@ extension ProjectsNamespace {
     /// identifier or name together with the environment variable's unique ID to select the variable.
     ///
     /// Retrieve the environment variable for a given project.
-    public func getEnv(
+    func getEnv(
         idOrName: String,
         id: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectEnvResponse {
-        return try await ProjectsMethods.getProjectEnv(
+        try await ProjectsMethods.getProjectEnv(
             config: config,
             idOrName: idOrName,
             id: id,
@@ -76,7 +76,7 @@ extension ProjectsNamespace {
     ///
     /// Delete a specific environment variable for a given project by passing the environment variable identifier and
     /// either passing the project `id` or `name` in the URL.
-    public func removeEnv(
+    func removeEnv(
         idOrName: String,
         id: String,
         customEnvironmentId: String? = nil,
@@ -84,7 +84,7 @@ extension ProjectsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveProjectEnvResponse {
-        return try await ProjectsMethods.removeProjectEnv(
+        try await ProjectsMethods.removeProjectEnv(
             config: config,
             idOrName: idOrName,
             id: id,
@@ -100,11 +100,11 @@ extension ProjectsNamespace {
     ///
     /// Edit a specific environment variable for a given project by passing the environment variable identifier and
     /// either passing the project `id` or `name` in the URL.
-    public func editEnv(
+    func editEnv(
         options: ProjectsMethods.EditProjectEnvOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EditProjectEnvResponse {
-        return try await ProjectsMethods.editProjectEnv(
+        try await ProjectsMethods.editProjectEnv(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -115,14 +115,14 @@ extension ProjectsNamespace {
     /// which must contain between 1 and 1,000 entries.
     ///
     /// Delete multiple environment variables for a given project in a single batch operation.
-    public func batchRemoveEnv(
+    func batchRemoveEnv(
         idOrName: String,
         ids: [String],
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchRemoveProjectEnvResponse {
-        return try await ProjectsMethods.batchRemoveProjectEnv(
+        try await ProjectsMethods.batchRemoveProjectEnv(
             config: config,
             idOrName: idOrName,
             ids: ids,

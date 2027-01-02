@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Replaces the network access policy for a running session, controlling which external hosts it can reach. This is
     /// a full replacement, so any previously configured network rules are overwritten; choose the policy mode and rules
     /// for the complete configuration you want applied.
@@ -20,7 +20,7 @@ extension SandboxesMethods {
     ///     policy for.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateSessionNetworkPolicy(
+    static func updateSessionNetworkPolicy(
         config: ClientConfig,
         sessionId: String,
         teamId: String? = nil,
@@ -36,10 +36,11 @@ extension SandboxesMethods {
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "updateSessionNetworkPolicy",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

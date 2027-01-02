@@ -64,7 +64,6 @@ public indirect enum GetDeploymentResponseLambdasWithoutBuildGitSource: Sendable
 }
 
 extension GetDeploymentResponseLambdasWithoutBuildGitSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -80,7 +79,8 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource: Codable {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromGetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(from: container) {
+        if let value = Self
+            .decodeBranchesFromGetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(from: container) {
             self = value
             return
         }
@@ -88,8 +88,12 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromGetDeploymentResponseLambdasWithoutBuildGitSourceGithub(to: encoder) { return }
-        if try encodeBranchesFromGetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(to: encoder) { return }
+        if try encodeBranchesFromGetDeploymentResponseLambdasWithoutBuildGitSourceGithub(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromGetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(to: encoder) {
+            return
+        }
     }
 }
 
@@ -99,35 +103,35 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource {
     ) {
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithub.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithub
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithub
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGitlab.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGitlab
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGitlab
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceBitbucket.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceBitbucket
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceBitbucket
         )
     }
 }
@@ -138,35 +142,35 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource {
     ) {
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceVercel.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceVercel
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceVercel
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceCustom.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceCustom
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceCustom
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef
         )
     }
 }
@@ -177,15 +181,15 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource {
     ) {
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg
         )
         closest.offer(
             GetDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner.self,
-            as: Self.getDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner
+            as: getDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner
         )
     }
 }
@@ -197,62 +201,62 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource {
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithub.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithub(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithub(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGitlab.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGitlab(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGitlab(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceBitbucket.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucket(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucket(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceVercel.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceVercel(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceVercel(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceCustom.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceCustom(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceCustom(value)
         }
         return nil
     }
@@ -265,37 +269,37 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource {
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner(value)
+            return .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner(value)
         }
         return nil
     }
@@ -305,18 +309,30 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource {
     func encodeBranchesFromGetDeploymentResponseLambdasWithoutBuildGitSourceGithub(to encoder: Encoder) throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithub(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGitlab(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucket(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceVercel(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceCustom(value): try container.encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithub(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithOrg(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHost(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithOrg(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimited(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithOrg(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGitlab(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucket(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithOwner(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceVercel(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOrigin(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceCustom(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -327,13 +343,20 @@ extension GetDeploymentResponseLambdasWithoutBuildGitSource {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg(value): try container.encode(value); return true
-        case let .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner(value): try container.encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubWithRef(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubCustomHostWithRef(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGithubLimitedWithRef(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceGitlabWithRef(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceBitbucketWithRef(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceVercelWithOrg(value): try container
+            .encode(value); return true
+        case let .getDeploymentResponseLambdasWithoutBuildGitSourceCursorOriginWithOwner(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -385,28 +408,30 @@ public struct GetDeploymentResponseLambdasServicesExperimentalServicesBuilderCon
         self.maxConcurrency = maxConcurrency
         self.maxDeliveries = maxDeliveries
         self.retryAfterSeconds = retryAfterSeconds
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2beta {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersQueueV2beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
-        self.retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2betaType.allCases.map(\.rawValue)
-            )
+        topic = try container.sdkDecodeRequired(.topic)
+        type = try container.sdkDecodeRequired(.type)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
+        retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -416,7 +441,6 @@ public indirect enum GetDeploymentResponseLambdasServicesItemExperimentalService
 }
 
 extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigExcludeFiles: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -468,13 +492,13 @@ public struct GetDeploymentResponseWithoutBootedAtAliasWarning: Codable, Sendabl
     }
 }
 
-extension GetDeploymentResponseWithoutBootedAtAliasWarning {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseWithoutBootedAtAliasWarning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.link = try container.sdkDecodeIfPresent(.link)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        action = try container.sdkDecodeIfPresent(.action)
+        link = try container.sdkDecodeIfPresent(.link)
     }
 }
 
@@ -504,12 +528,12 @@ public struct GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsI
     }
 }
 
-extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemRequestPath {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemRequestPath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.args = try container.sdkDecodeRequired(.args)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.env = try container.sdkDecodeIfPresent(.env)
+        args = try container.sdkDecodeRequired(.args)
+        op = try container.sdkDecodeRequired(.op)
+        type = try container.sdkDecodeRequired(.type)
+        env = try container.sdkDecodeIfPresent(.env)
     }
 }

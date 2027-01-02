@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Configures Static IP settings for a project identified by its ID or name. Set `builds` to control Static IP
     /// usage for builds, or provide `regions` to select up to three regions. Include at least one of these fields to
     /// submit a configuration update.
@@ -19,7 +19,7 @@ extension NetworkingMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - builds: Whether to use Static IPs for builds.
-    public static func updateStaticIps(
+    static func updateStaticIps(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -28,7 +28,7 @@ extension NetworkingMethods {
         regions: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [UpdateStaticIpsResponseItem] {
-        if let regions = regions {
+        if let regions {
             try validateItems("regions", regions, min: 0, max: 3)
         }
 
@@ -41,7 +41,8 @@ extension NetworkingMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateStaticIps", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateStaticIps", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -52,7 +53,7 @@ struct UpdateStaticIpsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.builds, forKey: SdkCodingKey("builds"))
-        try keyedContainer.encodeIfPresent(self.regions, forKey: SdkCodingKey("regions"))
+        try keyedContainer.encodeIfPresent(builds, forKey: SdkCodingKey("builds"))
+        try keyedContainer.encodeIfPresent(regions, forKey: SdkCodingKey("regions"))
     }
 }

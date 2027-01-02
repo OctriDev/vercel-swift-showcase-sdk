@@ -57,19 +57,19 @@ public struct GetStorageStoresByIdResponseStoreProjectsMetadataItem: Codable, Se
     }
 }
 
-extension GetStorageStoresByIdResponseStoreProjectsMetadataItem {
-    public init(from decoder: Decoder) throws {
+public extension GetStorageStoresByIdResponseStoreProjectsMetadataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.environmentVariables = try container.sdkDecodeRequired(.environmentVariables)
-        self.envVarPrefix = try container.sdkDecodeIfPresent(.envVarPrefix)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.latestDeployment = try container.sdkDecodeIfPresent(.latestDeployment)
-        self.makeEnvVarsSensitive = try container.sdkDecodeIfPresent(.makeEnvVarsSensitive)
+        environments = try container.sdkDecodeRequired(.environments)
+        environmentVariables = try container.sdkDecodeRequired(.environmentVariables)
+        envVarPrefix = try container.sdkDecodeIfPresent(.envVarPrefix)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        latestDeployment = try container.sdkDecodeIfPresent(.latestDeployment)
+        makeEnvVarsSensitive = try container.sdkDecodeIfPresent(.makeEnvVarsSensitive)
     }
 }
 
@@ -166,10 +166,10 @@ public struct DeleteStorageStoresBlobByIdResponse: Codable, Sendable {
     }
 }
 
-extension DeleteStorageStoresBlobByIdResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteStorageStoresBlobByIdResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -195,12 +195,12 @@ public struct CreateStorageStoresBlobResponseStoreProjectFilterGit: Codable, Sen
     }
 }
 
-extension CreateStorageStoresBlobResponseStoreProjectFilterGit {
-    public init(from decoder: Decoder) throws {
+public extension CreateStorageStoresBlobResponseStoreProjectFilterGit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providers = try container.sdkDecodeRequired(.providers)
-        self.owners = try container.sdkDecodeIfPresent(.owners)
-        self.repos = try container.sdkDecodeIfPresent(.repos)
+        providers = try container.sdkDecodeRequired(.providers)
+        owners = try container.sdkDecodeIfPresent(.owners)
+        repos = try container.sdkDecodeIfPresent(.repos)
     }
 }
 
@@ -219,11 +219,11 @@ public struct CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployment
     }
 }
 
-extension CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeploymentsActionsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeploymentsActionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.slug = try container.sdkDecodeRequired(.slug)
+        environments = try container.sdkDecodeRequired(.environments)
+        slug = try container.sdkDecodeRequired(.slug)
     }
 }
 
@@ -239,9 +239,9 @@ public struct GetStorageStoresByIdResponse: Codable, Sendable {
     }
 }
 
-extension GetStorageStoresByIdResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetStorageStoresByIdResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.store = try container.sdkDecodeRequired(.store)
+        store = try container.sdkDecodeRequired(.store)
     }
 }

@@ -21,10 +21,10 @@ public struct GetAuthTokenResponse: Codable, Sendable {
     }
 }
 
-extension GetAuthTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetAuthTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
+        token = try container.sdkDecodeRequired(.token)
     }
 }
 
@@ -65,28 +65,28 @@ public struct ExchangeSsoTokenRequestBodyAuthorizationCode: Codable, Sendable {
         self.grantType = grantType
         self.state = state
         self.redirectUri = redirectUri
-            try sdkValidateRawEnum(
-                "grant_type",
-                self.grantType,
-                ExchangeSsoTokenRequestBodyAuthorizationCodeGrantType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "grant_type",
+            self.grantType,
+            ExchangeSsoTokenRequestBodyAuthorizationCodeGrantType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ExchangeSsoTokenRequestBodyAuthorizationCode {
-    public init(from decoder: Decoder) throws {
+public extension ExchangeSsoTokenRequestBodyAuthorizationCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-        self.grantType = try container.sdkDecodeRequired(.grantType)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.redirectUri = try container.sdkDecodeIfPresent(.redirectUri)
-            try sdkValidateRawEnum(
-                "grant_type",
-                self.grantType,
-                ExchangeSsoTokenRequestBodyAuthorizationCodeGrantType.allCases.map(\.rawValue)
-            )
+        code = try container.sdkDecodeRequired(.code)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        grantType = try container.sdkDecodeRequired(.grantType)
+        state = try container.sdkDecodeIfPresent(.state)
+        redirectUri = try container.sdkDecodeIfPresent(.redirectUri)
+        try sdkValidateRawEnum(
+            "grant_type",
+            grantType,
+            ExchangeSsoTokenRequestBodyAuthorizationCodeGrantType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -128,11 +128,11 @@ public struct CreateAuthTokenResponse: Codable, Sendable {
     }
 }
 
-extension CreateAuthTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateAuthTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bearerToken = try container.sdkDecodeRequired(.bearerToken)
-        self.token = try container.sdkDecodeRequired(.token)
+        bearerToken = try container.sdkDecodeRequired(.bearerToken)
+        token = try container.sdkDecodeRequired(.token)
     }
 }
 
@@ -142,7 +142,6 @@ public indirect enum ExchangeSsoTokenRequestBody: Sendable {
 }
 
 extension ExchangeSsoTokenRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -172,9 +171,9 @@ extension ExchangeSsoTokenRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ExchangeSsoTokenRequestBodyAuthorizationCode.self,
-            as: Self.exchangeSsoTokenRequestBodyAuthorizationCode
+            as: exchangeSsoTokenRequestBodyAuthorizationCode
         )
-        closest.offer(ExchangeSsoTokenRequestBodyRefreshToken.self, as: Self.exchangeSsoTokenRequestBodyRefreshToken)
+        closest.offer(ExchangeSsoTokenRequestBodyRefreshToken.self, as: exchangeSsoTokenRequestBodyRefreshToken)
     }
 }
 
@@ -183,12 +182,12 @@ extension ExchangeSsoTokenRequestBody {
         if let value = try? container.decode(
             ExchangeSsoTokenRequestBodyAuthorizationCode.self
         ) {
-            return             .exchangeSsoTokenRequestBodyAuthorizationCode(value)
+            return .exchangeSsoTokenRequestBodyAuthorizationCode(value)
         }
         if let value = try? container.decode(
             ExchangeSsoTokenRequestBodyRefreshToken.self
         ) {
-            return             .exchangeSsoTokenRequestBodyRefreshToken(value)
+            return .exchangeSsoTokenRequestBodyRefreshToken(value)
         }
         return nil
     }
@@ -221,26 +220,26 @@ public struct ExchangeSsoTokenRequestBodyRefreshToken: Codable, Sendable {
         self.clientId = clientId
         self.clientSecret = clientSecret
         self.grantType = grantType
-            try sdkValidateRawEnum(
-                "grant_type",
-                self.grantType,
-                ExchangeSsoTokenRequestBodyRefreshTokenGrantType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "grant_type",
+            self.grantType,
+            ExchangeSsoTokenRequestBodyRefreshTokenGrantType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ExchangeSsoTokenRequestBodyRefreshToken {
-    public init(from decoder: Decoder) throws {
+public extension ExchangeSsoTokenRequestBodyRefreshToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.refreshToken = try container.sdkDecodeRequired(.refreshToken)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-        self.grantType = try container.sdkDecodeRequired(.grantType)
-            try sdkValidateRawEnum(
-                "grant_type",
-                self.grantType,
-                ExchangeSsoTokenRequestBodyRefreshTokenGrantType.allCases.map(\.rawValue)
-            )
+        refreshToken = try container.sdkDecodeRequired(.refreshToken)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        grantType = try container.sdkDecodeRequired(.grantType)
+        try sdkValidateRawEnum(
+            "grant_type",
+            grantType,
+            ExchangeSsoTokenRequestBodyRefreshTokenGrantType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -277,9 +276,9 @@ public struct DeleteAuthTokenResponse: Codable, Sendable {
     }
 }
 
-extension DeleteAuthTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteAuthTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
+        tokenId = try container.sdkDecodeRequired(.tokenId)
     }
 }

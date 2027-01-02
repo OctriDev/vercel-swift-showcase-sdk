@@ -22,7 +22,7 @@ public final class TeamsNamespace: Sendable {
         options: TeamsMethods.GetTeamMembersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTeamMembersResponse {
-        return try await TeamsMethods.getTeamMembers(config: config, options: options, requestOptions: requestOptions)
+        try await TeamsMethods.getTeamMembers(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists team members and pending email invitations for the specified team. Use the query filters to search
@@ -34,7 +34,7 @@ public final class TeamsNamespace: Sendable {
         options: TeamsMethods.GetTeamMembersOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetTeamMembersResponseEmailInviteCodesItem, Swift.Error> {
-        return TeamsMethods.getTeamMembersPaginated(config: config, options: options, requestOptions: requestOptions)
+        TeamsMethods.getTeamMembersPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Invites one or more users to join the specified team by email. Each invitation requires an `email`; you can also
@@ -48,7 +48,7 @@ public final class TeamsNamespace: Sendable {
         body: [InviteUserToTeamRequestBodyItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InvitedTeamMember {
-        return try await TeamsMethods.inviteUserToTeam(
+        try await TeamsMethods.inviteUserToTeam(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -68,7 +68,7 @@ public final class TeamsNamespace: Sendable {
         joinedFrom: RequestAccessToTeamRequestBodyJoinedFrom,
         requestOptions: RequestOptions? = nil
     ) async throws -> RequestAccessToTeamResponse {
-        return try await TeamsMethods.requestAccessToTeam(
+        try await TeamsMethods.requestAccessToTeam(
             config: config,
             teamId: teamId,
             joinedFrom: joinedFrom,
@@ -87,7 +87,7 @@ public final class TeamsNamespace: Sendable {
         teamId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTeamAccessRequestResponse {
-        return try await TeamsMethods.getTeamAccessRequest(
+        try await TeamsMethods.getTeamAccessRequest(
             config: config,
             userId: userId,
             teamId: teamId,
@@ -105,7 +105,7 @@ public final class TeamsNamespace: Sendable {
         inviteCode: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> JoinTeamResponse {
-        return try await TeamsMethods.joinTeam(
+        try await TeamsMethods.joinTeam(
             config: config,
             teamId: teamId,
             inviteCode: inviteCode,
@@ -130,7 +130,7 @@ public final class TeamsNamespace: Sendable {
         joinedFrom: UpdateTeamMemberRequestBodyJoinedFrom? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateTeamMemberResponse {
-        return try await TeamsMethods.updateTeamMember(
+        try await TeamsMethods.updateTeamMember(
             config: config,
             uid: uid,
             teamId: teamId,
@@ -156,7 +156,7 @@ public final class TeamsNamespace: Sendable {
         newDefaultTeamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveTeamMemberResponse {
-        return try await TeamsMethods.removeTeamMember(
+        try await TeamsMethods.removeTeamMember(
             config: config,
             uid: uid,
             teamId: teamId,
@@ -166,13 +166,13 @@ public final class TeamsNamespace: Sendable {
     }
 }
 
-extension TeamsNamespace {
+public extension TeamsNamespace {
     /// Retrieves information about the specified team, including its billing plan, creation details, and team
     /// configuration. Use the team identifier to select the team; you can also supply its slug as request context.
     ///
     /// Get information for the Team specified by the `teamId` parameter.
-    public func get(teamId: String, slug: String? = nil, requestOptions: RequestOptions? = nil) async throws -> Team {
-        return try await TeamsMethods.getTeams(
+    func get(teamId: String, slug: String? = nil, requestOptions: RequestOptions? = nil) async throws -> Team {
+        try await TeamsMethods.getTeams(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -186,24 +186,24 @@ extension TeamsNamespace {
     ///
     /// Update the information of a Team specified by the `teamId` parameter. The request body should contain the
     /// information that will be updated on the Team.
-    public func update(
+    func update(
         options: TeamsMethods.UpdateTeamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Team {
-        return try await TeamsMethods.updateTeam(config: config, options: options, requestOptions: requestOptions)
+        try await TeamsMethods.updateTeam(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists teams that the authenticated user belongs to, with pagination metadata. Use `limit` to cap the number of
     /// teams and `since` or `until` to filter by creation time in milliseconds.
     ///
     /// Get a paginated list of all the Teams the authenticated User is a member of.
-    public func list(
+    func list(
         limit: Double? = nil,
         since: Double? = nil,
         until: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTeamsResponse {
-        return try await TeamsMethods.listTeams(
+        try await TeamsMethods.listTeams(
             config: config,
             limit: limit,
             since: since,
@@ -216,13 +216,13 @@ extension TeamsNamespace {
     /// teams and `since` or `until` to filter by creation time in milliseconds.
     ///
     /// Get a paginated list of all the Teams the authenticated User is a member of.
-    public func listPaginated(
+    func listPaginated(
         limit: Double? = nil,
         since: Double? = nil,
         until: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListTeamsResponseTeamsItem, Swift.Error> {
-        return TeamsMethods.listTeamsPaginated(
+        TeamsMethods.listTeamsPaginated(
             config: config,
             limit: limit,
             since: since,
@@ -237,13 +237,13 @@ extension TeamsNamespace {
     ///
     /// Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally
     /// the Team name.
-    public func create(
+    func create(
         slug: String,
         name: String? = nil,
         attribution: CreateTeamRequestBodyAttribution? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTeamResponse {
-        return try await TeamsMethods.createTeam(
+        try await TeamsMethods.createTeam(
             config: config,
             slug: slug,
             name: name,
@@ -257,13 +257,13 @@ extension TeamsNamespace {
     ///
     /// Update the Directory Sync role mappings for a Team. This endpoint allows updating the mapping between directory
     /// groups and team roles or access groups.
-    public func postDsyncRoles(
+    func postDsyncRoles(
         teamId: String,
         roles: [String: PostTeamDsyncRolesRequestBodyRolesValue],
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PostTeamDsyncRolesResponse {
-        return try await TeamsMethods.postTeamDsyncRoles(
+        try await TeamsMethods.postTeamDsyncRoles(
             config: config,
             teamId: teamId,
             roles: roles,
@@ -279,14 +279,14 @@ extension TeamsNamespace {
     /// Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional
     /// array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and
     /// when not linked to an organization.
-    public func delete(
+    func delete(
         teamId: String,
         newDefaultTeamId: String? = nil,
         slug: String? = nil,
         reasons: [DeleteTeamRequestBodyReasonsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteTeamResponse {
-        return try await TeamsMethods.deleteTeam(
+        try await TeamsMethods.deleteTeam(
             config: config,
             teamId: teamId,
             newDefaultTeamId: newDefaultTeamId,
@@ -299,12 +299,12 @@ extension TeamsNamespace {
     /// Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and invite code to remove.
     ///
     /// Delete an active Team invite code.
-    public func deleteInviteCode(
+    func deleteInviteCode(
         inviteId: String,
         teamId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteTeamInviteCodeResponse {
-        return try await TeamsMethods.deleteTeamInviteCode(
+        try await TeamsMethods.deleteTeamInviteCode(
             config: config,
             inviteId: inviteId,
             teamId: teamId,
@@ -313,12 +313,12 @@ extension TeamsNamespace {
     }
 }
 
-extension TeamsNamespace {
+public extension TeamsNamespace {
     /// Updates the settings of a microfrontends group in a team. Supply any of `name`, `fallbackEnvironment`, or
     /// `enablePolyrepoBranchRouting` to change that setting; fields you omit are not specified for update.
     ///
     /// Updates a microfrontends group's settings.
-    public func updateMicrofrontendsGroup(
+    func updateMicrofrontendsGroup(
         groupId: String,
         teamId: String,
         slug: String? = nil,
@@ -327,7 +327,7 @@ extension TeamsNamespace {
         enablePolyrepoBranchRouting: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateMicrofrontendsGroupResponse {
-        return try await TeamsMethods.updateMicrofrontendsGroup(
+        try await TeamsMethods.updateMicrofrontendsGroup(
             config: config,
             groupId: groupId,
             teamId: teamId,
@@ -343,13 +343,13 @@ extension TeamsNamespace {
     /// identify the group and team.
     ///
     /// Deletes a microfrontends group from the team associated with the group ID.
-    public func deleteMicrofrontendsGroup(
+    func deleteMicrofrontendsGroup(
         groupId: String,
         teamId: String,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await TeamsMethods.deleteMicrofrontendsGroup(
+        try await TeamsMethods.deleteMicrofrontendsGroup(
             config: config,
             groupId: groupId,
             teamId: teamId,

@@ -24,12 +24,12 @@ public struct OrderTooExpensive: Codable, Sendable {
     }
 }
 
-extension OrderTooExpensive {
-    public init(from decoder: Decoder) throws {
+public extension OrderTooExpensive {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 

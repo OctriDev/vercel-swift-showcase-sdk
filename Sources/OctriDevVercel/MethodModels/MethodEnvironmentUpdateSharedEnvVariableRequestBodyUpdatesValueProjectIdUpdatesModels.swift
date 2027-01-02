@@ -27,11 +27,11 @@ public struct UpdateSharedEnvVariableRequestBodyUpdatesValueProjectIdUpdates: Co
     }
 }
 
-extension UpdateSharedEnvVariableRequestBodyUpdatesValueProjectIdUpdates {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSharedEnvVariableRequestBodyUpdatesValueProjectIdUpdates {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.link = try container.sdkDecodeIfPresent(.link)
-        self.unlink = try container.sdkDecodeIfPresent(.unlink)
+        link = try container.sdkDecodeIfPresent(.link)
+        unlink = try container.sdkDecodeIfPresent(.unlink)
     }
 }
 
@@ -60,13 +60,13 @@ public struct CreateCustomEnvironmentResponseDomainsItemVerificationItem: Codabl
     }
 }
 
-extension CreateCustomEnvironmentResponseDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateCustomEnvironmentResponseDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -88,11 +88,11 @@ public struct CreateCustomEnvironmentResponseBranchMatcher: Codable, Sendable {
     }
 }
 
-extension CreateCustomEnvironmentResponseBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension CreateCustomEnvironmentResponseBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -163,18 +163,18 @@ public struct GetCustomEnvironmentResponse: Codable, Sendable {
     }
 }
 
-extension GetCustomEnvironmentResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetCustomEnvironmentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
-        self.currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
+        description = try container.sdkDecodeIfPresent(.description)
+        domains = try container.sdkDecodeIfPresent(.domains)
     }
 }
 
@@ -207,11 +207,11 @@ public struct ListEnvironmentCustomResponseEnvironmentsItemBranchMatcher: Codabl
     }
 }
 
-extension ListEnvironmentCustomResponseEnvironmentsItemBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension ListEnvironmentCustomResponseEnvironmentsItemBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -251,13 +251,13 @@ public struct UpdateCustomEnvironmentResponseDomainsItemVerificationItem: Codabl
     }
 }
 
-extension UpdateCustomEnvironmentResponseDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCustomEnvironmentResponseDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -267,7 +267,6 @@ public indirect enum DeleteSharedEnvVariableResponseFailedItemErrorValue: Sendab
 }
 
 extension DeleteSharedEnvVariableResponseFailedItemErrorValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -359,20 +358,20 @@ public struct RemoveCustomEnvironmentResponseDomainsItem: Codable, Sendable {
     }
 }
 
-extension RemoveCustomEnvironmentResponseDomainsItem {
-    public init(from decoder: Decoder) throws {
+public extension RemoveCustomEnvironmentResponseDomainsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apexName = try container.sdkDecodeRequired(.apexName)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
+        apexName = try container.sdkDecodeRequired(.apexName)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        verified = try container.sdkDecodeRequired(.verified)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
     }
 }
 
@@ -388,10 +387,10 @@ public struct UnlinkSharedEnvVariableResponse: Codable, Sendable {
     }
 }
 
-extension UnlinkSharedEnvVariableResponse {
-    public init(from decoder: Decoder) throws {
+public extension UnlinkSharedEnvVariableResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -451,18 +450,18 @@ public struct RemoveCustomEnvironmentResponse: Codable, Sendable {
     }
 }
 
-extension RemoveCustomEnvironmentResponse {
-    public init(from decoder: Decoder) throws {
+public extension RemoveCustomEnvironmentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
-        self.currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        currentDeploymentAliases = try container.sdkDecodeIfPresent(.currentDeploymentAliases)
+        description = try container.sdkDecodeIfPresent(.description)
+        domains = try container.sdkDecodeIfPresent(.domains)
     }
 }
 
@@ -531,20 +530,20 @@ public struct CreateSharedEnvVariableResponseFailedItemError: Codable, Sendable 
     }
 }
 
-extension CreateSharedEnvVariableResponseFailedItemError {
-    public init(from decoder: Decoder) throws {
+public extension CreateSharedEnvVariableResponseFailedItemError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.envVarId = try container.sdkDecodeIfPresent(.envVarId)
-        self.envVarKey = try container.sdkDecodeIfPresent(.envVarKey)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.link = try container.sdkDecodeIfPresent(.link)
-        self.project = try container.sdkDecodeIfPresent(.project)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        action = try container.sdkDecodeIfPresent(.action)
+        envVarId = try container.sdkDecodeIfPresent(.envVarId)
+        envVarKey = try container.sdkDecodeIfPresent(.envVarKey)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        key = try container.sdkDecodeIfPresent(.key)
+        link = try container.sdkDecodeIfPresent(.link)
+        project = try container.sdkDecodeIfPresent(.project)
+        target = try container.sdkDecodeIfPresent(.target)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -566,11 +565,11 @@ public struct RemoveCustomEnvironmentResponseBranchMatcher: Codable, Sendable {
     }
 }
 
-extension RemoveCustomEnvironmentResponseBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension RemoveCustomEnvironmentResponseBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -600,15 +599,15 @@ public struct CreateCustomEnvironmentRequestBodyBranchMatcher: Codable, Sendable
     public init(type: CreateCustomEnvironmentRequestBodyBranchMatcherType, pattern: String) throws {
         self.type = type
         self.pattern = pattern
-            try validateLength("pattern", self.pattern, min: nil, max: 100)
+        try validateLength("pattern", self.pattern, min: nil, max: 100)
     }
 }
 
-extension CreateCustomEnvironmentRequestBodyBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension CreateCustomEnvironmentRequestBodyBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-            try validateLength("pattern", self.pattern, min: nil, max: 100)
+        type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        try validateLength("pattern", pattern, min: nil, max: 100)
     }
 }

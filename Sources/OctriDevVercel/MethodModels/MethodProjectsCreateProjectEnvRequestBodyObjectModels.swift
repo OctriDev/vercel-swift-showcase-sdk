@@ -73,27 +73,27 @@ public struct CreateProjectEnvRequestBodyObject: Codable, Sendable {
     }
 }
 
-extension CreateProjectEnvRequestBodyObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectEnvRequestBodyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-        self.customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
-        if let value = self.gitBranch {
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        target = try container.sdkDecodeIfPresent(.target)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
+        if let value = gitBranch {
             try validateLength("gitBranch", value, min: nil, max: 250)
         }
-        if let value = self.comment {
+        if let value = comment {
             try validateLength("comment", value, min: nil, max: 500)
         }
     }
 }
 
-extension CreateProjectEnvRequestBodyObject {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateProjectEnvRequestBodyObject {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(key, forKey: .key)
         try container.encode(value, forKey: .value)
@@ -154,12 +154,12 @@ public struct CreateProjectResponseDefaultResourceConfigElasticBuildMachine: Cod
     }
 }
 
-extension CreateProjectResponseDefaultResourceConfigElasticBuildMachine {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseDefaultResourceConfigElasticBuildMachine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cores = try container.sdkDecodeRequired(.cores)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.memory = try container.sdkDecodeRequired(.memory)
+        cores = try container.sdkDecodeRequired(.cores)
+        label = try container.sdkDecodeRequired(.label)
+        memory = try container.sdkDecodeRequired(.memory)
     }
 }
 
@@ -201,13 +201,13 @@ public struct AcceptProjectTransferRequestResponse: Codable, Sendable {
     }
 }
 
-extension AcceptProjectTransferRequestResponse {
-    public init(from decoder: Decoder) throws {
+public extension AcceptProjectTransferRequestResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.partnerCalls = try container.sdkDecodeRequired(.partnerCalls)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
-        self.resourceTransferErrors = try container.sdkDecodeRequired(.resourceTransferErrors)
-        self.transferredStoreIds = try container.sdkDecodeRequired(.transferredStoreIds)
+        partnerCalls = try container.sdkDecodeRequired(.partnerCalls)
+        projectName = try container.sdkDecodeRequired(.projectName)
+        resourceTransferErrors = try container.sdkDecodeRequired(.resourceTransferErrors)
+        transferredStoreIds = try container.sdkDecodeRequired(.transferredStoreIds)
     }
 }
 
@@ -243,27 +243,27 @@ public struct CreateProjectResponseProtectionBypassValueAutomationBypass: Codabl
         self.scope = scope
         self.isEnvVar = isEnvVar
         self.note = note
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                CreateProjectResponseProtectionBypassValueAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            CreateProjectResponseProtectionBypassValueAutomationBypassScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateProjectResponseProtectionBypassValueAutomationBypass {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseProtectionBypassValueAutomationBypass {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.isEnvVar = try container.sdkDecodeIfPresent(.isEnvVar)
-        self.note = try container.sdkDecodeIfPresent(.note)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                CreateProjectResponseProtectionBypassValueAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        isEnvVar = try container.sdkDecodeIfPresent(.isEnvVar)
+        note = try container.sdkDecodeIfPresent(.note)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            CreateProjectResponseProtectionBypassValueAutomationBypassScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -300,10 +300,10 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserViaIntegrationIntegration {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserViaIntegrationIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configurationId = try container.sdkDecodeRequired(.configurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
+        configurationId = try container.sdkDecodeRequired(.configurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
     }
 }

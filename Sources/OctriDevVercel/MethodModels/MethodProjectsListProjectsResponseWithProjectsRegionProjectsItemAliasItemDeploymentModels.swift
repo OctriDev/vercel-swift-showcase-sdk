@@ -105,7 +105,7 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
         id: String,
         name: String,
         plan: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentPlan,
-        `private`: Bool,
+        private: Bool,
         readyState: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentReadyState,
         type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentType,
         url: String,
@@ -121,107 +121,106 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
         buildingAt: Double? = nil,
         builds: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentBuildsList? =
             nil,
-        checksConclusion:
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentChecksConclusion? =
-                    nil,
-                checksState: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentChecksState? =
-                    nil,
-                connectBuildsEnabled: Bool? = nil,
-                connectConfigurationId: String? = nil,
-                deletedAt: Double? = nil,
-                forced: Bool? = nil,
-                meta: [String: String]? = nil,
-                monorepoManager: String? = nil,
-                oidcTokenClaims:
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentOidcTokenClaims? =
-                    nil,
-                previewCommentsEnabled: Bool? = nil,
-                readyAt: Double? = nil,
-                readySubstate: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentReadySubstate? =
-                    nil,
-                requestedAt: Double? = nil,
-                target: String? = nil,
-                teamId: String? = nil,
-                userId: String? = nil,
-                withCache: Bool? = nil) {
-            self.createdAt = createdAt
-            self.createdIn = createdIn
-            self.creator = creator
-            self.deploymentHostname = deploymentHostname
-            self.id = id
-            self.name = name
-            self.plan = plan
-            self.`private` = `private`
-            self.readyState = readyState
-            self.type = type
-            self.url = url
-            self.alias = alias
-            self.aliasAssigned = aliasAssigned
-            self.aliasError = aliasError
-            self.aliasFinal = aliasFinal
-            self.automaticAliases = automaticAliases
-            self.branchMatcher = branchMatcher
-            self.buildingAt = buildingAt
-            self.builds = builds
-            self.checksConclusion = checksConclusion
-            self.checksState = checksState
-            self.connectBuildsEnabled = connectBuildsEnabled
-            self.connectConfigurationId = connectConfigurationId
-            self.deletedAt = deletedAt
-            self.forced = forced
-            self.meta = meta
-            self.monorepoManager = monorepoManager
-            self.oidcTokenClaims = oidcTokenClaims
-            self.previewCommentsEnabled = previewCommentsEnabled
-            self.readyAt = readyAt
-            self.readySubstate = readySubstate
-            self.requestedAt = requestedAt
-            self.target = target
-            self.teamId = teamId
-            self.userId = userId
-            self.withCache = withCache
-        }
+        checksConclusion: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentChecksConclusion? =
+            nil,
+        checksState: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentChecksState? =
+            nil,
+        connectBuildsEnabled: Bool? = nil,
+        connectConfigurationId: String? = nil,
+        deletedAt: Double? = nil,
+        forced: Bool? = nil,
+        meta: [String: String]? = nil,
+        monorepoManager: String? = nil,
+        oidcTokenClaims: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentOidcTokenClaims? =
+            nil,
+        previewCommentsEnabled: Bool? = nil,
+        readyAt: Double? = nil,
+        readySubstate: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeploymentReadySubstate? =
+            nil,
+        requestedAt: Double? = nil,
+        target: String? = nil,
+        teamId: String? = nil,
+        userId: String? = nil,
+        withCache: Bool? = nil
+    ) {
+        self.createdAt = createdAt
+        self.createdIn = createdIn
+        self.creator = creator
+        self.deploymentHostname = deploymentHostname
+        self.id = id
+        self.name = name
+        self.plan = plan
+        self.private = `private`
+        self.readyState = readyState
+        self.type = type
+        self.url = url
+        self.alias = alias
+        self.aliasAssigned = aliasAssigned
+        self.aliasError = aliasError
+        self.aliasFinal = aliasFinal
+        self.automaticAliases = automaticAliases
+        self.branchMatcher = branchMatcher
+        self.buildingAt = buildingAt
+        self.builds = builds
+        self.checksConclusion = checksConclusion
+        self.checksState = checksState
+        self.connectBuildsEnabled = connectBuildsEnabled
+        self.connectConfigurationId = connectConfigurationId
+        self.deletedAt = deletedAt
+        self.forced = forced
+        self.meta = meta
+        self.monorepoManager = monorepoManager
+        self.oidcTokenClaims = oidcTokenClaims
+        self.previewCommentsEnabled = previewCommentsEnabled
+        self.readyAt = readyAt
+        self.readySubstate = readySubstate
+        self.requestedAt = requestedAt
+        self.target = target
+        self.teamId = teamId
+        self.userId = userId
+        self.withCache = withCache
+    }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeployment {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemAliasItemDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdIn = try container.sdkDecodeRequired(.createdIn)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.deploymentHostname = try container.sdkDecodeRequired(.deploymentHostname)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.plan = try container.sdkDecodeRequired(.plan)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
-        self.readyState = try container.sdkDecodeRequired(.readyState)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.aliasAssigned = try container.sdkDecodeIfPresent(.aliasAssigned)
-        self.aliasError = try container.sdkDecodeIfPresent(.aliasError)
-        self.aliasFinal = try container.sdkDecodeIfPresent(.aliasFinal)
-        self.automaticAliases = try container.sdkDecodeIfPresent(.automaticAliases)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
-        self.buildingAt = try container.sdkDecodeIfPresent(.buildingAt)
-        self.builds = try container.sdkDecodeIfPresent(.builds)
-        self.checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
-        self.checksState = try container.sdkDecodeIfPresent(.checksState)
-        self.connectBuildsEnabled = try container.sdkDecodeIfPresent(.connectBuildsEnabled)
-        self.connectConfigurationId = try container.sdkDecodeIfPresent(.connectConfigurationId)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.forced = try container.sdkDecodeIfPresent(.forced)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.monorepoManager = try container.sdkDecodeIfPresent(.monorepoManager)
-        self.oidcTokenClaims = try container.sdkDecodeIfPresent(.oidcTokenClaims)
-        self.previewCommentsEnabled = try container.sdkDecodeIfPresent(.previewCommentsEnabled)
-        self.readyAt = try container.sdkDecodeIfPresent(.readyAt)
-        self.readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
-        self.requestedAt = try container.sdkDecodeIfPresent(.requestedAt)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.withCache = try container.sdkDecodeIfPresent(.withCache)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdIn = try container.sdkDecodeRequired(.createdIn)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        deploymentHostname = try container.sdkDecodeRequired(.deploymentHostname)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        plan = try container.sdkDecodeRequired(.plan)
+        self.private = try container.sdkDecodeRequired(.private)
+        readyState = try container.sdkDecodeRequired(.readyState)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        aliasAssigned = try container.sdkDecodeIfPresent(.aliasAssigned)
+        aliasError = try container.sdkDecodeIfPresent(.aliasError)
+        aliasFinal = try container.sdkDecodeIfPresent(.aliasFinal)
+        automaticAliases = try container.sdkDecodeIfPresent(.automaticAliases)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        buildingAt = try container.sdkDecodeIfPresent(.buildingAt)
+        builds = try container.sdkDecodeIfPresent(.builds)
+        checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
+        checksState = try container.sdkDecodeIfPresent(.checksState)
+        connectBuildsEnabled = try container.sdkDecodeIfPresent(.connectBuildsEnabled)
+        connectConfigurationId = try container.sdkDecodeIfPresent(.connectConfigurationId)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        forced = try container.sdkDecodeIfPresent(.forced)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        monorepoManager = try container.sdkDecodeIfPresent(.monorepoManager)
+        oidcTokenClaims = try container.sdkDecodeIfPresent(.oidcTokenClaims)
+        previewCommentsEnabled = try container.sdkDecodeIfPresent(.previewCommentsEnabled)
+        readyAt = try container.sdkDecodeIfPresent(.readyAt)
+        readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
+        requestedAt = try container.sdkDecodeIfPresent(.requestedAt)
+        target = try container.sdkDecodeIfPresent(.target)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        withCache = try container.sdkDecodeIfPresent(.withCache)
     }
 }
 
@@ -351,22 +350,22 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueOidcTokenClaims {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueOidcTokenClaims {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aud = try container.sdkDecodeRequired(.aud)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.iss = try container.sdkDecodeRequired(.iss)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.sub = try container.sdkDecodeRequired(.sub)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
+        aud = try container.sdkDecodeRequired(.aud)
+        environment = try container.sdkDecodeRequired(.environment)
+        iss = try container.sdkDecodeRequired(.iss)
+        owner = try container.sdkDecodeRequired(.owner)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        project = try container.sdkDecodeRequired(.project)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        scope = try container.sdkDecodeRequired(.scope)
+        sub = try container.sdkDecodeRequired(.sub)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
+        plan = try container.sdkDecodeIfPresent(.plan)
     }
 }
 
@@ -392,12 +391,12 @@ public struct CreateProjectResponseTracing: Codable, Sendable {
     }
 }
 
-extension CreateProjectResponseTracing {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseTracing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
-        self.ignorePaths = try container.sdkDecodeIfPresent(.ignorePaths)
-        self.samplingRules = try container.sdkDecodeIfPresent(.samplingRules)
+        domains = try container.sdkDecodeIfPresent(.domains)
+        ignorePaths = try container.sdkDecodeIfPresent(.ignorePaths)
+        samplingRules = try container.sdkDecodeIfPresent(.samplingRules)
     }
 }
 
@@ -473,24 +472,24 @@ public struct GetProjectsResponseSecurity: Codable, Sendable {
     }
 }
 
-extension GetProjectsResponseSecurity {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseSecurity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attackModeActiveUntil = try container.sdkDecodeIfPresent(.attackModeActiveUntil)
-        self.attackModeEnabled = try container.sdkDecodeIfPresent(.attackModeEnabled)
-        self.attackModeUpdatedAt = try container.sdkDecodeIfPresent(.attackModeUpdatedAt)
-        self.botIdEnabled = try container.sdkDecodeIfPresent(.botIdEnabled)
-        self.firewallBypassIps = try container.sdkDecodeIfPresent(.firewallBypassIps)
-        self.firewallConfigVersion = try container.sdkDecodeIfPresent(.firewallConfigVersion)
-        self.firewallEnabled = try container.sdkDecodeIfPresent(.firewallEnabled)
-        self.firewallSeawallEnabled = try container.sdkDecodeIfPresent(.firewallSeawallEnabled)
-        self.firewallUpdatedAt = try container.sdkDecodeIfPresent(.firewallUpdatedAt)
-        self.ja3Enabled = try container.sdkDecodeIfPresent(.ja3Enabled)
-        self.ja4Enabled = try container.sdkDecodeIfPresent(.ja4Enabled)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.managedRules = try container.sdkDecodeIfPresent(.managedRules)
-        self.pageIntegrityEnabled = try container.sdkDecodeIfPresent(.pageIntegrityEnabled)
-        self.rulesets = try container.sdkDecodeIfPresent(.rulesets)
+        attackModeActiveUntil = try container.sdkDecodeIfPresent(.attackModeActiveUntil)
+        attackModeEnabled = try container.sdkDecodeIfPresent(.attackModeEnabled)
+        attackModeUpdatedAt = try container.sdkDecodeIfPresent(.attackModeUpdatedAt)
+        botIdEnabled = try container.sdkDecodeIfPresent(.botIdEnabled)
+        firewallBypassIps = try container.sdkDecodeIfPresent(.firewallBypassIps)
+        firewallConfigVersion = try container.sdkDecodeIfPresent(.firewallConfigVersion)
+        firewallEnabled = try container.sdkDecodeIfPresent(.firewallEnabled)
+        firewallSeawallEnabled = try container.sdkDecodeIfPresent(.firewallSeawallEnabled)
+        firewallUpdatedAt = try container.sdkDecodeIfPresent(.firewallUpdatedAt)
+        ja3Enabled = try container.sdkDecodeIfPresent(.ja3Enabled)
+        ja4Enabled = try container.sdkDecodeIfPresent(.ja4Enabled)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        managedRules = try container.sdkDecodeIfPresent(.managedRules)
+        pageIntegrityEnabled = try container.sdkDecodeIfPresent(.pageIntegrityEnabled)
+        rulesets = try container.sdkDecodeIfPresent(.rulesets)
     }
 }
 
@@ -524,13 +523,13 @@ public struct UpdateMicrofrontendsResponseSecurityManagedRules: Codable, Sendabl
     }
 }
 
-extension UpdateMicrofrontendsResponseSecurityManagedRules {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseSecurityManagedRules {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aiBots = try container.sdkDecodeRequired(.aiBots)
-        self.botFilter = try container.sdkDecodeRequired(.botFilter)
-        self.owasp = try container.sdkDecodeRequired(.owasp)
-        self.trafficSources = try container.sdkDecodeRequired(.trafficSources)
-        self.vercelRuleset = try container.sdkDecodeRequired(.vercelRuleset)
+        aiBots = try container.sdkDecodeRequired(.aiBots)
+        botFilter = try container.sdkDecodeRequired(.botFilter)
+        owasp = try container.sdkDecodeRequired(.owasp)
+        trafficSources = try container.sdkDecodeRequired(.trafficSources)
+        vercelRuleset = try container.sdkDecodeRequired(.vercelRuleset)
     }
 }

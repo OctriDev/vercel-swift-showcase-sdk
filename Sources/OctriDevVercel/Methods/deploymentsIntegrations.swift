@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
-    public struct UpdateIntegrationDeploymentActionOptions: Codable, Sendable {
+public extension DeploymentsMethods {
+    struct UpdateIntegrationDeploymentActionOptions: Codable, Sendable {
         public var deploymentId: String
         public var integrationConfigurationId: String
         public var resourceId: String
@@ -44,7 +44,7 @@ extension DeploymentsMethods {
     /// the body. The update is accepted asynchronously with a 202 response.
     ///
     /// Updates the deployment integration action for the specified integration installation
-    public static func updateIntegrationDeploymentAction(
+    static func updateIntegrationDeploymentAction(
         config: ClientConfig,
         options: UpdateIntegrationDeploymentActionOptions,
         requestOptions: RequestOptions? = nil
@@ -66,7 +66,7 @@ extension DeploymentsMethods {
                 "/resources/",
                 sdkPathParameter("resourceId", options.resourceId),
                 "/actions/",
-                sdkPathParameter("action", options.action)
+                sdkPathParameter("action", options.action),
             ].joined(),
             config: config,
             body: requestBody,
@@ -96,16 +96,16 @@ struct UpdateIntegrationDeploymentActionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.statusText, forKey: SdkCodingKey("statusText"))
-        try keyedContainer.encodeIfPresent(self.statusUrl, forKey: SdkCodingKey("statusUrl"))
-        try keyedContainer.encodeIfPresent(self.outcomes, forKey: SdkCodingKey("outcomes"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(statusText, forKey: SdkCodingKey("statusText"))
+        try keyedContainer.encodeIfPresent(statusUrl, forKey: SdkCodingKey("statusUrl"))
+        try keyedContainer.encodeIfPresent(outcomes, forKey: SdkCodingKey("outcomes"))
     }
 
     init(options: DeploymentsMethods.UpdateIntegrationDeploymentActionOptions) {
-        self.status = options.status
-        self.statusText = options.statusText
-        self.statusUrl = options.statusUrl
-        self.outcomes = options.outcomes
+        status = options.status
+        statusText = options.statusText
+        statusUrl = options.statusUrl
+        outcomes = options.outcomes
     }
 }

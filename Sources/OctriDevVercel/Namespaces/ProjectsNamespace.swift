@@ -23,7 +23,7 @@ public final class ProjectsNamespace: Sendable {
         options: ProjectsMethods.ListProjectsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProjectsResponse {
-        return try await ProjectsMethods.listProjects(config: config, options: options, requestOptions: requestOptions)
+        try await ProjectsMethods.listProjects(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Creates a project with a required `name` and optional settings for its framework, build commands, environment
@@ -37,7 +37,7 @@ public final class ProjectsNamespace: Sendable {
         options: ProjectsMethods.CreateProjectOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateProjectResponse {
-        return try await ProjectsMethods.createProject(config: config, options: options, requestOptions: requestOptions)
+        try await ProjectsMethods.createProject(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves project information using the project's ID or name. Use the `teamId` or `slug` query parameter to make
@@ -50,7 +50,7 @@ public final class ProjectsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectsResponse {
-        return try await ProjectsMethods.getProjects(
+        try await ProjectsMethods.getProjects(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -68,7 +68,7 @@ public final class ProjectsNamespace: Sendable {
         options: ProjectsMethods.UpdateProjectOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateProjectResponse {
-        return try await ProjectsMethods.updateProject(config: config, options: options, requestOptions: requestOptions)
+        try await ProjectsMethods.updateProject(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes a project identified by its ID or name. Use the `teamId` or `slug` query parameter to make the request
@@ -82,7 +82,7 @@ public final class ProjectsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.deleteProject(
+        try await ProjectsMethods.deleteProject(
             config: config,
             idOrName: idOrName,
             teamId: teamId,

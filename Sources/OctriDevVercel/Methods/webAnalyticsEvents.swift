@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebAnalyticsMethods {
-    public struct AggregateEventsOptions: Codable, Sendable {
+public extension WebAnalyticsMethods {
+    struct AggregateEventsOptions: Codable, Sendable {
         public var projectId: String
         public var by: [AggregateEventsBy]
         public var since: AggregateEventsSince
@@ -78,7 +78,7 @@ extension WebAnalyticsMethods {
     ///     OData parser.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func aggregateEvents(
+    static func aggregateEvents(
         config: ClientConfig,
         options: AggregateEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -106,7 +106,8 @@ extension WebAnalyticsMethods {
                 SdkQueryParameter("filter", value: options.filter),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "aggregateEvents", options: requestOptions)
+            ], decoder: .json, operationId: "aggregateEvents", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

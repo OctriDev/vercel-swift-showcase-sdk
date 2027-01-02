@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
-    public struct UpdateConnectorOptions: Codable, Sendable {
+public extension ConnectMethods {
+    struct UpdateConnectorOptions: Codable, Sendable {
         public var connector: String
         public var teamId: String?
         public var slug: String?
@@ -104,7 +104,7 @@ extension ConnectMethods {
     ///     does not change.
     ///   - name: Display name for the connector. It is trimmed and cannot be empty or
     ///     contain control characters.
-    public static func updateConnector(
+    static func updateConnector(
         config: ClientConfig,
         options: UpdateConnectorOptions,
         requestOptions: RequestOptions? = nil
@@ -136,8 +136,9 @@ extension ConnectMethods {
                 "410": ConnectError.self,
                 "422": ConnectError.self,
                 "500": ConnectError.self,
-                "502": ConnectError.self
-            ])
+                "502": ConnectError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -156,34 +157,34 @@ struct UpdateConnectorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.triggers, forKey: SdkCodingKey("triggers"))
+        try keyedContainer.encodeIfPresent(triggers, forKey: SdkCodingKey("triggers"))
         try keyedContainer.encodeIfPresent(
-            self.triggerVerificationInput,
+            triggerVerificationInput,
             forKey: SdkCodingKey("triggerVerificationInput")
         )
         try keyedContainer.encodeIfPresent(
-            self.triggerRegistrationInput,
+            triggerRegistrationInput,
             forKey: SdkCodingKey("triggerRegistrationInput")
         )
-        try keyedContainer.encodeIfPresent(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.data, forKey: SdkCodingKey("data"))
-        try keyedContainer.encodeIfPresent(self.icon, forKey: SdkCodingKey("icon"))
-        try keyedContainer.encodeIfPresent(self.backgroundColor, forKey: SdkCodingKey("backgroundColor"))
-        try keyedContainer.encodeIfPresent(self.accentColor, forKey: SdkCodingKey("accentColor"))
-        try keyedContainer.encodeIfPresent(self.uid, forKey: SdkCodingKey("uid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encodeIfPresent(data, forKey: SdkCodingKey("data"))
+        try keyedContainer.encodeIfPresent(icon, forKey: SdkCodingKey("icon"))
+        try keyedContainer.encodeIfPresent(backgroundColor, forKey: SdkCodingKey("backgroundColor"))
+        try keyedContainer.encodeIfPresent(accentColor, forKey: SdkCodingKey("accentColor"))
+        try keyedContainer.encodeIfPresent(uid, forKey: SdkCodingKey("uid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 
     init(options: ConnectMethods.UpdateConnectorOptions) {
-        self.triggers = options.triggers
-        self.triggerVerificationInput = options.triggerVerificationInput
-        self.triggerRegistrationInput = options.triggerRegistrationInput
-        self.events = options.events
-        self.data = options.data
-        self.icon = options.icon
-        self.backgroundColor = options.backgroundColor
-        self.accentColor = options.accentColor
-        self.uid = options.uid
-        self.name = options.name
+        triggers = options.triggers
+        triggerVerificationInput = options.triggerVerificationInput
+        triggerRegistrationInput = options.triggerRegistrationInput
+        events = options.events
+        data = options.data
+        icon = options.icon
+        backgroundColor = options.backgroundColor
+        accentColor = options.accentColor
+        uid = options.uid
+        name = options.name
     }
 }

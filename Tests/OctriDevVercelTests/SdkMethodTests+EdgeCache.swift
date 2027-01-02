@@ -9,46 +9,46 @@ extension SdkMethodTests {
     func testDangerouslyDeleteBySrcImages() async throws {
         let client = try mockClient()
         _ = try await client.edgeCache.dangerouslyDeleteBySrcImages(
-                    projectIdOrName: "Example Name",
-                    srcImages: ["srcImages"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    revalidationDeadlineSeconds: 0
-                )
+            projectIdOrName: "Example Name",
+            srcImages: ["srcImages"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            revalidationDeadlineSeconds: 0
+        )
     }
 
     func testDangerouslyDeleteByTags() async throws {
         let client = try mockClient()
         let example = try MethodExample("dangerouslyDeleteByTags")
         _ = try await client.edgeCache.dangerouslyDeleteByTags(
-                    projectIdOrName: "Example Name",
-                    tags: example.argument("tags"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    revalidationDeadlineSeconds: 0,
-                    target: example.argument("target")
-                )
+            projectIdOrName: "Example Name",
+            tags: example.argument("tags"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            revalidationDeadlineSeconds: 0,
+            target: example.argument("target")
+        )
     }
 
     func testInvalidateBySrcImages() async throws {
         let client = try mockClient()
         _ = try await client.edgeCache.invalidateBySrcImages(
-                    projectIdOrName: "Example Name",
-                    srcImages: ["srcImages"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            srcImages: ["srcImages"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testInvalidateByTags() async throws {
         let client = try mockClient()
         let example = try MethodExample("invalidateByTags")
         _ = try await client.edgeCache.invalidateByTags(
-                    projectIdOrName: "Example Name",
-                    tags: example.argument("tags"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    target: example.argument("target")
-                )
+            projectIdOrName: "Example Name",
+            tags: example.argument("tags"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            target: example.argument("target")
+        )
     }
 }

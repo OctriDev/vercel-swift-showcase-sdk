@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSpeedInsightsToggle")
         let actual = try await client.speedInsights.createToggle(
-                    projectId: "project-1",
-                    value: false
-                )
+            projectId: "project-1",
+            value: false
+        )
         try example.expect(actual)
     }
 }

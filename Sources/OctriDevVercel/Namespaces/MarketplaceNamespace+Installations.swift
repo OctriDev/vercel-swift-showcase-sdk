@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceNamespace {
+public extension MarketplaceNamespace {
     /// Updates an integration installation's status, external identifier, billing plan, or notification. Supply only
     /// the fields you want to change; `status` must use one of the listed installation states, and sending `null` for
     /// `notification` clears it.
     ///
     /// This endpoint updates an integration installation.
     @discardableResult
-    public func updateInstallation(
+    func updateInstallation(
         integrationConfigurationId: String,
         status: UpdateInstallationRequestBodyStatus? = nil,
         externalId: String? = nil,
@@ -22,7 +22,7 @@ extension MarketplaceNamespace {
         notification: UpdateInstallationRequestNotification? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.updateInstallation(
+        try await MarketplaceMethods.updateInstallation(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             status: status,
@@ -38,11 +38,11 @@ extension MarketplaceNamespace {
     /// change.
     ///
     /// Fetches the best account or user’s contact info
-    public func getAccountInfo(
+    func getAccountInfo(
         integrationConfigurationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetAccountInfoResponse {
-        return try await MarketplaceMethods.getAccountInfo(
+        try await MarketplaceMethods.getAccountInfo(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             requestOptions: requestOptions
@@ -53,12 +53,12 @@ extension MarketplaceNamespace {
     /// user ID from the SSO OIDC token's `user_id` claim to identify the member.
     ///
     /// Returns the member role and other information for a given member ID ("user_id" claim in the SSO OIDC token).
-    public func getMember(
+    func getMember(
         integrationConfigurationId: String,
         memberId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetMemberResponse {
-        return try await MarketplaceMethods.getMember(
+        try await MarketplaceMethods.getMember(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             memberId: memberId,
@@ -76,13 +76,13 @@ extension MarketplaceNamespace {
     /// attacker take over the installation and lock the partner out. The previous credential intentionally stays valid
     /// so in-flight requests keep working. Retiring it is a separate, explicit operation — a partner is never left
     /// mid-rotation without a working credential.
-    public func rotateInstallationCredential(
+    func rotateInstallationCredential(
         integrationConfigurationId: String,
         clientSecret: String,
         clientId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RotateInstallationCredentialResponse {
-        return try await MarketplaceMethods.rotateInstallationCredential(
+        try await MarketplaceMethods.rotateInstallationCredential(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             clientSecret: clientSecret,
@@ -102,14 +102,14 @@ extension MarketplaceNamespace {
     /// replacement, then authenticate with the replacement and revoke the old one. Refuses to retire an installation's
     /// last live credential. Rotation exists so remediation is not customer-visible; revoking the only credential would
     /// undo that and leave the install needing a reinstall.
-    public func revokeInstallationCredential(
+    func revokeInstallationCredential(
         integrationConfigurationId: String,
         token: String,
         clientSecret: String,
         clientId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeInstallationCredentialResponse {
-        return try await MarketplaceMethods.revokeInstallationCredential(
+        try await MarketplaceMethods.revokeInstallationCredential(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             token: token,
@@ -132,12 +132,12 @@ extension MarketplaceNamespace {
     /// suspended due to a lack of use. The partner should dispatch a `resource.updated` event to notify Vercel to
     /// update the resource's status in Vercel's datastores.
     @discardableResult
-    public func createEvent(
+    func createEvent(
         integrationConfigurationId: String,
         event: CreateEventRequestEvent,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.createEvent(
+        try await MarketplaceMethods.createEvent(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             event: event,
@@ -149,11 +149,11 @@ extension MarketplaceNamespace {
     /// resources, including each resource's partner and product identifiers and its name.
     ///
     /// Get all resources for a given installation ID.
-    public func getIntegrationResources(
+    func getIntegrationResources(
         integrationConfigurationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetIntegrationResourcesResponse {
-        return try await MarketplaceMethods.getIntegrationResources(
+        try await MarketplaceMethods.getIntegrationResources(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             requestOptions: requestOptions
@@ -164,12 +164,12 @@ extension MarketplaceNamespace {
     /// identifiers to scope the lookup to the installation that owns the resource.
     ///
     /// Get a resource by its partner ID.
-    public func getIntegrationResource(
+    func getIntegrationResource(
         integrationConfigurationId: String,
         resourceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetIntegrationResourceResponse {
-        return try await MarketplaceMethods.getIntegrationResource(
+        try await MarketplaceMethods.getIntegrationResource(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             resourceId: resourceId,
@@ -178,18 +178,18 @@ extension MarketplaceNamespace {
     }
 }
 
-extension MarketplaceNamespace {
+public extension MarketplaceNamespace {
     /// Deletes a resource owned by an installation. Use `integrationConfigurationId` and `resourceId` to identify the
     /// installation and resource to remove. A 204 response confirms the deletion without returning a response body.
     ///
     /// Delete a resource owned by the selected installation ID.
     @discardableResult
-    public func deleteIntegrationResource(
+    func deleteIntegrationResource(
         integrationConfigurationId: String,
         resourceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.deleteIntegrationResource(
+        try await MarketplaceMethods.deleteIntegrationResource(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             resourceId: resourceId,
@@ -205,11 +205,11 @@ extension MarketplaceNamespace {
     /// independently created on the partner's side and need to be synchronized to Vercel. When importing as part of the
     /// user-initiated import flow, call this endpoint before redirecting the user back to Vercel. See the Import
     /// existing resources flow for the full contract.
-    public func importResource(
+    func importResource(
         options: MarketplaceMethods.ImportResourceOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImportResourceResponse {
-        return try await MarketplaceMethods.importResource(
+        try await MarketplaceMethods.importResource(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -221,11 +221,11 @@ extension MarketplaceNamespace {
     ///
     /// This endpoint updates an existing resource in the installation. All parameters are optional, allowing partial
     /// updates.
-    public func updateResource(
+    func updateResource(
         options: MarketplaceMethods.UpdateResourceOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateResourceResponse {
-        return try await MarketplaceMethods.updateResource(
+        try await MarketplaceMethods.updateResource(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -239,7 +239,7 @@ extension MarketplaceNamespace {
     /// Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour. Use
     /// the `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
     @discardableResult
-    public func submitBillingData(
+    func submitBillingData(
         integrationConfigurationId: String,
         timestamp: Date,
         eod: Date,
@@ -248,7 +248,7 @@ extension MarketplaceNamespace {
         usage: [SubmitBillingDataRequestBodyUsageItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.submitBillingData(
+        try await MarketplaceMethods.submitBillingData(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             timestamp: timestamp,
@@ -273,11 +273,11 @@ extension MarketplaceNamespace {
     /// the billing period. 3. The billing plan used must be a subscription plan. 4. The interim usage data must be sent
     /// hourly for all types of subscriptions. See Send subscription billing and usage data API on how to send interim
     /// billing and usage data. 5. If provided, `externalId` must be unique for the installation.
-    public func submitInvoice(
+    func submitInvoice(
         options: MarketplaceMethods.SubmitInvoiceOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubmitInvoiceResponse {
-        return try await MarketplaceMethods.submitInvoice(
+        try await MarketplaceMethods.submitInvoice(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -293,11 +293,11 @@ extension MarketplaceNamespace {
     /// invoices. This will allow the uninstall process to proceed immediately after all invoices have been paid. Use
     /// the `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
     @discardableResult
-    public func finalizeInstallation(
+    func finalizeInstallation(
         integrationConfigurationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.finalizeInstallation(
+        try await MarketplaceMethods.finalizeInstallation(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             requestOptions: requestOptions
@@ -310,12 +310,12 @@ extension MarketplaceNamespace {
     ///
     /// Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks documentation on how to
     /// receive invoice events. This endpoint is used to retrieve the invoice details.
-    public func getInvoice(
+    func getInvoice(
         integrationConfigurationId: String,
         invoiceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetInvoiceResponse {
-        return try await MarketplaceMethods.getInvoice(
+        try await MarketplaceMethods.getInvoice(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             invoiceId: invoiceId,
@@ -329,7 +329,7 @@ extension MarketplaceNamespace {
     /// This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the
     /// Submit Invoice API.
     @discardableResult
-    public func updateInvoice(
+    func updateInvoice(
         integrationConfigurationId: String,
         invoiceId: String,
         action: UpdateInvoiceRequestBodyAction,
@@ -337,7 +337,7 @@ extension MarketplaceNamespace {
         total: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.updateInvoice(
+        try await MarketplaceMethods.updateInvoice(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             invoiceId: invoiceId,
@@ -349,7 +349,7 @@ extension MarketplaceNamespace {
     }
 }
 
-extension MarketplaceNamespace {
+public extension MarketplaceNamespace {
     /// Submits prepayment credit balances for an installation. Send the latest balances at least daily, and ideally
     /// hourly, so the billing system can use their USD values to evaluate automatic purchase thresholds. Authorize the
     /// request with the installation's `credentials.access_token`.
@@ -357,13 +357,13 @@ extension MarketplaceNamespace {
     /// Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour. Use the
     /// `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
     @discardableResult
-    public func submitPrepaymentBalances(
+    func submitPrepaymentBalances(
         integrationConfigurationId: String,
         timestamp: Date,
         balances: [SubmitPrepaymentBalancesRequestBodyBalancesItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.submitPrepaymentBalances(
+        try await MarketplaceMethods.submitPrepaymentBalances(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             timestamp: timestamp,
@@ -388,7 +388,7 @@ extension MarketplaceNamespace {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func updateResourceSecrets(
+    func updateResourceSecrets(
         integrationConfigurationId: String,
         integrationProductIdOrSlug: String,
         resourceId: String,
@@ -396,7 +396,7 @@ extension MarketplaceNamespace {
         partial: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.updateResourceSecrets(
+        try await MarketplaceMethods.updateResourceSecrets(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             integrationProductIdOrSlug: integrationProductIdOrSlug,
@@ -418,14 +418,14 @@ extension MarketplaceNamespace {
     /// the partner. If the user requests the credentials to be updated in the partner’s application, the partner post
     /// the new set of secrets to Vercel, the user should redeploy their application and the expire the old credentials.
     @discardableResult
-    public func updateResourceSecretsById(
+    func updateResourceSecretsById(
         integrationConfigurationId: String,
         resourceId: String,
         secrets: [UpdateResourceSecretsByIdRequestBodySecretsItem],
         partial: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.updateResourceSecretsById(
+        try await MarketplaceMethods.updateResourceSecretsById(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             resourceId: resourceId,
@@ -441,19 +441,20 @@ extension MarketplaceNamespace {
     ///
     /// Create one or multiple experimentation items
     @discardableResult
-    public func createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
+    func createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
         integrationConfigurationId: String,
         resourceId: String,
         items: CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsList,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
-            config: config,
-            integrationConfigurationId: integrationConfigurationId,
-            resourceId: resourceId,
-            items: items,
-            requestOptions: requestOptions
-        )
+        try await MarketplaceMethods
+            .createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
+                config: config,
+                integrationConfigurationId: integrationConfigurationId,
+                resourceId: resourceId,
+                items: items,
+                requestOptions: requestOptions
+            )
     }
 
     /// Updates an existing experimentation item for an integration resource. Identify the item with `itemId` and
@@ -461,15 +462,17 @@ extension MarketplaceNamespace {
     ///
     /// Patch an existing experimentation item
     @discardableResult
-    public func updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-        options: MarketplaceMethods.UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions,
+    func updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+        options: MarketplaceMethods
+            .UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            config: config,
-            options: options,
-            requestOptions: requestOptions
-        )
+        try await MarketplaceMethods
+            .updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                config: config,
+                options: options,
+                requestOptions: requestOptions
+            )
     }
 
     /// Deletes an experimentation item from an integration resource. Use `integrationConfigurationId`, `resourceId`,
@@ -477,19 +480,20 @@ extension MarketplaceNamespace {
     ///
     /// Delete an existing experimentation item
     @discardableResult
-    public func deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+    func deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
         integrationConfigurationId: String,
         resourceId: String,
         itemId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            config: config,
-            integrationConfigurationId: integrationConfigurationId,
-            resourceId: resourceId,
-            itemId: itemId,
-            requestOptions: requestOptions
-        )
+        try await MarketplaceMethods
+            .deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                config: config,
+                integrationConfigurationId: integrationConfigurationId,
+                resourceId: resourceId,
+                itemId: itemId,
+                requestOptions: requestOptions
+            )
     }
 
     /// Checks whether the user-provided Global Config associated with an integration resource is available. Use this
@@ -499,17 +503,18 @@ extension MarketplaceNamespace {
     /// When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
     /// of the Global Config.
     @discardableResult
-    public func headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+    func headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         integrationConfigurationId: String,
         resourceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MarketplaceMethods.headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            config: config,
-            integrationConfigurationId: integrationConfigurationId,
-            resourceId: resourceId,
-            requestOptions: requestOptions
-        )
+        try await MarketplaceMethods
+            .headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                config: config,
+                integrationConfigurationId: integrationConfigurationId,
+                resourceId: resourceId,
+                requestOptions: requestOptions
+            )
     }
 
     /// Retrieves the user-provided Global Config associated with an integration resource. Use this operation when the
@@ -518,17 +523,18 @@ extension MarketplaceNamespace {
     ///
     /// When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
     /// of the Global Config.
-    public func getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+    func getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         integrationConfigurationId: String,
         resourceId: String,
         requestOptions: RequestOptions? = nil
     ) async
         throws -> GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
-        return try await MarketplaceMethods.getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            config: config,
-            integrationConfigurationId: integrationConfigurationId,
-            resourceId: resourceId,
-            requestOptions: requestOptions
-        )
+        try await MarketplaceMethods
+            .getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                config: config,
+                integrationConfigurationId: integrationConfigurationId,
+                resourceId: resourceId,
+                requestOptions: requestOptions
+            )
     }
 }

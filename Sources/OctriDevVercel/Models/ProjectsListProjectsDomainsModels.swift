@@ -9,7 +9,6 @@ public indirect enum ListProjectsDomainsResponse: Sendable {
 }
 
 extension ListProjectsDomainsResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension ListProjectsDomainsResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListProjectsDomainsResponseWithObjectPagination.self,
-            as: Self.listProjectsDomainsResponseWithObjectPagination
+            as: listProjectsDomainsResponseWithObjectPagination
         )
         closest.offer(
             ListProjectsDomainsResponseWithPaginationPagination.self,
-            as: Self.listProjectsDomainsResponseWithPaginationPagination
+            as: listProjectsDomainsResponseWithPaginationPagination
         )
     }
 }
@@ -53,12 +52,12 @@ extension ListProjectsDomainsResponse {
         if let value = try? container.decode(
             ListProjectsDomainsResponseWithObjectPagination.self
         ) {
-            return             .listProjectsDomainsResponseWithObjectPagination(value)
+            return .listProjectsDomainsResponseWithObjectPagination(value)
         }
         if let value = try? container.decode(
             ListProjectsDomainsResponseWithPaginationPagination.self
         ) {
-            return             .listProjectsDomainsResponseWithPaginationPagination(value)
+            return .listProjectsDomainsResponseWithPaginationPagination(value)
         }
         return nil
     }
@@ -82,12 +81,12 @@ public struct ListProjectsDomainsResponseWithObjectPaginationPagination: Codable
     }
 }
 
-extension ListProjectsDomainsResponseWithObjectPaginationPagination {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsDomainsResponseWithObjectPaginationPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
+        count = try container.sdkDecodeRequired(.count)
+        next = try container.sdkDecodeIfPresent(.next)
+        prev = try container.sdkDecodeIfPresent(.prev)
     }
 }
 
@@ -155,20 +154,20 @@ public struct ListProjectsDomainsResponseWithPaginationPaginationDomainsItem: Co
     }
 }
 
-extension ListProjectsDomainsResponseWithPaginationPaginationDomainsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsDomainsResponseWithPaginationPaginationDomainsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apexName = try container.sdkDecodeRequired(.apexName)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
+        apexName = try container.sdkDecodeRequired(.apexName)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        verified = try container.sdkDecodeRequired(.verified)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
     }
 }
 
@@ -236,20 +235,20 @@ public struct ListProjectsDomainsResponseWithObjectPaginationDomainsItem: Codabl
     }
 }
 
-extension ListProjectsDomainsResponseWithObjectPaginationDomainsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsDomainsResponseWithObjectPaginationDomainsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apexName = try container.sdkDecodeRequired(.apexName)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
+        apexName = try container.sdkDecodeRequired(.apexName)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        verified = try container.sdkDecodeRequired(.verified)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
     }
 }
 
@@ -278,13 +277,13 @@ public struct ListProjectsDomainsResponseWithObjectPaginationDomainsItemVerifica
     }
 }
 
-extension ListProjectsDomainsResponseWithObjectPaginationDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsDomainsResponseWithObjectPaginationDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -309,11 +308,11 @@ public struct ListProjectsDomainsResponseWithPaginationPagination: Codable, Send
     }
 }
 
-extension ListProjectsDomainsResponseWithPaginationPagination {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsDomainsResponseWithPaginationPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domains = try container.sdkDecodeRequired(.domains)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
+        domains = try container.sdkDecodeRequired(.domains)
+        pagination = try container.sdkDecodeRequired(.pagination)
     }
 }
 
@@ -335,11 +334,11 @@ public struct ListProjectsDomainsResponseWithObjectPagination: Codable, Sendable
     }
 }
 
-extension ListProjectsDomainsResponseWithObjectPagination {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsDomainsResponseWithObjectPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domains = try container.sdkDecodeRequired(.domains)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
+        domains = try container.sdkDecodeRequired(.domains)
+        pagination = try container.sdkDecodeRequired(.pagination)
     }
 }
 
@@ -368,13 +367,13 @@ public struct ListProjectsDomainsResponseWithPaginationPaginationDomainsItemVeri
     }
 }
 
-extension ListProjectsDomainsResponseWithPaginationPaginationDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsDomainsResponseWithPaginationPaginationDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 

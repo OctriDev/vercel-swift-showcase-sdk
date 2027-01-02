@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAuthToken")
         let actual = try await client.authentication.createAuthToken(
-                    name: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    expiresAt: 1,
-                    projectId: "project-1"
-                )
+            name: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            expiresAt: 1,
+            projectId: "project-1"
+        )
         try example.expect(actual)
     }
 
@@ -23,10 +23,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAuthToken")
         let actual = try await client.authentication.deleteAuthToken(
-                    tokenId: "5d9f2ebd38ddca62e5d51e9c1704c72530bdc8bfdd41e782a6687c48399e8391",
-                    reason: example.argument("reason"),
-                    logoutSource: example.argument("logoutSource")
-                )
+            tokenId: "5d9f2ebd38ddca62e5d51e9c1704c72530bdc8bfdd41e782a6687c48399e8391",
+            reason: example.argument("reason"),
+            logoutSource: example.argument("logoutSource")
+        )
         try example.expect(actual)
     }
 
@@ -34,8 +34,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("exchangeSsoToken")
         let actual = try await client.authentication.exchangeSsoToken(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -43,8 +43,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAuthToken")
         let actual = try await client.authentication.getAuthToken(
-                    tokenId: "5d9f2ebd38ddca62e5d51e9c1704c72530bdc8bfdd41e782a6687c48399e8391"
-                )
+            tokenId: "5d9f2ebd38ddca62e5d51e9c1704c72530bdc8bfdd41e782a6687c48399e8391"
+        )
         try example.expect(actual)
     }
 

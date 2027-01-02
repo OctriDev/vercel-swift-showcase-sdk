@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Deletes multiple environment variables from a project in one request. Provide their IDs in the `ids` array,
     /// which must contain between 1 and 1,000 entries.
     ///
@@ -18,7 +18,7 @@ extension ProjectsMethods {
     ///   - ids: Array of environment variable IDs to delete
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func batchRemoveProjectEnv(
+    static func batchRemoveProjectEnv(
         config: ClientConfig,
         idOrName: String,
         ids: [String],
@@ -37,7 +37,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "batchRemoveProjectEnv", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "batchRemoveProjectEnv", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -47,6 +48,6 @@ struct BatchRemoveProjectEnvRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ids, forKey: SdkCodingKey("ids"))
+        try keyedContainer.encode(ids, forKey: SdkCodingKey("ids"))
     }
 }

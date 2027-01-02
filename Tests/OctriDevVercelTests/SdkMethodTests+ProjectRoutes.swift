@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addRoute")
         let actual = try await client.projectRoutes.addRoute(
-                    projectId: "project-1",
-                    route: example.argument("route"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    position: example.argument("position")
-                )
+            projectId: "project-1",
+            route: example.argument("route"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            position: example.argument("position")
+        )
         try example.expect(actual)
     }
 
@@ -23,11 +23,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteRoutes")
         let actual = try await client.projectRoutes.deleteRoutes(
-                    projectId: "project-1",
-                    routeIds: ["routeIds"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            routeIds: ["routeIds"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -35,13 +35,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("editRoute")
         let actual = try await client.projectRoutes.editRoute(
-                    projectId: "project-1",
-                    routeId: "route-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    route: example.argument("route"),
-                    restore: false
-                )
+            projectId: "project-1",
+            routeId: "route-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            route: example.argument("route"),
+            restore: false
+        )
         try example.expect(actual)
     }
 
@@ -49,12 +49,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("generateRoute")
         let actual = try await client.projectRoutes.generateRoute(
-                    projectId: "project-1",
-                    prompt: "prompt",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    currentRoute: example.argument("currentRoute")
-                )
+            projectId: "project-1",
+            prompt: "prompt",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            currentRoute: example.argument("currentRoute")
+        )
         try example.expect(actual)
     }
 
@@ -62,14 +62,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRoutes")
         let actual = try await client.projectRoutes.getRoutes(
-                    projectId: "project-1",
-                    versionId: "version-1",
-                    q: "q",
-                    filter: example.argument("filter"),
-                    diff: example.argument("diff"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            versionId: "version-1",
+            q: "q",
+            filter: example.argument("filter"),
+            diff: example.argument("diff"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -77,10 +77,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRouteVersions")
         let actual = try await client.projectRoutes.getRouteVersions(
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -88,12 +88,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("stageRoutes")
         let actual = try await client.projectRoutes.stageRoutes(
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    overwrite: false,
-                    routes: []
-                )
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            overwrite: false,
+            routes: []
+        )
         try example.expect(actual)
     }
 
@@ -101,12 +101,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateRouteVersions")
         let actual = try await client.projectRoutes.updateRouteVersions(
-                    projectId: "project-1",
-                    id: "id-1",
-                    action: example.argument("action"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            id: "id-1",
+            action: example.argument("action"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

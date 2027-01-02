@@ -9,7 +9,7 @@ import Foundation
 
 public enum VercelCiMethods {}
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Retrieves Vercel CI settings for a connected repository. Identify the repository with `provider`,
     /// `organizationId`, and `repository`; use `teamId` or `slug` to make the request on behalf of a team. The response
     /// includes whether Vercel CI is enabled and the associated timestamps.
@@ -19,7 +19,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVercelCiRepositorySettings(
+    static func getVercelCiRepositorySettings(
         config: ClientConfig,
         provider: GetVercelCiRepositorySettingsProvider,
         organizationId: String,
@@ -46,8 +46,9 @@ extension VercelCiMethods {
                 "401": GetVercelCiRepositorySettingsUnauthorizedError.self,
                 "403": GetVercelCiRepositorySettingsPermissionDeniedError.self,
                 "429": GetVercelCiRepositorySettingsRateLimitError.self,
-                "500": GetVercelCiRepositorySettingsInternalServerError.self
-            ])
+                "500": GetVercelCiRepositorySettingsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -60,7 +61,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateVercelCiRepositorySettings(
+    static func updateVercelCiRepositorySettings(
         config: ClientConfig,
         provider: UpdateVercelCiRepositorySettingsProvider,
         organizationId: String,
@@ -91,8 +92,9 @@ extension VercelCiMethods {
                 "401": UpdateVercelCiRepositorySettingsUnauthorizedError.self,
                 "403": UpdateVercelCiRepositorySettingsPermissionDeniedError.self,
                 "429": UpdateVercelCiRepositorySettingsRateLimitError.self,
-                "500": UpdateVercelCiRepositorySettingsInternalServerError.self
-            ])
+                "500": UpdateVercelCiRepositorySettingsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -102,6 +104,6 @@ struct UpdateVercelCiRepositorySettingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ciEnabled, forKey: SdkCodingKey("ciEnabled"))
+        try keyedContainer.encode(ciEnabled, forKey: SdkCodingKey("ciEnabled"))
     }
 }

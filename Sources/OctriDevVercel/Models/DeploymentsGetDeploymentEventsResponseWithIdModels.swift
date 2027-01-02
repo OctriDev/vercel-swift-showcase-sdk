@@ -49,18 +49,18 @@ public struct GetDeploymentEventsResponseWithId: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseWithId {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseWithId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
+        created = try container.sdkDecodeRequired(.created)
+        date = try container.sdkDecodeRequired(.date)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
         self.info = try container.sdkDecodeRequired(.info)
-        self.serial = try container.sdkDecodeRequired(.serial)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.level = try container.sdkDecodeIfPresent(.level)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        serial = try container.sdkDecodeRequired(.serial)
+        type = try container.sdkDecodeRequired(.type)
+        level = try container.sdkDecodeIfPresent(.level)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -150,28 +150,28 @@ public struct GetDeploymentEventsResponseWithPayloadPayloadProxy: Codable, Senda
     }
 }
 
-extension GetDeploymentEventsResponseWithPayloadPayloadProxy {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseWithPayloadPayloadProxy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.method = try container.sdkDecodeRequired(.method)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.cacheId = try container.sdkDecodeIfPresent(.cacheId)
-        self.clientIp = try container.sdkDecodeIfPresent(.clientIp)
-        self.lambdaRegion = try container.sdkDecodeIfPresent(.lambdaRegion)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.pathType = try container.sdkDecodeIfPresent(.pathType)
-        self.pathTypeVariant = try container.sdkDecodeIfPresent(.pathTypeVariant)
-        self.referer = try container.sdkDecodeIfPresent(.referer)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.responseByteSize = try container.sdkDecodeIfPresent(.responseByteSize)
-        self.scheme = try container.sdkDecodeIfPresent(.scheme)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.userAgent = try container.sdkDecodeIfPresent(.userAgent)
-        self.vercelCache = try container.sdkDecodeIfPresent(.vercelCache)
-        self.vercelId = try container.sdkDecodeIfPresent(.vercelId)
-        self.wafAction = try container.sdkDecodeIfPresent(.wafAction)
-        self.wafRuleId = try container.sdkDecodeIfPresent(.wafRuleId)
+        host = try container.sdkDecodeRequired(.host)
+        method = try container.sdkDecodeRequired(.method)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        cacheId = try container.sdkDecodeIfPresent(.cacheId)
+        clientIp = try container.sdkDecodeIfPresent(.clientIp)
+        lambdaRegion = try container.sdkDecodeIfPresent(.lambdaRegion)
+        path = try container.sdkDecodeIfPresent(.path)
+        pathType = try container.sdkDecodeIfPresent(.pathType)
+        pathTypeVariant = try container.sdkDecodeIfPresent(.pathTypeVariant)
+        referer = try container.sdkDecodeIfPresent(.referer)
+        region = try container.sdkDecodeIfPresent(.region)
+        responseByteSize = try container.sdkDecodeIfPresent(.responseByteSize)
+        scheme = try container.sdkDecodeIfPresent(.scheme)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        userAgent = try container.sdkDecodeIfPresent(.userAgent)
+        vercelCache = try container.sdkDecodeIfPresent(.vercelCache)
+        vercelId = try container.sdkDecodeIfPresent(.vercelId)
+        wafAction = try container.sdkDecodeIfPresent(.wafAction)
+        wafRuleId = try container.sdkDecodeIfPresent(.wafRuleId)
     }
 }
 
@@ -196,13 +196,13 @@ public struct GetDeploymentEventsResponseAliasAssignedAliasWarning: Codable, Sen
     }
 }
 
-extension GetDeploymentEventsResponseAliasAssignedAliasWarning {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseAliasAssignedAliasWarning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.link = try container.sdkDecodeIfPresent(.link)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        action = try container.sdkDecodeIfPresent(.action)
+        link = try container.sdkDecodeIfPresent(.link)
     }
 }
 
@@ -252,18 +252,18 @@ public struct GetDeploymentEventsResponseItemWithId: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseItemWithId {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemWithId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
+        created = try container.sdkDecodeRequired(.created)
+        date = try container.sdkDecodeRequired(.date)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
         self.info = try container.sdkDecodeRequired(.info)
-        self.serial = try container.sdkDecodeRequired(.serial)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.level = try container.sdkDecodeIfPresent(.level)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        serial = try container.sdkDecodeRequired(.serial)
+        type = try container.sdkDecodeRequired(.type)
+        level = try container.sdkDecodeIfPresent(.level)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -301,15 +301,15 @@ public struct GetDeploymentEventsResponseItemAliasAssigned: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseItemAliasAssigned {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemAliasAssigned {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.alias = try container.sdkDecodeRequired(.alias)
-        self.aliasError = try container.sdkDecodeIfPresent(.aliasError)
-        self.aliasWarning = try container.sdkDecodeIfPresent(.aliasWarning)
+        date = try container.sdkDecodeRequired(.date)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        type = try container.sdkDecodeRequired(.type)
+        alias = try container.sdkDecodeRequired(.alias)
+        aliasError = try container.sdkDecodeIfPresent(.aliasError)
+        aliasWarning = try container.sdkDecodeIfPresent(.aliasWarning)
     }
 }
 
@@ -399,28 +399,28 @@ public struct GetDeploymentEventsResponseItemWithPayloadPayloadProxy: Codable, S
     }
 }
 
-extension GetDeploymentEventsResponseItemWithPayloadPayloadProxy {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemWithPayloadPayloadProxy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.method = try container.sdkDecodeRequired(.method)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.cacheId = try container.sdkDecodeIfPresent(.cacheId)
-        self.clientIp = try container.sdkDecodeIfPresent(.clientIp)
-        self.lambdaRegion = try container.sdkDecodeIfPresent(.lambdaRegion)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.pathType = try container.sdkDecodeIfPresent(.pathType)
-        self.pathTypeVariant = try container.sdkDecodeIfPresent(.pathTypeVariant)
-        self.referer = try container.sdkDecodeIfPresent(.referer)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.responseByteSize = try container.sdkDecodeIfPresent(.responseByteSize)
-        self.scheme = try container.sdkDecodeIfPresent(.scheme)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.userAgent = try container.sdkDecodeIfPresent(.userAgent)
-        self.vercelCache = try container.sdkDecodeIfPresent(.vercelCache)
-        self.vercelId = try container.sdkDecodeIfPresent(.vercelId)
-        self.wafAction = try container.sdkDecodeIfPresent(.wafAction)
-        self.wafRuleId = try container.sdkDecodeIfPresent(.wafRuleId)
+        host = try container.sdkDecodeRequired(.host)
+        method = try container.sdkDecodeRequired(.method)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        cacheId = try container.sdkDecodeIfPresent(.cacheId)
+        clientIp = try container.sdkDecodeIfPresent(.clientIp)
+        lambdaRegion = try container.sdkDecodeIfPresent(.lambdaRegion)
+        path = try container.sdkDecodeIfPresent(.path)
+        pathType = try container.sdkDecodeIfPresent(.pathType)
+        pathTypeVariant = try container.sdkDecodeIfPresent(.pathTypeVariant)
+        referer = try container.sdkDecodeIfPresent(.referer)
+        region = try container.sdkDecodeIfPresent(.region)
+        responseByteSize = try container.sdkDecodeIfPresent(.responseByteSize)
+        scheme = try container.sdkDecodeIfPresent(.scheme)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        userAgent = try container.sdkDecodeIfPresent(.userAgent)
+        vercelCache = try container.sdkDecodeIfPresent(.vercelCache)
+        vercelId = try container.sdkDecodeIfPresent(.vercelId)
+        wafAction = try container.sdkDecodeIfPresent(.wafAction)
+        wafRuleId = try container.sdkDecodeIfPresent(.wafRuleId)
     }
 }
 
@@ -458,15 +458,15 @@ public struct GetDeploymentEventsResponseAliasAssigned: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseAliasAssigned {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseAliasAssigned {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.alias = try container.sdkDecodeRequired(.alias)
-        self.aliasError = try container.sdkDecodeIfPresent(.aliasError)
-        self.aliasWarning = try container.sdkDecodeIfPresent(.aliasWarning)
+        date = try container.sdkDecodeRequired(.date)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        type = try container.sdkDecodeRequired(.type)
+        alias = try container.sdkDecodeRequired(.alias)
+        aliasError = try container.sdkDecodeIfPresent(.aliasError)
+        aliasWarning = try container.sdkDecodeIfPresent(.aliasWarning)
     }
 }
 
@@ -485,11 +485,11 @@ public struct GetDeploymentEventsResponseAliasAssignedAliasError: Codable, Senda
     }
 }
 
-extension GetDeploymentEventsResponseAliasAssignedAliasError {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseAliasAssignedAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -515,12 +515,12 @@ public struct GetDeploymentEventsResponseItemWithPayload: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseItemWithPayload {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemWithPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.payload = try container.sdkDecodeRequired(.payload)
-        self.type = try container.sdkDecodeRequired(.type)
+        created = try container.sdkDecodeRequired(.created)
+        payload = try container.sdkDecodeRequired(.payload)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -539,11 +539,11 @@ public struct GetDeploymentEventsResponseItemAliasAssignedAliasError: Codable, S
     }
 }
 
-extension GetDeploymentEventsResponseItemAliasAssignedAliasError {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemAliasAssignedAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 

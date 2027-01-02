@@ -62,23 +62,37 @@ public indirect enum ListProjectsResponseWithProjectsItemServerlessFunctionRegio
 }
 
 extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
-            Self.offerMembersFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(to: &closest)
-            Self.offerMembersFromListProjectsProjectsServerlessFunctionProjectsEnvContentHintPostgresUrlNonPooling(to: &closest)
-            Self.offerMembersFromListProjectsProjectsServerlessFunctionProjectsEnvContentHintFlagsConnectionString(to: &closest)
+            Self
+                .offerMembersFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromListProjectsProjectsServerlessFunctionProjectsEnvContentHintPostgresUrlNonPooling(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromListProjectsProjectsServerlessFunctionProjectsEnvContentHintFlagsConnectionString(
+                    to: &closest
+                )
             if let member = closest.member {
                 self = member
                 return
             }
         }
-        if let value = Self.decodeBranchesFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(from: container) {
+        if let value = Self
+            .decodeBranchesFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(
+                from: container
+            ) {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromListProjectsProjectsServerlessFunctionRegionProjectsEnvContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromListProjectsProjectsServerlessFunctionRegionProjectsEnvContentHintPostgresPassword(
+                from: container
+            ) {
             self = value
             return
         }
@@ -86,8 +100,16 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromListProjectsProjectsServerlessFunctionRegionProjectsEnvContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(
+            to: encoder
+        ) {
+            return
+        }
+        if try encodeBranchesFromListProjectsProjectsServerlessFunctionRegionProjectsEnvContentHintPostgresPassword(
+            to: encoder
+        ) {
+            return
+        }
     }
 }
 
@@ -97,35 +119,40 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
     ) {
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken
         )
         closest.offer(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.listProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken
+                .self,
+            as: listProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl
         )
     }
 }
@@ -135,36 +162,42 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
         to closest: inout SdkClosestMember<Self>
     ) {
         closest.offer(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling.self,
-            as: Self.listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling
+                .self,
+            as: listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl
+                .self,
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret.self,
-            as: Self.listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret
+                .self,
+            as: listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -174,8 +207,9 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
         to closest: inout SdkClosestMember<Self>
     ) {
         closest.offer(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString.self,
-            as: Self.listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString
+                .self,
+            as: listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString
         )
     }
 }
@@ -187,62 +221,93 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken.self
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken(value)
+            return .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling.self
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling(value)
+            return .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost(
+                value
+            )
         }
         return nil
     }
@@ -253,73 +318,114 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
         from container: SingleValueDecodingContainer
     ) -> Self? {
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl.self
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret.self
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret(value)
+            return .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString.self
+            ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString(value)
+            return .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString(
+                value
+            )
         }
         return nil
     }
 }
 
 extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint {
-    func encodeBranchesFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(to encoder: Encoder)
+    func encodeBranchesFromListProjectsWithProjectsServerlessFunctionRegionProjectsEnvContentHintRedisUrl(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisUrl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiUrl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintRedisRestApiToken(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken(value):
+        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsEnvItemContentHintRedisRestApiReadOnlyToken(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobReadWriteToken(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobStoreId(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintBlobWebhookPublicKey(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling(value):
+        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNonPooling(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPrismaUrl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUser(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresHost(
+            value
+        ):
             try container.encode(value)
             return true
         default: return false
@@ -328,23 +434,35 @@ extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIt
 }
 
 extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHint {
-    func encodeBranchesFromListProjectsProjectsServerlessFunctionRegionProjectsEnvContentHintPostgresPassword(to encoder: Encoder)
+    func encodeBranchesFromListProjectsProjectsServerlessFunctionRegionProjectsEnvContentHintPostgresPassword(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresPassword(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresDatabase(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl(value):
+        case let .listProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemEnvItemContentHintPostgresUrlNoSsl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret(value):
+        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintIntegrationStoreSecret(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString(value):
+        case let .listProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemEnvItemContentHintFlagsConnectionString(
+            value
+        ):
             try container.encode(value)
             return true
         default: return false
@@ -376,11 +494,11 @@ public struct ListProjectsResponseItemTrustedSourcesProjectsValue: Codable, Send
     }
 }
 
-extension ListProjectsResponseItemTrustedSourcesProjectsValue {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemTrustedSourcesProjectsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customAllow = try container.sdkDecodeIfPresent(.customAllow)
-        self.label = try container.sdkDecodeIfPresent(.label)
+        customAllow = try container.sdkDecodeIfPresent(.customAllow)
+        label = try container.sdkDecodeIfPresent(.label)
     }
 }
 
@@ -399,10 +517,10 @@ public struct UpdateProjectRequestBodySsoProtection: Codable, Sendable {
     }
 }
 
-extension UpdateProjectRequestBodySsoProtection {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectRequestBodySsoProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 

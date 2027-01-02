@@ -46,31 +46,31 @@ public struct GetDrainsResponseDrainsItemDeliveryValueS3: Codable, Sendable {
         self.type = type
         self.objectAcl = objectAcl
         self.serverSideEncryption = serverSideEncryption
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryValueS3Type.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainsResponseDrainsItemDeliveryValueS3Type.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryValueS3 {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryValueS3 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.compression = try container.sdkDecodeRequired(.compression)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.fileStructure = try container.sdkDecodeRequired(.fileStructure)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.roleArn = try container.sdkDecodeRequired(.roleArn)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
-        self.serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryValueS3Type.allCases.map(\.rawValue)
-            )
+        compression = try container.sdkDecodeRequired(.compression)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        fileStructure = try container.sdkDecodeRequired(.fileStructure)
+        region = try container.sdkDecodeRequired(.region)
+        roleArn = try container.sdkDecodeRequired(.roleArn)
+        type = try container.sdkDecodeRequired(.type)
+        objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
+        serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainsResponseDrainsItemDeliveryValueS3Type.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -90,10 +90,10 @@ public struct GetDrainsResponseDrainsItemFilterV2FilterBasicDeployment: Codable,
     }
 }
 
-extension GetDrainsResponseDrainsItemFilterV2FilterBasicDeployment {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemFilterV2FilterBasicDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
+        environments = try container.sdkDecodeIfPresent(.environments)
     }
 }
 
@@ -109,10 +109,10 @@ public struct GetDrainsResponseDrainsItemDeliveryHttpSecretIntegrationSecret: Co
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryHttpSecretIntegrationSecret {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryHttpSecretIntegrationSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
+        kind = try container.sdkDecodeRequired(.kind)
     }
 }
 
@@ -139,26 +139,26 @@ public struct GetDrainsResponseDrainsItemFilterV2FilterValueBasic: Codable, Send
         self.deployment = deployment
         self.log = log
         self.project = project
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemFilterV2FilterValueBasicType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainsResponseDrainsItemFilterV2FilterValueBasicType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemFilterV2FilterValueBasic {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemFilterV2FilterValueBasic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
+        type = try container.sdkDecodeRequired(.type)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
         self.log = try container.sdkDecodeIfPresent(.log)
-        self.project = try container.sdkDecodeIfPresent(.project)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemFilterV2FilterValueBasicType.allCases.map(\.rawValue)
-            )
+        project = try container.sdkDecodeIfPresent(.project)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainsResponseDrainsItemFilterV2FilterValueBasicType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -177,25 +177,25 @@ public struct GetDrainsResponseDrainsItemDeliveryClickhouse: Codable, Sendable {
         self.endpoint = endpoint
         self.table = table
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryClickhouseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainsResponseDrainsItemDeliveryClickhouseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryClickhouse {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryClickhouse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.table = try container.sdkDecodeRequired(.table)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryClickhouseType.allCases.map(\.rawValue)
-            )
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        table = try container.sdkDecodeRequired(.table)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainsResponseDrainsItemDeliveryClickhouseType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -218,25 +218,25 @@ public struct GetDrainsResponseDrainsItemProjectAccessSome: Codable, Sendable {
         self.access = access
         self.projectIds = projectIds
         self.managedBy = managedBy
-            try sdkValidateRawEnum(
-                "access",
-                self.access,
-                GetDrainsResponseDrainsItemProjectAccessSomeAccess.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "access",
+            self.access,
+            GetDrainsResponseDrainsItemProjectAccessSomeAccess.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemProjectAccessSome {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemProjectAccessSome {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.access = try container.sdkDecodeRequired(.access)
-        self.projectIds = try container.sdkDecodeRequired(.projectIds)
-        self.managedBy = try container.sdkDecodeRequired(.managedBy)
-            try sdkValidateRawEnum(
-                "access",
-                self.access,
-                GetDrainsResponseDrainsItemProjectAccessSomeAccess.allCases.map(\.rawValue)
-            )
+        access = try container.sdkDecodeRequired(.access)
+        projectIds = try container.sdkDecodeRequired(.projectIds)
+        managedBy = try container.sdkDecodeRequired(.managedBy)
+        try sdkValidateRawEnum(
+            "access",
+            access,
+            GetDrainsResponseDrainsItemProjectAccessSomeAccess.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -248,7 +248,6 @@ public indirect enum GetDrainsResponseDrainsItemDeliveryValueHttpSecret: Sendabl
 }
 
 extension GetDrainsResponseDrainsItemDeliveryValueHttpSecret: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -266,7 +265,8 @@ extension GetDrainsResponseDrainsItemDeliveryValueHttpSecret: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .getDrainsResponseDrainsItemDeliveryValueHttpSecretIntegrationSecret(value): try container.encode(value)
+        case let .getDrainsResponseDrainsItemDeliveryValueHttpSecretIntegrationSecret(value): try container
+            .encode(value)
         }
     }
 }
@@ -302,27 +302,27 @@ public struct GetDrainsResponseDrainsItemDeliveryValueOtlphttp: Codable, Sendabl
         self.headers = headers
         self.type = type
         self.secret = secret
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryValueOtlphttpType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainsResponseDrainsItemDeliveryValueOtlphttpType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryValueOtlphttp {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryValueOtlphttp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.headers = try container.sdkDecodeRequired(.headers)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryValueOtlphttpType.allCases.map(\.rawValue)
-            )
+        encoding = try container.sdkDecodeRequired(.encoding)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        headers = try container.sdkDecodeRequired(.headers)
+        type = try container.sdkDecodeRequired(.type)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainsResponseDrainsItemDeliveryValueOtlphttpType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -338,10 +338,10 @@ public struct GetDrainsResponseDrainsItemFilterV2FilterValueBasicProject: Codabl
     }
 }
 
-extension GetDrainsResponseDrainsItemFilterV2FilterValueBasicProject {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemFilterV2FilterValueBasicProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ids = try container.sdkDecodeIfPresent(.ids)
+        ids = try container.sdkDecodeIfPresent(.ids)
     }
 }
 
@@ -357,10 +357,10 @@ public struct GetDrainsResponseDrainsItemDeliveryOtlphttpEndpoint: Codable, Send
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryOtlphttpEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryOtlphttpEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.traces = try container.sdkDecodeRequired(.traces)
+        traces = try container.sdkDecodeRequired(.traces)
     }
 }
 
@@ -395,28 +395,28 @@ public struct GetDrainsResponseDrainsItemDeliveryHttp: Codable, Sendable {
         self.type = type
         self.compression = compression
         self.secret = secret
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryHttpType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainsResponseDrainsItemDeliveryHttpType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryHttp {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryHttp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.headers = try container.sdkDecodeRequired(.headers)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.compression = try container.sdkDecodeIfPresent(.compression)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryHttpType.allCases.map(\.rawValue)
-            )
+        encoding = try container.sdkDecodeRequired(.encoding)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        headers = try container.sdkDecodeRequired(.headers)
+        type = try container.sdkDecodeRequired(.type)
+        compression = try container.sdkDecodeIfPresent(.compression)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainsResponseDrainsItemDeliveryHttpType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -463,31 +463,31 @@ public struct GetDrainsResponseDrainsItemDeliveryS3: Codable, Sendable {
         self.type = type
         self.objectAcl = objectAcl
         self.serverSideEncryption = serverSideEncryption
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryS3Type.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainsResponseDrainsItemDeliveryS3Type.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryS3 {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryS3 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.compression = try container.sdkDecodeRequired(.compression)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.fileStructure = try container.sdkDecodeRequired(.fileStructure)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.roleArn = try container.sdkDecodeRequired(.roleArn)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
-        self.serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryS3Type.allCases.map(\.rawValue)
-            )
+        compression = try container.sdkDecodeRequired(.compression)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        fileStructure = try container.sdkDecodeRequired(.fileStructure)
+        region = try container.sdkDecodeRequired(.region)
+        roleArn = try container.sdkDecodeRequired(.roleArn)
+        type = try container.sdkDecodeRequired(.type)
+        objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
+        serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainsResponseDrainsItemDeliveryS3Type.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -499,7 +499,6 @@ public indirect enum GetDrainsResponseDrainsItemDeliveryHttpSecret: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemDeliveryHttpSecret: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -541,24 +540,24 @@ public struct GetDrainsResponseDrainsItemDeliveryInternal: Codable, Sendable {
     ) throws {
         self.target = target
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryInternalType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainsResponseDrainsItemDeliveryInternalType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryInternal {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryInternal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainsResponseDrainsItemDeliveryInternalType.allCases.map(\.rawValue)
-            )
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainsResponseDrainsItemDeliveryInternalType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -570,7 +569,6 @@ public indirect enum GetDrainsResponseDrainsItemDeliveryOtlphttpSecret: Sendable
 }
 
 extension GetDrainsResponseDrainsItemDeliveryOtlphttpSecret: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

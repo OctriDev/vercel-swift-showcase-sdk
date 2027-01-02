@@ -37,13 +37,13 @@ public struct ConnectConnectorUpdateDataTypeOauthClientAssertion: Codable, Senda
     }
 }
 
-extension ConnectConnectorUpdateDataTypeOauthClientAssertion {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeOauthClientAssertion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        if let value = self.ttl {
+        type = try container.sdkDecodeIfPresent(.type)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
@@ -69,10 +69,10 @@ public struct ConnectConnectorUpdateDataTypeLinq: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataTypeLinq {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeLinq {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
+        phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
     }
 }
 
@@ -82,7 +82,6 @@ public indirect enum ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt: 
 }
 
 extension ConnectConnectorUpdateDataTypeApiKeyToUpdateItemExpiresAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -203,23 +202,23 @@ public struct ConnectConnectorUpdateDataTypeLinearApplication: Codable, Sendable
     }
 }
 
-extension ConnectConnectorUpdateDataTypeLinearApplication {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeLinearApplication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.developer = try container.sdkDecodeIfPresent(.developer)
-        self.developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
-        self.distribution = try container.sdkDecodeIfPresent(.distribution)
-        self.webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
-        self.webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
-        self.webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        developer = try container.sdkDecodeIfPresent(.developer)
+        developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
+        distribution = try container.sdkDecodeIfPresent(.distribution)
+        webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
+        webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
+        webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -248,17 +247,17 @@ public struct ConnectConnectorCreatedByProject: Codable, Sendable {
         self.environment = environment
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ConnectConnectorCreatedByProjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ConnectConnectorCreatedByProjectType.allCases.map(\.rawValue))
     }
 }
 
-extension ConnectConnectorCreatedByProject {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreatedByProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ConnectConnectorCreatedByProjectType.allCases.map(\.rawValue))
+        environment = try container.sdkDecodeRequired(.environment)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ConnectConnectorCreatedByProjectType.allCases.map(\.rawValue))
     }
 }
 

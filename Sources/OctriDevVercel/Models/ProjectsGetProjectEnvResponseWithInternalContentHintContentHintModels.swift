@@ -58,23 +58,30 @@ public indirect enum GetProjectEnvResponseWithInternalContentHintContentHint: Se
 }
 
 extension GetProjectEnvResponseWithInternalContentHintContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
             Self.offerMembersFromGetProjectEnvResponseWithInternalContentHintContentHintRedisUrl(to: &closest)
-            Self.offerMembersFromGetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling(to: &closest)
-            Self.offerMembersFromGetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString(to: &closest)
+            Self
+                .offerMembersFromGetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromGetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString(
+                    to: &closest
+                )
             if let member = closest.member {
                 self = member
                 return
             }
         }
-        if let value = Self.decodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintRedisUrl(from: container) {
+        if let value = Self
+            .decodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintRedisUrl(from: container) {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(from: container) {
             self = value
             return
         }
@@ -82,8 +89,12 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromGetProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(to: encoder) {
+            return
+        }
     }
 }
 
@@ -93,35 +104,35 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint {
     ) {
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisUrl.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintRedisUrl
+            as: getProjectEnvResponseWithInternalContentHintContentHintRedisUrl
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl
+            as: getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken
+            as: getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken
+            as: getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken
+            as: getProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreId.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintBlobStoreId
+            as: getProjectEnvResponseWithInternalContentHintContentHintBlobStoreId
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey
+            as: getProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrl.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresUrl
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresUrl
         )
     }
 }
@@ -132,35 +143,35 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint {
     ) {
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUser.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresUser
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresUser
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresHost.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresHost
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresHost
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresPassword.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresPassword
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresPassword
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl
+            as: getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl
         )
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret
+            as: getProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret
         )
     }
 }
@@ -171,7 +182,7 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint {
     ) {
         closest.offer(
             GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString.self,
-            as: Self.getProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString
+            as: getProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString
         )
     }
 }
@@ -183,62 +194,62 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint {
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisUrl.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintRedisUrl(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintBlobStoreId.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintBlobStoreId(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrl.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrl(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUser.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresUser(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresHost.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresHost(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresHost(value)
         }
         return nil
     }
@@ -251,27 +262,27 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint {
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresPassword.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             GetProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString.self
         ) {
-            return             .getProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString(value)
+            return .getProjectEnvResponseWithInternalContentHintContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -282,24 +293,33 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getProjectEnvResponseWithInternalContentHintContentHintRedisUrl(value): try container.encode(value); return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl(value): try container.encode(value); return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken(value): try container.encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintRedisUrl(value): try container
+            .encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiUrl(value): try container
+            .encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken(value): try container
+            .encode(value); return true
         case let .getProjectEnvResponseWithInternalContentHintContentHintRedisRestApiReadOnlyToken(value):
             try container.encode(value)
             return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken(value): try container.encode(value); return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintBlobStoreId(value): try container.encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintBlobReadWriteToken(value): try container
+            .encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintBlobStoreId(value): try container
+            .encode(value); return true
         case let .getProjectEnvResponseWithInternalContentHintContentHintBlobWebhookPublicKey(value):
             try container.encode(value)
             return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrl(value): try container.encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrl(value): try container
+            .encode(value); return true
         case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNonPooling(value):
             try container.encode(value)
             return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl(value): try container.encode(value); return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresUser(value): try container.encode(value); return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresHost(value): try container.encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresPrismaUrl(value): try container
+            .encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresUser(value): try container
+            .encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresHost(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -310,9 +330,12 @@ extension GetProjectEnvResponseWithInternalContentHintContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(value): try container.encode(value); return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase(value): try container.encode(value); return true
-        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl(value): try container.encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresPassword(value): try container
+            .encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresDatabase(value): try container
+            .encode(value); return true
+        case let .getProjectEnvResponseWithInternalContentHintContentHintPostgresUrlNoSsl(value): try container
+            .encode(value); return true
         case let .getProjectEnvResponseWithInternalContentHintContentHintIntegrationStoreSecret(value):
             try container.encode(value)
             return true
@@ -339,24 +362,24 @@ public struct GetProjectEnvResponseWithInternalContentHintContentHintRedisRestAp
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectEnvResponseWithInternalContentHintContentHintRedisRestApiTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -375,24 +398,24 @@ public struct GetProjectEnvResponseWithValueAndDecryptedContentHintFlagsConnecti
     ) throws {
         self.projectId = projectId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithValueAndDecryptedContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectEnvResponseWithValueAndDecryptedContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectEnvResponseWithValueAndDecryptedContentHintFlagsConnectionString {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectEnvResponseWithValueAndDecryptedContentHintFlagsConnectionString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithValueAndDecryptedContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectEnvResponseWithValueAndDecryptedContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -408,24 +431,24 @@ public struct GetProjectEnvResponseWithoutValueContentHintBlobStoreId: Codable, 
     public init(storeId: String, type: GetProjectEnvResponseWithoutValueContentHintBlobStoreIdType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithoutValueContentHintBlobStoreIdType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectEnvResponseWithoutValueContentHintBlobStoreIdType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectEnvResponseWithoutValueContentHintBlobStoreId {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectEnvResponseWithoutValueContentHintBlobStoreId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithoutValueContentHintBlobStoreIdType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectEnvResponseWithoutValueContentHintBlobStoreIdType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -444,24 +467,24 @@ public struct GetProjectEnvResponseWithValueAndDecryptedContentHintPostgresUrlNo
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithValueAndDecryptedContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectEnvResponseWithValueAndDecryptedContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectEnvResponseWithValueAndDecryptedContentHintPostgresUrlNonPooling {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectEnvResponseWithValueAndDecryptedContentHintPostgresUrlNonPooling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithValueAndDecryptedContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectEnvResponseWithValueAndDecryptedContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -477,24 +500,24 @@ public struct GetProjectEnvResponseWithoutValueContentHintRedisUrl: Codable, Sen
     public init(storeId: String, type: GetProjectEnvResponseWithoutValueContentHintRedisUrlType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithoutValueContentHintRedisUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectEnvResponseWithoutValueContentHintRedisUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectEnvResponseWithoutValueContentHintRedisUrl {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectEnvResponseWithoutValueContentHintRedisUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithoutValueContentHintRedisUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectEnvResponseWithoutValueContentHintRedisUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -516,11 +539,11 @@ public struct GetProjectEnvResponseWithInternalContentHintInternalContentHint: C
     }
 }
 
-extension GetProjectEnvResponseWithInternalContentHintInternalContentHint {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectEnvResponseWithInternalContentHintInternalContentHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
-        self.type = try container.sdkDecodeRequired(.type)
+        encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -536,23 +559,23 @@ public struct GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPooling:
     public init(storeId: String, type: GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPoolingType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPooling {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPooling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectEnvResponseWithoutValueContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
+        )
     }
 }

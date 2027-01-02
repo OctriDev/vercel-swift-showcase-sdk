@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Invites one or more users to join the specified team by email. Each invitation requires an `email`; you can also
     /// assign a team role and project-specific roles. The authenticated user must be an `OWNER` to invite members.
     ///
@@ -17,7 +17,7 @@ extension TeamsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func inviteUserToTeam(
+    static func inviteUserToTeam(
         config: ClientConfig,
         teamId: String,
         slug: String? = nil,
@@ -31,10 +31,11 @@ extension TeamsMethods {
             query: [
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "inviteUserToTeam",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension TeamsMethods {
     ///   - role: The role in the team of the member.
     ///   - teamPermissions: The team permissions to set for the member. Permissions
     ///     must be compatible with the team roles assigned to the member.
-    public static func updateTeamMember(
+    static func updateTeamMember(
         config: ClientConfig,
         uid: String,
         teamId: String,
@@ -119,10 +120,10 @@ struct UpdateTeamMemberRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.confirmed, forKey: SdkCodingKey("confirmed"))
-        try keyedContainer.encodeIfPresent(self.role, forKey: SdkCodingKey("role"))
-        try keyedContainer.encodeIfPresent(self.teamPermissions, forKey: SdkCodingKey("teamPermissions"))
-        try keyedContainer.encodeIfPresent(self.projects, forKey: SdkCodingKey("projects"))
-        try keyedContainer.encodeIfPresent(self.joinedFrom, forKey: SdkCodingKey("joinedFrom"))
+        try keyedContainer.encodeIfPresent(confirmed, forKey: SdkCodingKey("confirmed"))
+        try keyedContainer.encodeIfPresent(role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(teamPermissions, forKey: SdkCodingKey("teamPermissions"))
+        try keyedContainer.encodeIfPresent(projects, forKey: SdkCodingKey("projects"))
+        try keyedContainer.encodeIfPresent(joinedFrom, forKey: SdkCodingKey("joinedFrom"))
     }
 }

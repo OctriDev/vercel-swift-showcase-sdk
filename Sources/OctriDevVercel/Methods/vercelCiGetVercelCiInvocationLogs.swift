@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Retrieves log lines for a specific invocation attempt. Use `level` to filter the results to one or more log
     /// levels, such as `warn` or `error`. Each returned line includes its level, timestamp, and message.
     ///
@@ -17,7 +17,7 @@ extension VercelCiMethods {
     ///   - level: Only return log lines with one of these levels.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVercelCiInvocationLogs(
+    static func getVercelCiInvocationLogs(
         config: ClientConfig,
         invocationId: String,
         attempt: String,
@@ -26,7 +26,7 @@ extension VercelCiMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiInvocationLogsResponse {
-        if let level = level {
+        if let level {
             try validateItems("level", level, min: 1)
         }
 
@@ -37,7 +37,7 @@ extension VercelCiMethods {
                 sdkPathParameter("invocationId", invocationId),
                 "/attempts/",
                 sdkPathParameter("attempt", attempt),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             query: [
@@ -52,8 +52,9 @@ extension VercelCiMethods {
                 "401": GetVercelCiInvocationLogsUnauthorizedError.self,
                 "403": GetVercelCiInvocationLogsPermissionDeniedError.self,
                 "429": GetVercelCiInvocationLogsRateLimitError.self,
-                "500": GetVercelCiInvocationLogsInternalServerError.self
-            ])
+                "500": GetVercelCiInvocationLogsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

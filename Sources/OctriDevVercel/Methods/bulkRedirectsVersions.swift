@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BulkRedirectsMethods {
+public extension BulkRedirectsMethods {
     /// Lists the version history for a project's bulk redirects. Supply `projectId` to identify the project and use the
     /// Team parameters to perform the request on behalf of a Team.
     ///
@@ -16,7 +16,7 @@ extension BulkRedirectsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVersions(
+    static func getVersions(
         config: ClientConfig,
         projectId: String,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension BulkRedirectsMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getVersions", options: requestOptions)
+            ], decoder: .json, operationId: "getVersions", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -43,7 +44,7 @@ extension BulkRedirectsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateVersion(
+    static func updateVersion(
         config: ClientConfig,
         projectId: String,
         id: String,
@@ -53,7 +54,7 @@ extension BulkRedirectsMethods {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateVersionResponse {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 256)
         }
 
@@ -67,7 +68,8 @@ extension BulkRedirectsMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateVersion", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateVersion", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -89,8 +91,8 @@ struct UpdateVersionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

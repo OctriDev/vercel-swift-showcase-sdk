@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Lists virtual model configurations for a team or across teams. Use `limit` and `cursor` to retrieve a page; team
     /// results are ordered by `virtualModelSlug`, while cross-team results are ordered newest first. Set
     /// `includeArchived` to `false` to omit archived configurations.
@@ -18,7 +18,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayVirtualModelConfigs(
+    static func listAiGatewayVirtualModelConfigs(
         config: ClientConfig,
         ownerId: String? = nil,
         limit: Int? = nil,
@@ -28,7 +28,7 @@ extension AiGatewayMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayVirtualModelConfigList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1)
         }
 
@@ -43,7 +43,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("includeArchived", value: includeArchived),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAiGatewayVirtualModelConfigs", options: requestOptions)
+            ], decoder: .json, operationId: "listAiGatewayVirtualModelConfigs", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayVirtualModelConfigsPaginated(
+    static func listAiGatewayVirtualModelConfigsPaginated(
         config: ClientConfig,
         ownerId: String? = nil,
         limit: Int? = nil,
@@ -81,13 +82,13 @@ extension AiGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ListAiGatewayVirtualModelConfigsPage: Sendable {
+    struct ListAiGatewayVirtualModelConfigsPage: Sendable {
         public let data: AiGatewayVirtualModelConfigList
         public let items: [AiGatewayVirtualModelConfig]
         public let hasMore: Bool
     }
 
-    public static func listAiGatewayVirtualModelConfigsPages(
+    static func listAiGatewayVirtualModelConfigsPages(
         config: ClientConfig,
         ownerId: String? = nil,
         limit: Int? = nil,
@@ -97,7 +98,7 @@ extension AiGatewayMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAiGatewayVirtualModelConfigsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listAiGatewayVirtualModelConfigs(
@@ -111,13 +112,19 @@ extension AiGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.virtualModelConfigs
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.cursor ?? "").isEmpty
                 pageContinuation.yield(
                     ListAiGatewayVirtualModelConfigsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.cursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.cursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

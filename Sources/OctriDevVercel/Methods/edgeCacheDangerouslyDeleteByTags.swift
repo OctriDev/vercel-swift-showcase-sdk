@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EdgeCacheMethods {
+public extension EdgeCacheMethods {
     /// Marks cache entries associated with the specified tags as deleted so they are revalidated in the foreground on
     /// the next request. Supply `projectIdOrName` and `tags`, and optionally set `revalidationDeadlineSeconds` or
     /// `target`. Use this operation cautiously: deleting cached entries can send many concurrent requests to the
@@ -21,7 +21,7 @@ extension EdgeCacheMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func dangerouslyDeleteByTags(
+    static func dangerouslyDeleteByTags(
         config: ClientConfig,
         projectIdOrName: String,
         tags: DangerouslyDeleteByTagsRequestBodyTags,
@@ -31,8 +31,13 @@ extension EdgeCacheMethods {
         target: DangerouslyDeleteByTagsRequestBodyTarget? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        if let revalidationDeadlineSeconds = revalidationDeadlineSeconds {
-            try validateRange("revalidationDeadlineSeconds", Double(revalidationDeadlineSeconds), min: 0, max: 31536000)
+        if let revalidationDeadlineSeconds {
+            try validateRange(
+                "revalidationDeadlineSeconds",
+                Double(revalidationDeadlineSeconds),
+                min: 0,
+                max: 31_536_000
+            )
         }
 
         let requestBody = DangerouslyDeleteByTagsRequestBody(
@@ -49,7 +54,8 @@ extension EdgeCacheMethods {
                 SdkQueryParameter("projectIdOrName", value: projectIdOrName),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .empty, operationId: "dangerouslyDeleteByTags", options: requestOptions)
+            ], body: requestBody, decoder: .empty, operationId: "dangerouslyDeleteByTags", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -70,11 +76,11 @@ struct DangerouslyDeleteByTagsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(tags, forKey: SdkCodingKey("tags"))
         try keyedContainer.encodeIfPresent(
-            self.revalidationDeadlineSeconds,
+            revalidationDeadlineSeconds,
             forKey: SdkCodingKey("revalidationDeadlineSeconds")
         )
-        try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
     }
 }

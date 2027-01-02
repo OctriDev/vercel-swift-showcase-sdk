@@ -23,7 +23,7 @@ public final class SandboxesNamespace: Sendable {
         options: SandboxesMethods.ListNamedSandboxesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListNamedSandboxesResponse {
-        return try await SandboxesMethods.listNamedSandboxes(
+        try await SandboxesMethods.listNamedSandboxes(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -40,7 +40,7 @@ public final class SandboxesNamespace: Sendable {
         options: SandboxesMethods.ListNamedSandboxesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<NamedSandbox, Swift.Error> {
-        return SandboxesMethods.listNamedSandboxesPaginated(
+        SandboxesMethods.listNamedSandboxesPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -57,7 +57,7 @@ public final class SandboxesNamespace: Sendable {
         options: SandboxesMethods.CreateSandboxesV2Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSandboxesV2Response {
-        return try await SandboxesMethods.createSandboxesV2(
+        try await SandboxesMethods.createSandboxesV2(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class SandboxesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetNamedSandboxResponse {
-        return try await SandboxesMethods.getNamedSandbox(
+        try await SandboxesMethods.getNamedSandbox(
             config: config,
             name: name,
             projectId: projectId,
@@ -100,7 +100,7 @@ public final class SandboxesNamespace: Sendable {
         options: SandboxesMethods.UpdateSandboxOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateSandboxResponse {
-        return try await SandboxesMethods.updateSandbox(
+        try await SandboxesMethods.updateSandbox(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -122,7 +122,7 @@ public final class SandboxesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteSandboxResponse {
-        return try await SandboxesMethods.deleteSandbox(
+        try await SandboxesMethods.deleteSandbox(
             config: config,
             name: name,
             projectId: projectId,
@@ -144,7 +144,7 @@ public final class SandboxesNamespace: Sendable {
         options: SandboxesMethods.CreateSandboxesV3Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSandboxesV3Response {
-        return try await SandboxesMethods.createSandboxesV3(
+        try await SandboxesMethods.createSandboxesV3(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -165,7 +165,7 @@ public final class SandboxesNamespace: Sendable {
         options: SandboxesMethods.CreateSandboxesV4Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSandboxesV4Response {
-        return try await SandboxesMethods.createSandboxesV4(
+        try await SandboxesMethods.createSandboxesV4(
             config: config,
             options: options,
             requestOptions: requestOptions

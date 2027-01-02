@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RollingReleaseMethods {
+public extension RollingReleaseMethods {
     /// Retrieves the rolling release billing status used to determine whether a project can be configured for rolling
     /// releases. The response includes available-slot and status information for the team's billing.
     ///
@@ -18,7 +18,7 @@ extension RollingReleaseMethods {
     ///   - idOrName: Project ID or project name (URL-encoded)
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRollingReleaseBillingStatus(
+    static func getRollingReleaseBillingStatus(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -32,7 +32,8 @@ extension RollingReleaseMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRollingReleaseBillingStatus", options: requestOptions)
+            ], decoder: .json, operationId: "getRollingReleaseBillingStatus", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

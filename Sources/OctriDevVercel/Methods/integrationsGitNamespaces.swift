@@ -9,7 +9,7 @@ import Foundation
 
 public enum IntegrationsMethods {}
 
-extension IntegrationsMethods {
+public extension IntegrationsMethods {
     /// Lists Git namespaces for a supported provider. Use `provider` to select a provider, or omit it to let the API
     /// infer the provider from the authenticated user; provide `host` when using a custom Git host. Set
     /// `viewerMetadata` to include viewer information for each namespace.
@@ -21,7 +21,7 @@ extension IntegrationsMethods {
     ///   - host: The custom Git host if using a custom Git provider, like GitHub
     ///     Enterprise Server
     ///   - viewerMetadata: When true, includes the viewer object for each namespace.
-    public static func gitNamespaces(
+    static func gitNamespaces(
         config: ClientConfig,
         host: String? = nil,
         provider: GitNamespacesProvider? = nil,
@@ -36,7 +36,8 @@ extension IntegrationsMethods {
                 SdkQueryParameter("host", value: host),
                 SdkQueryParameter("provider", value: provider),
                 SdkQueryParameter("viewerMetadata", value: viewerMetadata),
-            ], decoder: .json, operationId: "gitNamespaces", options: requestOptions)
+            ], decoder: .json, operationId: "gitNamespaces", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

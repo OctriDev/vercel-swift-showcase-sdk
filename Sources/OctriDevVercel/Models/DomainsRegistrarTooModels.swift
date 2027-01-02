@@ -22,12 +22,12 @@ public struct TooManyDomains: Codable, Sendable {
     }
 }
 
-extension TooManyDomains {
-    public init(from decoder: Decoder) throws {
+public extension TooManyDomains {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -61,14 +61,14 @@ public struct TooManyRequests: Codable, Sendable {
     }
 }
 
-extension TooManyRequests {
-    public init(from decoder: Decoder) throws {
+public extension TooManyRequests {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.retryAfter = try container.sdkDecodeRequired(.retryAfter)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        retryAfter = try container.sdkDecodeRequired(.retryAfter)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -90,12 +90,12 @@ public struct TooManyRequestsLimit: Codable, Sendable {
     }
 }
 
-extension TooManyRequestsLimit {
-    public init(from decoder: Decoder) throws {
+public extension TooManyRequestsLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.remaining = try container.sdkDecodeRequired(.remaining)
-        self.reset = try container.sdkDecodeRequired(.reset)
+        total = try container.sdkDecodeRequired(.total)
+        remaining = try container.sdkDecodeRequired(.remaining)
+        reset = try container.sdkDecodeRequired(.reset)
     }
 }
 
@@ -114,11 +114,11 @@ public struct TooManyRequestsRetryAfter: Codable, Sendable {
     }
 }
 
-extension TooManyRequestsRetryAfter {
-    public init(from decoder: Decoder) throws {
+public extension TooManyRequestsRetryAfter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.str = try container.sdkDecodeRequired(.str)
+        value = try container.sdkDecodeRequired(.value)
+        str = try container.sdkDecodeRequired(.str)
     }
 }
 

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
-    public struct GetVercelCiTaskRunLogsOptions: Codable, Sendable {
+public extension VercelCiMethods {
+    struct GetVercelCiTaskRunLogsOptions: Codable, Sendable {
         public var invocationId: String
         public var attempt: String
         public var jobDefinitionId: String
@@ -61,7 +61,7 @@ extension VercelCiMethods {
     ///   - level: Only return log lines with one of these levels.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVercelCiTaskRunLogs(
+    static func getVercelCiTaskRunLogs(
         config: ClientConfig,
         options: GetVercelCiTaskRunLogsOptions,
         requestOptions: RequestOptions? = nil
@@ -85,7 +85,7 @@ extension VercelCiMethods {
                 sdkPathParameter("taskDefinitionId", options.taskDefinitionId),
                 "/runs/",
                 sdkPathParameter("taskRunAttempt", options.taskRunAttempt),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             query: [
@@ -102,8 +102,9 @@ extension VercelCiMethods {
                 "401": GetVercelCiTaskRunLogsUnauthorizedError.self,
                 "403": GetVercelCiTaskRunLogsPermissionDeniedError.self,
                 "429": GetVercelCiTaskRunLogsRateLimitError.self,
-                "500": GetVercelCiTaskRunLogsInternalServerError.self
-            ])
+                "500": GetVercelCiTaskRunLogsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

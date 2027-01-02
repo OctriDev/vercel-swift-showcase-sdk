@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Updates the microfrontends settings for a project. Use the optional fields to change the project's group,
     /// enablement, default application, route, or observability routing configuration. The two routing options can only
     /// be set for child applications.
     ///
     /// Update the microfrontends settings for a project.
-    public func updateMicrofrontends(
+    func updateMicrofrontends(
         options: ProjectsMethods.UpdateMicrofrontendsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateMicrofrontendsResponse {
-        return try await ProjectsMethods.updateMicrofrontends(
+        try await ProjectsMethods.updateMicrofrontends(
             config: config,
             options: options,
             requestOptions: requestOptions

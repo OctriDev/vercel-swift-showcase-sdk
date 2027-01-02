@@ -30,7 +30,7 @@ enum VcrCommands: CommandGroup {
         ),
     ]
 
-    private static func runGetRoot(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runGetRoot(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(VcrMethods.getRoot(config: config))
     }
 

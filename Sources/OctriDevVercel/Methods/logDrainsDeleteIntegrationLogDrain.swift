@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LogDrainsMethods {
+public extension LogDrainsMethods {
     /// Deletes an integration log drain by its identifier. When using an OAuth2 token, you can delete only a log drain
     /// owned by the authenticated integration. Use `teamId` or `slug` to make the request on behalf of a team.
     ///
@@ -18,7 +18,7 @@ extension LogDrainsMethods {
     ///   - id: ID of the log drain to be deleted
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteIntegrationLogDrain(
+    static func deleteIntegrationLogDrain(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -32,7 +32,8 @@ extension LogDrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteIntegrationLogDrain", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteIntegrationLogDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

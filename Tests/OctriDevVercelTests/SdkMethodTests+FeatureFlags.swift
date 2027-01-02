@@ -10,22 +10,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createFlag")
         let actual = try await client.featureFlags.createFlag(
-                    options: FeatureFlagsMethods.CreateFlagOptions(
-                        projectIdOrName: "Example Name",
-                        slug: "a",
-                        kind: example.argument("kind"),
-                        environments: example.argument("environments"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug2: "my-team-url-slug",
-                        variants: example.argument("variants"),
-                        seed: 0,
-                        description: "example text",
-                        state: example.argument("state"),
-                        maintainerIds: ["maintainerIds"],
-                        permanent: false,
-                        tags: ["tags"]
-                    )
-                )
+            options: FeatureFlagsMethods.CreateFlagOptions(
+                projectIdOrName: "Example Name",
+                slug: "a",
+                kind: example.argument("kind"),
+                environments: example.argument("environments"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug2: "my-team-url-slug",
+                variants: example.argument("variants"),
+                seed: 0,
+                description: "example text",
+                state: example.argument("state"),
+                maintainerIds: ["maintainerIds"],
+                permanent: false,
+                tags: ["tags"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -33,18 +33,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createFlagSegment")
         let actual = try await client.featureFlags.createFlagSegment(
-                    options: FeatureFlagsMethods.CreateFlagSegmentOptions(
-                        projectIdOrName: "Example Name",
-                        slug: "slug",
-                        label: "label",
-                        data: example.argument("data"),
-                        hint: "hint",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug2: "my-team-url-slug",
-                        createdBy: "createdBy",
-                        description: "example text"
-                    )
-                )
+            options: FeatureFlagsMethods.CreateFlagSegmentOptions(
+                projectIdOrName: "Example Name",
+                slug: "slug",
+                label: "label",
+                data: example.argument("data"),
+                hint: "hint",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug2: "my-team-url-slug",
+                createdBy: "createdBy",
+                description: "example text"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -52,57 +52,57 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSdkKey")
         let actual = try await client.featureFlags.createSdkKey(
-                    projectIdOrName: "Example Name",
-                    sdkKeyType: example.argument("sdkKeyType"),
-                    environment: "environment",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    label: "label"
-                )
+            projectIdOrName: "Example Name",
+            sdkKeyType: example.argument("sdkKeyType"),
+            environment: "environment",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            label: "label"
+        )
         try example.expect(actual)
     }
 
     func testDeleteFlag() async throws {
         let client = try mockClient()
         _ = try await client.featureFlags.deleteFlag(
-                    projectIdOrName: "Example Name",
-                    flagIdOrSlug: "flagIdOrSlug",
-                    ifMatch: "ifMatch",
-                    withMetadata: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            flagIdOrSlug: "flagIdOrSlug",
+            ifMatch: "ifMatch",
+            withMetadata: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteFlagSegment() async throws {
         let client = try mockClient()
         _ = try await client.featureFlags.deleteFlagSegment(
-                    projectIdOrName: "Example Name",
-                    segmentIdOrSlug: "segmentIdOrSlug",
-                    withMetadata: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            segmentIdOrSlug: "segmentIdOrSlug",
+            withMetadata: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteSdkKey() async throws {
         let client = try mockClient()
         _ = try await client.featureFlags.deleteSdkKey(
-                    projectIdOrName: "Example Name",
-                    hashKey: "hashKey",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            hashKey: "hashKey",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testGetDeploymentFeatureFlags() async throws {
         let client = try mockClient()
         let example = try MethodExample("getDeploymentFeatureFlags")
         let actual = try await client.featureFlags.get(
-                    deploymentId: "deployment-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "deployment-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -110,13 +110,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getFlag")
         let actual = try await client.featureFlags.getFlag(
-                    projectIdOrName: "Example Name",
-                    flagIdOrSlug: "flagIdOrSlug",
-                    ifMatch: "ifMatch",
-                    withMetadata: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            flagIdOrSlug: "flagIdOrSlug",
+            ifMatch: "ifMatch",
+            withMetadata: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -124,12 +124,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getFlagSegment")
         let actual = try await client.featureFlags.getFlagSegment(
-                    projectIdOrName: "Example Name",
-                    segmentIdOrSlug: "segmentIdOrSlug",
-                    withMetadata: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            segmentIdOrSlug: "segmentIdOrSlug",
+            withMetadata: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -137,10 +137,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getFlagSettings")
         let actual = try await client.featureFlags.getFlagSettings(
-                    projectIdOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -148,10 +148,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSdkKeys")
         let actual = try await client.featureFlags.getSdkKeys(
-                    projectIdOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -159,18 +159,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFlags")
         let actual = try await client.featureFlags.listFlags(
-                    options: FeatureFlagsMethods.ListFlagsOptions(
-                        projectIdOrName: "Example Name",
-                        state: example.argument("state"),
-                        withMetadata: false,
-                        limit: 1,
-                        cursor: "cursor",
-                        search: "search",
-                        tags: ["tags"],
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: FeatureFlagsMethods.ListFlagsOptions(
+                projectIdOrName: "Example Name",
+                state: example.argument("state"),
+                withMetadata: false,
+                limit: 1,
+                cursor: "cursor",
+                search: "search",
+                tags: ["tags"],
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -178,11 +178,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFlagSegments")
         let actual = try await client.featureFlags.listFlagSegments(
-                    projectIdOrName: "Example Name",
-                    withMetadata: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            withMetadata: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -190,20 +190,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFlagsV2")
         let actual = try await client.featureFlags.listFlagsV2(
-                    options: FeatureFlagsMethods.ListFlagsV2Options(
-                        projectIdOrName: "Example Name",
-                        state: example.argument("state"),
-                        limit: 25,
-                        cursor: "cursor",
-                        search: "search",
-                        tags: ["tags"],
-                        createdBy: "createdBy",
-                        maintainerIds: ["maintainerIds"],
-                        includeMarketplaceFlags: false,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: FeatureFlagsMethods.ListFlagsV2Options(
+                projectIdOrName: "Example Name",
+                state: example.argument("state"),
+                limit: 25,
+                cursor: "cursor",
+                search: "search",
+                tags: ["tags"],
+                createdBy: "createdBy",
+                maintainerIds: ["maintainerIds"],
+                includeMarketplaceFlags: false,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -211,17 +211,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFlagVersions")
         let actual = try await client.featureFlags.listFlagVersions(
-                    options: FeatureFlagsMethods.ListFlagVersionsOptions(
-                        projectIdOrName: "Example Name",
-                        flagIdOrSlug: "flagIdOrSlug",
-                        limit: 20,
-                        cursor: "cursor",
-                        environment: "environment",
-                        withMetadata: false,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: FeatureFlagsMethods.ListFlagVersionsOptions(
+                projectIdOrName: "Example Name",
+                flagIdOrSlug: "flagIdOrSlug",
+                limit: 20,
+                cursor: "cursor",
+                environment: "environment",
+                withMetadata: false,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -229,18 +229,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTeamFlags")
         let actual = try await client.featureFlags.listTeamFlags(
-                    options: FeatureFlagsMethods.ListTeamFlagsOptions(
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        state: example.argument("state"),
-                        withMetadata: false,
-                        limit: 20,
-                        cursor: "cursor",
-                        search: "search",
-                        kind: example.argument("kind"),
-                        tags: ["tags"],
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: FeatureFlagsMethods.ListTeamFlagsOptions(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                state: example.argument("state"),
+                withMetadata: false,
+                limit: 20,
+                cursor: "cursor",
+                search: "search",
+                kind: example.argument("kind"),
+                tags: ["tags"],
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -248,11 +248,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTeamFlagSettings")
         let actual = try await client.featureFlags.listTeamFlagSettings(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    limit: 20,
-                    cursor: "cursor",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            limit: 20,
+            cursor: "cursor",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -260,20 +260,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTeamFlagsV2")
         let actual = try await client.featureFlags.listTeamFlagsV2(
-                    options: FeatureFlagsMethods.ListTeamFlagsV2Options(
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        state: example.argument("state"),
-                        limit: 25,
-                        cursor: "cursor",
-                        search: "search",
-                        kind: example.argument("kind"),
-                        tags: ["tags"],
-                        createdBy: "createdBy",
-                        maintainerIds: ["maintainerIds"],
-                        includeMarketplaceFlags: false,
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: FeatureFlagsMethods.ListTeamFlagsV2Options(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                state: example.argument("state"),
+                limit: 25,
+                cursor: "cursor",
+                search: "search",
+                kind: example.argument("kind"),
+                tags: ["tags"],
+                createdBy: "createdBy",
+                maintainerIds: ["maintainerIds"],
+                includeMarketplaceFlags: false,
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -281,25 +281,25 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateFlag")
         let actual = try await client.featureFlags.updateFlag(
-                    options: FeatureFlagsMethods.UpdateFlagOptions(
-                        projectIdOrName: "Example Name",
-                        flagIdOrSlug: "flagIdOrSlug",
-                        ifMatch: "ifMatch",
-                        withMetadata: false,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        createdBy: "createdBy",
-                        message: "example text",
-                        variants: example.argument("variants"),
-                        environments: example.argument("environments"),
-                        seed: 0,
-                        description: "example text",
-                        state: example.argument("state"),
-                        maintainerIds: ["maintainerIds"],
-                        permanent: false,
-                        tags: ["tags"]
-                    )
-                )
+            options: FeatureFlagsMethods.UpdateFlagOptions(
+                projectIdOrName: "Example Name",
+                flagIdOrSlug: "flagIdOrSlug",
+                ifMatch: "ifMatch",
+                withMetadata: false,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                createdBy: "createdBy",
+                message: "example text",
+                variants: example.argument("variants"),
+                environments: example.argument("environments"),
+                seed: 0,
+                description: "example text",
+                state: example.argument("state"),
+                maintainerIds: ["maintainerIds"],
+                permanent: false,
+                tags: ["tags"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -307,19 +307,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateFlagSegment")
         let actual = try await client.featureFlags.updateFlagSegment(
-                    options: FeatureFlagsMethods.UpdateFlagSegmentOptions(
-                        projectIdOrName: "Example Name",
-                        segmentIdOrSlug: "segmentIdOrSlug",
-                        withMetadata: false,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        operations: example.argument("operations"),
-                        label: "label",
-                        description: "example text",
-                        data: example.argument("data"),
-                        hint: "hint"
-                    )
-                )
+            options: FeatureFlagsMethods.UpdateFlagSegmentOptions(
+                projectIdOrName: "Example Name",
+                segmentIdOrSlug: "segmentIdOrSlug",
+                withMetadata: false,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                operations: example.argument("operations"),
+                label: "label",
+                description: "example text",
+                data: example.argument("data"),
+                hint: "hint"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -327,13 +327,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateFlagSettings")
         let actual = try await client.featureFlags.updateFlagSettings(
-                    projectIdOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    enabled: false,
-                    entities: example.argument("entities"),
-                    environments: ["environments"]
-                )
+            projectIdOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            enabled: false,
+            entities: example.argument("entities"),
+            environments: ["environments"]
+        )
         try example.expect(actual)
     }
 }

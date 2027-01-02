@@ -13,7 +13,6 @@ public indirect enum UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesIte
 }
 
 extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -33,8 +32,10 @@ extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmen
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -43,11 +44,11 @@ extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmen
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem.self,
-            as: Self.updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem
+            as: updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom.self,
-            as: Self.updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom
+            as: updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -57,12 +58,12 @@ extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmen
         if let value = try? container.decode(
             UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem(value)
+            return .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom(value)
+            return .updateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -83,24 +84,26 @@ public struct UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnviro
     ) throws {
         self.type = type
         self.target = target
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.target = try container.sdkDecodeRequired(.target)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        target = try container.sdkDecodeRequired(.target)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItemEnvironmentsItemSystemType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -134,12 +137,12 @@ public struct UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItem: Coda
     }
 }
 
-extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamRequestDeploymentPolicyObjectDeploymentSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.sources = try container.sdkDecodeRequired(.sources)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        environments = try container.sdkDecodeRequired(.environments)
+        sources = try container.sdkDecodeRequired(.sources)
     }
 }
 
@@ -151,7 +154,6 @@ public indirect enum UpdateTeamRequestDeploymentPolicyObjectGitSources: Sendable
 }
 
 extension UpdateTeamRequestDeploymentPolicyObjectGitSources: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([UpdateTeamRequestDeploymentPolicyObjectGitSourcesItem].self) {

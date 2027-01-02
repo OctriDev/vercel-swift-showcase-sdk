@@ -46,7 +46,6 @@ public indirect enum CreateProjectResponseEnvItemContentHint: Sendable {
 }
 
 extension CreateProjectResponseEnvItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -70,8 +69,12 @@ extension CreateProjectResponseEnvItemContentHint: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromCreateProjectResponseEnvItemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromCreateProjectResponseEnvItemContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromCreateProjectResponseEnvItemContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromCreateProjectResponseEnvItemContentHintPostgresPassword(to: encoder) {
+            return
+        }
     }
 }
 
@@ -81,35 +84,35 @@ extension CreateProjectResponseEnvItemContentHint {
     ) {
         closest.offer(
             CreateProjectResponseEnvItemContentHintRedisUrl.self,
-            as: Self.createProjectResponseEnvItemContentHintRedisUrl
+            as: createProjectResponseEnvItemContentHintRedisUrl
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintRedisRestApiUrl.self,
-            as: Self.createProjectResponseEnvItemContentHintRedisRestApiUrl
+            as: createProjectResponseEnvItemContentHintRedisRestApiUrl
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintRedisRestApiToken.self,
-            as: Self.createProjectResponseEnvItemContentHintRedisRestApiToken
+            as: createProjectResponseEnvItemContentHintRedisRestApiToken
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.createProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken
+            as: createProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintBlobReadWriteToken.self,
-            as: Self.createProjectResponseEnvItemContentHintBlobReadWriteToken
+            as: createProjectResponseEnvItemContentHintBlobReadWriteToken
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintBlobStoreId.self,
-            as: Self.createProjectResponseEnvItemContentHintBlobStoreId
+            as: createProjectResponseEnvItemContentHintBlobStoreId
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintBlobWebhookPublicKey.self,
-            as: Self.createProjectResponseEnvItemContentHintBlobWebhookPublicKey
+            as: createProjectResponseEnvItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresUrl.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresUrl
+            as: createProjectResponseEnvItemContentHintPostgresUrl
         )
     }
 }
@@ -120,35 +123,35 @@ extension CreateProjectResponseEnvItemContentHint {
     ) {
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresUrlNonPooling.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresUrlNonPooling
+            as: createProjectResponseEnvItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresPrismaUrl.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresPrismaUrl
+            as: createProjectResponseEnvItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresUser.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresUser
+            as: createProjectResponseEnvItemContentHintPostgresUser
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresHost.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresHost
+            as: createProjectResponseEnvItemContentHintPostgresHost
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresPassword.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresPassword
+            as: createProjectResponseEnvItemContentHintPostgresPassword
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresDatabase.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresDatabase
+            as: createProjectResponseEnvItemContentHintPostgresDatabase
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintPostgresUrlNoSsl.self,
-            as: Self.createProjectResponseEnvItemContentHintPostgresUrlNoSsl
+            as: createProjectResponseEnvItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             CreateProjectResponseEnvItemContentHintIntegrationStoreSecret.self,
-            as: Self.createProjectResponseEnvItemContentHintIntegrationStoreSecret
+            as: createProjectResponseEnvItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -159,7 +162,7 @@ extension CreateProjectResponseEnvItemContentHint {
     ) {
         closest.offer(
             CreateProjectResponseEnvItemContentHintFlagsConnectionString.self,
-            as: Self.createProjectResponseEnvItemContentHintFlagsConnectionString
+            as: createProjectResponseEnvItemContentHintFlagsConnectionString
         )
     }
 }
@@ -171,62 +174,62 @@ extension CreateProjectResponseEnvItemContentHint {
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintRedisUrl.self
         ) {
-            return             .createProjectResponseEnvItemContentHintRedisUrl(value)
+            return .createProjectResponseEnvItemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintRedisRestApiUrl.self
         ) {
-            return             .createProjectResponseEnvItemContentHintRedisRestApiUrl(value)
+            return .createProjectResponseEnvItemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintRedisRestApiToken.self
         ) {
-            return             .createProjectResponseEnvItemContentHintRedisRestApiToken(value)
+            return .createProjectResponseEnvItemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .createProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
+            return .createProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintBlobReadWriteToken.self
         ) {
-            return             .createProjectResponseEnvItemContentHintBlobReadWriteToken(value)
+            return .createProjectResponseEnvItemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintBlobStoreId.self
         ) {
-            return             .createProjectResponseEnvItemContentHintBlobStoreId(value)
+            return .createProjectResponseEnvItemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .createProjectResponseEnvItemContentHintBlobWebhookPublicKey(value)
+            return .createProjectResponseEnvItemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresUrl.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresUrl(value)
+            return .createProjectResponseEnvItemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresUrlNonPooling(value)
+            return .createProjectResponseEnvItemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresPrismaUrl.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresPrismaUrl(value)
+            return .createProjectResponseEnvItemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresUser.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresUser(value)
+            return .createProjectResponseEnvItemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresHost.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresHost(value)
+            return .createProjectResponseEnvItemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -239,27 +242,27 @@ extension CreateProjectResponseEnvItemContentHint {
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresPassword.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresPassword(value)
+            return .createProjectResponseEnvItemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresDatabase.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresDatabase(value)
+            return .createProjectResponseEnvItemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .createProjectResponseEnvItemContentHintPostgresUrlNoSsl(value)
+            return .createProjectResponseEnvItemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintIntegrationStoreSecret.self
         ) {
-            return             .createProjectResponseEnvItemContentHintIntegrationStoreSecret(value)
+            return .createProjectResponseEnvItemContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseEnvItemContentHintFlagsConnectionString.self
         ) {
-            return             .createProjectResponseEnvItemContentHintFlagsConnectionString(value)
+            return .createProjectResponseEnvItemContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -270,15 +273,22 @@ extension CreateProjectResponseEnvItemContentHint {
         var container = encoder.singleValueContainer()
         switch self {
         case let .createProjectResponseEnvItemContentHintRedisUrl(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintRedisRestApiUrl(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintRedisRestApiToken(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintBlobReadWriteToken(value): try container.encode(value); return true
+        case let .createProjectResponseEnvItemContentHintRedisRestApiUrl(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintRedisRestApiToken(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintBlobReadWriteToken(value): try container
+            .encode(value); return true
         case let .createProjectResponseEnvItemContentHintBlobStoreId(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintBlobWebhookPublicKey(value): try container.encode(value); return true
+        case let .createProjectResponseEnvItemContentHintBlobWebhookPublicKey(value): try container
+            .encode(value); return true
         case let .createProjectResponseEnvItemContentHintPostgresUrl(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintPostgresUrlNonPooling(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintPostgresPrismaUrl(value): try container.encode(value); return true
+        case let .createProjectResponseEnvItemContentHintPostgresUrlNonPooling(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintPostgresPrismaUrl(value): try container
+            .encode(value); return true
         case let .createProjectResponseEnvItemContentHintPostgresUser(value): try container.encode(value); return true
         case let .createProjectResponseEnvItemContentHintPostgresHost(value): try container.encode(value); return true
         default: return false
@@ -290,11 +300,16 @@ extension CreateProjectResponseEnvItemContentHint {
     func encodeBranchesFromCreateProjectResponseEnvItemContentHintPostgresPassword(to encoder: Encoder) throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createProjectResponseEnvItemContentHintPostgresPassword(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintPostgresDatabase(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintPostgresUrlNoSsl(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintIntegrationStoreSecret(value): try container.encode(value); return true
-        case let .createProjectResponseEnvItemContentHintFlagsConnectionString(value): try container.encode(value); return true
+        case let .createProjectResponseEnvItemContentHintPostgresPassword(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintPostgresDatabase(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintPostgresUrlNoSsl(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintIntegrationStoreSecret(value): try container
+            .encode(value); return true
+        case let .createProjectResponseEnvItemContentHintFlagsConnectionString(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -306,7 +321,6 @@ public indirect enum CreateProjectResponseExpiration: Sendable {
 }
 
 extension CreateProjectResponseExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -336,11 +350,11 @@ extension CreateProjectResponseExpiration {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateProjectResponseExpirationWithExpiresAt.self,
-            as: Self.createProjectResponseExpirationWithExpiresAt
+            as: createProjectResponseExpirationWithExpiresAt
         )
         closest.offer(
             CreateProjectResponseExpirationWithLockedAt.self,
-            as: Self.createProjectResponseExpirationWithLockedAt
+            as: createProjectResponseExpirationWithLockedAt
         )
     }
 }
@@ -350,12 +364,12 @@ extension CreateProjectResponseExpiration {
         if let value = try? container.decode(
             CreateProjectResponseExpirationWithExpiresAt.self
         ) {
-            return             .createProjectResponseExpirationWithExpiresAt(value)
+            return .createProjectResponseExpirationWithExpiresAt(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseExpirationWithLockedAt.self
         ) {
-            return             .createProjectResponseExpirationWithLockedAt(value)
+            return .createProjectResponseExpirationWithLockedAt(value)
         }
         return nil
     }
@@ -367,7 +381,6 @@ public indirect enum CreateProjectResponseInternalRoutesItem: Sendable {
 }
 
 extension CreateProjectResponseInternalRoutesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -397,11 +410,11 @@ extension CreateProjectResponseInternalRoutesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateProjectResponseInternalRoutesItemWithStatus.self,
-            as: Self.createProjectResponseInternalRoutesItemWithStatus
+            as: createProjectResponseInternalRoutesItemWithStatus
         )
         closest.offer(
             CreateProjectResponseInternalRoutesItemWithHas.self,
-            as: Self.createProjectResponseInternalRoutesItemWithHas
+            as: createProjectResponseInternalRoutesItemWithHas
         )
     }
 }
@@ -411,12 +424,12 @@ extension CreateProjectResponseInternalRoutesItem {
         if let value = try? container.decode(
             CreateProjectResponseInternalRoutesItemWithStatus.self
         ) {
-            return             .createProjectResponseInternalRoutesItemWithStatus(value)
+            return .createProjectResponseInternalRoutesItemWithStatus(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseInternalRoutesItemWithHas.self
         ) {
-            return             .createProjectResponseInternalRoutesItemWithHas(value)
+            return .createProjectResponseInternalRoutesItemWithHas(value)
         }
         return nil
     }
@@ -434,7 +447,6 @@ public indirect enum CreateProjectResponseLink: Sendable {
 }
 
 extension CreateProjectResponseLink: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -468,17 +480,17 @@ extension CreateProjectResponseLink: Codable {
 
 extension CreateProjectResponseLink {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CreateProjectResponseLinkGithub.self, as: Self.createProjectResponseLinkGithub)
-        closest.offer(CreateProjectResponseLinkGithubLimited.self, as: Self.createProjectResponseLinkGithubLimited)
+        closest.offer(CreateProjectResponseLinkGithub.self, as: createProjectResponseLinkGithub)
+        closest.offer(CreateProjectResponseLinkGithubLimited.self, as: createProjectResponseLinkGithubLimited)
         closest.offer(
             CreateProjectResponseLinkGithubCustomHost.self,
-            as: Self.createProjectResponseLinkGithubCustomHost
+            as: createProjectResponseLinkGithubCustomHost
         )
-        closest.offer(CreateProjectResponseLinkGitlab.self, as: Self.createProjectResponseLinkGitlab)
-        closest.offer(CreateProjectResponseLinkBitbucket.self, as: Self.createProjectResponseLinkBitbucket)
-        closest.offer(CreateProjectResponseLinkVercel.self, as: Self.createProjectResponseLinkVercel)
-        closest.offer(CreateProjectResponseLinkV0.self, as: Self.createProjectResponseLinkV0)
-        closest.offer(CreateProjectResponseLinkCursorOrigin.self, as: Self.createProjectResponseLinkCursorOrigin)
+        closest.offer(CreateProjectResponseLinkGitlab.self, as: createProjectResponseLinkGitlab)
+        closest.offer(CreateProjectResponseLinkBitbucket.self, as: createProjectResponseLinkBitbucket)
+        closest.offer(CreateProjectResponseLinkVercel.self, as: createProjectResponseLinkVercel)
+        closest.offer(CreateProjectResponseLinkV0.self, as: createProjectResponseLinkV0)
+        closest.offer(CreateProjectResponseLinkCursorOrigin.self, as: createProjectResponseLinkCursorOrigin)
     }
 }
 
@@ -490,12 +502,12 @@ extension CreateProjectResponseLink {
         if let value = try? container.decode(
             CreateProjectResponseLinkGithubLimited.self
         ) {
-            return             .createProjectResponseLinkGithubLimited(value)
+            return .createProjectResponseLinkGithubLimited(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseLinkGithubCustomHost.self
         ) {
-            return             .createProjectResponseLinkGithubCustomHost(value)
+            return .createProjectResponseLinkGithubCustomHost(value)
         }
         if let value = try? container.decode(CreateProjectResponseLinkGitlab.self) {
             return .createProjectResponseLinkGitlab(value)
@@ -512,7 +524,7 @@ extension CreateProjectResponseLink {
         if let value = try? container.decode(
             CreateProjectResponseLinkCursorOrigin.self
         ) {
-            return             .createProjectResponseLinkCursorOrigin(value)
+            return .createProjectResponseLinkCursorOrigin(value)
         }
         return nil
     }

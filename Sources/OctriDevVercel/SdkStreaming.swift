@@ -28,12 +28,12 @@ public struct SdkStreamEvent: Sendable {
 /// Opens an SSE connection and returns an AsyncThrowingStream of parsed
 /// events. Bypasses the retry loop and idempotency layer — streaming
 /// connections are long-lived; reconnect is the caller's responsibility.
-public func sdkStream<B: Encodable>(
+public func sdkStream(
     _ method: String,
     _ path: String,
     config: ClientConfig? = nil,
     query: [SdkQueryParameter] = [],
-    body: B? = Optional<EmptyBody>.none,
+    body: (some Encodable)? = EmptyBody?.none,
     rawBody: Data? = nil,
     contentType: String = "application/json",
     bracketFields: Set<String> = [],
@@ -43,7 +43,7 @@ public func sdkStream<B: Encodable>(
     chunkDomain: String = "bytes",
     extraHeaders: [String: String] = [:],
     options: RequestOptions? = nil,
-    errors: [String: any (Decodable & Sendable).Type] = [:]
+    errors: [String: any(Decodable & Sendable).Type] = [:]
 ) async throws -> AsyncThrowingStream<SdkStreamEvent, Swift.Error> {
     let cfg = config ?? getClientConfig()
     let timeout = options?.timeout ?? cfg.timeout ?? 30.0
@@ -71,7 +71,9 @@ public func sdkStream<B: Encodable>(
         body, rawBody: rawBody, operationId: operationId, contentType: contentType, bracketFields: bracketFields,
         options: options
     )
-    if request.httpBody != nil { request.setValue(contentType, forHTTPHeaderField: "Content-Type") }
+    if request.httpBody != nil {
+        request.setValue(contentType, forHTTPHeaderField: "Content-Type")
+    }
     try sdkSetHeaders(&request, Array(extraHeaders) + Array(options?.headers ?? [:]), foreign: foreign)
 
     let transport = SdkStreamingTransport()
@@ -140,8 +142,10 @@ func sdkDecodedStream<T>(
 ) -> AsyncThrowingStream<T, Swift.Error> {
     sdkProduce { continuation in
         for try await event in upstream {
-            if event.data == "[DONE]" { break }
-            continuation.yield(try decode(event))
+            if event.data == "[DONE]" {
+                break
+            }
+            try continuation.yield(decode(event))
         }
     }
 }
@@ -185,7 +189,9 @@ func sdkDecodeEvent<T: Decodable>(_ type: T.Type, _ event: SdkStreamEvent, error
     }
     do {
         let value = try sdkDecodeBody(data) { try sdkJsonDecoder().decode(type, from: data) }
-        if event.event != "error" || Mirror(reflecting: value).children.first?.label != "unknown" { return value }
+        if event.event != "error" || Mirror(reflecting: value).children.first?.label != "unknown" {
+            return value
+        }
     } catch where event.event != "error" {
         throw error
     } catch {}
@@ -193,10 +199,12 @@ func sdkDecodeEvent<T: Decodable>(_ type: T.Type, _ event: SdkStreamEvent, error
 }
 
 /// The error an event of a stream reports.
-internal func sdkStreamError(_ data: Data) -> SdkApiError {
+func sdkStreamError(_ data: Data) -> SdkApiError {
     let json = try? sdkJsonDecoder().decode([String: JSONValue].self, from: data)
     var fields = json ?? [:]
-    if case let .object(error)? = fields["error"] { fields.merge(error) { $1 } }
+    if case let .object(error)? = fields["error"] {
+        fields.merge(error) { $1 }
+    }
     let texts = ["code", "type"].compactMap { fields[$0]?.sdkWireValue }
     return SdkApiError(
         code: texts.first, statusCode: 200, body: data, requestId: json?["request_id"]?.sdkWireValue ?? ""
@@ -205,7 +213,7 @@ internal func sdkStreamError(_ data: Data) -> SdkApiError {
 
 /// Fails an event stream answered with plain JSON, as by a server that ignored
 /// the stream flag: its parser would yield no events at all.
-internal func sdkRefuseJsonAnswer(
+func sdkRefuseJsonAnswer(
     _ response: HTTPURLResponse,
     headers: [String: String],
     requestId: String,
@@ -231,7 +239,7 @@ internal func sdkRefuseJsonAnswer(
     )
 }
 
-internal func sdkChunkStream(
+func sdkChunkStream(
     _ byteStream: AsyncThrowingStream<Data, Swift.Error>,
     chunkDomain: String
 ) -> AsyncThrowingStream<SdkStreamEvent, Swift.Error> {
@@ -253,9 +261,9 @@ internal func sdkChunkStream(
 
 /// What surrounds an NDJSON record: whitespace, and the RS a JSON text sequence
 /// record starts with.
-internal let sdkJsonRecordPadding = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "\u{1E}"))
+let sdkJsonRecordPadding = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "\u{1E}"))
 
-internal func sdkNdjsonStream(
+func sdkNdjsonStream(
     _ byteStream: AsyncThrowingStream<Data, Swift.Error>
 ) -> AsyncThrowingStream<SdkStreamEvent, Swift.Error> {
     AsyncThrowingStream { continuation in

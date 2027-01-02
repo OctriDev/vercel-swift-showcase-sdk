@@ -9,7 +9,7 @@ import Foundation
 
 public enum AliasesMethods {}
 
-extension AliasesMethods {
+public extension AliasesMethods {
     /// Lists aliases assigned to a deployment. Use `teamId` or `slug` to specify the team context, and provide the
     /// deployment ID in `id`. The authenticated user or team must own the deployment.
     ///
@@ -20,7 +20,7 @@ extension AliasesMethods {
     ///   - id: The ID of the deployment the aliases should be listed for
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAliasesForDeployment(
+    static func listAliasesForDeployment(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -34,7 +34,8 @@ extension AliasesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAliasesForDeployment", options: requestOptions)
+            ], decoder: .json, operationId: "listAliasesForDeployment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

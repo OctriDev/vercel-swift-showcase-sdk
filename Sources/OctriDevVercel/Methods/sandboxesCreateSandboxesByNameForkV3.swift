@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
-    public struct CreateSandboxesByNameForkV3Options: Codable, Sendable {
+public extension SandboxesMethods {
+    struct CreateSandboxesByNameForkV3Options: Codable, Sendable {
         public var name: String
         public var projectId: String?
         public var teamId: String?
@@ -119,7 +119,7 @@ extension SandboxesMethods {
     ///     the last snapshot (evicted snapshots are deleted). Set to null to disable
     ///     the limit.
     ///   - tags: Key-value tags to associate with the sandbox. Maximum 5 tags.
-    public static func createSandboxesByNameForkV3(
+    static func createSandboxesByNameForkV3(
         config: ClientConfig,
         options: CreateSandboxesByNameForkV3Options,
         requestOptions: RequestOptions? = nil
@@ -166,7 +166,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("projectId", value: options.projectId),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createSandboxesByNameForkV3", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createSandboxesByNameForkV3", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -193,39 +194,39 @@ extension SandboxesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.networkPolicy, forKey: SdkCodingKey("networkPolicy"))
-            try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
-            try keyedContainer.encodeIfPresent(self.ports, forKey: SdkCodingKey("ports"))
-            try keyedContainer.encodeIfPresent(self.image, forKey: SdkCodingKey("image"))
-            try keyedContainer.encodeIfPresent(self.timeout, forKey: SdkCodingKey("timeout"))
-            try keyedContainer.encodeIfPresent(self.env, forKey: SdkCodingKey("env"))
-            try keyedContainer.encodeIfPresent(self.mounts, forKey: SdkCodingKey("mounts"))
-            try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-            try keyedContainer.encodeIfPresent(self.failoverRegions, forKey: SdkCodingKey("failoverRegions"))
-            try keyedContainer.encodeIfPresent(self.networkId, forKey: SdkCodingKey("networkId"))
-            try keyedContainer.encodeIfPresent(self.name2, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.persistent, forKey: SdkCodingKey("persistent"))
-            try keyedContainer.encodeIfPresent(self.snapshotExpiration, forKey: SdkCodingKey("snapshotExpiration"))
-            try keyedContainer.encodeIfPresent(self.keepLastSnapshots, forKey: SdkCodingKey("keepLastSnapshots"))
-            try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+            try keyedContainer.encodeIfPresent(networkPolicy, forKey: SdkCodingKey("networkPolicy"))
+            try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
+            try keyedContainer.encodeIfPresent(ports, forKey: SdkCodingKey("ports"))
+            try keyedContainer.encodeIfPresent(image, forKey: SdkCodingKey("image"))
+            try keyedContainer.encodeIfPresent(timeout, forKey: SdkCodingKey("timeout"))
+            try keyedContainer.encodeIfPresent(env, forKey: SdkCodingKey("env"))
+            try keyedContainer.encodeIfPresent(mounts, forKey: SdkCodingKey("mounts"))
+            try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+            try keyedContainer.encodeIfPresent(failoverRegions, forKey: SdkCodingKey("failoverRegions"))
+            try keyedContainer.encodeIfPresent(networkId, forKey: SdkCodingKey("networkId"))
+            try keyedContainer.encodeIfPresent(name2, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(persistent, forKey: SdkCodingKey("persistent"))
+            try keyedContainer.encodeIfPresent(snapshotExpiration, forKey: SdkCodingKey("snapshotExpiration"))
+            try keyedContainer.encodeIfPresent(keepLastSnapshots, forKey: SdkCodingKey("keepLastSnapshots"))
+            try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
         }
 
         init(options: CreateSandboxesByNameForkV3Options) {
-            self.networkPolicy = options.networkPolicy
-            self.resources = options.resources
-            self.ports = options.ports
-            self.image = options.image
-            self.timeout = options.timeout
-            self.env = options.env
-            self.mounts = options.mounts
-            self.region = options.region
-            self.failoverRegions = options.failoverRegions
-            self.networkId = options.networkId
-            self.name2 = options.name2
-            self.persistent = options.persistent
-            self.snapshotExpiration = options.snapshotExpiration
-            self.keepLastSnapshots = options.keepLastSnapshots
-            self.tags = options.tags
+            networkPolicy = options.networkPolicy
+            resources = options.resources
+            ports = options.ports
+            image = options.image
+            timeout = options.timeout
+            env = options.env
+            mounts = options.mounts
+            region = options.region
+            failoverRegions = options.failoverRegions
+            networkId = options.networkId
+            name2 = options.name2
+            persistent = options.persistent
+            snapshotExpiration = options.snapshotExpiration
+            keepLastSnapshots = options.keepLastSnapshots
+            tags = options.tags
         }
     }
 }

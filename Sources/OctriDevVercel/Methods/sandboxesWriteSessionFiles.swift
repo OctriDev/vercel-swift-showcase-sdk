@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Writes files to a session's filesystem by uploading and extracting a gzipped tarball. Send the archive with
     /// `Content-Type: application/gzip`; use `x-cwd` to choose an extraction directory. When `x-cwd` is omitted, files
     /// are extracted to the sandbox home directory.
@@ -22,7 +22,7 @@ extension SandboxesMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - xCwd: The target directory where the tarball contents will be extracted.
     ///     If not specified, files are extracted to the sandbox home directory.
-    public static func writeSessionFiles(
+    static func writeSessionFiles(
         config: ClientConfig,
         sessionId: String,
         teamId: String? = nil,
@@ -39,7 +39,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("slug", value: slug),
             ], decoder: .json, operationId: "writeSessionFiles", extraHeaders: sdkHeaders([
                 ("x-cwd", sdkHeaderValue(xCwd)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -24,12 +24,12 @@ public struct DomainNotFound: Codable, Sendable {
     }
 }
 
-extension DomainNotFound {
-    public init(from decoder: Decoder) throws {
+public extension DomainNotFound {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -52,12 +52,12 @@ public struct DomainAlreadyRenewing: Codable, Sendable {
     }
 }
 
-extension DomainAlreadyRenewing {
-    public init(from decoder: Decoder) throws {
+public extension DomainAlreadyRenewing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -80,12 +80,12 @@ public struct DomainTooShort: Codable, Sendable {
     }
 }
 
-extension DomainTooShort {
-    public init(from decoder: Decoder) throws {
+public extension DomainTooShort {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -108,12 +108,12 @@ public struct DomainCannotBeTransferedOutUntil: Codable, Sendable {
     }
 }
 
-extension DomainCannotBeTransferedOutUntil {
-    public init(from decoder: Decoder) throws {
+public extension DomainCannotBeTransferedOutUntil {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -136,12 +136,12 @@ public struct DomainNotRenewable: Codable, Sendable {
     }
 }
 
-extension DomainNotRenewable {
-    public init(from decoder: Decoder) throws {
+public extension DomainNotRenewable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -164,12 +164,12 @@ public struct DomainNotAvailable: Codable, Sendable {
     }
 }
 
-extension DomainNotAvailable {
-    public init(from decoder: Decoder) throws {
+public extension DomainNotAvailable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -192,12 +192,12 @@ public struct DomainNotRegistered: Codable, Sendable {
     }
 }
 
-extension DomainNotRegistered {
-    public init(from decoder: Decoder) throws {
+public extension DomainNotRegistered {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -220,12 +220,12 @@ public struct DomainAlreadyOwned: Codable, Sendable {
     }
 }
 
-extension DomainAlreadyOwned {
-    public init(from decoder: Decoder) throws {
+public extension DomainAlreadyOwned {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 

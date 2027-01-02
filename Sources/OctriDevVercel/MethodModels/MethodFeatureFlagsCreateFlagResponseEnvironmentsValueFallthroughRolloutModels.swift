@@ -46,30 +46,30 @@ public struct CreateFlagResponseEnvironmentsValueFallthroughRollout: Codable, Se
         self.startTimestamp = startTimestamp
         self.type = type
         self.finalPromille = finalPromille
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateFlagResponseEnvironmentsValueFallthroughRolloutType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateFlagResponseEnvironmentsValueFallthroughRolloutType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateFlagResponseEnvironmentsValueFallthroughRollout {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagResponseEnvironmentsValueFallthroughRollout {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.defaultVariantId = try container.sdkDecodeRequired(.defaultVariantId)
-        self.rollFromVariantId = try container.sdkDecodeRequired(.rollFromVariantId)
-        self.rollToVariantId = try container.sdkDecodeRequired(.rollToVariantId)
-        self.slots = try container.sdkDecodeRequired(.slots)
-        self.startTimestamp = try container.sdkDecodeRequired(.startTimestamp)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.finalPromille = try container.sdkDecodeIfPresent(.finalPromille)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateFlagResponseEnvironmentsValueFallthroughRolloutType.allCases.map(\.rawValue)
-            )
+        base = try container.sdkDecodeRequired(.base)
+        defaultVariantId = try container.sdkDecodeRequired(.defaultVariantId)
+        rollFromVariantId = try container.sdkDecodeRequired(.rollFromVariantId)
+        rollToVariantId = try container.sdkDecodeRequired(.rollToVariantId)
+        slots = try container.sdkDecodeRequired(.slots)
+        startTimestamp = try container.sdkDecodeRequired(.startTimestamp)
+        type = try container.sdkDecodeRequired(.type)
+        finalPromille = try container.sdkDecodeIfPresent(.finalPromille)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateFlagResponseEnvironmentsValueFallthroughRolloutType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -103,7 +103,6 @@ public indirect enum CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsIt
 }
 
 extension CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -123,8 +122,10 @@ extension CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhs: Coda
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems(value): try container.encode(value)
-        case let .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern(value): try container.encode(value)
+        case let .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems(value): try container
+            .encode(value)
+        case let .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern(value): try container
+            .encode(value)
         case let .stringValue(value): try container.encode(value)
         case let .doubleValue(value): try container.encode(value)
         case let .boolValue(value): try container.encode(value)
@@ -136,11 +137,11 @@ extension CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhs {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems.self,
-            as: Self.createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems
+            as: createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems
         )
         closest.offer(
             CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern.self,
-            as: Self.createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern
+            as: createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern
         )
     }
 }
@@ -150,16 +151,22 @@ extension CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhs {
         if let value = try? container.decode(
             CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems.self
         ) {
-            return             .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems(value)
+            return .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithItems(value)
         }
         if let value = try? container.decode(
             CreateFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern.self
         ) {
-            return             .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern(value)
+            return .createFlagRequestBodyEnvironmentsValueRulesItemConditionsItemRhsWithPattern(value)
         }
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Double.self) { return .doubleValue(value) }
-        if let value = try? container.decode(Bool.self) { return .boolValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Double.self) {
+            return .doubleValue(value)
+        }
+        if let value = try? container.decode(Bool.self) {
+            return .boolValue(value)
+        }
         return nil
     }
 }
@@ -223,18 +230,18 @@ public struct UpdateFlagSettingsResponseValue: Codable, Sendable {
     }
 }
 
-extension UpdateFlagSettingsResponseValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagSettingsResponseValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.entities = try container.sdkDecodeRequired(.entities)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.typeName = try container.sdkDecodeRequired(.typeName)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        entities = try container.sdkDecodeRequired(.entities)
+        environments = try container.sdkDecodeRequired(.environments)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        typeName = try container.sdkDecodeRequired(.typeName)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -256,7 +263,6 @@ public indirect enum CreateFlagResponseEnvironmentsValueRulesItemConditionsItemL
 }
 
 extension CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -276,8 +282,10 @@ extension CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhs: Codable
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment(value): try container.encode(value)
-        case let .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity(value): try container.encode(value)
+        case let .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment(value): try container
+            .encode(value)
+        case let .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity(value): try container
+            .encode(value)
         }
     }
 }
@@ -286,11 +294,11 @@ extension CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhs {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment.self,
-            as: Self.createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment
+            as: createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment
         )
         closest.offer(
             CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity.self,
-            as: Self.createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity
+            as: createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity
         )
     }
 }
@@ -300,12 +308,12 @@ extension CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhs {
         if let value = try? container.decode(
             CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment.self
         ) {
-            return             .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment(value)
+            return .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsSegment(value)
         }
         if let value = try? container.decode(
             CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity.self
         ) {
-            return             .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity(value)
+            return .createFlagResponseEnvironmentsValueRulesItemConditionsItemLhsEntity(value)
         }
         return nil
     }
@@ -333,12 +341,12 @@ public struct ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItem
     }
 }
 
-extension ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItemOutcomeSplitBase {
-    public init(from decoder: Decoder) throws {
+public extension ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItemOutcomeSplitBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeRequired(.attribute)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.type = try container.sdkDecodeRequired(.type)
+        attribute = try container.sdkDecodeRequired(.attribute)
+        kind = try container.sdkDecodeRequired(.kind)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -371,7 +379,7 @@ public struct UpdateFlagResponseEnvironmentsValue: Codable, Sendable {
 
     public init(
         active: Bool,
-        `fallthrough`: UpdateFlagResponseEnvironmentsValueFallthrough,
+        fallthrough: UpdateFlagResponseEnvironmentsValueFallthrough,
         pausedOutcome: UpdateFlagResponseEnvironmentsValuePausedOutcome,
         rules: [UpdateFlagResponseEnvironmentsValueRulesItem],
         reuse: UpdateFlagResponseEnvironmentsValueReuse? = nil,
@@ -379,7 +387,7 @@ public struct UpdateFlagResponseEnvironmentsValue: Codable, Sendable {
         targets: SdkMap<SdkMap<SdkMap<[UpdateFlagResponseEnvironmentsValueTargetsValueValueValueItem]>>>? = nil
     ) {
         self.active = active
-        self.`fallthrough` = `fallthrough`
+        self.fallthrough = `fallthrough`
         self.pausedOutcome = pausedOutcome
         self.rules = rules
         self.reuse = reuse
@@ -388,16 +396,16 @@ public struct UpdateFlagResponseEnvironmentsValue: Codable, Sendable {
     }
 }
 
-extension UpdateFlagResponseEnvironmentsValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFlagResponseEnvironmentsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.`fallthrough` = try container.sdkDecodeRequired(.`fallthrough`)
-        self.pausedOutcome = try container.sdkDecodeRequired(.pausedOutcome)
-        self.rules = try container.sdkDecodeRequired(.rules)
-        self.reuse = try container.sdkDecodeIfPresent(.reuse)
-        self.revision = try container.sdkDecodeIfPresent(.revision)
-        self.targets = try container.sdkDecodeIfPresent(.targets)
+        active = try container.sdkDecodeRequired(.active)
+        self.fallthrough = try container.sdkDecodeRequired(.fallthrough)
+        pausedOutcome = try container.sdkDecodeRequired(.pausedOutcome)
+        rules = try container.sdkDecodeRequired(.rules)
+        reuse = try container.sdkDecodeIfPresent(.reuse)
+        revision = try container.sdkDecodeIfPresent(.revision)
+        targets = try container.sdkDecodeIfPresent(.targets)
     }
 }
 
@@ -416,11 +424,11 @@ public struct CreateFlagSegmentRequestBodyDataIncludeValueValueItem: Codable, Se
     }
 }
 
-extension CreateFlagSegmentRequestBodyDataIncludeValueValueItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagSegmentRequestBodyDataIncludeValueValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -446,12 +454,12 @@ public struct CreateFlagResponseEnvironmentsValueRulesItemOutcomeSplitBase: Coda
     }
 }
 
-extension CreateFlagResponseEnvironmentsValueRulesItemOutcomeSplitBase {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagResponseEnvironmentsValueRulesItemOutcomeSplitBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeRequired(.attribute)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.type = try container.sdkDecodeRequired(.type)
+        attribute = try container.sdkDecodeRequired(.attribute)
+        kind = try container.sdkDecodeRequired(.kind)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -484,7 +492,7 @@ public struct CreateFlagResponseEnvironmentsValue: Codable, Sendable {
 
     public init(
         active: Bool,
-        `fallthrough`: CreateFlagResponseEnvironmentsValueFallthrough,
+        fallthrough: CreateFlagResponseEnvironmentsValueFallthrough,
         pausedOutcome: CreateFlagResponseEnvironmentsValuePausedOutcome,
         rules: [CreateFlagResponseEnvironmentsValueRulesItem],
         reuse: CreateFlagResponseEnvironmentsValueReuse? = nil,
@@ -492,7 +500,7 @@ public struct CreateFlagResponseEnvironmentsValue: Codable, Sendable {
         targets: SdkMap<SdkMap<SdkMap<[CreateFlagResponseEnvironmentsValueTargetsValueValueValueItem]>>>? = nil
     ) {
         self.active = active
-        self.`fallthrough` = `fallthrough`
+        self.fallthrough = `fallthrough`
         self.pausedOutcome = pausedOutcome
         self.rules = rules
         self.reuse = reuse
@@ -501,16 +509,16 @@ public struct CreateFlagResponseEnvironmentsValue: Codable, Sendable {
     }
 }
 
-extension CreateFlagResponseEnvironmentsValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagResponseEnvironmentsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.`fallthrough` = try container.sdkDecodeRequired(.`fallthrough`)
-        self.pausedOutcome = try container.sdkDecodeRequired(.pausedOutcome)
-        self.rules = try container.sdkDecodeRequired(.rules)
-        self.reuse = try container.sdkDecodeIfPresent(.reuse)
-        self.revision = try container.sdkDecodeIfPresent(.revision)
-        self.targets = try container.sdkDecodeIfPresent(.targets)
+        active = try container.sdkDecodeRequired(.active)
+        self.fallthrough = try container.sdkDecodeRequired(.fallthrough)
+        pausedOutcome = try container.sdkDecodeRequired(.pausedOutcome)
+        rules = try container.sdkDecodeRequired(.rules)
+        reuse = try container.sdkDecodeIfPresent(.reuse)
+        revision = try container.sdkDecodeIfPresent(.revision)
+        targets = try container.sdkDecodeIfPresent(.targets)
     }
 }
 
@@ -542,13 +550,13 @@ public struct CreateFlagRequestBodyEnvironmentsValueFallthroughWithWeights: Coda
     }
 }
 
-extension CreateFlagRequestBodyEnvironmentsValueFallthroughWithWeights {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagRequestBodyEnvironmentsValueFallthroughWithWeights {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.weights = try container.sdkDecodeRequired(.weights)
-        self.defaultVariantId = try container.sdkDecodeRequired(.defaultVariantId)
+        type = try container.sdkDecodeRequired(.type)
+        base = try container.sdkDecodeRequired(.base)
+        weights = try container.sdkDecodeRequired(.weights)
+        defaultVariantId = try container.sdkDecodeRequired(.defaultVariantId)
     }
 }
 
@@ -564,10 +572,10 @@ public struct ListFlagSegmentsResponse: Codable, Sendable {
     }
 }
 
-extension ListFlagSegmentsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFlagSegmentsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -586,10 +594,10 @@ public struct CreateFlagResponseEnvironmentsValueFallthroughRolloutSlotsItem: Co
     }
 }
 
-extension CreateFlagResponseEnvironmentsValueFallthroughRolloutSlotsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateFlagResponseEnvironmentsValueFallthroughRolloutSlotsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.durationMs = try container.sdkDecodeRequired(.durationMs)
-        self.promille = try container.sdkDecodeRequired(.promille)
+        durationMs = try container.sdkDecodeRequired(.durationMs)
+        promille = try container.sdkDecodeRequired(.promille)
     }
 }

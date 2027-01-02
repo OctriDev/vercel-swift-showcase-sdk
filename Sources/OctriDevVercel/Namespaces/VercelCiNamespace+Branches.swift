@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiNamespace {
+public extension VercelCiNamespace {
     /// Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and `limit` to control how
     /// many results are returned. The response contains branch names and their counts.
     ///
     /// List branches
-    public func listBranches(
+    func listBranches(
         query: String? = nil,
         limit: Double? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiBranchesResponse {
-        return try await VercelCiMethods.listVercelCiBranches(
+        try await VercelCiMethods.listVercelCiBranches(
             config: config,
             query: query,
             limit: limit,

@@ -25,11 +25,11 @@ public struct DeleteDeploymentResponse: Codable, Sendable {
     }
 }
 
-extension DeleteDeploymentResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteDeploymentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.uid = try container.sdkDecodeRequired(.uid)
+        state = try container.sdkDecodeRequired(.state)
+        uid = try container.sdkDecodeRequired(.uid)
     }
 }
 
@@ -57,11 +57,11 @@ public struct CancelDeploymentResponseCronsItem: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseCronsItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseCronsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.schedule = try container.sdkDecodeRequired(.schedule)
+        path = try container.sdkDecodeRequired(.path)
+        schedule = try container.sdkDecodeRequired(.schedule)
     }
 }
 
@@ -111,18 +111,18 @@ public struct CancelDeploymentResponseProjectSettings: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseProjectSettings {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseProjectSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
-        self.devCommand = try container.sdkDecodeIfPresent(.devCommand)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.installCommand = try container.sdkDecodeIfPresent(.installCommand)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
-        self.speedInsights = try container.sdkDecodeIfPresent(.speedInsights)
-        self.webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
+        devCommand = try container.sdkDecodeIfPresent(.devCommand)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        installCommand = try container.sdkDecodeIfPresent(.installCommand)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
+        speedInsights = try container.sdkDecodeIfPresent(.speedInsights)
+        webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
     }
 }
 
@@ -238,10 +238,10 @@ public struct CancelDeploymentResponseResourceConfig: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseResourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseResourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
+        buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
     }
 }
 
@@ -275,13 +275,13 @@ public struct CancelDeploymentResponseAttributionGitUser: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseAttributionGitUser {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseAttributionGitUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -307,12 +307,12 @@ public struct GetDeploymentsResponseDeploymentsItemAttributionCommitMeta: Codabl
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemAttributionCommitMeta {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemAttributionCommitMeta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.isVerified = try container.sdkDecodeIfPresent(.isVerified)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        isVerified = try container.sdkDecodeIfPresent(.isVerified)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -504,7 +504,7 @@ public struct CancelDeploymentResponse: Codable, Sendable {
         plan: CancelDeploymentResponsePlan,
         projectId: String,
         projectSettings: CancelDeploymentResponseProjectSettings,
-        `public`: Bool,
+        public: Bool,
         readyState: CancelDeploymentResponseReadyState,
         regions: [String],
         routes: [CancelDeploymentResponseRoutesItem]?,
@@ -533,7 +533,7 @@ public struct CancelDeploymentResponse: Codable, Sendable {
         self.plan = plan
         self.projectId = projectId
         self.projectSettings = projectSettings
-        self.`public` = `public`
+        self.public = `public`
         self.readyState = readyState
         self.regions = regions
         self.routes = routes

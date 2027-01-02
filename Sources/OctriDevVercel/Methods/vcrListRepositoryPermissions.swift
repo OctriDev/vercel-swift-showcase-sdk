@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Lists the teams that a container registry repository is shared with. Supply `projectId` and `idOrName` to
     /// identify the repository, and use `cursor` to continue through paginated results.
     ///
@@ -19,7 +19,7 @@ extension VcrMethods {
     ///   - cursor: Opaque pagination cursor returned by a previous list response.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositoryPermissions(
+    static func listRepositoryPermissions(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -31,11 +31,11 @@ extension VcrMethods {
     ) async throws -> VcrRepositoryPermissionList {
         try validateLength("idOrName", idOrName, max: 255)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let cursor = cursor {
+        if let cursor {
             try validateLength("cursor", cursor, max: 1024)
         }
 
@@ -49,7 +49,8 @@ extension VcrMethods {
                 SdkQueryParameter("cursor", value: cursor),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listRepositoryPermissions", options: requestOptions)
+            ], decoder: .json, operationId: "listRepositoryPermissions", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -64,7 +65,7 @@ extension VcrMethods {
     ///   - cursor: Opaque pagination cursor returned by a previous list response.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositoryPermissionsPaginated(
+    static func listRepositoryPermissionsPaginated(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -88,13 +89,13 @@ extension VcrMethods {
         ) { $0.items }
     }
 
-    public struct ListRepositoryPermissionsPage: Sendable {
+    struct ListRepositoryPermissionsPage: Sendable {
         public let data: VcrRepositoryPermissionList
         public let items: [VcrRepositoryPermission]
         public let hasMore: Bool
     }
 
-    public static func listRepositoryPermissionsPages(
+    static func listRepositoryPermissionsPages(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -104,7 +105,7 @@ extension VcrMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRepositoryPermissionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listRepositoryPermissions(
@@ -118,13 +119,19 @@ extension VcrMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.permissions
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(
                     ListRepositoryPermissionsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -9,7 +9,6 @@ public indirect enum ExchangeSsoTokenResponse: Sendable {
 }
 
 extension ExchangeSsoTokenResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension ExchangeSsoTokenResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ExchangeSsoTokenResponseWithOptionalExpiresIn.self,
-            as: Self.exchangeSsoTokenResponseWithOptionalExpiresIn
+            as: exchangeSsoTokenResponseWithOptionalExpiresIn
         )
-        closest.offer(ExchangeSsoTokenResponseWithExpiresIn.self, as: Self.exchangeSsoTokenResponseWithExpiresIn)
+        closest.offer(ExchangeSsoTokenResponseWithExpiresIn.self, as: exchangeSsoTokenResponseWithExpiresIn)
     }
 }
 
@@ -50,12 +49,12 @@ extension ExchangeSsoTokenResponse {
         if let value = try? container.decode(
             ExchangeSsoTokenResponseWithOptionalExpiresIn.self
         ) {
-            return             .exchangeSsoTokenResponseWithOptionalExpiresIn(value)
+            return .exchangeSsoTokenResponseWithOptionalExpiresIn(value)
         }
         if let value = try? container.decode(
             ExchangeSsoTokenResponseWithExpiresIn.self
         ) {
-            return             .exchangeSsoTokenResponseWithExpiresIn(value)
+            return .exchangeSsoTokenResponseWithExpiresIn(value)
         }
         return nil
     }
@@ -91,14 +90,14 @@ public struct ExchangeSsoTokenResponseWithOptionalExpiresIn: Codable, Sendable {
     }
 }
 
-extension ExchangeSsoTokenResponseWithOptionalExpiresIn {
-    public init(from decoder: Decoder) throws {
+public extension ExchangeSsoTokenResponseWithOptionalExpiresIn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessToken = try container.sdkDecodeIfPresent(.accessToken)
-        self.idToken = try container.sdkDecodeRequired(.idToken)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-        self.expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
-        self.refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
+        accessToken = try container.sdkDecodeIfPresent(.accessToken)
+        idToken = try container.sdkDecodeRequired(.idToken)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
+        refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
     }
 }
 
@@ -126,13 +125,13 @@ public struct ExchangeSsoTokenResponseWithExpiresIn: Codable, Sendable {
     }
 }
 
-extension ExchangeSsoTokenResponseWithExpiresIn {
-    public init(from decoder: Decoder) throws {
+public extension ExchangeSsoTokenResponseWithExpiresIn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessToken = try container.sdkDecodeRequired(.accessToken)
-        self.expiresIn = try container.sdkDecodeRequired(.expiresIn)
-        self.idToken = try container.sdkDecodeRequired(.idToken)
-        self.refreshToken = try container.sdkDecodeRequired(.refreshToken)
-        self.tokenType = try container.sdkDecodeRequired(.tokenType)
+        accessToken = try container.sdkDecodeRequired(.accessToken)
+        expiresIn = try container.sdkDecodeRequired(.expiresIn)
+        idToken = try container.sdkDecodeRequired(.idToken)
+        refreshToken = try container.sdkDecodeRequired(.refreshToken)
+        tokenType = try container.sdkDecodeRequired(.tokenType)
     }
 }

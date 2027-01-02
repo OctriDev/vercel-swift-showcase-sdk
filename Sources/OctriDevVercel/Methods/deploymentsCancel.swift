@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
+public extension DeploymentsMethods {
     /// Cancels a deployment that is currently in progress, stopping its build before completion. Use this operation to
     /// stop an accidental deployment or a build with known errors; `id` identifies the deployment, and `teamId` or
     /// `slug` scopes the request to a team. Cancellation is irreversible, and the response returns the deployment with
@@ -22,7 +22,7 @@ extension DeploymentsMethods {
     ///   - id: The unique identifier of the deployment.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func cancelDeployment(
+    static func cancelDeployment(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -36,7 +36,8 @@ extension DeploymentsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "cancelDeployment", options: requestOptions)
+            ], decoder: .json, operationId: "cancelDeployment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

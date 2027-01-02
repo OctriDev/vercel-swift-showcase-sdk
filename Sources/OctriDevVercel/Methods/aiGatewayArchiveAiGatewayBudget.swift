@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Archives an AI Gateway budget for a team, project, or user scope. Set `scopeType` and include `projectId` or
     /// `userId` when the selected scope requires it. The response returns the archived budget and its current
     /// configuration.
@@ -20,7 +20,7 @@ extension AiGatewayMethods {
     ///   - userId: Required when scopeType is "user".
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func archiveAiGatewayBudget(
+    static func archiveAiGatewayBudget(
         config: ClientConfig,
         scopeType: ArchiveAiGatewayBudgetScopeType,
         projectId: String? = nil,
@@ -39,7 +39,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("userId", value: userId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "archiveAiGatewayBudget", options: requestOptions)
+            ], decoder: .json, operationId: "archiveAiGatewayBudget", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayBudgetDefaults(
+    static func listAiGatewayBudgetDefaults(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -66,7 +67,8 @@ extension AiGatewayMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAiGatewayBudgetDefaults", options: requestOptions)
+            ], decoder: .json, operationId: "listAiGatewayBudgetDefaults", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

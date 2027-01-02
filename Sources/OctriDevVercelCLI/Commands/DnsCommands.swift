@@ -28,7 +28,7 @@ enum DnsCommands: CommandGroup {
                 "--mx-priority",
                 "--srv",
                 "--https",
-                "--comment"
+                "--comment",
             ],
             run: runUpdateRecord
         ),

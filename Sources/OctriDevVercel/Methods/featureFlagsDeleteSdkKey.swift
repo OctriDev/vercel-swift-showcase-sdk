@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the project and key to
     /// remove. The operation removes the key rather than merely hiding it from the project’s key list.
     ///
@@ -18,7 +18,7 @@ extension FeatureFlagsMethods {
     ///   - hashKey: The SDK key hash key to delete
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteSdkKey(
+    static func deleteSdkKey(
         config: ClientConfig,
         projectIdOrName: String,
         hashKey: String,
@@ -32,13 +32,14 @@ extension FeatureFlagsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/feature-flags/sdk-keys/",
-                sdkPathParameter("hashKey", hashKey)
+                sdkPathParameter("hashKey", hashKey),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteSdkKey", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteSdkKey", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

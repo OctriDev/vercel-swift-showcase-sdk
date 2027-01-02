@@ -9,7 +9,6 @@ public indirect enum GetSessionCommandLogsResponse: Sendable {
 }
 
 extension GetSessionCommandLogsResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension GetSessionCommandLogsResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetSessionCommandLogsResponseWithObjectData.self,
-            as: Self.getSessionCommandLogsResponseWithObjectData
+            as: getSessionCommandLogsResponseWithObjectData
         )
         closest.offer(
             GetSessionCommandLogsResponseWithStringData.self,
-            as: Self.getSessionCommandLogsResponseWithStringData
+            as: getSessionCommandLogsResponseWithStringData
         )
     }
 }
@@ -53,12 +52,12 @@ extension GetSessionCommandLogsResponse {
         if let value = try? container.decode(
             GetSessionCommandLogsResponseWithObjectData.self
         ) {
-            return             .getSessionCommandLogsResponseWithObjectData(value)
+            return .getSessionCommandLogsResponseWithObjectData(value)
         }
         if let value = try? container.decode(
             GetSessionCommandLogsResponseWithStringData.self
         ) {
-            return             .getSessionCommandLogsResponseWithStringData(value)
+            return .getSessionCommandLogsResponseWithStringData(value)
         }
         return nil
     }
@@ -79,11 +78,11 @@ public struct GetSessionCommandLogsResponseWithObjectData: Codable, Sendable {
     }
 }
 
-extension GetSessionCommandLogsResponseWithObjectData {
-    public init(from decoder: Decoder) throws {
+public extension GetSessionCommandLogsResponseWithObjectData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.stream = try container.sdkDecodeRequired(.stream)
+        data = try container.sdkDecodeRequired(.data)
+        stream = try container.sdkDecodeRequired(.stream)
     }
 }
 
@@ -102,11 +101,11 @@ public struct GetSessionCommandLogsResponseWithStringData: Codable, Sendable {
     }
 }
 
-extension GetSessionCommandLogsResponseWithStringData {
-    public init(from decoder: Decoder) throws {
+public extension GetSessionCommandLogsResponseWithStringData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.stream = try container.sdkDecodeRequired(.stream)
+        data = try container.sdkDecodeRequired(.data)
+        stream = try container.sdkDecodeRequired(.stream)
     }
 }
 
@@ -128,11 +127,11 @@ public struct GetSessionCommandLogsResponseWithObjectDataData: Codable, Sendable
     }
 }
 
-extension GetSessionCommandLogsResponseWithObjectDataData {
-    public init(from decoder: Decoder) throws {
+public extension GetSessionCommandLogsResponseWithObjectDataData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 

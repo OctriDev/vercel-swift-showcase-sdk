@@ -9,7 +9,7 @@ import Foundation
 
 public enum RollingReleaseMethods {}
 
-extension RollingReleaseMethods {
+public extension RollingReleaseMethods {
     /// Retrieves rolling release information for a project, whether its rollout is active, aborted, or complete. Use
     /// `state` to filter the result to ACTIVE, COMPLETE, or ABORTED. If rolling releases are enabled but no deployment
     /// has occurred, the response contains a null rolling release value.
@@ -22,7 +22,7 @@ extension RollingReleaseMethods {
     ///   - state: Filter by rolling release state
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRollingRelease(
+    static func getRollingRelease(
         config: ClientConfig,
         idOrName: String,
         state: GetRollingReleaseState? = nil,
@@ -38,7 +38,8 @@ extension RollingReleaseMethods {
                 SdkQueryParameter("state", value: state),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRollingRelease", options: requestOptions)
+            ], decoder: .json, operationId: "getRollingRelease", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Deletes a named sandbox and its metadata, stopping any running sandbox processes first. Use
     /// `deleteOrphanSnapshots` to request asynchronous deletion of snapshots that are not referenced by another
     /// sandbox; when the config item is missing, returned sandbox fields may be stale.
@@ -25,7 +25,7 @@ extension SandboxesMethods {
     ///     Defaults to false.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteSandbox(
+    static func deleteSandbox(
         config: ClientConfig,
         name: String,
         projectId: String? = nil,
@@ -37,7 +37,7 @@ extension SandboxesMethods {
         try validateLength("name", name, max: 128)
         try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
 
-        if let projectId = projectId {
+        if let projectId {
             try validateLength("projectId", projectId, max: 128)
         }
 
@@ -50,7 +50,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("deleteOrphanSnapshots", value: deleteOrphanSnapshots),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteSandbox", options: requestOptions)
+            ], decoder: .json, operationId: "deleteSandbox", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

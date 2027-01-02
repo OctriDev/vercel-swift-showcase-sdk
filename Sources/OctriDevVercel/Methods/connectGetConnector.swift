@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
+public extension ConnectMethods {
     /// Retrieves a connector by its stable ID or team-scoped UID. Use a dashboard or team requester, or a deployment's
     /// project OIDC token; project requesters can read only connectors linked to their project and environment.
     ///
@@ -25,7 +25,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func getConnector(
+    static func getConnector(
         config: ClientConfig,
         connector: String,
         teamId: String? = nil,
@@ -50,8 +50,9 @@ extension ConnectMethods {
                 "404": ConnectError.self,
                 "409": ConnectError.self,
                 "410": ConnectError.self,
-                "422": ConnectError.self
-            ])
+                "422": ConnectError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

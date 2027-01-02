@@ -107,19 +107,19 @@ public struct ListProjectsResponseItemIpBucketsItem: Codable, Sendable {
         case supportUntil
     }
 
-    public init(bucket: String, `default`: Bool? = nil, supportUntil: Double? = nil) {
+    public init(bucket: String, default: Bool? = nil, supportUntil: Double? = nil) {
         self.bucket = bucket
-        self.`default` = `default`
+        self.default = `default`
         self.supportUntil = supportUntil
     }
 }
 
-extension ListProjectsResponseItemIpBucketsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemIpBucketsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
     }
 }
 
@@ -157,14 +157,14 @@ public struct UploadProjectAvatarResponseCrons: Codable, Sendable {
     }
 }
 
-extension UploadProjectAvatarResponseCrons {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseCrons {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.definitions = try container.sdkDecodeRequired(.definitions)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.enabledAt = try container.sdkDecodeRequired(.enabledAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        definitions = try container.sdkDecodeRequired(.definitions)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        enabledAt = try container.sdkDecodeRequired(.enabledAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -183,11 +183,11 @@ public struct ListProjectsResponseItemSecurityManagedRulesAiBots: Codable, Senda
     }
 }
 
-extension ListProjectsResponseItemSecurityManagedRulesAiBots {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemSecurityManagedRulesAiBots {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -217,26 +217,25 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
 
     public init(
         deploymentType: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSsoProtectionDeploymentType,
-        april2026SecurityIncidentMigrationAppliedFrom:
-                ListProjectsResponseProjectsDefaultResourceConfigProtectionApril2026SecurityIncidentMigrationAppliedFrom? =
-                    nil,
-                cve55182MigrationAppliedFrom:
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSsoProtectionCve55182MigrationAppliedFrom? =
-                    nil) {
-            self.deploymentType = deploymentType
-            self.april2026SecurityIncidentMigrationAppliedFrom = april2026SecurityIncidentMigrationAppliedFrom
-            self.cve55182MigrationAppliedFrom = cve55182MigrationAppliedFrom
-        }
+        april2026SecurityIncidentMigrationAppliedFrom: ListProjectsResponseProjectsDefaultResourceConfigProtectionApril2026SecurityIncidentMigrationAppliedFrom? =
+            nil,
+        cve55182MigrationAppliedFrom: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSsoProtectionCve55182MigrationAppliedFrom? =
+            nil
+    ) {
+        self.deploymentType = deploymentType
+        self.april2026SecurityIncidentMigrationAppliedFrom = april2026SecurityIncidentMigrationAppliedFrom
+        self.cve55182MigrationAppliedFrom = cve55182MigrationAppliedFrom
+    }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSsoProtection {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSsoProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
-        self.april2026SecurityIncidentMigrationAppliedFrom = try container.sdkDecodeIfPresent(
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        april2026SecurityIncidentMigrationAppliedFrom = try container.sdkDecodeIfPresent(
             .april2026SecurityIncidentMigrationAppliedFrom
         )
-        self.cve55182MigrationAppliedFrom = try container.sdkDecodeIfPresent(.cve55182MigrationAppliedFrom)
+        cve55182MigrationAppliedFrom = try container.sdkDecodeIfPresent(.cve55182MigrationAppliedFrom)
     }
 }
 
@@ -290,11 +289,11 @@ public struct UploadProjectAvatarResponseAliasItemDeploymentBranchMatcher: Codab
     }
 }
 
-extension UploadProjectAvatarResponseAliasItemDeploymentBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseAliasItemDeploymentBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -324,11 +323,11 @@ public struct UpdateMicrofrontendsResponsePassport: Codable, Sendable {
     }
 }
 
-extension UpdateMicrofrontendsResponsePassport {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponsePassport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorId = try container.sdkDecodeRequired(.connectorId)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        connectorId = try container.sdkDecodeRequired(.connectorId)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 
@@ -360,11 +359,11 @@ public struct ListProjectsResponseItemAliasItemDeploymentBranchMatcher: Codable,
     }
 }
 
-extension ListProjectsResponseItemAliasItemDeploymentBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemAliasItemDeploymentBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -410,13 +409,13 @@ public struct CreateProjectResponseServicesItem: Codable, Sendable {
     }
 }
 
-extension CreateProjectResponseServicesItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseServicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceName = try container.sdkDecodeRequired(.serviceName)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.serviceType = try container.sdkDecodeIfPresent(.serviceType)
+        serviceName = try container.sdkDecodeRequired(.serviceName)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        serviceType = try container.sdkDecodeIfPresent(.serviceType)
     }
 }
 
@@ -529,11 +528,11 @@ public struct GetProjectsResponseSecurityManagedRulesOwasp: Codable, Sendable {
     }
 }
 
-extension GetProjectsResponseSecurityManagedRulesOwasp {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseSecurityManagedRulesOwasp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -556,22 +555,24 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
 
     public init(type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorSystemType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorSystemType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorSystem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorSystemType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorSystemType.allCases
+                .map(\.rawValue)
+        )
     }
 }

@@ -25,11 +25,11 @@ public struct GetRecordsResponseWithPagination: Codable, Sendable {
     }
 }
 
-extension GetRecordsResponseWithPagination {
-    public init(from decoder: Decoder) throws {
+public extension GetRecordsResponseWithPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.records = try container.sdkDecodeRequired(.records)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        records = try container.sdkDecodeRequired(.records)
     }
 }
 
@@ -69,13 +69,13 @@ public struct CreateRecordRequestBodyAaaa: Codable, Sendable {
         self.value = value
         self.ttl = ttl
         self.comment = comment
-            try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyAaaaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyAaaaType.allCases.map(\.rawValue))
         if let value = self.ttl {
             try validateRange(
                 "ttl",
                 Double(value),
                 min: 60,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -87,27 +87,27 @@ public struct CreateRecordRequestBodyAaaa: Codable, Sendable {
     }
 }
 
-extension CreateRecordRequestBodyAaaa {
-    public init(from decoder: Decoder) throws {
+public extension CreateRecordRequestBodyAaaa {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-            try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyAaaaType.allCases.map(\.rawValue))
-        if let value = self.ttl {
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        try sdkValidateRawEnum("type", type, CreateRecordRequestBodyAaaaType.allCases.map(\.rawValue))
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
                 min: 60,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.comment {
+        if let value = comment {
             try validateLength("comment", value, min: nil, max: 500)
         }
     }
@@ -167,13 +167,13 @@ public struct CreateRecordRequestBodyA: Codable, Sendable {
         self.value = value
         self.ttl = ttl
         self.comment = comment
-            try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyAType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyAType.allCases.map(\.rawValue))
         if let value = self.ttl {
             try validateRange(
                 "ttl",
                 Double(value),
                 min: 60,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -185,27 +185,27 @@ public struct CreateRecordRequestBodyA: Codable, Sendable {
     }
 }
 
-extension CreateRecordRequestBodyA {
-    public init(from decoder: Decoder) throws {
+public extension CreateRecordRequestBodyA {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-            try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyAType.allCases.map(\.rawValue))
-        if let value = self.ttl {
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        try sdkValidateRawEnum("type", type, CreateRecordRequestBodyAType.allCases.map(\.rawValue))
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
                 min: 60,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.comment {
+        if let value = comment {
             try validateLength("comment", value, min: nil, max: 500)
         }
     }
@@ -249,17 +249,17 @@ public struct CreateRecordRequestBodyHttpsHttps: Codable, Sendable {
     }
 }
 
-extension CreateRecordRequestBodyHttpsHttps {
-    public init(from decoder: Decoder) throws {
+public extension CreateRecordRequestBodyHttpsHttps {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.params = try container.sdkDecodeIfPresent(.params)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        target = try container.sdkDecodeRequired(.target)
+        params = try container.sdkDecodeIfPresent(.params)
     }
 }
 
-extension CreateRecordRequestBodyHttpsHttps {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateRecordRequestBodyHttpsHttps {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(priority, forKey: .priority)
         try container.encode(target, forKey: .target)
@@ -294,18 +294,18 @@ public struct CreateRecordRequestBodySrvSrv: Codable, Sendable {
     }
 }
 
-extension CreateRecordRequestBodySrvSrv {
-    public init(from decoder: Decoder) throws {
+public extension CreateRecordRequestBodySrvSrv {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.target = try container.sdkDecodeRequired(.target)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        weight = try container.sdkDecodeIfPresent(.weight)
+        port = try container.sdkDecodeIfPresent(.port)
+        target = try container.sdkDecodeRequired(.target)
     }
 }
 
-extension CreateRecordRequestBodySrvSrv {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateRecordRequestBodySrvSrv {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(priority, forKey: .priority)
         try container.encode(weight, forKey: .weight)
@@ -319,7 +319,6 @@ public indirect enum CreateRecordRequestBodySrvSrvWeight: Sendable {
 }
 
 extension CreateRecordRequestBodySrvSrvWeight: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -350,7 +349,6 @@ public indirect enum CreateRecordRequestBodyHttpsHttpsPriority: Sendable {
 }
 
 extension CreateRecordRequestBodyHttpsHttpsPriority: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -417,22 +415,22 @@ public struct CreateRecordRequestBodyMx: Codable, Sendable {
         self.mxPriority = mxPriority
         self.ttl = ttl
         self.comment = comment
-            try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyMxType.allCases.map(\.rawValue))
-            try validateRange(
-                "mxPriority",
-                Double(self.mxPriority),
-                min: 0,
-                max: 65535,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyMxType.allCases.map(\.rawValue))
+        try validateRange(
+            "mxPriority",
+            Double(self.mxPriority),
+            min: 0,
+            max: 65535,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
         if let value = self.ttl {
             try validateRange(
                 "ttl",
                 Double(value),
                 min: 60,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -444,37 +442,37 @@ public struct CreateRecordRequestBodyMx: Codable, Sendable {
     }
 }
 
-extension CreateRecordRequestBodyMx {
-    public init(from decoder: Decoder) throws {
+public extension CreateRecordRequestBodyMx {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.mxPriority = try container.sdkDecodeRequired(.mxPriority)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-            try sdkValidateRawEnum("type", self.type, CreateRecordRequestBodyMxType.allCases.map(\.rawValue))
-            try validateRange(
-                "mxPriority",
-                Double(self.mxPriority),
-                min: 0,
-                max: 65535,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.ttl {
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        mxPriority = try container.sdkDecodeRequired(.mxPriority)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        try sdkValidateRawEnum("type", type, CreateRecordRequestBodyMxType.allCases.map(\.rawValue))
+        try validateRange(
+            "mxPriority",
+            Double(mxPriority),
+            min: 0,
+            max: 65535,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
                 min: 60,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.comment {
+        if let value = comment {
             try validateLength("comment", value, min: nil, max: 500)
         }
     }

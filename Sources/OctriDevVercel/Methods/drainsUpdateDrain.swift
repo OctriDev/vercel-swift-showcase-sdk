@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DrainsMethods {
-    public struct UpdateDrainOptions: Codable, Sendable {
+public extension DrainsMethods {
+    struct UpdateDrainOptions: Codable, Sendable {
         public var id: String
         public var teamId: String?
         public var slug: String?
@@ -63,7 +63,7 @@ extension DrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateDrain(
+    static func updateDrain(
         config: ClientConfig,
         options: UpdateDrainOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,8 @@ extension DrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateDrain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -105,29 +106,29 @@ extension DrainsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.projects, forKey: SdkCodingKey("projects"))
-            try keyedContainer.encodeIfPresent(self.projectIds, forKey: SdkCodingKey("projectIds"))
-            try keyedContainer.encodeIfPresent(self.filter, forKey: SdkCodingKey("filter"))
-            try keyedContainer.encodeIfPresent(self.schemas, forKey: SdkCodingKey("schemas"))
-            try keyedContainer.encodeIfPresent(self.delivery, forKey: SdkCodingKey("delivery"))
-            try keyedContainer.encodeIfPresent(self.sampling, forKey: SdkCodingKey("sampling"))
-            try keyedContainer.encodeIfPresent(self.transforms, forKey: SdkCodingKey("transforms"))
-            try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-            try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(projects, forKey: SdkCodingKey("projects"))
+            try keyedContainer.encodeIfPresent(projectIds, forKey: SdkCodingKey("projectIds"))
+            try keyedContainer.encodeIfPresent(filter, forKey: SdkCodingKey("filter"))
+            try keyedContainer.encodeIfPresent(schemas, forKey: SdkCodingKey("schemas"))
+            try keyedContainer.encodeIfPresent(delivery, forKey: SdkCodingKey("delivery"))
+            try keyedContainer.encodeIfPresent(sampling, forKey: SdkCodingKey("sampling"))
+            try keyedContainer.encodeIfPresent(transforms, forKey: SdkCodingKey("transforms"))
+            try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+            try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
         }
 
         init(options: UpdateDrainOptions) {
-            self.name = options.name
-            self.projects = options.projects
-            self.projectIds = options.projectIds
-            self.filter = options.filter
-            self.schemas = options.schemas
-            self.delivery = options.delivery
-            self.sampling = options.sampling
-            self.transforms = options.transforms
-            self.status = options.status
-            self.source = options.source
+            name = options.name
+            projects = options.projects
+            projectIds = options.projectIds
+            filter = options.filter
+            schemas = options.schemas
+            delivery = options.delivery
+            sampling = options.sampling
+            transforms = options.transforms
+            status = options.status
+            source = options.source
         }
     }
 }

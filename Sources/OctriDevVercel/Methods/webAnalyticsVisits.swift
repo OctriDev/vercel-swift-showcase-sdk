@@ -9,8 +9,8 @@ import Foundation
 
 public enum WebAnalyticsMethods {}
 
-extension WebAnalyticsMethods {
-    public struct AggregatePageviewsOptions: Codable, Sendable {
+public extension WebAnalyticsMethods {
+    struct AggregatePageviewsOptions: Codable, Sendable {
         public var projectId: String
         public var by: [AggregatePageviewsBy]
         public var since: AggregatePageviewsSince
@@ -79,7 +79,7 @@ extension WebAnalyticsMethods {
     ///     Functions such as startswith are supported by the OData parser.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func aggregatePageviews(
+    static func aggregatePageviews(
         config: ClientConfig,
         options: AggregatePageviewsOptions,
         requestOptions: RequestOptions? = nil
@@ -107,7 +107,8 @@ extension WebAnalyticsMethods {
                 SdkQueryParameter("filter", value: options.filter),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "aggregatePageviews", options: requestOptions)
+            ], decoder: .json, operationId: "aggregatePageviews", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

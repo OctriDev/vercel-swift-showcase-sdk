@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Creates a new team under the authenticated user's account. Supply `slug` and optionally `name`; the team name is
     /// generated from the slug when you omit `name`. A successful response includes the created team's identifier and
     /// slug.
@@ -20,7 +20,7 @@ extension TeamsMethods {
     ///   - name: The desired name for the Team. It will be generated from the
     ///     provided slug if nothing is provided
     ///   - attribution: Attribution information for the session or current page
-    public static func createTeam(
+    static func createTeam(
         config: ClientConfig,
         slug: String,
         name: String? = nil,
@@ -29,7 +29,7 @@ extension TeamsMethods {
     ) async throws -> CreateTeamResponse {
         try validateLength("slug", slug, max: 48)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 256)
         }
 
@@ -61,7 +61,7 @@ extension TeamsMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - reasons: Optional array of objects that describe the reason why the team
     ///     is being deleted.
-    public static func deleteTeam(
+    static func deleteTeam(
         config: ClientConfig,
         teamId: String,
         newDefaultTeamId: String? = nil,
@@ -78,7 +78,8 @@ extension TeamsMethods {
             query: [
                 SdkQueryParameter("newDefaultTeamId", value: newDefaultTeamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "deleteTeam", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "deleteTeam", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -90,9 +91,9 @@ struct CreateTeamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.slug, forKey: SdkCodingKey("slug"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.attribution, forKey: SdkCodingKey("attribution"))
+        try keyedContainer.encode(slug, forKey: SdkCodingKey("slug"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(attribution, forKey: SdkCodingKey("attribution"))
     }
 }
 
@@ -101,6 +102,6 @@ struct DeleteTeamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.reasons, forKey: SdkCodingKey("reasons"))
+        try keyedContainer.encodeIfPresent(reasons, forKey: SdkCodingKey("reasons"))
     }
 }

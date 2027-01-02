@@ -15,10 +15,10 @@ public struct GetDrainResponseWithIntegrationConfigurationUriFilterV2FilterBasic
     }
 }
 
-extension GetDrainResponseWithIntegrationConfigurationUriFilterV2FilterBasicProject {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithIntegrationConfigurationUriFilterV2FilterBasicProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ids = try container.sdkDecodeIfPresent(.ids)
+        ids = try container.sdkDecodeIfPresent(.ids)
     }
 }
 
@@ -34,10 +34,10 @@ public struct GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpEnd
     }
 }
 
-extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.traces = try container.sdkDecodeRequired(.traces)
+        traces = try container.sdkDecodeRequired(.traces)
     }
 }
 
@@ -461,7 +461,7 @@ public enum GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternalTy
     CaseIterable,
     Codable,
     Sendable {
-    case `internal` = "internal"
+    case `internal`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

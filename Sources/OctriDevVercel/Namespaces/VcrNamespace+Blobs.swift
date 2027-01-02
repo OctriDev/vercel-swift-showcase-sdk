@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrNamespace {
+public extension VcrNamespace {
     /// Checks whether a blob exists in a Docker repository. Docker clients use this check before pushing a layer to
     /// avoid uploading content that is already present. Supply the repository components and the blob's
     /// content-addressable `digest`.
@@ -15,14 +15,14 @@ extension VcrNamespace {
     /// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Check whether a blob exists. Used by the Docker
     /// client before pushing a layer to avoid re-uploading content that already exists.
     @discardableResult
-    public func headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+    func headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         digest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+        try await VcrMethods.headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -38,14 +38,14 @@ extension VcrNamespace {
     ///
     /// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Fetch a blob by digest.
     @discardableResult
-    public func getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+    func getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         digest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+        try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -62,14 +62,14 @@ extension VcrNamespace {
     /// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Blob deletion is intentionally not supported.
     /// Matches the behaviour of most public registries.
     @discardableResult
-    public func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+    func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         digest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+        try await VcrMethods.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -86,14 +86,14 @@ extension VcrNamespace {
     /// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Query the status of an in-progress blob
     /// upload. Used by clients to resume a partial upload after an interruption.
     @discardableResult
-    public func getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    func getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         uuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+        try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -110,14 +110,14 @@ extension VcrNamespace {
     /// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Cancel an in-flight blob upload. Aborts
     /// the underlying S3 multipart upload (if one was started) and discards the session.
     @discardableResult
-    public func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         uuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+        try await VcrMethods.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -134,14 +134,14 @@ extension VcrNamespace {
     /// PATCH /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Upload a chunk of blob data. The request
     /// body is streamed directly to S3 as a multipart upload part while hashing incrementally. The client may call this
     /// multiple times for chunked uploads.
-    public func updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    func updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         uuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> JSONValue {
-        return try await VcrMethods.updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+        try await VcrMethods.updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -158,7 +158,7 @@ extension VcrNamespace {
     /// PUT /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid?digest=<digest> Complete the blob upload.
     /// This may include a final chunk of data in the request body (monolithic upload) or just finalize a previous
     /// chunked upload.
-    public func replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    func replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
@@ -166,7 +166,7 @@ extension VcrNamespace {
         digest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> JSONValue {
-        return try await VcrMethods.replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+        try await VcrMethods.replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -184,7 +184,7 @@ extension VcrNamespace {
     /// POST /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/[?mount=<digest>&from=<repo>] Initiate a blob
     /// upload. Returns a UUID in the Location header that the client uses for subsequent PATCH (chunk) and PUT
     /// (complete) requests.
-    public func createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
+    func createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
@@ -192,7 +192,7 @@ extension VcrNamespace {
         from: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> JSONValue {
-        return try await VcrMethods.createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
+        try await VcrMethods.createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,

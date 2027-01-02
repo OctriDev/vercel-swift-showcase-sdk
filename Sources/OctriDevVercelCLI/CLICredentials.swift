@@ -39,13 +39,13 @@ func readCredentials(_ environment: [String: String]) throws -> ClientAuthConfig
     return ClientAuthConfig(
         bearerToken: given.bearerToken,
         oauth2: given.oauth2.map {
-                OAuth2Auth(
-                    accessToken: $0.accessToken,
-                    clientId: $0.clientId,
-                    clientSecret: $0.clientSecret,
-                    tokenUrl: $0.tokenUrl,
-                    scopes: $0.scopes
-                )
-            }
+            OAuth2Auth(
+                accessToken: $0.accessToken,
+                clientId: $0.clientId,
+                clientSecret: $0.clientSecret,
+                tokenUrl: $0.tokenUrl,
+                scopes: $0.scopes
+            )
+        }
     )
 }

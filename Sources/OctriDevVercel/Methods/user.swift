@@ -9,12 +9,12 @@ import Foundation
 
 public enum UserMethods {}
 
-extension UserMethods {
+public extension UserMethods {
     /// Retrieves information about the authenticated user. Use this endpoint to obtain the user information associated
     /// with the request's authentication context.
     ///
     /// Retrieves information related to the currently authenticated User.
-    public static func getAuthUser(
+    static func getAuthUser(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetAuthUserResponse {
@@ -39,7 +39,7 @@ extension UserMethods {
     /// - Parameters:
     ///   - reasons: Optional array of objects that describe the reason why the User
     ///     account is being deleted.
-    public static func requestDelete(
+    static func requestDelete(
         config: ClientConfig,
         reasons: [RequestDeleteRequestBodyReasonsItem]? = nil,
         requestOptions: RequestOptions? = nil
@@ -64,6 +64,6 @@ struct RequestDeleteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.reasons, forKey: SdkCodingKey("reasons"))
+        try keyedContainer.encodeIfPresent(reasons, forKey: SdkCodingKey("reasons"))
     }
 }

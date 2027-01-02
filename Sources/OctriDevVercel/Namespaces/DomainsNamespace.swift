@@ -20,7 +20,7 @@ public final class DomainsNamespace: Sendable {
         domain: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReplaceDomainsByDomainRecordsResponse {
-        return try await DomainsMethods.replaceDomainsByDomainRecords(
+        try await DomainsMethods.replaceDomainsByDomainRecords(
             config: config,
             domain: domain,
             requestOptions: requestOptions
@@ -33,7 +33,7 @@ public final class DomainsNamespace: Sendable {
         recordId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainsRecordsByRecordIdResponse {
-        return try await DomainsMethods.getDomainsRecordsByRecordId(
+        try await DomainsMethods.getDomainsRecordsByRecordId(
             config: config,
             recordId: recordId,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class DomainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainConfigResponse {
-        return try await DomainsMethods.getDomainConfig(
+        try await DomainsMethods.getDomainConfig(
             config: config,
             domain: domain,
             projectIdOrName: projectIdOrName,
@@ -78,7 +78,7 @@ public final class DomainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainVerificationRecordResponse {
-        return try await DomainsMethods.getDomainVerificationRecord(
+        try await DomainsMethods.getDomainVerificationRecord(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -101,7 +101,7 @@ public final class DomainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ClaimDomainOwnershipResponse {
-        return try await DomainsMethods.claimDomainOwnership(
+        try await DomainsMethods.claimDomainOwnership(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -124,7 +124,7 @@ public final class DomainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainProjectDomainsResponse {
-        return try await DomainsMethods.getDomainProjectDomains(
+        try await DomainsMethods.getDomainProjectDomains(
             config: config,
             domain: domain,
             limit: limit,
@@ -150,7 +150,7 @@ public final class DomainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetDomainProjectDomainsResponseProjectDomainsItem, Swift.Error> {
-        return DomainsMethods.getDomainProjectDomainsPaginated(
+        DomainsMethods.getDomainProjectDomainsPaginated(
             config: config,
             domain: domain,
             limit: limit,
@@ -172,7 +172,7 @@ public final class DomainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainsResponse {
-        return try await DomainsMethods.getDomains(
+        try await DomainsMethods.getDomains(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -182,13 +182,13 @@ public final class DomainsNamespace: Sendable {
     }
 }
 
-extension DomainsNamespace {
+public extension DomainsNamespace {
     /// Lists domains registered to the authenticated user or team. Use `since` and `until` to filter by creation time,
     /// and `limit` to control the number of domains returned; the response includes pagination metadata.
     ///
     /// Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
     /// domains if no limit is provided.
-    public func list(
+    func list(
         limit: Double? = nil,
         since: Double? = nil,
         until: Double? = nil,
@@ -196,7 +196,7 @@ extension DomainsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDomainsResponse {
-        return try await DomainsMethods.listDomains(
+        try await DomainsMethods.listDomains(
             config: config,
             limit: limit,
             since: since,
@@ -212,7 +212,7 @@ extension DomainsNamespace {
     ///
     /// Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20
     /// domains if no limit is provided.
-    public func listPaginated(
+    func listPaginated(
         limit: Double? = nil,
         since: Double? = nil,
         until: Double? = nil,
@@ -220,7 +220,7 @@ extension DomainsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListDomainsResponseDomainsItem, Swift.Error> {
-        return DomainsMethods.listDomainsPaginated(
+        DomainsMethods.listDomainsPaginated(
             config: config,
             limit: limit,
             since: since,
@@ -238,13 +238,13 @@ extension DomainsNamespace {
     /// This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This
     /// endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please
     /// use the endpoint Transfer-in a domain.
-    public func createOrTransfer(
+    func createOrTransfer(
         teamId: String? = nil,
         slug: String? = nil,
         method: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateOrTransferDomainResponse {
-        return try await DomainsMethods.createOrTransferDomain(
+        try await DomainsMethods.createOrTransferDomain(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -259,14 +259,14 @@ extension DomainsNamespace {
     ///
     /// Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For
     /// this, please use the endpoints Update auto-renew for a domain and Update nameservers for a domain.
-    public func update(
+    func update(
         domain: String,
         body: UpdateDomainsRequestBody,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateDomainsResponse {
-        return try await DomainsMethods.updateDomains(
+        try await DomainsMethods.updateDomains(
             config: config,
             domain: domain,
             body: body,
@@ -281,13 +281,13 @@ extension DomainsNamespace {
     ///
     /// Delete a previously registered domain name from Vercel. Deleting a domain will automatically remove any
     /// associated aliases.
-    public func delete(
+    func delete(
         domain: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteDomainResponse {
-        return try await DomainsMethods.deleteDomain(
+        try await DomainsMethods.deleteDomain(
             config: config,
             domain: domain,
             teamId: teamId,

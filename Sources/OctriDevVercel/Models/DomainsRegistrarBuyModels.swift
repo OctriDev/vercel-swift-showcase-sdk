@@ -19,7 +19,6 @@ public indirect enum BuyDomainsBadRequestError: Sendable {
 }
 
 extension BuyDomainsBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -58,44 +57,64 @@ extension BuyDomainsBadRequestError: Codable {
 
 extension BuyDomainsBadRequestError {
     static func offerMembersFromDomainTooShort(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DomainTooShort.self, as: Self.domainTooShort)
-        closest.offer(OrderTooExpensive.self, as: Self.orderTooExpensive)
-        closest.offer(TooManyDomains.self, as: Self.tooManyDomains)
-        closest.offer(InvalidAdditionalContactInfo.self, as: Self.invalidAdditionalContactInfo)
-        closest.offer(AdditionalContactInfoRequired.self, as: Self.additionalContactInfoRequired)
-        closest.offer(DuplicateDomains.self, as: Self.duplicateDomains)
-        closest.offer(ExpectedPriceMismatch.self, as: Self.expectedPriceMismatch)
-        closest.offer(DomainNotAvailable.self, as: Self.domainNotAvailable)
+        closest.offer(DomainTooShort.self, as: domainTooShort)
+        closest.offer(OrderTooExpensive.self, as: orderTooExpensive)
+        closest.offer(TooManyDomains.self, as: tooManyDomains)
+        closest.offer(InvalidAdditionalContactInfo.self, as: invalidAdditionalContactInfo)
+        closest.offer(AdditionalContactInfoRequired.self, as: additionalContactInfoRequired)
+        closest.offer(DuplicateDomains.self, as: duplicateDomains)
+        closest.offer(ExpectedPriceMismatch.self, as: expectedPriceMismatch)
+        closest.offer(DomainNotAvailable.self, as: domainNotAvailable)
     }
 }
 
 extension BuyDomainsBadRequestError {
     static func offerMembersFromEmojiTldNotSupported(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(EmojiTldNotSupported.self, as: Self.emojiTldNotSupported)
-        closest.offer(LanguageCodeRequired.self, as: Self.languageCodeRequired)
-        closest.offer(TldNotSupported.self, as: Self.tldNotSupported)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(EmojiTldNotSupported.self, as: emojiTldNotSupported)
+        closest.offer(LanguageCodeRequired.self, as: languageCodeRequired)
+        closest.offer(TldNotSupported.self, as: tldNotSupported)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension BuyDomainsBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(DomainTooShort.self) { return .domainTooShort(value) }
-        if let value = try? container.decode(OrderTooExpensive.self) { return .orderTooExpensive(value) }
-        if let value = try? container.decode(TooManyDomains.self) { return .tooManyDomains(value) }
+        if let value = try? container.decode(DomainTooShort.self) {
+            return .domainTooShort(value)
+        }
+        if let value = try? container.decode(OrderTooExpensive.self) {
+            return .orderTooExpensive(value)
+        }
+        if let value = try? container.decode(TooManyDomains.self) {
+            return .tooManyDomains(value)
+        }
         if let value = try? container.decode(InvalidAdditionalContactInfo.self) {
             return .invalidAdditionalContactInfo(value)
         }
         if let value = try? container.decode(AdditionalContactInfoRequired.self) {
             return .additionalContactInfoRequired(value)
         }
-        if let value = try? container.decode(DuplicateDomains.self) { return .duplicateDomains(value) }
-        if let value = try? container.decode(ExpectedPriceMismatch.self) { return .expectedPriceMismatch(value) }
-        if let value = try? container.decode(DomainNotAvailable.self) { return .domainNotAvailable(value) }
-        if let value = try? container.decode(EmojiTldNotSupported.self) { return .emojiTldNotSupported(value) }
-        if let value = try? container.decode(LanguageCodeRequired.self) { return .languageCodeRequired(value) }
-        if let value = try? container.decode(TldNotSupported.self) { return .tldNotSupported(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(DuplicateDomains.self) {
+            return .duplicateDomains(value)
+        }
+        if let value = try? container.decode(ExpectedPriceMismatch.self) {
+            return .expectedPriceMismatch(value)
+        }
+        if let value = try? container.decode(DomainNotAvailable.self) {
+            return .domainNotAvailable(value)
+        }
+        if let value = try? container.decode(EmojiTldNotSupported.self) {
+            return .emojiTldNotSupported(value)
+        }
+        if let value = try? container.decode(LanguageCodeRequired.self) {
+            return .languageCodeRequired(value)
+        }
+        if let value = try? container.decode(TldNotSupported.self) {
+            return .tldNotSupported(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }
@@ -108,7 +127,6 @@ public indirect enum BuyDomainsPermissionDeniedError: Sendable {
 }
 
 extension BuyDomainsPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -136,9 +154,9 @@ extension BuyDomainsPermissionDeniedError: Codable {
 extension BuyDomainsPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        default: return nil
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        default: nil
         }
     }
 }
@@ -157,7 +175,6 @@ public indirect enum BuySingleDomainBadRequestError: Sendable {
 }
 
 extension BuySingleDomainBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -194,40 +211,56 @@ extension BuySingleDomainBadRequestError: Codable {
 
 extension BuySingleDomainBadRequestError {
     static func offerMembersFromDomainTooShort(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DomainTooShort.self, as: Self.domainTooShort)
-        closest.offer(OrderTooExpensive.self, as: Self.orderTooExpensive)
-        closest.offer(InvalidAdditionalContactInfo.self, as: Self.invalidAdditionalContactInfo)
-        closest.offer(AdditionalContactInfoRequired.self, as: Self.additionalContactInfoRequired)
-        closest.offer(ExpectedPriceMismatch.self, as: Self.expectedPriceMismatch)
-        closest.offer(DomainNotAvailable.self, as: Self.domainNotAvailable)
-        closest.offer(EmojiTldNotSupported.self, as: Self.emojiTldNotSupported)
-        closest.offer(LanguageCodeRequired.self, as: Self.languageCodeRequired)
+        closest.offer(DomainTooShort.self, as: domainTooShort)
+        closest.offer(OrderTooExpensive.self, as: orderTooExpensive)
+        closest.offer(InvalidAdditionalContactInfo.self, as: invalidAdditionalContactInfo)
+        closest.offer(AdditionalContactInfoRequired.self, as: additionalContactInfoRequired)
+        closest.offer(ExpectedPriceMismatch.self, as: expectedPriceMismatch)
+        closest.offer(DomainNotAvailable.self, as: domainNotAvailable)
+        closest.offer(EmojiTldNotSupported.self, as: emojiTldNotSupported)
+        closest.offer(LanguageCodeRequired.self, as: languageCodeRequired)
     }
 }
 
 extension BuySingleDomainBadRequestError {
     static func offerMembersFromTldNotSupported(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(TldNotSupported.self, as: Self.tldNotSupported)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(TldNotSupported.self, as: tldNotSupported)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension BuySingleDomainBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(DomainTooShort.self) { return .domainTooShort(value) }
-        if let value = try? container.decode(OrderTooExpensive.self) { return .orderTooExpensive(value) }
+        if let value = try? container.decode(DomainTooShort.self) {
+            return .domainTooShort(value)
+        }
+        if let value = try? container.decode(OrderTooExpensive.self) {
+            return .orderTooExpensive(value)
+        }
         if let value = try? container.decode(InvalidAdditionalContactInfo.self) {
             return .invalidAdditionalContactInfo(value)
         }
         if let value = try? container.decode(AdditionalContactInfoRequired.self) {
             return .additionalContactInfoRequired(value)
         }
-        if let value = try? container.decode(ExpectedPriceMismatch.self) { return .expectedPriceMismatch(value) }
-        if let value = try? container.decode(DomainNotAvailable.self) { return .domainNotAvailable(value) }
-        if let value = try? container.decode(EmojiTldNotSupported.self) { return .emojiTldNotSupported(value) }
-        if let value = try? container.decode(LanguageCodeRequired.self) { return .languageCodeRequired(value) }
-        if let value = try? container.decode(TldNotSupported.self) { return .tldNotSupported(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(ExpectedPriceMismatch.self) {
+            return .expectedPriceMismatch(value)
+        }
+        if let value = try? container.decode(DomainNotAvailable.self) {
+            return .domainNotAvailable(value)
+        }
+        if let value = try? container.decode(EmojiTldNotSupported.self) {
+            return .emojiTldNotSupported(value)
+        }
+        if let value = try? container.decode(LanguageCodeRequired.self) {
+            return .languageCodeRequired(value)
+        }
+        if let value = try? container.decode(TldNotSupported.self) {
+            return .tldNotSupported(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }
@@ -240,7 +273,6 @@ public indirect enum BuySingleDomainPermissionDeniedError: Sendable {
 }
 
 extension BuySingleDomainPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -268,9 +300,9 @@ extension BuySingleDomainPermissionDeniedError: Codable {
 extension BuySingleDomainPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        default: return nil
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        default: nil
         }
     }
 }

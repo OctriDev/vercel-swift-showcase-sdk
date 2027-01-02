@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
-    public struct UpdateFlagSegmentOptions: Codable, Sendable {
+public extension FeatureFlagsMethods {
+    struct UpdateFlagSegmentOptions: Codable, Sendable {
         public var projectIdOrName: String
         public var segmentIdOrSlug: String
         public var withMetadata: Bool?
@@ -58,7 +58,7 @@ extension FeatureFlagsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - data: The data of the segment
-    public static func updateFlagSegment(
+    static func updateFlagSegment(
         config: ClientConfig,
         options: UpdateFlagSegmentOptions,
         requestOptions: RequestOptions? = nil
@@ -71,14 +71,15 @@ extension FeatureFlagsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", options.projectIdOrName),
                 "/feature-flags/segments/",
-                sdkPathParameter("segmentIdOrSlug", options.segmentIdOrSlug)
+                sdkPathParameter("segmentIdOrSlug", options.segmentIdOrSlug),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("withMetadata", value: options.withMetadata),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateFlagSegment", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateFlagSegment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -92,18 +93,18 @@ struct UpdateFlagSegmentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.operations, forKey: SdkCodingKey("operations"))
-        try keyedContainer.encodeIfPresent(self.label, forKey: SdkCodingKey("label"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.data, forKey: SdkCodingKey("data"))
-        try keyedContainer.encodeIfPresent(self.hint, forKey: SdkCodingKey("hint"))
+        try keyedContainer.encodeIfPresent(operations, forKey: SdkCodingKey("operations"))
+        try keyedContainer.encodeIfPresent(label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(data, forKey: SdkCodingKey("data"))
+        try keyedContainer.encodeIfPresent(hint, forKey: SdkCodingKey("hint"))
     }
 
     init(options: FeatureFlagsMethods.UpdateFlagSegmentOptions) {
-        self.operations = options.operations
-        self.label = options.label
-        self.description = options.description
-        self.data = options.data
-        self.hint = options.hint
+        operations = options.operations
+        label = options.label
+        description = options.description
+        data = options.data
+        hint = options.hint
     }
 }

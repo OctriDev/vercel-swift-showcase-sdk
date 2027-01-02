@@ -17,6 +17,7 @@ public final class SdkBox<Value: Codable>: Codable {
     public init(from decoder: Decoder) throws {
         value = try Value(from: decoder)
     }
+
     public func encode(to encoder: Encoder) throws {
         try value.encode(to: encoder)
     }

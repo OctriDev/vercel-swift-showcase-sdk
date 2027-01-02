@@ -16,7 +16,7 @@ enum ConnectCommands: CommandGroup {
                 "--service",
                 "--sort",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListConnectors
         ),
@@ -52,7 +52,7 @@ enum ConnectCommands: CommandGroup {
                 "--trigger-verification-input",
                 "--trigger-registration-input",
                 "--trigger-destination",
-                "--events"
+                "--events",
             ],
             run: runCreateConnector
         ),
@@ -70,7 +70,7 @@ enum ConnectCommands: CommandGroup {
                 "--background-color",
                 "--accent-color",
                 "--uid",
-                "--name"
+                "--name",
             ],
             run: runUpdateConnector
         ),
@@ -118,7 +118,7 @@ enum ConnectCommands: CommandGroup {
                 "--scopes",
                 "--resources",
                 "--authorization-details",
-                "--validity-buffer-ms"
+                "--validity-buffer-ms",
             ],
             run: runGetConnectorToken
         ),
@@ -137,7 +137,7 @@ enum ConnectCommands: CommandGroup {
                 "--prompt",
                 "--device-code",
                 "--expires-in-ms",
-                "--additional-params"
+                "--additional-params",
             ],
             run: runCreateConnectorAuthorizationRequest
         ),

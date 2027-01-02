@@ -77,24 +77,24 @@ public struct ListProjectChecksResponseChecksItem: Codable, Sendable {
     }
 }
 
-extension ListProjectChecksResponseChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectChecksResponseChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blocks = try container.sdkDecodeRequired(.blocks)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.requires = try container.sdkDecodeRequired(.requires)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.sourceKind = try container.sdkDecodeRequired(.sourceKind)
-        self.targets = try container.sdkDecodeRequired(.targets)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
+        blocks = try container.sdkDecodeRequired(.blocks)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        requires = try container.sdkDecodeRequired(.requires)
+        source = try container.sdkDecodeRequired(.source)
+        sourceKind = try container.sdkDecodeRequired(.sourceKind)
+        targets = try container.sdkDecodeRequired(.targets)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
     }
 }
 
@@ -201,24 +201,24 @@ public struct GetProjectCheckResponse: Codable, Sendable {
     }
 }
 
-extension GetProjectCheckResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectCheckResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blocks = try container.sdkDecodeRequired(.blocks)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.requires = try container.sdkDecodeRequired(.requires)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.sourceKind = try container.sdkDecodeRequired(.sourceKind)
-        self.targets = try container.sdkDecodeRequired(.targets)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
+        blocks = try container.sdkDecodeRequired(.blocks)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        requires = try container.sdkDecodeRequired(.requires)
+        source = try container.sdkDecodeRequired(.source)
+        sourceKind = try container.sdkDecodeRequired(.sourceKind)
+        targets = try container.sdkDecodeRequired(.targets)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
     }
 }
 
@@ -325,24 +325,24 @@ public struct UpdateProjectCheckResponse: Codable, Sendable {
     }
 }
 
-extension UpdateProjectCheckResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectCheckResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blocks = try container.sdkDecodeRequired(.blocks)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.requires = try container.sdkDecodeRequired(.requires)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.sourceKind = try container.sdkDecodeRequired(.sourceKind)
-        self.targets = try container.sdkDecodeRequired(.targets)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
+        blocks = try container.sdkDecodeRequired(.blocks)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        requires = try container.sdkDecodeRequired(.requires)
+        source = try container.sdkDecodeRequired(.source)
+        sourceKind = try container.sdkDecodeRequired(.sourceKind)
+        targets = try container.sdkDecodeRequired(.targets)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
     }
 }
 
@@ -449,24 +449,24 @@ public struct CreateProjectCheckResponse: Codable, Sendable {
     }
 }
 
-extension CreateProjectCheckResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectCheckResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blocks = try container.sdkDecodeRequired(.blocks)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.requires = try container.sdkDecodeRequired(.requires)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.sourceKind = try container.sdkDecodeRequired(.sourceKind)
-        self.targets = try container.sdkDecodeRequired(.targets)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
+        blocks = try container.sdkDecodeRequired(.blocks)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        isRerequestable = try container.sdkDecodeRequired(.isRerequestable)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        requires = try container.sdkDecodeRequired(.requires)
+        source = try container.sdkDecodeRequired(.source)
+        sourceKind = try container.sdkDecodeRequired(.sourceKind)
+        targets = try container.sdkDecodeRequired(.targets)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        sourceIntegrationConfigurationId = try container.sdkDecodeIfPresent(.sourceIntegrationConfigurationId)
     }
 }
 
@@ -515,10 +515,10 @@ public struct ListDeploymentCheckRunsResponse: Codable, Sendable {
     }
 }
 
-extension ListDeploymentCheckRunsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListDeploymentCheckRunsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runs = try container.sdkDecodeRequired(.runs)
+        runs = try container.sdkDecodeRequired(.runs)
     }
 }
 
@@ -537,11 +537,11 @@ public struct ListProjectChecksResponse: Codable, Sendable {
     }
 }
 
-extension ListProjectChecksResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectChecksResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableNativeChecks = try container.sdkDecodeRequired(.availableNativeChecks)
-        self.checks = try container.sdkDecodeRequired(.checks)
+        availableNativeChecks = try container.sdkDecodeRequired(.availableNativeChecks)
+        checks = try container.sdkDecodeRequired(.checks)
     }
 }
 
@@ -557,10 +557,10 @@ public struct ListCheckRunsResponse: Codable, Sendable {
     }
 }
 
-extension ListCheckRunsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckRunsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runs = try container.sdkDecodeRequired(.runs)
+        runs = try container.sdkDecodeRequired(.runs)
     }
 }
 
@@ -576,9 +576,9 @@ public struct DeleteProjectCheckResponse: Codable, Sendable {
     }
 }
 
-extension DeleteProjectCheckResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectCheckResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.success = try container.sdkDecodeRequired(.success)
+        success = try container.sdkDecodeRequired(.success)
     }
 }

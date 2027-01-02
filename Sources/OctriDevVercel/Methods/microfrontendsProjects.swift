@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicrofrontendsMethods {
+public extension MicrofrontendsMethods {
     /// Retrieves the production microfrontends configuration for a project. Identify the project with `projectIdOrName`
     /// and use `teamId` or `slug` to scope the request to a team when needed.
     ///
@@ -17,7 +17,7 @@ extension MicrofrontendsMethods {
     ///   - projectIdOrName: The name or ID of the project
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getMicrofrontendsConfigForProject(
+    static func getMicrofrontendsConfigForProject(
         config: ClientConfig,
         projectIdOrName: String,
         teamId: String? = nil,
@@ -29,13 +29,14 @@ extension MicrofrontendsMethods {
             [
                 "/v1/microfrontends/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
-                "/production-mfe-config"
+                "/production-mfe-config",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getMicrofrontendsConfigForProject", options: requestOptions)
+            ], decoder: .json, operationId: "getMicrofrontendsConfigForProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

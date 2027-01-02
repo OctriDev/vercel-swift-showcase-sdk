@@ -9,8 +9,8 @@ import Foundation
 
 public enum DrainsMethods {}
 
-extension DrainsMethods {
-    public struct CreateDrainOptions: Codable, Sendable {
+public extension DrainsMethods {
+    struct CreateDrainOptions: Codable, Sendable {
         public var name: String
         public var projects: CreateDrainRequestBodyProjects
         public var schemas: [String: CreateDrainRequestBodySchemasValue]
@@ -59,7 +59,7 @@ extension DrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createDrain(
+    static func createDrain(
         config: ClientConfig,
         options: CreateDrainOptions,
         requestOptions: RequestOptions? = nil
@@ -77,7 +77,8 @@ extension DrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createDrain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -89,7 +90,7 @@ extension DrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDrains(
+    static func getDrains(
         config: ClientConfig,
         projectId: String? = nil,
         includeMetadata: Bool? = nil,
@@ -106,7 +107,8 @@ extension DrainsMethods {
                 SdkQueryParameter("includeMetadata", value: includeMetadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDrains", options: requestOptions)
+            ], decoder: .json, operationId: "getDrains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -133,26 +135,26 @@ struct CreateDrainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.projects, forKey: SdkCodingKey("projects"))
-        try keyedContainer.encode(self.schemas, forKey: SdkCodingKey("schemas"))
-        try keyedContainer.encodeIfPresent(self.projectIds, forKey: SdkCodingKey("projectIds"))
-        try keyedContainer.encodeIfPresent(self.filter, forKey: SdkCodingKey("filter"))
-        try keyedContainer.encodeIfPresent(self.delivery, forKey: SdkCodingKey("delivery"))
-        try keyedContainer.encodeIfPresent(self.sampling, forKey: SdkCodingKey("sampling"))
-        try keyedContainer.encodeIfPresent(self.transforms, forKey: SdkCodingKey("transforms"))
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(projects, forKey: SdkCodingKey("projects"))
+        try keyedContainer.encode(schemas, forKey: SdkCodingKey("schemas"))
+        try keyedContainer.encodeIfPresent(projectIds, forKey: SdkCodingKey("projectIds"))
+        try keyedContainer.encodeIfPresent(filter, forKey: SdkCodingKey("filter"))
+        try keyedContainer.encodeIfPresent(delivery, forKey: SdkCodingKey("delivery"))
+        try keyedContainer.encodeIfPresent(sampling, forKey: SdkCodingKey("sampling"))
+        try keyedContainer.encodeIfPresent(transforms, forKey: SdkCodingKey("transforms"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
     }
 
     init(options: DrainsMethods.CreateDrainOptions) {
-        self.name = options.name
-        self.projects = options.projects
-        self.schemas = options.schemas
-        self.projectIds = options.projectIds
-        self.filter = options.filter
-        self.delivery = options.delivery
-        self.sampling = options.sampling
-        self.transforms = options.transforms
-        self.source = options.source
+        name = options.name
+        projects = options.projects
+        schemas = options.schemas
+        projectIds = options.projectIds
+        filter = options.filter
+        delivery = options.delivery
+        sampling = options.sampling
+        transforms = options.transforms
+        source = options.source
     }
 }

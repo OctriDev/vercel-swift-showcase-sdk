@@ -25,12 +25,12 @@ public struct GetRedirectsResponseWithOptionalVersionPagination: Codable, Sendab
     }
 }
 
-extension GetRedirectsResponseWithOptionalVersionPagination {
-    public init(from decoder: Decoder) throws {
+public extension GetRedirectsResponseWithOptionalVersionPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.numPages = try container.sdkDecodeRequired(.numPages)
-        self.page = try container.sdkDecodeRequired(.page)
-        self.perPage = try container.sdkDecodeRequired(.perPage)
+        numPages = try container.sdkDecodeRequired(.numPages)
+        page = try container.sdkDecodeRequired(.page)
+        perPage = try container.sdkDecodeRequired(.perPage)
     }
 }
 
@@ -49,11 +49,11 @@ public struct EditRedirectResponse: Codable, Sendable {
     }
 }
 
-extension EditRedirectResponse {
-    public init(from decoder: Decoder) throws {
+public extension EditRedirectResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.version = try container.sdkDecodeRequired(.version)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -79,12 +79,12 @@ public struct GetRedirectsResponseWithOptionalVersion: Codable, Sendable {
     }
 }
 
-extension GetRedirectsResponseWithOptionalVersion {
-    public init(from decoder: Decoder) throws {
+public extension GetRedirectsResponseWithOptionalVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.redirects = try container.sdkDecodeRequired(.redirects)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        redirects = try container.sdkDecodeRequired(.redirects)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -142,18 +142,18 @@ public struct GetRedirectsResponseWithVersionVersion: Codable, Sendable {
     }
 }
 
-extension GetRedirectsResponseWithVersionVersion {
-    public init(from decoder: Decoder) throws {
+public extension GetRedirectsResponseWithVersionVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
     }
 }
 
@@ -211,18 +211,18 @@ public struct UpdateVersionResponseVersion: Codable, Sendable {
     }
 }
 
-extension UpdateVersionResponseVersion {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVersionResponseVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
     }
 }
 
@@ -280,18 +280,18 @@ public struct EditRedirectResponseVersion: Codable, Sendable {
     }
 }
 
-extension EditRedirectResponseVersion {
-    public init(from decoder: Decoder) throws {
+public extension EditRedirectResponseVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
     }
 }
 
@@ -330,23 +330,23 @@ public struct StageRedirectsRequestBodyRedirectsItem: Codable, Sendable {
         self.caseSensitive = caseSensitive
         self.query = query
         self.preserveQueryParams = preserveQueryParams
-            try validateLength("source", self.source, min: nil, max: 2048)
-            try validateLength("destination", self.destination, min: nil, max: 2048)
+        try validateLength("source", self.source, min: nil, max: 2048)
+        try validateLength("destination", self.destination, min: nil, max: 2048)
     }
 }
 
-extension StageRedirectsRequestBodyRedirectsItem {
-    public init(from decoder: Decoder) throws {
+public extension StageRedirectsRequestBodyRedirectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.destination = try container.sdkDecodeRequired(.destination)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.permanent = try container.sdkDecodeIfPresent(.permanent)
-        self.caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.preserveQueryParams = try container.sdkDecodeIfPresent(.preserveQueryParams)
-            try validateLength("source", self.source, min: nil, max: 2048)
-            try validateLength("destination", self.destination, min: nil, max: 2048)
+        source = try container.sdkDecodeRequired(.source)
+        destination = try container.sdkDecodeRequired(.destination)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        permanent = try container.sdkDecodeIfPresent(.permanent)
+        caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
+        query = try container.sdkDecodeIfPresent(.query)
+        preserveQueryParams = try container.sdkDecodeIfPresent(.preserveQueryParams)
+        try validateLength("source", source, min: nil, max: 2048)
+        try validateLength("destination", destination, min: nil, max: 2048)
     }
 }
 
@@ -404,18 +404,18 @@ public struct GetVersionsResponseVersionsItem: Codable, Sendable {
     }
 }
 
-extension GetVersionsResponseVersionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetVersionsResponseVersionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
     }
 }
 
@@ -437,12 +437,12 @@ public struct GetRedirectsResponseWithVersionPagination: Codable, Sendable {
     }
 }
 
-extension GetRedirectsResponseWithVersionPagination {
-    public init(from decoder: Decoder) throws {
+public extension GetRedirectsResponseWithVersionPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.numPages = try container.sdkDecodeRequired(.numPages)
-        self.page = try container.sdkDecodeRequired(.page)
-        self.perPage = try container.sdkDecodeRequired(.perPage)
+        numPages = try container.sdkDecodeRequired(.numPages)
+        page = try container.sdkDecodeRequired(.page)
+        perPage = try container.sdkDecodeRequired(.perPage)
     }
 }
 
@@ -468,12 +468,12 @@ public struct GetRedirectsResponseWithVersion: Codable, Sendable {
     }
 }
 
-extension GetRedirectsResponseWithVersion {
-    public init(from decoder: Decoder) throws {
+public extension GetRedirectsResponseWithVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.redirects = try container.sdkDecodeRequired(.redirects)
-        self.version = try container.sdkDecodeRequired(.version)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        redirects = try container.sdkDecodeRequired(.redirects)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -519,17 +519,17 @@ public struct GetRedirectsResponseWithOptionalVersionRedirectsItem: Codable, Sen
     }
 }
 
-extension GetRedirectsResponseWithOptionalVersionRedirectsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetRedirectsResponseWithOptionalVersionRedirectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.destination = try container.sdkDecodeRequired(.destination)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
-        self.permanent = try container.sdkDecodeIfPresent(.permanent)
-        self.preserveQueryParams = try container.sdkDecodeIfPresent(.preserveQueryParams)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.sensitive = try container.sdkDecodeIfPresent(.sensitive)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        destination = try container.sdkDecodeRequired(.destination)
+        source = try container.sdkDecodeRequired(.source)
+        caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
+        permanent = try container.sdkDecodeIfPresent(.permanent)
+        preserveQueryParams = try container.sdkDecodeIfPresent(.preserveQueryParams)
+        query = try container.sdkDecodeIfPresent(.query)
+        sensitive = try container.sdkDecodeIfPresent(.sensitive)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
     }
 }
 
@@ -572,15 +572,15 @@ public struct EditRedirectRequestBodyRedirect: Codable, Sendable {
     }
 }
 
-extension EditRedirectRequestBodyRedirect {
-    public init(from decoder: Decoder) throws {
+public extension EditRedirectRequestBodyRedirect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.destination = try container.sdkDecodeIfPresent(.destination)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.permanent = try container.sdkDecodeIfPresent(.permanent)
-        self.caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        self.preserveQueryParams = try container.sdkDecodeIfPresent(.preserveQueryParams)
+        source = try container.sdkDecodeRequired(.source)
+        destination = try container.sdkDecodeIfPresent(.destination)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        permanent = try container.sdkDecodeIfPresent(.permanent)
+        caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
+        query = try container.sdkDecodeIfPresent(.query)
+        preserveQueryParams = try container.sdkDecodeIfPresent(.preserveQueryParams)
     }
 }

@@ -60,20 +60,20 @@ public struct CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2R
     }
 }
 
-extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -92,11 +92,11 @@ public struct CreateDeploymentResponseLambdasAtprotoWithSubscription: Codable, S
     }
 }
 
-extension CreateDeploymentResponseLambdasAtprotoWithSubscription {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasAtprotoWithSubscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.subscription = try container.sdkDecodeRequired(.subscription)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        subscription = try container.sdkDecodeRequired(.subscription)
     }
 }
 
@@ -106,7 +106,6 @@ public indirect enum CreateDeploymentRequestGitSourceGithubLimitedRepoId: Sendab
 }
 
 extension CreateDeploymentRequestGitSourceGithubLimitedRepoId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -196,20 +195,20 @@ public struct CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemW
     }
 }
 
-extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemWithKeyValueObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemWithKeyValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -267,20 +266,20 @@ public struct CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveMissingI
     }
 }
 
-extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveMissingItemHostValueObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveMissingItemHostValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -290,7 +289,6 @@ public indirect enum CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveM
 }
 
 extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveMissingItemHostValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -332,7 +330,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesExperimentalServices
 }
 
 extension CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveTransformsWithTargetArgs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -381,11 +378,11 @@ public struct CreateDeploymentResponseLambdasPlatformOrigin: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentResponseLambdasPlatformOrigin {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasPlatformOrigin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -415,13 +412,13 @@ public struct CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransfor
     }
 }
 
-extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemRequestPath {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemRequestPath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.args = try container.sdkDecodeRequired(.args)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.env = try container.sdkDecodeIfPresent(.env)
+        args = try container.sdkDecodeRequired(.args)
+        op = try container.sdkDecodeRequired(.op)
+        type = try container.sdkDecodeRequired(.type)
+        env = try container.sdkDecodeIfPresent(.env)
     }
 }
 
@@ -437,10 +434,10 @@ public struct CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveMitigate
     }
 }
 
-extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveMitigate {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
+        action = try container.sdkDecodeRequired(.action)
     }
 }
 
@@ -489,15 +486,15 @@ public struct CreateDeploymentResponseLambdasResourceConfigBuildMachine: Codable
     }
 }
 
-extension CreateDeploymentResponseLambdasResourceConfigBuildMachine {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasResourceConfigBuildMachine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cores = try container.sdkDecodeIfPresent(.cores)
-        self.defaultPurchaseType = try container.sdkDecodeIfPresent(.defaultPurchaseType)
-        self.machineSelectionType = try container.sdkDecodeIfPresent(.machineSelectionType)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.purchaseType = try container.sdkDecodeIfPresent(.purchaseType)
-        self.selectionSource = try container.sdkDecodeIfPresent(.selectionSource)
+        cores = try container.sdkDecodeIfPresent(.cores)
+        defaultPurchaseType = try container.sdkDecodeIfPresent(.defaultPurchaseType)
+        machineSelectionType = try container.sdkDecodeIfPresent(.machineSelectionType)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        purchaseType = try container.sdkDecodeIfPresent(.purchaseType)
+        selectionSource = try container.sdkDecodeIfPresent(.selectionSource)
     }
 }
 
@@ -507,7 +504,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesItemExperimentalServ
 }
 
 extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

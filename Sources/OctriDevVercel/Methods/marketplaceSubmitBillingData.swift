@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Submits billing and usage data for an installation. Send the latest data at least daily, and ideally hourly,
     /// using the installation's billing period, billing entries, and usage metrics. Authorize the request with the
     /// installation's `credentials.access_token`.
@@ -27,7 +27,7 @@ extension MarketplaceMethods {
     ///   - period: Period for the billing cycle. The period end date cannot be older
     ///     than 24 hours earlier than our current server's time.
     ///   - billing: Billing data (interim invoicing data).
-    public static func submitBillingData(
+    static func submitBillingData(
         config: ClientConfig,
         integrationConfigurationId: String,
         timestamp: Date,
@@ -54,7 +54,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/billing"
+                "/billing",
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,10 +75,10 @@ struct SubmitBillingDataRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.timestamp, forKey: SdkCodingKey("timestamp"))
-        try keyedContainer.encode(self.eod, forKey: SdkCodingKey("eod"))
-        try keyedContainer.encode(self.period, forKey: SdkCodingKey("period"))
-        try keyedContainer.encode(self.billing, forKey: SdkCodingKey("billing"))
-        try keyedContainer.encode(self.usage, forKey: SdkCodingKey("usage"))
+        try keyedContainer.encode(timestamp, forKey: SdkCodingKey("timestamp"))
+        try keyedContainer.encode(eod, forKey: SdkCodingKey("eod"))
+        try keyedContainer.encode(period, forKey: SdkCodingKey("period"))
+        try keyedContainer.encode(billing, forKey: SdkCodingKey("billing"))
+        try keyedContainer.encode(usage, forKey: SdkCodingKey("usage"))
     }
 }

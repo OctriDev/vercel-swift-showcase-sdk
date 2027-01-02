@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Lists backups of a Global Config. Use `next` to continue from a pagination cursor, `limit` to control the number
     /// of results, and `metadata` to filter the backups. The response includes backup records and pagination
     /// information.
@@ -17,7 +17,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfigBackups(
+    static func getEdgeConfigBackups(
         config: ClientConfig,
         edgeConfigId: String,
         next: String? = nil,
@@ -27,7 +27,7 @@ extension GlobalConfigMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetEdgeConfigBackupsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 0, max: 50)
         }
 
@@ -41,7 +41,8 @@ extension GlobalConfigMethods {
                 SdkQueryParameter("metadata", value: metadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfigBackups", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfigBackups", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DrainsMethods {
+public extension DrainsMethods {
     /// Deletes a specific Drain identified by its path parameter. Use `teamId` or `slug` to perform the request on
     /// behalf of a team. The successful response has no content.
     ///
@@ -16,7 +16,7 @@ extension DrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteDrain(
+    static func deleteDrain(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension DrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteDrain", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -42,7 +43,7 @@ extension DrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDrain(
+    static func getDrain(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -56,7 +57,8 @@ extension DrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDrain", options: requestOptions)
+            ], decoder: .json, operationId: "getDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

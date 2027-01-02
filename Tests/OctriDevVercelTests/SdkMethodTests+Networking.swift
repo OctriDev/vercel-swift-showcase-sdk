@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createNetwork")
         let actual = try await client.networking.createNetwork(
-                    cidr: "192.168.0.0/16",
-                    name: "Example Name",
-                    region: "iad1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    awsAvailabilityZoneIds: ["use1-az1", "use1-az1"]
-                )
+            cidr: "192.168.0.0/16",
+            name: "Example Name",
+            region: "iad1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            awsAvailabilityZoneIds: ["use1-az1", "use1-az1"]
+        )
         try example.expect(actual)
     }
 
@@ -24,47 +24,47 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createPrivateLinkEndpoint")
         let actual = try await client.networking.createPrivateLinkEndpoint(
-                    projectId: "prj_a1b2c3d4e5f6g7h8",
-                    name: "payments-db",
-                    vercelRegion: "iad1",
-                    awsServiceName: "com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    enablePrivateDns: false
-                )
+            projectId: "prj_a1b2c3d4e5f6g7h8",
+            name: "payments-db",
+            vercelRegion: "iad1",
+            awsServiceName: "com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            enablePrivateDns: false
+        )
         try example.expect(actual)
     }
 
     func testDeleteNetwork() async throws {
         let client = try mockClient()
         _ = try await client.networking.deleteNetwork(
-                    networkId: "uzrmorq7bn05z-fz",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            networkId: "uzrmorq7bn05z-fz",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeletePrivateLinkEndpoint() async throws {
         let client = try mockClient()
         _ = try await client.networking.deletePrivateLinkEndpoint(
-                    endpointId: "ple_a1b2c3d4e5f6g7h8",
-                    projectId: "prj_a1b2c3d4e5f6g7h8",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            endpointId: "ple_a1b2c3d4e5f6g7h8",
+            projectId: "prj_a1b2c3d4e5f6g7h8",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testListNetworks() async throws {
         let client = try mockClient()
         let example = try MethodExample("listNetworks")
         let actual = try await client.networking.listNetworks(
-                    includeHostedZones: true,
-                    includePeeringConnections: true,
-                    includeProjects: true,
-                    search: "search",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            includeHostedZones: true,
+            includePeeringConnections: true,
+            includeProjects: true,
+            search: "search",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -72,10 +72,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listPrivateLinkEndpoints")
         let actual = try await client.networking.listPrivateLinkEndpoints(
-                    projectId: "prj_a1b2c3d4e5f6g7h8",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "prj_a1b2c3d4e5f6g7h8",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -83,10 +83,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("readNetwork")
         let actual = try await client.networking.readNetwork(
-                    networkId: "uzrmorq7bn05z-fz",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            networkId: "uzrmorq7bn05z-fz",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -94,11 +94,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("readPrivateLinkEndpoint")
         let actual = try await client.networking.readPrivateLinkEndpoint(
-                    endpointId: "ple_a1b2c3d4e5f6g7h8",
-                    projectId: "prj_a1b2c3d4e5f6g7h8",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            endpointId: "ple_a1b2c3d4e5f6g7h8",
+            projectId: "prj_a1b2c3d4e5f6g7h8",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -106,11 +106,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateNetwork")
         let actual = try await client.networking.updateNetwork(
-                    networkId: "uzrmorq7bn05z-fz",
-                    name: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            networkId: "uzrmorq7bn05z-fz",
+            name: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -118,13 +118,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updatePrivateLinkEndpoint")
         let actual = try await client.networking.updatePrivateLinkEndpoint(
-                    endpointId: "ple_a1b2c3d4e5f6g7h8",
-                    projectId: "prj_a1b2c3d4e5f6g7h8",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "payments-db",
-                    enablePrivateDns: false
-                )
+            endpointId: "ple_a1b2c3d4e5f6g7h8",
+            projectId: "prj_a1b2c3d4e5f6g7h8",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "payments-db",
+            enablePrivateDns: false
+        )
         try example.expect(actual)
     }
 
@@ -132,12 +132,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateStaticIps")
         let actual = try await client.networking.updateStaticIps(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    builds: false,
-                    regions: ["iad1"]
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            builds: false,
+            regions: ["iad1"]
+        )
         try example.expect(actual)
     }
 }

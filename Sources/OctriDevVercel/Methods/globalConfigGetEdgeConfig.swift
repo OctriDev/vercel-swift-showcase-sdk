@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Retrieves a Global Config by its identifier. Use `teamId` or `slug` to make the request on behalf of a team when
     /// needed.
     ///
@@ -16,7 +16,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfig(
+    static func getEdgeConfig(
         config: ClientConfig,
         edgeConfigId: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfig", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -42,7 +43,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug2: The Team slug to perform the request on behalf of.
-    public static func updateEdgeConfig(
+    static func updateEdgeConfig(
         config: ClientConfig,
         edgeConfigId: String,
         slug: String,
@@ -62,7 +63,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug2),
-            ], body: requestBody, decoder: .json, operationId: "updateEdgeConfig", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateEdgeConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -72,6 +74,6 @@ struct UpdateEdgeConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.slug, forKey: SdkCodingKey("slug"))
+        try keyedContainer.encode(slug, forKey: SdkCodingKey("slug"))
     }
 }

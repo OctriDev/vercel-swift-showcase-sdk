@@ -27,7 +27,7 @@ public final class EnvironmentNamespace: Sendable {
         projectId: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSharedEnvVariableResponse {
-        return try await EnvironmentMethods.createSharedEnvVariable(
+        try await EnvironmentMethods.createSharedEnvVariable(
             config: config,
             evs: evs,
             teamId: teamId,
@@ -48,7 +48,7 @@ public final class EnvironmentNamespace: Sendable {
         options: EnvironmentMethods.ListSharedEnvVariableOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSharedEnvVariableResponse {
-        return try await EnvironmentMethods.listSharedEnvVariable(
+        try await EnvironmentMethods.listSharedEnvVariable(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -66,7 +66,7 @@ public final class EnvironmentNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateSharedEnvVariableResponse {
-        return try await EnvironmentMethods.updateSharedEnvVariable(
+        try await EnvironmentMethods.updateSharedEnvVariable(
             config: config,
             updates: updates,
             teamId: teamId,
@@ -86,7 +86,7 @@ public final class EnvironmentNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteSharedEnvVariableResponse {
-        return try await EnvironmentMethods.deleteSharedEnvVariable(
+        try await EnvironmentMethods.deleteSharedEnvVariable(
             config: config,
             ids: ids,
             teamId: teamId,
@@ -106,7 +106,7 @@ public final class EnvironmentNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSharedEnvVarResponse {
-        return try await EnvironmentMethods.getSharedEnvVar(
+        try await EnvironmentMethods.getSharedEnvVar(
             config: config,
             id: id,
             teamId: teamId,
@@ -127,7 +127,7 @@ public final class EnvironmentNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UnlinkSharedEnvVariableResponse {
-        return try await EnvironmentMethods.unlinkSharedEnvVariable(
+        try await EnvironmentMethods.unlinkSharedEnvVariable(
             config: config,
             id: id,
             projectId: projectId,
@@ -152,7 +152,7 @@ public final class EnvironmentNamespace: Sendable {
         copyEnvVarsFrom: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateCustomEnvironmentResponse {
-        return try await EnvironmentMethods.createCustomEnvironment(
+        try await EnvironmentMethods.createCustomEnvironment(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -176,7 +176,7 @@ public final class EnvironmentNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListEnvironmentCustomResponse {
-        return try await EnvironmentMethods.listEnvironmentCustom(
+        try await EnvironmentMethods.listEnvironmentCustom(
             config: config,
             idOrName: idOrName,
             gitBranch: gitBranch,
@@ -187,19 +187,19 @@ public final class EnvironmentNamespace: Sendable {
     }
 }
 
-extension EnvironmentNamespace {
+public extension EnvironmentNamespace {
     /// Retrieves a custom environment from a project by its identifier or slug. Use the project identifier or name
     /// together with `environmentSlugOrId` to select the environment.
     ///
     /// Retrieve a custom environment for the project. Must not be named 'Production' or 'Preview'.
-    public func getCustom(
+    func getCustom(
         idOrName: String,
         environmentSlugOrId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetCustomEnvironmentResponse {
-        return try await EnvironmentMethods.getCustomEnvironment(
+        try await EnvironmentMethods.getCustomEnvironment(
             config: config,
             idOrName: idOrName,
             environmentSlugOrId: environmentSlugOrId,
@@ -213,7 +213,7 @@ extension EnvironmentNamespace {
     /// you want to change; the environment cannot be named Production or Preview.
     ///
     /// Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
-    public func updateCustom(
+    func updateCustom(
         idOrName: String,
         environmentSlugOrId: String,
         teamId: String? = nil,
@@ -223,7 +223,7 @@ extension EnvironmentNamespace {
         branchMatcher: UpdateCustomEnvironmentRequestBodyBranchMatcher? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateCustomEnvironmentResponse {
-        return try await EnvironmentMethods.updateCustomEnvironment(
+        try await EnvironmentMethods.updateCustomEnvironment(
             config: config,
             idOrName: idOrName,
             environmentSlugOrId: environmentSlugOrId,
@@ -240,7 +240,7 @@ extension EnvironmentNamespace {
     /// body to also delete environment variables that are not assigned to any environments.
     ///
     /// Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
-    public func removeCustom(
+    func removeCustom(
         idOrName: String,
         environmentSlugOrId: String,
         teamId: String? = nil,
@@ -248,7 +248,7 @@ extension EnvironmentNamespace {
         deleteUnassignedEnvironmentVariables: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveCustomEnvironmentResponse {
-        return try await EnvironmentMethods.removeCustomEnvironment(
+        try await EnvironmentMethods.removeCustomEnvironment(
             config: config,
             idOrName: idOrName,
             environmentSlugOrId: environmentSlugOrId,

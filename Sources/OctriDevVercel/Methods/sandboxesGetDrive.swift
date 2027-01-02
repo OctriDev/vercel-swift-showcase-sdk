@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request uses a Vercel OIDC
     /// token scoped to a project. The drive name or ID must use only letters, digits, hyphens, or underscores and be no
     /// longer than 64 characters.
@@ -20,7 +20,7 @@ extension SandboxesMethods {
     ///     unless using a Vercel OIDC token scoped to a project.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDrive(
+    static func getDrive(
         config: ClientConfig,
         nameOrId: String,
         projectId: String? = nil,
@@ -39,7 +39,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDrive", options: requestOptions)
+            ], decoder: .json, operationId: "getDrive", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

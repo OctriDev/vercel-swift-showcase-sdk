@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// Retrieves the active and draft firewall configurations for a project, along with its configuration versions. Use
     /// this operation to inspect the current WAF settings and review available versions before changing or activating a
     /// configuration.
     ///
     /// Lists WAF configs for a project
-    public static func getSecurityFirewallConfig(
+    static func getSecurityFirewallConfig(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSecurityFirewallConfigResponse {
@@ -28,7 +28,7 @@ extension SecurityMethods {
         return responseEnvelope.data
     }
 
-    public struct PutFirewallConfigOptions: Codable, Sendable {
+    struct PutFirewallConfigOptions: Codable, Sendable {
         public var projectId: String
         public var firewallEnabled: Bool
         public var teamId: String?
@@ -79,7 +79,7 @@ extension SecurityMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - crs: Custom Ruleset
-    public static func putFirewallConfig(
+    static func putFirewallConfig(
         config: ClientConfig,
         options: PutFirewallConfigOptions,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,8 @@ extension SecurityMethods {
                 SdkQueryParameter("projectId", value: options.projectId),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "putFirewallConfig", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "putFirewallConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -111,24 +112,24 @@ struct PutFirewallConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.firewallEnabled, forKey: SdkCodingKey("firewallEnabled"))
-        try keyedContainer.encodeIfPresent(self.managedRules, forKey: SdkCodingKey("managedRules"))
-        try keyedContainer.encodeIfPresent(self.crs, forKey: SdkCodingKey("crs"))
-        try keyedContainer.encodeIfPresent(self.rules, forKey: SdkCodingKey("rules"))
-        try keyedContainer.encodeIfPresent(self.rulesets, forKey: SdkCodingKey("rulesets"))
-        try keyedContainer.encodeIfPresent(self.ips, forKey: SdkCodingKey("ips"))
-        try keyedContainer.encodeIfPresent(self.botIdEnabled, forKey: SdkCodingKey("botIdEnabled"))
-        try keyedContainer.encodeIfPresent(self.logHeaders, forKey: SdkCodingKey("logHeaders"))
+        try keyedContainer.encode(firewallEnabled, forKey: SdkCodingKey("firewallEnabled"))
+        try keyedContainer.encodeIfPresent(managedRules, forKey: SdkCodingKey("managedRules"))
+        try keyedContainer.encodeIfPresent(crs, forKey: SdkCodingKey("crs"))
+        try keyedContainer.encodeIfPresent(rules, forKey: SdkCodingKey("rules"))
+        try keyedContainer.encodeIfPresent(rulesets, forKey: SdkCodingKey("rulesets"))
+        try keyedContainer.encodeIfPresent(ips, forKey: SdkCodingKey("ips"))
+        try keyedContainer.encodeIfPresent(botIdEnabled, forKey: SdkCodingKey("botIdEnabled"))
+        try keyedContainer.encodeIfPresent(logHeaders, forKey: SdkCodingKey("logHeaders"))
     }
 
     init(options: SecurityMethods.PutFirewallConfigOptions) {
-        self.firewallEnabled = options.firewallEnabled
-        self.managedRules = options.managedRules
-        self.crs = options.crs
-        self.rules = options.rules
-        self.rulesets = options.rulesets
-        self.ips = options.ips
-        self.botIdEnabled = options.botIdEnabled
-        self.logHeaders = options.logHeaders
+        firewallEnabled = options.firewallEnabled
+        managedRules = options.managedRules
+        crs = options.crs
+        rules = options.rules
+        rulesets = options.rulesets
+        ips = options.ips
+        botIdEnabled = options.botIdEnabled
+        logHeaders = options.logHeaders
     }
 }

@@ -15,8 +15,8 @@ public struct RetryVercelCiInvocationRateLimitError: Codable, Sendable {
     }
 }
 
-extension RetryVercelCiInvocationRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -37,11 +37,11 @@ public struct RetryVercelCiInvocationPermissionDeniedErrorError: Codable, Sendab
     }
 }
 
-extension RetryVercelCiInvocationPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -57,8 +57,8 @@ public struct RetryVercelCiInvocationPermissionDeniedError: Codable, Sendable {
     }
 }
 
-extension RetryVercelCiInvocationPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -76,8 +76,8 @@ public struct RetryVercelCiInvocationInternalServerError: Codable, Sendable {
     }
 }
 
-extension RetryVercelCiInvocationInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -98,11 +98,11 @@ public struct RetryVercelCiInvocationInternalServerErrorError: Codable, Sendable
     }
 }
 
-extension RetryVercelCiInvocationInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -127,13 +127,13 @@ public struct RetryVercelCiInvocationRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension RetryVercelCiInvocationRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -149,8 +149,8 @@ public struct RetryVercelCiInvocationUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension RetryVercelCiInvocationUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -171,10 +171,10 @@ public struct RetryVercelCiInvocationUnauthorizedErrorError: Codable, Sendable {
     }
 }
 
-extension RetryVercelCiInvocationUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension RetryVercelCiInvocationUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }

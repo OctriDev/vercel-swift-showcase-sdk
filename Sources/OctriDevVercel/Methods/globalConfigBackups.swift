@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Retrieves a specific version of a Global Config from backup storage. Use `edgeConfigId` and
     /// `edgeConfigBackupVersionId` to identify the configuration and backup version, and `teamId` or `slug` to make the
     /// request in a team context.
@@ -17,7 +17,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfigBackup(
+    static func getEdgeConfigBackup(
         config: ClientConfig,
         edgeConfigId: String,
         edgeConfigBackupVersionId: String,
@@ -31,13 +31,14 @@ extension GlobalConfigMethods {
                 "/v1/global-config/",
                 sdkPathParameter("edgeConfigId", edgeConfigId),
                 "/backups/",
-                sdkPathParameter("edgeConfigBackupVersionId", edgeConfigBackupVersionId)
+                sdkPathParameter("edgeConfigBackupVersionId", edgeConfigBackupVersionId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfigBackup", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfigBackup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func restoreEdgeConfigBackup(
+    static func restoreEdgeConfigBackup(
         config: ClientConfig,
         edgeConfigId: String,
         edgeConfigBackupVersionId: String,
@@ -67,13 +68,14 @@ extension GlobalConfigMethods {
                 sdkPathParameter("edgeConfigId", edgeConfigId),
                 "/backups/",
                 sdkPathParameter("edgeConfigBackupVersionId", edgeConfigBackupVersionId),
-                "/restore"
+                "/restore",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "restoreEdgeConfigBackup", options: requestOptions)
+            ], decoder: .json, operationId: "restoreEdgeConfigBackup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

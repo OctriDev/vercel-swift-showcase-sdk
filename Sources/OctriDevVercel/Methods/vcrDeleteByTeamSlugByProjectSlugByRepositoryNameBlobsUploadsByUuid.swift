@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Deletes an in-progress blob upload from a Docker repository and discards its session. Use this operation to
     /// cancel an upload; it also aborts the underlying multipart upload if one was started. Supply the repository
     /// components and upload session `uuid`.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - uuid: Blob upload session identifier.
-    public static func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    static func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -50,7 +50,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/blobs/uploads/",
-                sdkPathParameter("uuid", uuid)
+                sdkPathParameter("uuid", uuid),
             ].joined(),
             config: config,
             decoder: .empty,

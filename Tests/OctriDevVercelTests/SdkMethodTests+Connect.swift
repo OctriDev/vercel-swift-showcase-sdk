@@ -10,30 +10,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createConnector")
         let actual = try await client.connect.createConnector(
-                    options: ConnectMethods.CreateConnectorOptions(
-                        data: example.argument("data"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        backgroundColor: "#aaaaaa",
-                        accentColor: "#aaaaaa",
-                        type: "type",
-                        service: "service",
-                        connectionMethod: "connectionMethod",
-                        params: example.argument("params"),
-                        target: "target",
-                        uid: "u-1",
-                        name: "Example Name",
-                        projectId: "project-1",
-                        environments: ["env_"],
-                        triggers: false,
-                        triggerType: "triggerType",
-                        triggerVerificationInput: example.argument("triggerVerificationInput"),
-                        triggerRegistrationInput: example.argument("triggerRegistrationInput"),
-                        triggerDestination: example.argument("triggerDestination"),
-                        events: ["events"]
-                    )
-                )
+            options: ConnectMethods.CreateConnectorOptions(
+                data: example.argument("data"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                backgroundColor: "#aaaaaa",
+                accentColor: "#aaaaaa",
+                type: "type",
+                service: "service",
+                connectionMethod: "connectionMethod",
+                params: example.argument("params"),
+                target: "target",
+                uid: "u-1",
+                name: "Example Name",
+                projectId: "project-1",
+                environments: ["env_"],
+                triggers: false,
+                triggerType: "triggerType",
+                triggerVerificationInput: example.argument("triggerVerificationInput"),
+                triggerRegistrationInput: example.argument("triggerRegistrationInput"),
+                triggerDestination: example.argument("triggerDestination"),
+                events: ["events"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -41,31 +41,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createConnector", "400")
         await example.expectError(400) {
-        try await client.connect.createConnector(
-                    options: ConnectMethods.CreateConnectorOptions(
-                        data: example.argument("data"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        backgroundColor: "#aaaaaa",
-                        accentColor: "#aaaaaa",
-                        type: "type",
-                        service: "service",
-                        connectionMethod: "connectionMethod",
-                        params: example.argument("params"),
-                        target: "target",
-                        uid: "u-1",
-                        name: "Example Name",
-                        projectId: "project-1",
-                        environments: ["env_"],
-                        triggers: false,
-                        triggerType: "triggerType",
-                        triggerVerificationInput: example.argument("triggerVerificationInput"),
-                        triggerRegistrationInput: example.argument("triggerRegistrationInput"),
-                        triggerDestination: example.argument("triggerDestination"),
-                        events: ["events"]
-                    )
+            try await client.connect.createConnector(
+                options: ConnectMethods.CreateConnectorOptions(
+                    data: example.argument("data"),
+                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                    slug: "my-team-url-slug",
+                    icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    backgroundColor: "#aaaaaa",
+                    accentColor: "#aaaaaa",
+                    type: "type",
+                    service: "service",
+                    connectionMethod: "connectionMethod",
+                    params: example.argument("params"),
+                    target: "target",
+                    uid: "u-1",
+                    name: "Example Name",
+                    projectId: "project-1",
+                    environments: ["env_"],
+                    triggers: false,
+                    triggerType: "triggerType",
+                    triggerVerificationInput: example.argument("triggerVerificationInput"),
+                    triggerRegistrationInput: example.argument("triggerRegistrationInput"),
+                    triggerDestination: example.argument("triggerDestination"),
+                    events: ["events"]
                 )
+            )
         }
     }
 
@@ -73,67 +73,67 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createConnectorAuthorizationRequest")
         let actual = try await client.connect.createConnectorAuthorizationRequest(
-                    options: ConnectMethods.CreateConnectorAuthorizationRequestOptions(
-                        connector: "connector",
-                        subject: example.argument("subject"),
-                        installationId: "installation-1",
-                        audience: ["audience"],
-                        scopes: ["scopes"],
-                        resources: ["resources"],
-                        authorizationDetails: example.argument("authorizationDetails"),
-                        validityBufferMs: 1,
-                        returnUrl: "https://example.com",
-                        webhook: "webhook",
-                        prompt: "prompt",
-                        deviceCode: false,
-                        expiresInMs: 1,
-                        additionalParams: example.argument("additionalParams")
-                    )
-                )
+            options: ConnectMethods.CreateConnectorAuthorizationRequestOptions(
+                connector: "connector",
+                subject: example.argument("subject"),
+                installationId: "installation-1",
+                audience: ["audience"],
+                scopes: ["scopes"],
+                resources: ["resources"],
+                authorizationDetails: example.argument("authorizationDetails"),
+                validityBufferMs: 1,
+                returnUrl: "https://example.com",
+                webhook: "webhook",
+                prompt: "prompt",
+                deviceCode: false,
+                expiresInMs: 1,
+                additionalParams: example.argument("additionalParams")
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteConnector() async throws {
         let client = try mockClient()
         _ = try await client.connect.deleteConnector(
-                    connector: "connector",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteConnector400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteConnector", "400")
         await example.expectError(400) {
-        try await client.connect.deleteConnector(
-                    connector: "connector",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.deleteConnector(
+                connector: "connector",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 
     func testDeleteConnectorProjectConnection() async throws {
         let client = try mockClient()
         _ = try await client.connect.deleteConnectorProjectConnection(
-                    connector: "connector",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteConnectorProjectConnection400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteConnectorProjectConnection", "400")
         await example.expectError(400) {
-        try await client.connect.deleteConnectorProjectConnection(
-                    connector: "connector",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.deleteConnectorProjectConnection(
+                connector: "connector",
+                projectId: "project-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 
@@ -141,9 +141,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ejectManagedConnector")
         let actual = try await client.connect.ejectManagedConnector(
-                    connector: "connector",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -151,10 +151,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConnector")
         let actual = try await client.connect.getConnector(
-                    connector: "connector",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -162,11 +162,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getConnector", "400")
         await example.expectError(400) {
-        try await client.connect.getConnector(
-                    connector: "connector",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.getConnector(
+                connector: "connector",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 
@@ -174,11 +174,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConnectorProjectConnection")
         let actual = try await client.connect.getConnectorProjectConnection(
-                    connector: "connector",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -186,12 +186,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getConnectorProjectConnection", "400")
         await example.expectError(400) {
-        try await client.connect.getConnectorProjectConnection(
-                    connector: "connector",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.getConnectorProjectConnection(
+                connector: "connector",
+                projectId: "project-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 
@@ -199,17 +199,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConnectorToken")
         let actual = try await client.connect.getConnectorToken(
-                    options: ConnectMethods.GetConnectorTokenOptions(
-                        connector: "connector",
-                        subject: example.argument("subject"),
-                        installationId: "installation-1",
-                        audience: ["audience"],
-                        scopes: ["scopes"],
-                        resources: ["resources"],
-                        authorizationDetails: example.argument("authorizationDetails"),
-                        validityBufferMs: 1
-                    )
-                )
+            options: ConnectMethods.GetConnectorTokenOptions(
+                connector: "connector",
+                subject: example.argument("subject"),
+                installationId: "installation-1",
+                audience: ["audience"],
+                scopes: ["scopes"],
+                resources: ["resources"],
+                authorizationDetails: example.argument("authorizationDetails"),
+                validityBufferMs: 1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -217,12 +217,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConnectorProjectConnections")
         let actual = try await client.connect.listConnectorProjectConnections(
-                    connector: "connector",
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            limit: 1,
+            cursor: "cursor",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -230,13 +230,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listConnectorProjectConnections", "400")
         await example.expectError(400) {
-        try await client.connect.listConnectorProjectConnections(
-                    connector: "connector",
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.listConnectorProjectConnections(
+                connector: "connector",
+                limit: 1,
+                cursor: "cursor",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 
@@ -244,18 +244,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConnectors")
         let actual = try await client.connect.listConnectors(
-                    options: ConnectMethods.ListConnectorsOptions(
-                        limit: 1,
-                        cursor: "cursor",
-                        projectId: "project-1",
-                        search: "search",
-                        type: "type",
-                        service: "service",
-                        sort: example.argument("sort"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: ConnectMethods.ListConnectorsOptions(
+                limit: 1,
+                cursor: "cursor",
+                projectId: "project-1",
+                search: "search",
+                type: "type",
+                service: "service",
+                sort: example.argument("sort"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -263,19 +263,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listConnectors", "400")
         await example.expectError(400) {
-        try await client.connect.listConnectors(
-                    options: ConnectMethods.ListConnectorsOptions(
-                        limit: 1,
-                        cursor: "cursor",
-                        projectId: "project-1",
-                        search: "search",
-                        type: "type",
-                        service: "service",
-                        sort: example.argument("sort"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
+            try await client.connect.listConnectors(
+                options: ConnectMethods.ListConnectorsOptions(
+                    limit: 1,
+                    cursor: "cursor",
+                    projectId: "project-1",
+                    search: "search",
+                    type: "type",
+                    service: "service",
+                    sort: example.argument("sort"),
+                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                    slug: "my-team-url-slug"
                 )
+            )
         }
     }
 
@@ -283,12 +283,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectConnectorConnections")
         let actual = try await client.connect.listProjectConnectorConnections(
-                    projectId: "project-1",
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            limit: 1,
+            cursor: "cursor",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -296,13 +296,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listProjectConnectorConnections", "400")
         await example.expectError(400) {
-        try await client.connect.listProjectConnectorConnections(
-                    projectId: "project-1",
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.listProjectConnectorConnections(
+                projectId: "project-1",
+                limit: 1,
+                cursor: "cursor",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 
@@ -310,11 +310,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("replaceConnectorTriggerDestinations")
         let actual = try await client.connect.replaceConnectorTriggerDestinations(
-                    connector: "connector",
-                    destinations: example.argument("destinations"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            destinations: example.argument("destinations"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -322,12 +322,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("replaceConnectorTriggerDestinations", "400")
         await example.expectError(400) {
-        try await client.connect.replaceConnectorTriggerDestinations(
-                    connector: "connector",
-                    destinations: example.argument("destinations"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.replaceConnectorTriggerDestinations(
+                connector: "connector",
+                destinations: example.argument("destinations"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 
@@ -335,22 +335,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConnector")
         let actual = try await client.connect.updateConnector(
-                    options: ConnectMethods.UpdateConnectorOptions(
-                        connector: "connector",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        triggers: false,
-                        triggerVerificationInput: example.argument("triggerVerificationInput"),
-                        triggerRegistrationInput: example.argument("triggerRegistrationInput"),
-                        events: ["events"],
-                        data: example.argument("data"),
-                        icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        backgroundColor: "backgroundColor",
-                        accentColor: "accentColor",
-                        uid: "u-1",
-                        name: "Example Name"
-                    )
-                )
+            options: ConnectMethods.UpdateConnectorOptions(
+                connector: "connector",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                triggers: false,
+                triggerVerificationInput: example.argument("triggerVerificationInput"),
+                triggerRegistrationInput: example.argument("triggerRegistrationInput"),
+                events: ["events"],
+                data: example.argument("data"),
+                icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                backgroundColor: "backgroundColor",
+                accentColor: "accentColor",
+                uid: "u-1",
+                name: "Example Name"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -358,23 +358,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateConnector", "400")
         await example.expectError(400) {
-        try await client.connect.updateConnector(
-                    options: ConnectMethods.UpdateConnectorOptions(
-                        connector: "connector",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        triggers: false,
-                        triggerVerificationInput: example.argument("triggerVerificationInput"),
-                        triggerRegistrationInput: example.argument("triggerRegistrationInput"),
-                        events: ["events"],
-                        data: example.argument("data"),
-                        icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        backgroundColor: "backgroundColor",
-                        accentColor: "accentColor",
-                        uid: "u-1",
-                        name: "Example Name"
-                    )
+            try await client.connect.updateConnector(
+                options: ConnectMethods.UpdateConnectorOptions(
+                    connector: "connector",
+                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                    slug: "my-team-url-slug",
+                    triggers: false,
+                    triggerVerificationInput: example.argument("triggerVerificationInput"),
+                    triggerRegistrationInput: example.argument("triggerRegistrationInput"),
+                    events: ["events"],
+                    data: example.argument("data"),
+                    icon: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    backgroundColor: "backgroundColor",
+                    accentColor: "accentColor",
+                    uid: "u-1",
+                    name: "Example Name"
                 )
+            )
         }
     }
 
@@ -382,12 +382,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("upsertConnectorProjectConnection")
         let actual = try await client.connect.upsertConnectorProjectConnection(
-                    connector: "connector",
-                    projectId: "project-1",
-                    environments: ["env_"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            connector: "connector",
+            projectId: "project-1",
+            environments: ["env_"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -395,13 +395,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("upsertConnectorProjectConnection", "400")
         await example.expectError(400) {
-        try await client.connect.upsertConnectorProjectConnection(
-                    connector: "connector",
-                    projectId: "project-1",
-                    environments: ["env_"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.connect.upsertConnectorProjectConnection(
+                connector: "connector",
+                projectId: "project-1",
+                environments: ["env_"],
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 }

@@ -9,7 +9,6 @@ public indirect enum CreateEventRequestEvent: Sendable {
 }
 
 extension CreateEventRequestEvent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension CreateEventRequestEvent {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateEventRequestEventInstallationUpdated.self,
-            as: Self.createEventRequestEventInstallationUpdated
+            as: createEventRequestEventInstallationUpdated
         )
-        closest.offer(CreateEventRequestEventResourceUpdated.self, as: Self.createEventRequestEventResourceUpdated)
+        closest.offer(CreateEventRequestEventResourceUpdated.self, as: createEventRequestEventResourceUpdated)
     }
 }
 
@@ -50,12 +49,12 @@ extension CreateEventRequestEvent {
         if let value = try? container.decode(
             CreateEventRequestEventInstallationUpdated.self
         ) {
-            return             .createEventRequestEventInstallationUpdated(value)
+            return .createEventRequestEventInstallationUpdated(value)
         }
         if let value = try? container.decode(
             CreateEventRequestEventResourceUpdated.self
         ) {
-            return             .createEventRequestEventResourceUpdated(value)
+            return .createEventRequestEventResourceUpdated(value)
         }
         return nil
     }
@@ -67,7 +66,6 @@ public indirect enum UpdateInstallationRequestNotification: Sendable {
 }
 
 extension UpdateInstallationRequestNotification: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(UpdateInstallationRequestNotificationObject.self) {
@@ -100,7 +98,6 @@ public indirect enum UpdateResourceRequestNotification: Sendable {
 }
 
 extension UpdateResourceRequestNotification: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(UpdateResourceRequestNotificationObject.self) {
@@ -157,14 +154,14 @@ public struct UpdateInstallationRequestNotificationObject: Codable, Sendable {
     }
 }
 
-extension UpdateInstallationRequestNotificationObject {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInstallationRequestNotificationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.level = try container.sdkDecodeRequired(.level)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.href = try container.sdkDecodeIfPresent(.href)
-        if let value = self.href {
+        level = try container.sdkDecodeRequired(.level)
+        title = try container.sdkDecodeRequired(.title)
+        message = try container.sdkDecodeIfPresent(.message)
+        href = try container.sdkDecodeIfPresent(.href)
+        if let value = href {
             try sdkValidatePattern("href", value, #"^https?://|^sso:"#)
             try sdkValidateUri("href", value)
         }
@@ -201,14 +198,14 @@ public struct UpdateResourceRequestNotificationObject: Codable, Sendable {
     }
 }
 
-extension UpdateResourceRequestNotificationObject {
-    public init(from decoder: Decoder) throws {
+public extension UpdateResourceRequestNotificationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.level = try container.sdkDecodeRequired(.level)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.href = try container.sdkDecodeIfPresent(.href)
-        if let value = self.href {
+        level = try container.sdkDecodeRequired(.level)
+        title = try container.sdkDecodeRequired(.title)
+        message = try container.sdkDecodeIfPresent(.message)
+        href = try container.sdkDecodeIfPresent(.href)
+        if let value = href {
             try sdkValidatePattern("href", value, #"^https?://|^sso:"#)
             try sdkValidateUri("href", value)
         }
@@ -232,25 +229,25 @@ public struct CreateEventRequestEventResourceUpdated: Codable, Sendable {
         self.type = type
         self.resourceId = resourceId
         self.productId = productId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEventRequestEventResourceUpdatedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateEventRequestEventResourceUpdatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateEventRequestEventResourceUpdated {
-    public init(from decoder: Decoder) throws {
+public extension CreateEventRequestEventResourceUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.resourceId = try container.sdkDecodeRequired(.resourceId)
-        self.productId = try container.sdkDecodeIfPresent(.productId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEventRequestEventResourceUpdatedType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        resourceId = try container.sdkDecodeRequired(.resourceId)
+        productId = try container.sdkDecodeIfPresent(.productId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateEventRequestEventResourceUpdatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -267,24 +264,24 @@ public struct CreateEventRequestEventInstallationUpdated: Codable, Sendable {
     public init(type: CreateEventRequestEventInstallationUpdatedType, billingPlanId: String? = nil) throws {
         self.type = type
         self.billingPlanId = billingPlanId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEventRequestEventInstallationUpdatedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateEventRequestEventInstallationUpdatedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateEventRequestEventInstallationUpdated {
-    public init(from decoder: Decoder) throws {
+public extension CreateEventRequestEventInstallationUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.billingPlanId = try container.sdkDecodeIfPresent(.billingPlanId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateEventRequestEventInstallationUpdatedType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        billingPlanId = try container.sdkDecodeIfPresent(.billingPlanId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateEventRequestEventInstallationUpdatedType.allCases.map(\.rawValue)
+        )
     }
 }
 

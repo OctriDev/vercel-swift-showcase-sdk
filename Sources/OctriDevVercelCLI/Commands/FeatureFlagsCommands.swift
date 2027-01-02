@@ -18,7 +18,7 @@ enum FeatureFlagsCommands: CommandGroup {
                 "--maintainer-ids",
                 "--include-marketplace-flags",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListFlagsV2
         ),
@@ -32,7 +32,7 @@ enum FeatureFlagsCommands: CommandGroup {
                 "--search",
                 "--tags",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListFlags
         ),
@@ -46,7 +46,7 @@ enum FeatureFlagsCommands: CommandGroup {
                 "--state",
                 "--maintainer-ids",
                 "--permanent",
-                "--tags"
+                "--tags",
             ],
             run: runCreateFlag
         ),
@@ -71,7 +71,7 @@ enum FeatureFlagsCommands: CommandGroup {
                 "--state",
                 "--maintainer-ids",
                 "--permanent",
-                "--tags"
+                "--tags",
             ],
             run: runUpdateFlag
         ),
@@ -92,7 +92,7 @@ enum FeatureFlagsCommands: CommandGroup {
                 "--created-by",
                 "--maintainer-ids",
                 "--include-marketplace-flags",
-                "--slug"
+                "--slug",
             ],
             run: runListTeamFlagsV2
         ),

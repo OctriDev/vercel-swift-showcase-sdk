@@ -24,7 +24,7 @@ public final class LogDrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConfigurableLogDrainResponse {
-        return try await LogDrainsMethods.getConfigurableLogDrain(
+        try await LogDrainsMethods.getConfigurableLogDrain(
             config: config,
             id: id,
             teamId: teamId,
@@ -45,7 +45,7 @@ public final class LogDrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LogDrainsMethods.deleteConfigurableLogDrain(
+        try await LogDrainsMethods.deleteConfigurableLogDrain(
             config: config,
             id: id,
             teamId: teamId,
@@ -69,7 +69,7 @@ public final class LogDrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListLogDrainsResponse {
-        return try await LogDrainsMethods.listLogDrains(
+        try await LogDrainsMethods.listLogDrains(
             config: config,
             projectId: projectId,
             projectIdOrName: projectIdOrName,
@@ -90,7 +90,7 @@ public final class LogDrainsNamespace: Sendable {
         options: LogDrainsMethods.CreateConfigurableLogDrainOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await LogDrainsMethods.createConfigurableLogDrain(
+        try await LogDrainsMethods.createConfigurableLogDrain(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -108,7 +108,7 @@ public final class LogDrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GetIntegrationLogDrainsResponseItem] {
-        return try await LogDrainsMethods.getIntegrationLogDrains(
+        try await LogDrainsMethods.getIntegrationLogDrains(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -126,7 +126,7 @@ public final class LogDrainsNamespace: Sendable {
         options: LogDrainsMethods.CreateLogDrainOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateLogDrainResponse {
-        return try await LogDrainsMethods.createLogDrain(
+        try await LogDrainsMethods.createLogDrain(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -145,7 +145,7 @@ public final class LogDrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LogDrainsMethods.deleteIntegrationLogDrain(
+        try await LogDrainsMethods.deleteIntegrationLogDrain(
             config: config,
             id: id,
             teamId: teamId,

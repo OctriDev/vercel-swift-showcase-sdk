@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IntegrationsMethods {
+public extension IntegrationsMethods {
     /// Lists the products available for an integration configuration. Use `id` to select the configuration, and use
     /// `teamId` or `slug` when making the request on behalf of a team. Each product includes a `metadataSchema`
     /// describing its required and optional metadata fields.
@@ -19,7 +19,7 @@ extension IntegrationsMethods {
     ///   - id: ID of the integration configuration
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getConfigurationProducts(
+    static func getConfigurationProducts(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension IntegrationsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getConfigurationProducts", options: requestOptions)
+            ], decoder: .json, operationId: "getConfigurationProducts", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

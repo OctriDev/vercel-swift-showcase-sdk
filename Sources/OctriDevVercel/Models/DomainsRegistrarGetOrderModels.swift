@@ -11,7 +11,6 @@ public indirect enum GetOrderPermissionDeniedError: Sendable {
 }
 
 extension GetOrderPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -39,9 +38,9 @@ extension GetOrderPermissionDeniedError: Codable {
 extension GetOrderPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        default: return nil
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        default: nil
         }
     }
 }
@@ -53,7 +52,6 @@ public indirect enum GetOrderResponseDomainsItem: Sendable {
 }
 
 extension GetOrderResponseDomainsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -82,9 +80,9 @@ extension GetOrderResponseDomainsItem: Codable {
 
 extension GetOrderResponseDomainsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(GetOrderResponseDomainsItemPurchase.self, as: Self.getOrderResponseDomainsItemPurchase)
-        closest.offer(GetOrderResponseDomainsItemRenewal.self, as: Self.getOrderResponseDomainsItemRenewal)
-        closest.offer(GetOrderResponseDomainsItemTransfer.self, as: Self.getOrderResponseDomainsItemTransfer)
+        closest.offer(GetOrderResponseDomainsItemPurchase.self, as: getOrderResponseDomainsItemPurchase)
+        closest.offer(GetOrderResponseDomainsItemRenewal.self, as: getOrderResponseDomainsItemRenewal)
+        closest.offer(GetOrderResponseDomainsItemTransfer.self, as: getOrderResponseDomainsItemTransfer)
     }
 }
 
@@ -93,7 +91,7 @@ extension GetOrderResponseDomainsItem {
         if let value = try? container.decode(
             GetOrderResponseDomainsItemPurchase.self
         ) {
-            return             .getOrderResponseDomainsItemPurchase(value)
+            return .getOrderResponseDomainsItemPurchase(value)
         }
         if let value = try? container.decode(GetOrderResponseDomainsItemRenewal.self) {
             return .getOrderResponseDomainsItemRenewal(value)
@@ -101,7 +99,7 @@ extension GetOrderResponseDomainsItem {
         if let value = try? container.decode(
             GetOrderResponseDomainsItemTransfer.self
         ) {
-            return             .getOrderResponseDomainsItemTransfer(value)
+            return .getOrderResponseDomainsItemTransfer(value)
         }
         return nil
     }
@@ -118,7 +116,6 @@ public indirect enum GetOrderResponseError: Sendable {
 }
 
 extension GetOrderResponseError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -151,13 +148,13 @@ extension GetOrderResponseError: Codable {
 
 extension GetOrderResponseError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(GetOrderResponseErrorPaymentFailed.self, as: Self.getOrderResponseErrorPaymentFailed)
-        closest.offer(GetOrderResponseErrorTldOutage.self, as: Self.getOrderResponseErrorTldOutage)
-        closest.offer(GetOrderResponseErrorPriceMismatch.self, as: Self.getOrderResponseErrorPriceMismatch)
-        closest.offer(GetOrderResponseErrorUnexpectedError.self, as: Self.getOrderResponseErrorUnexpectedError)
-        closest.offer(GetOrderResponseErrorClaimsRequired.self, as: Self.getOrderResponseErrorClaimsRequired)
-        closest.offer(GetOrderResponseErrorDomainMismatch.self, as: Self.getOrderResponseErrorDomainMismatch)
-        closest.offer(GetOrderResponseErrorWithStringCode.self, as: Self.getOrderResponseErrorWithStringCode)
+        closest.offer(GetOrderResponseErrorPaymentFailed.self, as: getOrderResponseErrorPaymentFailed)
+        closest.offer(GetOrderResponseErrorTldOutage.self, as: getOrderResponseErrorTldOutage)
+        closest.offer(GetOrderResponseErrorPriceMismatch.self, as: getOrderResponseErrorPriceMismatch)
+        closest.offer(GetOrderResponseErrorUnexpectedError.self, as: getOrderResponseErrorUnexpectedError)
+        closest.offer(GetOrderResponseErrorClaimsRequired.self, as: getOrderResponseErrorClaimsRequired)
+        closest.offer(GetOrderResponseErrorDomainMismatch.self, as: getOrderResponseErrorDomainMismatch)
+        closest.offer(GetOrderResponseErrorWithStringCode.self, as: getOrderResponseErrorWithStringCode)
     }
 }
 
@@ -175,22 +172,22 @@ extension GetOrderResponseError {
         if let value = try? container.decode(
             GetOrderResponseErrorUnexpectedError.self
         ) {
-            return             .getOrderResponseErrorUnexpectedError(value)
+            return .getOrderResponseErrorUnexpectedError(value)
         }
         if let value = try? container.decode(
             GetOrderResponseErrorClaimsRequired.self
         ) {
-            return             .getOrderResponseErrorClaimsRequired(value)
+            return .getOrderResponseErrorClaimsRequired(value)
         }
         if let value = try? container.decode(
             GetOrderResponseErrorDomainMismatch.self
         ) {
-            return             .getOrderResponseErrorDomainMismatch(value)
+            return .getOrderResponseErrorDomainMismatch(value)
         }
         if let value = try? container.decode(
             GetOrderResponseErrorWithStringCode.self
         ) {
-            return             .getOrderResponseErrorWithStringCode(value)
+            return .getOrderResponseErrorWithStringCode(value)
         }
         return nil
     }
@@ -212,11 +209,11 @@ public struct GetOrderResponseDomainsItemTransferErrorWithStringCode: Codable, S
     }
 }
 
-extension GetOrderResponseDomainsItemTransferErrorWithStringCode {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemTransferErrorWithStringCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeIfPresent(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeIfPresent(.details)
     }
 }
 
@@ -232,10 +229,10 @@ public struct GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired: Co
     }
 }
 
-extension GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -251,10 +248,10 @@ public struct GetOrderResponseDomainsItemPurchaseErrorUnavailableLegal: Codable,
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorUnavailableLegal {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorUnavailableLegal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -270,10 +267,10 @@ public struct GetOrderResponseDomainsItemTransferErrorAccountTransferRequired: C
     }
 }
 
-extension GetOrderResponseDomainsItemTransferErrorAccountTransferRequired {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemTransferErrorAccountTransferRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -295,11 +292,11 @@ public struct GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCode: Cod
     }
 }
 
-extension GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCode {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemTransferErrorIncorrectLanguageCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeRequired(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeRequired(.details)
     }
 }
 
@@ -318,11 +315,11 @@ public struct GetOrderResponseErrorTldOutage: Codable, Sendable {
     }
 }
 
-extension GetOrderResponseErrorTldOutage {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseErrorTldOutage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeRequired(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeRequired(.details)
     }
 }
 
@@ -357,7 +354,6 @@ public indirect enum GetOrderResponseDomainsItemRenewalError: Sendable {
 }
 
 extension GetOrderResponseDomainsItemRenewalError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -399,35 +395,35 @@ extension GetOrderResponseDomainsItemRenewalError {
     ) {
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode
+            as: getOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode
+            as: getOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorClientTransferProhibited.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorClientTransferProhibited
+            as: getOrderResponseDomainsItemRenewalErrorClientTransferProhibited
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorIncorrectAuthCode.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorIncorrectAuthCode
+            as: getOrderResponseDomainsItemRenewalErrorIncorrectAuthCode
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired
+            as: getOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntil.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorCannotTransferInUntil
+            as: getOrderResponseDomainsItemRenewalErrorCannotTransferInUntil
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorAccountTransferRequired
+            as: getOrderResponseDomainsItemRenewalErrorAccountTransferRequired
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorPriceChange.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorPriceChange
+            as: getOrderResponseDomainsItemRenewalErrorPriceChange
         )
     }
 }
@@ -438,15 +434,15 @@ extension GetOrderResponseDomainsItemRenewalError {
     ) {
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorUnavailableLegal.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorUnavailableLegal
+            as: getOrderResponseDomainsItemRenewalErrorUnavailableLegal
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorInvalidContact.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorInvalidContact
+            as: getOrderResponseDomainsItemRenewalErrorInvalidContact
         )
         closest.offer(
             GetOrderResponseDomainsItemRenewalErrorWithStringCode.self,
-            as: Self.getOrderResponseDomainsItemRenewalErrorWithStringCode
+            as: getOrderResponseDomainsItemRenewalErrorWithStringCode
         )
     }
 }
@@ -456,57 +452,57 @@ extension GetOrderResponseDomainsItemRenewalError {
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode(value)
+            return .getOrderResponseDomainsItemRenewalErrorUnsupportedLanguageCode(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode(value)
+            return .getOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorClientTransferProhibited.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorClientTransferProhibited(value)
+            return .getOrderResponseDomainsItemRenewalErrorClientTransferProhibited(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorIncorrectAuthCode.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorIncorrectAuthCode(value)
+            return .getOrderResponseDomainsItemRenewalErrorIncorrectAuthCode(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired(value)
+            return .getOrderResponseDomainsItemRenewalErrorClaimsNoticeRequired(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorCannotTransferInUntil.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorCannotTransferInUntil(value)
+            return .getOrderResponseDomainsItemRenewalErrorCannotTransferInUntil(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorAccountTransferRequired.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorAccountTransferRequired(value)
+            return .getOrderResponseDomainsItemRenewalErrorAccountTransferRequired(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorPriceChange.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorPriceChange(value)
+            return .getOrderResponseDomainsItemRenewalErrorPriceChange(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorUnavailableLegal.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorUnavailableLegal(value)
+            return .getOrderResponseDomainsItemRenewalErrorUnavailableLegal(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorInvalidContact.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorInvalidContact(value)
+            return .getOrderResponseDomainsItemRenewalErrorInvalidContact(value)
         }
         if let value = try? container.decode(
             GetOrderResponseDomainsItemRenewalErrorWithStringCode.self
         ) {
-            return             .getOrderResponseDomainsItemRenewalErrorWithStringCode(value)
+            return .getOrderResponseDomainsItemRenewalErrorWithStringCode(value)
         }
         return nil
     }
@@ -530,11 +526,11 @@ public struct GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode: Coda
     }
 }
 
-extension GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemRenewalErrorIncorrectLanguageCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.details = try container.sdkDecodeRequired(.details)
+        code = try container.sdkDecodeRequired(.code)
+        details = try container.sdkDecodeRequired(.details)
     }
 }
 
@@ -550,10 +546,10 @@ public struct GetOrderResponseDomainsItemPurchaseErrorUnsupportedLanguageCodeDet
     }
 }
 
-extension GetOrderResponseDomainsItemPurchaseErrorUnsupportedLanguageCodeDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemPurchaseErrorUnsupportedLanguageCodeDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
+        detectedLanguageCode = try container.sdkDecodeRequired(.detectedLanguageCode)
     }
 }
 
@@ -569,9 +565,9 @@ public struct GetOrderResponseDomainsItemRenewalErrorInvalidContactDetails: Coda
     }
 }
 
-extension GetOrderResponseDomainsItemRenewalErrorInvalidContactDetails {
-    public init(from decoder: Decoder) throws {
+public extension GetOrderResponseDomainsItemRenewalErrorInvalidContactDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invalidField = try container.sdkDecodeIfPresent(.invalidField)
+        invalidField = try container.sdkDecodeIfPresent(.invalidField)
     }
 }

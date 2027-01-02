@@ -30,10 +30,10 @@ public struct ForkDriveResponse: Codable, Sendable {
     }
 }
 
-extension ForkDriveResponse {
-    public init(from decoder: Decoder) throws {
+public extension ForkDriveResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.drive = try container.sdkDecodeRequired(.drive)
+        drive = try container.sdkDecodeRequired(.drive)
     }
 }
 
@@ -58,12 +58,12 @@ public struct CreateSandboxesV4Response: Codable, Sendable {
     }
 }
 
-extension CreateSandboxesV4Response {
-    public init(from decoder: Decoder) throws {
+public extension CreateSandboxesV4Response {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.routes = try container.sdkDecodeRequired(.routes)
-        self.sandbox = try container.sdkDecodeRequired(.sandbox)
-        self.session = try container.sdkDecodeRequired(.session)
+        routes = try container.sdkDecodeRequired(.routes)
+        sandbox = try container.sdkDecodeRequired(.sandbox)
+        session = try container.sdkDecodeRequired(.session)
     }
 }
 
@@ -82,11 +82,11 @@ public struct ListSessionsResponseObject: Codable, Sendable {
     }
 }
 
-extension ListSessionsResponseObject {
-    public init(from decoder: Decoder) throws {
+public extension ListSessionsResponseObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.sessions = try container.sdkDecodeRequired(.sessions)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        sessions = try container.sdkDecodeRequired(.sessions)
     }
 }
 
@@ -95,7 +95,6 @@ public indirect enum UpdateSandboxRequestBodyNetworkId: Sendable {
 }
 
 extension UpdateSandboxRequestBodyNetworkId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -138,10 +137,10 @@ public struct UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapVa
     }
 }
 
-extension UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapValueItemMatchHeadersItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapValueItemMatchHeadersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }

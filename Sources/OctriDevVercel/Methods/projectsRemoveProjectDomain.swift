@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Removes a domain from a project. Set `removeRedirects` to also remove project domains that redirect to the
     /// domain being deleted.
     ///
@@ -21,7 +21,7 @@ extension ProjectsMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - removeRedirects: Whether to remove all domains from this project that
     ///     redirect to the domain being removed.
-    public static func removeProjectDomain(
+    static func removeProjectDomain(
         config: ClientConfig,
         idOrName: String,
         domain: String,
@@ -38,13 +38,14 @@ extension ProjectsMethods {
                 "/v9/projects/",
                 sdkPathParameter("idOrName", idOrName),
                 "/domains/",
-                sdkPathParameter("domain", domain)
+                sdkPathParameter("domain", domain),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "removeProjectDomain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "removeProjectDomain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -54,6 +55,6 @@ struct RemoveProjectDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.removeRedirects, forKey: SdkCodingKey("removeRedirects"))
+        try keyedContainer.encodeIfPresent(removeRedirects, forKey: SdkCodingKey("removeRedirects"))
     }
 }

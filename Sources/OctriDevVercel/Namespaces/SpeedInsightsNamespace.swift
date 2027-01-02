@@ -20,7 +20,7 @@ public final class SpeedInsightsNamespace: Sendable {
         value: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSpeedInsightsToggleResponse {
-        return try await SpeedInsightsMethods.createSpeedInsightsToggle(
+        try await SpeedInsightsMethods.createSpeedInsightsToggle(
             config: config,
             projectId: projectId,
             value: value,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Retrieves price data for a specific domain, including purchase, renewal, and transfer prices. Use `years` to
     /// request pricing for a particular term, or omit it to use the minimum term for the domain's TLD.
     ///
@@ -16,7 +16,7 @@ extension DomainsRegistrarMethods {
     /// - Parameters:
     ///   - years: The number of years to get the price for. If not provided, the
     ///     minimum number of years for the TLD will be used.
-    public static func getDomainPrice(
+    static func getDomainPrice(
         config: ClientConfig,
         domain: DomainName,
         years: String? = nil,
@@ -39,8 +39,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -54,7 +55,7 @@ extension DomainsRegistrarMethods {
     ///   - domains: an array of at most 50 item(s)
     ///   - years: The number of years to get the price for. If not provided, the
     ///     minimum number of years for the TLD will be used.
-    public static func getBulkPrice(
+    static func getBulkPrice(
         config: ClientConfig,
         domains: [DomainName],
         teamId: String? = nil,
@@ -81,8 +82,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -93,7 +95,7 @@ struct GetBulkPriceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.domains, forKey: SdkCodingKey("domains"))
-        try keyedContainer.encodeIfPresent(self.years, forKey: SdkCodingKey("years"))
+        try keyedContainer.encode(domains, forKey: SdkCodingKey("domains"))
+        try keyedContainer.encodeIfPresent(years, forKey: SdkCodingKey("years"))
     }
 }

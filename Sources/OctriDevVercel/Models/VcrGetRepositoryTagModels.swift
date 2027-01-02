@@ -77,20 +77,20 @@ public struct VcrTag: Codable, Sendable {
     }
 }
 
-extension VcrTag {
-    public init(from decoder: Decoder) throws {
+public extension VcrTag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.imageId = try container.sdkDecodeRequired(.imageId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
-        self.sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tag = try container.sdkDecodeRequired(.tag)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.arch = try container.sdkDecodeIfPresent(.arch)
-        self.platform = try container.sdkDecodeIfPresent(.platform)
-        self.pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        imageId = try container.sdkDecodeRequired(.imageId)
+        kind = try container.sdkDecodeRequired(.kind)
+        manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
+        sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
+        status = try container.sdkDecodeIfPresent(.status)
+        tag = try container.sdkDecodeRequired(.tag)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        arch = try container.sdkDecodeIfPresent(.arch)
+        platform = try container.sdkDecodeIfPresent(.platform)
+        pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
     }
 }
 

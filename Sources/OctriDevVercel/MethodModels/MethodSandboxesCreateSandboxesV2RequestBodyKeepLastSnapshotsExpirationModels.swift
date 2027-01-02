@@ -13,7 +13,6 @@ public indirect enum CreateSandboxesV2RequestBodyKeepLastSnapshotsExpiration: Se
 }
 
 extension CreateSandboxesV2RequestBodyKeepLastSnapshotsExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -62,10 +61,10 @@ public struct GetOrCreateDriveResponseValue: Codable, Sendable {
     }
 }
 
-extension GetOrCreateDriveResponseValue {
-    public init(from decoder: Decoder) throws {
+public extension GetOrCreateDriveResponseValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.drive = try container.sdkDecodeRequired(.drive)
+        drive = try container.sdkDecodeRequired(.drive)
     }
 }
 
@@ -83,18 +82,18 @@ public struct CreateSandboxesByNameForkV3RequestBodyMountsValue: Codable, Sendab
     public init(drive: String, mode: CreateSandboxesByNameForkV3RequestBodyMountsValueMode? = nil) throws {
         self.drive = drive
         self.mode = mode
-            try validateLength("drive", self.drive, min: nil, max: 64)
-            try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("drive", self.drive, min: nil, max: 64)
+        try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
-extension CreateSandboxesByNameForkV3RequestBodyMountsValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateSandboxesByNameForkV3RequestBodyMountsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.drive = try container.sdkDecodeRequired(.drive)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-            try validateLength("drive", self.drive, min: nil, max: 64)
-            try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
+        drive = try container.sdkDecodeRequired(.drive)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        try validateLength("drive", drive, min: nil, max: 64)
+        try sdkValidatePattern("drive", drive, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
@@ -114,7 +113,6 @@ public indirect enum UpdateSandboxRequestBodySnapshotExpiration: Sendable {
 }
 
 extension UpdateSandboxRequestBodySnapshotExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -163,10 +161,10 @@ public struct KillSessionCommandResponse: Codable, Sendable {
     }
 }
 
-extension KillSessionCommandResponse {
-    public init(from decoder: Decoder) throws {
+public extension KillSessionCommandResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
+        command = try container.sdkDecodeRequired(.command)
     }
 }
 
@@ -212,12 +210,12 @@ public struct CreateSandboxesByNameForkV2RequestBodyResources: Codable, Sendable
     }
 }
 
-extension CreateSandboxesByNameForkV2RequestBodyResources {
-    public init(from decoder: Decoder) throws {
+public extension CreateSandboxesByNameForkV2RequestBodyResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vcpus = try container.sdkDecodeIfPresent(.vcpus)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        if let value = self.vcpus {
+        vcpus = try container.sdkDecodeIfPresent(.vcpus)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        if let value = vcpus {
             try validateRange(
                 "vcpus",
                 Double(value),
@@ -228,7 +226,7 @@ extension CreateSandboxesByNameForkV2RequestBodyResources {
                 multipleOf: nil
             )
         }
-        if let value = self.memory {
+        if let value = memory {
             try validateRange(
                 "memory",
                 Double(value),
@@ -278,13 +276,13 @@ public struct UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapVa
     }
 }
 
-extension UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapValueItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.transform = try container.sdkDecodeIfPresent(.transform)
-        self.forwardUrl = try container.sdkDecodeIfPresent(.forwardUrl)
-        self.response = try container.sdkDecodeIfPresent(.response)
+        match = try container.sdkDecodeIfPresent(.match)
+        transform = try container.sdkDecodeIfPresent(.transform)
+        forwardUrl = try container.sdkDecodeIfPresent(.forwardUrl)
+        response = try container.sdkDecodeIfPresent(.response)
     }
 }
 
@@ -312,13 +310,13 @@ public struct GetNamedSandboxResponse: Codable, Sendable {
     }
 }
 
-extension GetNamedSandboxResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetNamedSandboxResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resumed = try container.sdkDecodeRequired(.resumed)
-        self.routes = try container.sdkDecodeRequired(.routes)
-        self.sandbox = try container.sdkDecodeRequired(.sandbox)
-        self.session = try container.sdkDecodeRequired(.session)
+        resumed = try container.sdkDecodeRequired(.resumed)
+        routes = try container.sdkDecodeRequired(.routes)
+        sandbox = try container.sdkDecodeRequired(.sandbox)
+        session = try container.sdkDecodeRequired(.session)
     }
 }
 
@@ -335,10 +333,10 @@ public struct UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapVa
     }
 }
 
-extension UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapValueItemTransformItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSessionNetworkPolicyRequestBodyWithAllowAllowObjectListMapValueItemTransformItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
+        headers = try container.sdkDecodeIfPresent(.headers)
     }
 }
 
@@ -356,18 +354,18 @@ public struct CreateSandboxesV2RequestBodyMountsValue: Codable, Sendable {
     public init(drive: String, mode: CreateSandboxesV2RequestBodyMountsValueMode? = nil) throws {
         self.drive = drive
         self.mode = mode
-            try validateLength("drive", self.drive, min: nil, max: 64)
-            try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("drive", self.drive, min: nil, max: 64)
+        try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
-extension CreateSandboxesV2RequestBodyMountsValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateSandboxesV2RequestBodyMountsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.drive = try container.sdkDecodeRequired(.drive)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-            try validateLength("drive", self.drive, min: nil, max: 64)
-            try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
+        drive = try container.sdkDecodeRequired(.drive)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        try validateLength("drive", drive, min: nil, max: 64)
+        try sdkValidatePattern("drive", drive, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
@@ -426,13 +424,13 @@ public struct UpdateSessionNetworkPolicyRequestBodyWithModeInjectionRulesItemMat
     }
 }
 
-extension UpdateSessionNetworkPolicyRequestBodyWithModeInjectionRulesItemMatch {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSessionNetworkPolicyRequestBodyWithModeInjectionRulesItemMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.method = try container.sdkDecodeIfPresent(.method)
-        self.queryString = try container.sdkDecodeIfPresent(.queryString)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
+        path = try container.sdkDecodeIfPresent(.path)
+        method = try container.sdkDecodeIfPresent(.method)
+        queryString = try container.sdkDecodeIfPresent(.queryString)
+        headers = try container.sdkDecodeIfPresent(.headers)
     }
 }
 
@@ -456,11 +454,11 @@ public struct UpdateSessionNetworkPolicyRequestBodyWithModeInjectionRulesItemMat
     }
 }
 
-extension UpdateSessionNetworkPolicyRequestBodyWithModeInjectionRulesItemMatchQueryStringItemKey {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSessionNetworkPolicyRequestBodyWithModeInjectionRulesItemMatchQueryStringItemKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exact = try container.sdkDecodeIfPresent(.exact)
-        self.startsWith = try container.sdkDecodeIfPresent(.startsWith)
+        exact = try container.sdkDecodeIfPresent(.exact)
+        startsWith = try container.sdkDecodeIfPresent(.startsWith)
     }
 }
 
@@ -479,11 +477,11 @@ public struct ListNamedSandboxesResponsePagination: Codable, Sendable {
     }
 }
 
-extension ListNamedSandboxesResponsePagination {
-    public init(from decoder: Decoder) throws {
+public extension ListNamedSandboxesResponsePagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        count = try container.sdkDecodeRequired(.count)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -502,11 +500,11 @@ public struct ListSessionSnapshotsResponseObject: Codable, Sendable {
     }
 }
 
-extension ListSessionSnapshotsResponseObject {
-    public init(from decoder: Decoder) throws {
+public extension ListSessionSnapshotsResponseObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.snapshots = try container.sdkDecodeRequired(.snapshots)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        snapshots = try container.sdkDecodeRequired(.snapshots)
     }
 }
 
@@ -542,38 +540,38 @@ public struct CreateSandboxesByNameForkV2RequestBodyKeepLastSnapshots: Codable, 
         self.expiration = expiration
         self.deleteEvicted = deleteEvicted
         self.clear = clear
-            try validateRange(
-                "count",
-                Double(self.count),
-                min: 1,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "count",
+            Double(self.count),
+            min: 1,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension CreateSandboxesByNameForkV2RequestBodyKeepLastSnapshots {
-    public init(from decoder: Decoder) throws {
+public extension CreateSandboxesByNameForkV2RequestBodyKeepLastSnapshots {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.deleteEvicted = try container.sdkDecodeIfPresent(.deleteEvicted)
-            try validateRange(
-                "count",
-                Double(self.count),
-                min: 1,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        count = try container.sdkDecodeRequired(.count)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        deleteEvicted = try container.sdkDecodeIfPresent(.deleteEvicted)
+        try validateRange(
+            "count",
+            Double(count),
+            min: 1,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension CreateSandboxesByNameForkV2RequestBodyKeepLastSnapshots {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateSandboxesByNameForkV2RequestBodyKeepLastSnapshots {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(count, forKey: .count)
         try container.encodeIfPresent(expiration, forKey: .expiration)
@@ -596,17 +594,17 @@ public struct CreateSandboxesV4RequestBodyMountsValue: Codable, Sendable {
     public init(drive: String, mode: CreateSandboxesV4RequestBodyMountsValueMode? = nil) throws {
         self.drive = drive
         self.mode = mode
-            try validateLength("drive", self.drive, min: nil, max: 64)
-            try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("drive", self.drive, min: nil, max: 64)
+        try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
-extension CreateSandboxesV4RequestBodyMountsValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateSandboxesV4RequestBodyMountsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.drive = try container.sdkDecodeRequired(.drive)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-            try validateLength("drive", self.drive, min: nil, max: 64)
-            try sdkValidatePattern("drive", self.drive, #"^[a-zA-Z0-9_-]+$"#)
+        drive = try container.sdkDecodeRequired(.drive)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        try validateLength("drive", drive, min: nil, max: 64)
+        try sdkValidatePattern("drive", drive, #"^[a-zA-Z0-9_-]+$"#)
     }
 }

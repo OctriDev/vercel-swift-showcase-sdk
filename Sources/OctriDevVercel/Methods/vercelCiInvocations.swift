@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
-    public struct ListVercelCiInvocationsOptions: Codable, Sendable {
+public extension VercelCiMethods {
+    struct ListVercelCiInvocationsOptions: Codable, Sendable {
         public var provider: ListVercelCiInvocationsProvider?
         public var repository: String?
         public var branchName: String?
@@ -76,7 +76,7 @@ extension VercelCiMethods {
     ///   - cursor: Pagination cursor from a previous response.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listVercelCiInvocations(
+    static func listVercelCiInvocations(
         config: ClientConfig,
         options: ListVercelCiInvocationsOptions,
         requestOptions: RequestOptions? = nil
@@ -121,8 +121,9 @@ extension VercelCiMethods {
                 "401": ListVercelCiInvocationsUnauthorizedError.self,
                 "403": ListVercelCiInvocationsPermissionDeniedError.self,
                 "429": ListVercelCiInvocationsRateLimitError.self,
-                "500": ListVercelCiInvocationsInternalServerError.self
-            ])
+                "500": ListVercelCiInvocationsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

@@ -9,7 +9,6 @@ public indirect enum GetTldPriceBadRequestError: Sendable {
 }
 
 extension GetTldPriceBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,15 +36,19 @@ extension GetTldPriceBadRequestError: Codable {
 
 extension GetTldPriceBadRequestError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(TldNotSupported.self, as: Self.tldNotSupported)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(TldNotSupported.self, as: tldNotSupported)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension GetTldPriceBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(TldNotSupported.self) { return .tldNotSupported(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(TldNotSupported.self) {
+            return .tldNotSupported(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }

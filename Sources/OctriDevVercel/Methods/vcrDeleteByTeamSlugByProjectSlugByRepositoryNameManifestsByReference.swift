@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Deletes an image manifest from a Docker repository by its content-addressable digest. Use this operation to
     /// remove a manifest by digest rather than by tag. Supply the repository components and a digest-form `reference`.
     ///
@@ -18,7 +18,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - reference: Content-addressable digest (algorithm:hex).
-    public static func deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    static func deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -48,7 +48,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/manifests/",
-                sdkPathParameter("reference", reference)
+                sdkPathParameter("reference", reference),
             ].joined(),
             config: config,
             decoder: .json,

@@ -10,7 +10,6 @@ public indirect enum UpdateProjectCheckResponseSource: Sendable {
 }
 
 extension UpdateProjectCheckResponseSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,12 +40,12 @@ extension UpdateProjectCheckResponseSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateProjectCheckResponseSourceIntegration.self,
-            as: Self.updateProjectCheckResponseSourceIntegration
+            as: updateProjectCheckResponseSourceIntegration
         )
-        closest.offer(UpdateProjectCheckResponseSourceWebhook.self, as: Self.updateProjectCheckResponseSourceWebhook)
+        closest.offer(UpdateProjectCheckResponseSourceWebhook.self, as: updateProjectCheckResponseSourceWebhook)
         closest.offer(
             UpdateProjectCheckResponseSourceGitProvider.self,
-            as: Self.updateProjectCheckResponseSourceGitProvider
+            as: updateProjectCheckResponseSourceGitProvider
         )
     }
 }
@@ -56,17 +55,17 @@ extension UpdateProjectCheckResponseSource {
         if let value = try? container.decode(
             UpdateProjectCheckResponseSourceIntegration.self
         ) {
-            return             .updateProjectCheckResponseSourceIntegration(value)
+            return .updateProjectCheckResponseSourceIntegration(value)
         }
         if let value = try? container.decode(
             UpdateProjectCheckResponseSourceWebhook.self
         ) {
-            return             .updateProjectCheckResponseSourceWebhook(value)
+            return .updateProjectCheckResponseSourceWebhook(value)
         }
         if let value = try? container.decode(
             UpdateProjectCheckResponseSourceGitProvider.self
         ) {
-            return             .updateProjectCheckResponseSourceGitProvider(value)
+            return .updateProjectCheckResponseSourceGitProvider(value)
         }
         return nil
     }
@@ -84,24 +83,24 @@ public struct UpdateProjectCheckResponseSourceWebhook: Codable, Sendable {
     public init(kind: UpdateProjectCheckResponseSourceWebhookKind, webhookId: String? = nil) throws {
         self.kind = kind
         self.webhookId = webhookId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                UpdateProjectCheckResponseSourceWebhookKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            UpdateProjectCheckResponseSourceWebhookKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateProjectCheckResponseSourceWebhook {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectCheckResponseSourceWebhook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.webhookId = try container.sdkDecodeIfPresent(.webhookId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                UpdateProjectCheckResponseSourceWebhookKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        webhookId = try container.sdkDecodeIfPresent(.webhookId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            UpdateProjectCheckResponseSourceWebhookKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -132,27 +131,27 @@ public struct UpdateProjectCheckResponseSourceIntegration: Codable, Sendable {
         self.kind = kind
         self.externalResourceId = externalResourceId
         self.resourceId = resourceId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                UpdateProjectCheckResponseSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            UpdateProjectCheckResponseSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateProjectCheckResponseSourceIntegration {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectCheckResponseSourceIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                UpdateProjectCheckResponseSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        kind = try container.sdkDecodeRequired(.kind)
+        externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            UpdateProjectCheckResponseSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -175,25 +174,25 @@ public struct UpdateProjectCheckResponseSourceGitProvider: Codable, Sendable {
         self.externalCheckName = externalCheckName
         self.kind = kind
         self.provider = provider
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                UpdateProjectCheckResponseSourceGitProviderKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            UpdateProjectCheckResponseSourceGitProviderKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateProjectCheckResponseSourceGitProvider {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectCheckResponseSourceGitProvider {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.externalCheckName = try container.sdkDecodeRequired(.externalCheckName)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.provider = try container.sdkDecodeRequired(.provider)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                UpdateProjectCheckResponseSourceGitProviderKind.allCases.map(\.rawValue)
-            )
+        externalCheckName = try container.sdkDecodeRequired(.externalCheckName)
+        kind = try container.sdkDecodeRequired(.kind)
+        provider = try container.sdkDecodeRequired(.provider)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            UpdateProjectCheckResponseSourceGitProviderKind.allCases.map(\.rawValue)
+        )
     }
 }
 

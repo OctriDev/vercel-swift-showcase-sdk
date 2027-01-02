@@ -9,7 +9,6 @@ public indirect enum CreateKmsIssuerPolicyResponse: Sendable {
 }
 
 extension CreateKmsIssuerPolicyResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension CreateKmsIssuerPolicyResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateKmsIssuerPolicyResponseProjectGrant.self,
-            as: Self.createKmsIssuerPolicyResponseProjectGrant
+            as: createKmsIssuerPolicyResponseProjectGrant
         )
-        closest.offer(CreateKmsIssuerPolicyResponseConnexGrant.self, as: Self.createKmsIssuerPolicyResponseConnexGrant)
+        closest.offer(CreateKmsIssuerPolicyResponseConnexGrant.self, as: createKmsIssuerPolicyResponseConnexGrant)
     }
 }
 
@@ -50,12 +49,12 @@ extension CreateKmsIssuerPolicyResponse {
         if let value = try? container.decode(
             CreateKmsIssuerPolicyResponseProjectGrant.self
         ) {
-            return             .createKmsIssuerPolicyResponseProjectGrant(value)
+            return .createKmsIssuerPolicyResponseProjectGrant(value)
         }
         if let value = try? container.decode(
             CreateKmsIssuerPolicyResponseConnexGrant.self
         ) {
-            return             .createKmsIssuerPolicyResponseConnexGrant(value)
+            return .createKmsIssuerPolicyResponseConnexGrant(value)
         }
         return nil
     }
@@ -100,29 +99,29 @@ public struct CreateKmsIssuerPolicyResponseProjectGrant: Codable, Sendable {
         self.teamId = teamId
         self.updatedAt = updatedAt
         self.tokenClaims = tokenClaims
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateKmsIssuerPolicyResponseProjectGrantKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            CreateKmsIssuerPolicyResponseProjectGrantKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateKmsIssuerPolicyResponseProjectGrant {
-    public init(from decoder: Decoder) throws {
+public extension CreateKmsIssuerPolicyResponseProjectGrant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.tokenClaims = try container.sdkDecodeIfPresent(.tokenClaims)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateKmsIssuerPolicyResponseProjectGrantKind.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        environments = try container.sdkDecodeRequired(.environments)
+        kind = try container.sdkDecodeRequired(.kind)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        tokenClaims = try container.sdkDecodeIfPresent(.tokenClaims)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            CreateKmsIssuerPolicyResponseProjectGrantKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -153,27 +152,27 @@ public struct CreateKmsIssuerPolicyResponseConnexGrant: Codable, Sendable {
         self.kind = kind
         self.updatedAt = updatedAt
         self.tokenClaims = tokenClaims
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateKmsIssuerPolicyResponseConnexGrantKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            CreateKmsIssuerPolicyResponseConnexGrantKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateKmsIssuerPolicyResponseConnexGrant {
-    public init(from decoder: Decoder) throws {
+public extension CreateKmsIssuerPolicyResponseConnexGrant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.tokenClaims = try container.sdkDecodeIfPresent(.tokenClaims)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateKmsIssuerPolicyResponseConnexGrantKind.allCases.map(\.rawValue)
-            )
+        clientId = try container.sdkDecodeRequired(.clientId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        kind = try container.sdkDecodeRequired(.kind)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        tokenClaims = try container.sdkDecodeIfPresent(.tokenClaims)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            CreateKmsIssuerPolicyResponseConnexGrantKind.allCases.map(\.rawValue)
+        )
     }
 }
 

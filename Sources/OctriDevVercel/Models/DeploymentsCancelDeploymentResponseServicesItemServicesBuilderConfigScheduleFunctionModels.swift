@@ -21,16 +21,16 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesBuilderCon
     ) throws {
         self.entrypoints = entrypoints
         self.outputPath = outputPath
-            try validateItems("entrypoints", self.entrypoints, min: 1, max: nil)
+        try validateItems("entrypoints", self.entrypoints, min: 1, max: nil)
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunction {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.entrypoints = try container.sdkDecodeRequired(.entrypoints)
-        self.outputPath = try container.sdkDecodeRequired(.outputPath)
-            try validateItems("entrypoints", self.entrypoints, min: 1, max: nil)
+        entrypoints = try container.sdkDecodeRequired(.entrypoints)
+        outputPath = try container.sdkDecodeRequired(.outputPath)
+        try validateItems("entrypoints", entrypoints, min: 1, max: nil)
     }
 }
 
@@ -42,7 +42,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2R
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -52,7 +51,8 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItem
         if let value = try? container.decode(
             CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemHostValueObject.self
         ) {
-            self = .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemHostValueObject(value)
+            self =
+                .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemHostValueObject(value)
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -62,7 +62,9 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItem
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemHostValueObject(value):
+        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemHostValueObject(
+            value
+        ):
             try container.encode(value)
         }
     }

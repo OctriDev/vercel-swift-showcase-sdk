@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Accepts a project transfer request initiated by another team. Use the `code` from the transfer request and
     /// optionally set the new project name, paid features, or accepted policies. The transfer response includes the
     /// project name and details about partner calls, resource transfer errors, and transferred stores.
@@ -20,7 +20,7 @@ extension ProjectsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - newProjectName: The desired name for the project
-    public static func acceptProjectTransferRequest(
+    static func acceptProjectTransferRequest(
         config: ClientConfig,
         code: String,
         teamId: String? = nil,
@@ -30,7 +30,7 @@ extension ProjectsMethods {
         acceptedPolicies: SdkMap<AcceptProjectTransferRequestRequestBodyAcceptedPoliciesValue>? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AcceptProjectTransferRequestResponse {
-        if let newProjectName = newProjectName {
+        if let newProjectName {
             try validateLength("newProjectName", newProjectName, max: 100)
         }
 
@@ -47,7 +47,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "acceptProjectTransferRequest", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "acceptProjectTransferRequest", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -59,8 +60,8 @@ struct AcceptProjectTransferRequestRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.newProjectName, forKey: SdkCodingKey("newProjectName"))
-        try keyedContainer.encodeIfPresent(self.paidFeatures, forKey: SdkCodingKey("paidFeatures"))
-        try keyedContainer.encodeIfPresent(self.acceptedPolicies, forKey: SdkCodingKey("acceptedPolicies"))
+        try keyedContainer.encodeIfPresent(newProjectName, forKey: SdkCodingKey("newProjectName"))
+        try keyedContainer.encodeIfPresent(paidFeatures, forKey: SdkCodingKey("paidFeatures"))
+        try keyedContainer.encodeIfPresent(acceptedPolicies, forKey: SdkCodingKey("acceptedPolicies"))
     }
 }

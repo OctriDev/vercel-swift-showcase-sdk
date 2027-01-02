@@ -70,7 +70,7 @@ enum AiGatewayCommands: CommandGroup {
                 "--user-id",
                 "--refresh-period",
                 "--include-byok-in-quota",
-                "--alert-thresholds"
+                "--alert-thresholds",
             ],
             run: runUpsertAiGatewayBudget
         ),

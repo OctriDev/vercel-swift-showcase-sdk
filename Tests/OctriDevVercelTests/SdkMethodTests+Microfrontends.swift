@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createMicrofrontendsGroupWithApplications")
         let actual = try await client.microfrontends.createGroupWithApplications(
-                    groupName: "MFE Group 1",
-                    defaultApp: example.argument("defaultApp"),
-                    otherApplications: example.argument("otherApplications"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            groupName: "MFE Group 1",
+            defaultApp: example.argument("defaultApp"),
+            otherApplications: example.argument("otherApplications"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -23,10 +23,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getMicrofrontendsConfig")
         let actual = try await client.microfrontends.getConfig(
-                    deploymentId: "deployment-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "deployment-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -34,10 +34,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getMicrofrontendsConfigForProject")
         let actual = try await client.microfrontends.getConfigForProject(
-                    projectIdOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -45,9 +45,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getMicrofrontendsGroups")
         let actual = try await client.microfrontends.getGroups(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -55,10 +55,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getMicrofrontendsInGroup")
         let actual = try await client.microfrontends.getInGroup(
-                    groupId: "group-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            groupId: "group-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

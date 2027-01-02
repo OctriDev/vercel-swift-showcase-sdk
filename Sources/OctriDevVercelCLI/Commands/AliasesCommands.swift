@@ -26,7 +26,7 @@ enum AliasesCommands: CommandGroup {
                 "--until",
                 "--rollback-deployment-id",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListAliases
         ),

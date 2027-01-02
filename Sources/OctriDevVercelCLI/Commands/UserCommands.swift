@@ -18,7 +18,7 @@ enum UserCommands: CommandGroup {
                 "--entity-id",
                 "--with-payload",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListUserEvents
         ),
@@ -58,7 +58,7 @@ enum UserCommands: CommandGroup {
         )
     }
 
-    private static func runGetAuthUser(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runGetAuthUser(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(UserMethods.getAuthUser(config: config))
     }
 

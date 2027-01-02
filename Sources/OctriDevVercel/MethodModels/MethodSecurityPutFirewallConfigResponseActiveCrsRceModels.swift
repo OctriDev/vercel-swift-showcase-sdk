@@ -23,11 +23,11 @@ public struct PutFirewallConfigResponseActiveCrsRce: Codable, Sendable {
     }
 }
 
-extension PutFirewallConfigResponseActiveCrsRce {
-    public init(from decoder: Decoder) throws {
+public extension PutFirewallConfigResponseActiveCrsRce {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeRequired(.action)
+        active = try container.sdkDecodeRequired(.active)
     }
 }
 
@@ -71,14 +71,14 @@ public struct PutFirewallConfigRequestBodyRulesItemConditionGroupItemConditionsI
     }
 }
 
-extension PutFirewallConfigRequestBodyRulesItemConditionGroupItemConditionsItem {
-    public init(from decoder: Decoder) throws {
+public extension PutFirewallConfigRequestBodyRulesItemConditionGroupItemConditionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.neg = try container.sdkDecodeIfPresent(.neg)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        type = try container.sdkDecodeRequired(.type)
+        op = try container.sdkDecodeRequired(.op)
+        neg = try container.sdkDecodeIfPresent(.neg)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -160,11 +160,11 @@ public struct GetSecurityFirewallConfigResponseDraftCrsPhp: Codable, Sendable {
     }
 }
 
-extension GetSecurityFirewallConfigResponseDraftCrsPhp {
-    public init(from decoder: Decoder) throws {
+public extension GetSecurityFirewallConfigResponseDraftCrsPhp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeRequired(.action)
+        active = try container.sdkDecodeRequired(.active)
     }
 }
 
@@ -207,14 +207,14 @@ public struct PutFirewallConfigRequestBodyIpsItem: Codable, Sendable {
     }
 }
 
-extension PutFirewallConfigRequestBodyIpsItem {
-    public init(from decoder: Decoder) throws {
+public extension PutFirewallConfigRequestBodyIpsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hostname = try container.sdkDecodeRequired(.hostname)
-        self.ip = try container.sdkDecodeRequired(.ip)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.notes = try container.sdkDecodeIfPresent(.notes)
+        hostname = try container.sdkDecodeRequired(.hostname)
+        ip = try container.sdkDecodeRequired(.ip)
+        action = try container.sdkDecodeRequired(.action)
+        id = try container.sdkDecodeIfPresent(.id)
+        notes = try container.sdkDecodeIfPresent(.notes)
     }
 }
 
@@ -245,10 +245,10 @@ public struct GenerateFirewallRuleResponseRuleConditionGroupItem: Codable, Senda
     }
 }
 
-extension GenerateFirewallRuleResponseRuleConditionGroupItem {
-    public init(from decoder: Decoder) throws {
+public extension GenerateFirewallRuleResponseRuleConditionGroupItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conditions = try container.sdkDecodeRequired(.conditions)
+        conditions = try container.sdkDecodeRequired(.conditions)
     }
 }
 
@@ -287,26 +287,26 @@ public struct UpdateFirewallConfigRequestBodyCrsUpdateValue: Codable, Sendable {
         self.description = description
         self.valid = valid
         self.validationErrors = validationErrors
-            try validateLength("name", self.name, min: nil, max: 160)
-            try validateItems("conditionGroup", self.conditionGroup, min: nil, max: 25)
+        try validateLength("name", self.name, min: nil, max: 160)
+        try validateItems("conditionGroup", self.conditionGroup, min: nil, max: 25)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 256)
         }
     }
 }
 
-extension UpdateFirewallConfigRequestBodyCrsUpdateValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFirewallConfigRequestBodyCrsUpdateValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.valid = try container.sdkDecodeIfPresent(.valid)
-        self.validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
-            try validateLength("name", self.name, min: nil, max: 160)
-            try validateItems("conditionGroup", self.conditionGroup, min: nil, max: 25)
-        if let value = self.description {
+        name = try container.sdkDecodeRequired(.name)
+        active = try container.sdkDecodeRequired(.active)
+        conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
+        description = try container.sdkDecodeIfPresent(.description)
+        valid = try container.sdkDecodeIfPresent(.valid)
+        validationErrors = try container.sdkDecodeIfPresent(.validationErrors)
+        try validateLength("name", name, min: nil, max: 160)
+        try validateItems("conditionGroup", conditionGroup, min: nil, max: 25)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 256)
         }
     }
@@ -346,15 +346,15 @@ public struct GetSecurityFirewallConfigResponseDraftRulesetsObjectListItemAction
     }
 }
 
-extension GetSecurityFirewallConfigResponseDraftRulesetsObjectListItemActionMitigate {
-    public init(from decoder: Decoder) throws {
+public extension GetSecurityFirewallConfigResponseDraftRulesetsObjectListItemActionMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
-        self.bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        action = try container.sdkDecodeRequired(.action)
+        actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
+        bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 
@@ -402,14 +402,14 @@ public struct GetSecurityFirewallConfigResponseActiveIpsItem: Codable, Sendable 
     }
 }
 
-extension GetSecurityFirewallConfigResponseActiveIpsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetSecurityFirewallConfigResponseActiveIpsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.hostname = try container.sdkDecodeRequired(.hostname)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ip = try container.sdkDecodeRequired(.ip)
-        self.notes = try container.sdkDecodeIfPresent(.notes)
+        action = try container.sdkDecodeRequired(.action)
+        hostname = try container.sdkDecodeRequired(.hostname)
+        id = try container.sdkDecodeRequired(.id)
+        ip = try container.sdkDecodeRequired(.ip)
+        notes = try container.sdkDecodeIfPresent(.notes)
     }
 }
 
@@ -447,12 +447,12 @@ public struct UpdateFirewallConfigRequestBodyCrsUpdate: Codable, Sendable {
     }
 }
 
-extension UpdateFirewallConfigRequestBodyCrsUpdate {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFirewallConfigRequestBodyCrsUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.value = try container.sdkDecodeRequired(.value)
+        action = try container.sdkDecodeRequired(.action)
+        id = try container.sdkDecodeRequired(.id)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -487,17 +487,17 @@ public struct UpdateFirewallConfigRequestBodyRulesInsert: Codable, Sendable {
     }
 }
 
-extension UpdateFirewallConfigRequestBodyRulesInsert {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFirewallConfigRequestBodyRulesInsert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.value = try container.sdkDecodeRequired(.value)
+        action = try container.sdkDecodeRequired(.action)
+        id = try container.sdkDecodeIfPresent(.id)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
-extension UpdateFirewallConfigRequestBodyRulesInsert {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateFirewallConfigRequestBodyRulesInsert {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(action, forKey: .action)
         try container.encode(id, forKey: .id)
@@ -536,12 +536,12 @@ public struct UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId: C
     }
 }
 
-extension UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.value = try container.sdkDecodeRequired(.value)
+        action = try container.sdkDecodeRequired(.action)
+        id = try container.sdkDecodeRequired(.id)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -576,13 +576,13 @@ public struct GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapVal
     }
 }
 
-extension GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueAnomalyAlertsValue {
-    public init(from decoder: Decoder) throws {
+public extension GetActiveAttackStatusResponseObjectAnomaliesItemAffectedHostMapValueAnomalyAlertsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.atMinute = try container.sdkDecodeRequired(.atMinute)
-        self.avgRequests = try container.sdkDecodeRequired(.avgRequests)
-        self.stddevRequests = try container.sdkDecodeRequired(.stddevRequests)
-        self.totalRequestsMinute = try container.sdkDecodeRequired(.totalRequestsMinute)
-        self.zscore = try container.sdkDecodeRequired(.zscore)
+        atMinute = try container.sdkDecodeRequired(.atMinute)
+        avgRequests = try container.sdkDecodeRequired(.avgRequests)
+        stddevRequests = try container.sdkDecodeRequired(.stddevRequests)
+        totalRequestsMinute = try container.sdkDecodeRequired(.totalRequestsMinute)
+        zscore = try container.sdkDecodeRequired(.zscore)
     }
 }

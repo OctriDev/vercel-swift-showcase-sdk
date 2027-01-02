@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Completes a blob upload to a Docker repository. Include the final data chunk in the request body for a
     /// monolithic upload, or omit it to finalize a previously uploaded chunked blob. Supply the upload session `uuid`
     /// and the blob's `digest`.
@@ -22,7 +22,7 @@ extension VcrMethods {
     ///   - repositoryName: Single Docker repository name component.
     ///   - uuid: Blob upload session identifier.
     ///   - digest: Content-addressable digest (algorithm:hex).
-    public static func replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    static func replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -56,7 +56,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/blobs/uploads/",
-                sdkPathParameter("uuid", uuid)
+                sdkPathParameter("uuid", uuid),
             ].joined(),
             config: config,
             query: [
@@ -64,7 +64,8 @@ extension VcrMethods {
             ],
             decoder: .json,
             operationId: "replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

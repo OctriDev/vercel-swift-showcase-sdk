@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Checks whether the user-provided Global Config associated with an integration resource is available. Use this
     /// operation when the user has enabled Global Config syncing to check the configuration; the documented response
     /// schema includes `digest`, `items`, and `updatedAt`.
     ///
     /// When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
     /// of the Global Config.
-    public static func headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+    static func headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
@@ -27,14 +27,15 @@ extension MarketplaceMethods {
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/resources/",
                 sdkPathParameter("resourceId", resourceId),
-                "/experimentation/global-config"
+                "/experimentation/global-config",
             ].joined(),
             config: config,
             decoder: .empty,
             operationId: """
-    headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentatio\
-    nGlobalConfig
-    """, options: requestOptions)
+            headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentatio\
+            nGlobalConfig
+            """, options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -44,29 +45,32 @@ extension MarketplaceMethods {
     ///
     /// When the user enabled Global Config syncing, then this endpoint can be used by the partner to fetch the contents
     /// of the Global Config.
-    public static func getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+    static func getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         requestOptions: RequestOptions? = nil
     ) async
         throws -> GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
-        let responseEnvelope: SdkResponse<GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> =
+        let responseEnvelope: SdkResponse<
+            GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+        > =
             try await sdkRequest(
-            "GET",
-            [
-                "/v1/installations/",
-                sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/resources/",
-                sdkPathParameter("resourceId", resourceId),
-                "/experimentation/global-config"
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: """
-    getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentation\
-    GlobalConfig
-    """, options: requestOptions)
+                "GET",
+                [
+                    "/v1/installations/",
+                    sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
+                    "/resources/",
+                    sdkPathParameter("resourceId", resourceId),
+                    "/experimentation/global-config",
+                ].joined(),
+                config: config,
+                decoder: .json,
+                operationId: """
+                getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentation\
+                GlobalConfig
+                """, options: requestOptions
+            )
         return responseEnvelope.data
     }
 
@@ -76,33 +80,40 @@ extension MarketplaceMethods {
     ///
     /// When the user enabled Global Config syncing, then this endpoint can be used by the partner to push their
     /// configuration data into the relevant Global Config.
-    public static func replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+    static func replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
         data: [String: JSONValue],
         requestOptions: RequestOptions? = nil
     ) async
-        throws -> ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
-        let requestBody = ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigRequestBody(data: data)
+        throws
+        -> ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
+        let requestBody =
+            ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigRequestBody(
+                data: data
+            )
 
-        let responseEnvelope: SdkResponse<ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse> =
+        let responseEnvelope: SdkResponse<
+            ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse
+        > =
             try await sdkRequest(
-            "PUT",
-            [
-                "/v1/installations/",
-                sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/resources/",
-                sdkPathParameter("resourceId", resourceId),
-                "/experimentation/global-config"
-            ].joined(),
-            config: config,
-            body: requestBody,
-            decoder: .json,
-            operationId: """
-    replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimenta\
-    tionGlobalConfig
-    """, options: requestOptions)
+                "PUT",
+                [
+                    "/v1/installations/",
+                    sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
+                    "/resources/",
+                    sdkPathParameter("resourceId", resourceId),
+                    "/experimentation/global-config",
+                ].joined(),
+                config: config,
+                body: requestBody,
+                decoder: .json,
+                operationId: """
+                replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimenta\
+                tionGlobalConfig
+                """, options: requestOptions
+            )
         return responseEnvelope.data
     }
 }
@@ -112,6 +123,6 @@ struct ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExpe
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.data, forKey: SdkCodingKey("data"))
+        try keyedContainer.encode(data, forKey: SdkCodingKey("data"))
     }
 }

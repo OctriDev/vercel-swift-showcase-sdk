@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Starts a blob upload to a Docker repository. Use the optional `mount` and `from` query parameters to request
     /// mounting a blob from another repository; otherwise, the operation initiates an upload session. Use the UUID in
     /// the response's `Location` header for subsequent chunk upload and completion requests.
@@ -22,7 +22,7 @@ extension VcrMethods {
     ///   - repositoryName: Single Docker repository name component.
     ///   - mount: Digest of the blob to mount from another repository.
     ///   - from: Source repository to mount the blob from.
-    public static func createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
+    static func createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -40,18 +40,19 @@ extension VcrMethods {
         try validateLength("repositoryName", repositoryName, max: 255)
         try sdkValidatePattern("repositoryName", repositoryName, #"^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$"#)
 
-        if let mount = mount {
+        if let mount {
             try validateLength("mount", mount, max: 255)
             try sdkValidatePattern("mount", mount, #"^[A-Za-z0-9_+.-]+:[A-Fa-f0-9]+$"#)
         }
 
-        if let from = from {
+        if let from {
             try validateLength("from", from, max: 255)
             try sdkValidatePattern(
                 "from",
                 from,
                 #"^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\/[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\/["#
-            + #"a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$"#)
+                    + #"a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$"#
+            )
         }
 
         let responseEnvelope: SdkResponse<JSONValue> = try await sdkRequest(
@@ -63,7 +64,7 @@ extension VcrMethods {
                 sdkPathParameter("projectSlug", projectSlug),
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
-                "/blobs/uploads/"
+                "/blobs/uploads/",
             ].joined(),
             config: config,
             query: [
@@ -72,7 +73,8 @@ extension VcrMethods {
             ],
             decoder: .json,
             operationId: "createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

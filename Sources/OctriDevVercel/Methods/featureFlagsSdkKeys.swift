@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Lists the SDK keys for a project. Use `projectIdOrName` to select the project whose keys you want to inspect.
     /// The response contains safe key metadata and does not include cleartext secrets.
     ///
@@ -17,7 +17,7 @@ extension FeatureFlagsMethods {
     ///   - projectIdOrName: The project id or name
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSdkKeys(
+    static func getSdkKeys(
         config: ClientConfig,
         projectIdOrName: String,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension FeatureFlagsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getSdkKeys", options: requestOptions)
+            ], decoder: .json, operationId: "getSdkKeys", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -45,7 +46,7 @@ extension FeatureFlagsMethods {
     ///   - projectIdOrName: The project id or name
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createSdkKey(
+    static func createSdkKey(
         config: ClientConfig,
         projectIdOrName: String,
         sdkKeyType: CreateSdkKeyRequestBodySdkKeyType,
@@ -64,7 +65,8 @@ extension FeatureFlagsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createSdkKey", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createSdkKey", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -86,8 +88,8 @@ struct CreateSdkKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.sdkKeyType, forKey: SdkCodingKey("sdkKeyType"))
-        try keyedContainer.encode(self.environment, forKey: SdkCodingKey("environment"))
-        try keyedContainer.encodeIfPresent(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(sdkKeyType, forKey: SdkCodingKey("sdkKeyType"))
+        try keyedContainer.encode(environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encodeIfPresent(label, forKey: SdkCodingKey("label"))
     }
 }

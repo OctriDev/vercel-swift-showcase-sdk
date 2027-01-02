@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Retrieves the status and details of a command executed in a session, including its exit code if it has finished.
     /// Set `wait` to true to block the request until the command finishes.
     ///
@@ -21,7 +21,7 @@ extension SandboxesMethods {
     ///     execution. Useful for synchronously waiting for command completion.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSessionCommand(
+    static func getSessionCommand(
         config: ClientConfig,
         sessionId: String,
         cmdId: String,
@@ -36,14 +36,15 @@ extension SandboxesMethods {
                 "/v2/sandboxes/sessions/",
                 sdkPathParameter("sessionId", sessionId),
                 "/cmd/",
-                sdkPathParameter("cmdId", cmdId)
+                sdkPathParameter("cmdId", cmdId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("wait", value: wait),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getSessionCommand", options: requestOptions)
+            ], decoder: .json, operationId: "getSessionCommand", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -22,7 +22,7 @@ public final class FeatureFlagsNamespace: Sendable {
         options: FeatureFlagsMethods.ListFlagsV2Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFlagsV2Response {
-        return try await FeatureFlagsMethods.listFlagsV2(
+        try await FeatureFlagsMethods.listFlagsV2(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -38,7 +38,7 @@ public final class FeatureFlagsNamespace: Sendable {
         options: FeatureFlagsMethods.ListFlagsV2Options,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListFlagsV2ResponseDataItem, Swift.Error> {
-        return FeatureFlagsMethods.listFlagsV2Paginated(
+        FeatureFlagsMethods.listFlagsV2Paginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -55,7 +55,7 @@ public final class FeatureFlagsNamespace: Sendable {
         options: FeatureFlagsMethods.ListFlagsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFlagsResponse {
-        return try await FeatureFlagsMethods.listFlags(config: config, options: options, requestOptions: requestOptions)
+        try await FeatureFlagsMethods.listFlags(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists feature flags for a project, with optional filtering by state, slug or description, and tags. Use the
@@ -68,7 +68,7 @@ public final class FeatureFlagsNamespace: Sendable {
         options: FeatureFlagsMethods.ListFlagsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Flag, Swift.Error> {
-        return FeatureFlagsMethods.listFlagsPaginated(config: config, options: options, requestOptions: requestOptions)
+        FeatureFlagsMethods.listFlagsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Creates a feature flag for a project with a unique project-level slug, a flag kind, and environment
@@ -81,7 +81,7 @@ public final class FeatureFlagsNamespace: Sendable {
         options: FeatureFlagsMethods.CreateFlagOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateFlagResponse {
-        return try await FeatureFlagsMethods.createFlag(
+        try await FeatureFlagsMethods.createFlag(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -102,7 +102,7 @@ public final class FeatureFlagsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Flag {
-        return try await FeatureFlagsMethods.getFlag(
+        try await FeatureFlagsMethods.getFlag(
             config: config,
             projectIdOrName: projectIdOrName,
             flagIdOrSlug: flagIdOrSlug,
@@ -124,7 +124,7 @@ public final class FeatureFlagsNamespace: Sendable {
         options: FeatureFlagsMethods.UpdateFlagOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateFlagResponse {
-        return try await FeatureFlagsMethods.updateFlag(
+        try await FeatureFlagsMethods.updateFlag(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -147,7 +147,7 @@ public final class FeatureFlagsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FeatureFlagsMethods.deleteFlag(
+        try await FeatureFlagsMethods.deleteFlag(
             config: config,
             projectIdOrName: projectIdOrName,
             flagIdOrSlug: flagIdOrSlug,
@@ -160,17 +160,17 @@ public final class FeatureFlagsNamespace: Sendable {
     }
 }
 
-extension FeatureFlagsNamespace {
+public extension FeatureFlagsNamespace {
     /// Lists the versions recorded for a feature flag in a project. Use `cursor` to continue through the results and
     /// `environment` to filter versions by environment. The response includes pagination information alongside the
     /// version records.
     ///
     /// Lists flag versions for a given flag.
-    public func listFlagVersions(
+    func listFlagVersions(
         options: FeatureFlagsMethods.ListFlagVersionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFlagVersionsResponse {
-        return try await FeatureFlagsMethods.listFlagVersions(
+        try await FeatureFlagsMethods.listFlagVersions(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -181,13 +181,13 @@ extension FeatureFlagsNamespace {
     /// environments are configured, and the project's flag-related metadata.
     ///
     /// Retrieve feature flag settings for a project.
-    public func getFlagSettings(
+    func getFlagSettings(
         projectIdOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetFlagSettingsResponse {
-        return try await FeatureFlagsMethods.getFlagSettings(
+        try await FeatureFlagsMethods.getFlagSettings(
             config: config,
             projectIdOrName: projectIdOrName,
             teamId: teamId,
@@ -201,7 +201,7 @@ extension FeatureFlagsNamespace {
     /// fields and size limits. The response contains the resulting settings.
     ///
     /// Update feature flag settings for a project.
-    public func updateFlagSettings(
+    func updateFlagSettings(
         projectIdOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -210,7 +210,7 @@ extension FeatureFlagsNamespace {
         environments: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateFlagSettingsResponse {
-        return try await FeatureFlagsMethods.updateFlagSettings(
+        try await FeatureFlagsMethods.updateFlagSettings(
             config: config,
             projectIdOrName: projectIdOrName,
             teamId: teamId,
@@ -226,14 +226,14 @@ extension FeatureFlagsNamespace {
     /// returned and `cursor` to continue through the results.
     ///
     /// Retrieve feature flag settings for projects in a team.
-    public func listTeamFlagSettings(
+    func listTeamFlagSettings(
         teamId: String,
         limit: Int? = nil,
         cursor: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTeamFlagSettingsResponse {
-        return try await FeatureFlagsMethods.listTeamFlagSettings(
+        try await FeatureFlagsMethods.listTeamFlagSettings(
             config: config,
             teamId: teamId,
             limit: limit,
@@ -248,11 +248,11 @@ extension FeatureFlagsNamespace {
     /// next cursor for pagination.
     ///
     /// Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
-    public func listTeamFlagsV2(
+    func listTeamFlagsV2(
         options: FeatureFlagsMethods.ListTeamFlagsV2Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTeamFlagsV2Response {
-        return try await FeatureFlagsMethods.listTeamFlagsV2(
+        try await FeatureFlagsMethods.listTeamFlagsV2(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -264,11 +264,11 @@ extension FeatureFlagsNamespace {
     /// next cursor for pagination.
     ///
     /// Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
-    public func listTeamFlagsV2Paginated(
+    func listTeamFlagsV2Paginated(
         options: FeatureFlagsMethods.ListTeamFlagsV2Options,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListTeamFlagsV2ResponseDataItem, Swift.Error> {
-        return FeatureFlagsMethods.listTeamFlagsV2Paginated(
+        FeatureFlagsMethods.listTeamFlagsV2Paginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -281,11 +281,11 @@ extension FeatureFlagsNamespace {
     ///
     /// Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
     /// pagination.
-    public func listTeamFlags(
+    func listTeamFlags(
         options: FeatureFlagsMethods.ListTeamFlagsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTeamFlagsResponse {
-        return try await FeatureFlagsMethods.listTeamFlags(
+        try await FeatureFlagsMethods.listTeamFlags(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -298,11 +298,11 @@ extension FeatureFlagsNamespace {
     ///
     /// Retrieve all feature flags for a team across all projects. The list can be filtered by state and supports
     /// pagination.
-    public func listTeamFlagsPaginated(
+    func listTeamFlagsPaginated(
         options: FeatureFlagsMethods.ListTeamFlagsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Flag, Swift.Error> {
-        return FeatureFlagsMethods.listTeamFlagsPaginated(
+        FeatureFlagsMethods.listTeamFlagsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -310,17 +310,17 @@ extension FeatureFlagsNamespace {
     }
 }
 
-extension FeatureFlagsNamespace {
+public extension FeatureFlagsNamespace {
     /// Creates a feature flag segment for a project. Supply `slug`, `label`, `data`, and `hint`; `data` can define
     /// segment rules and include or exclude data. A 201 response returns the created segment with its generated
     /// identifier.
     ///
     /// Create a new feature flag segment.
-    public func createFlagSegment(
+    func createFlagSegment(
         options: FeatureFlagsMethods.CreateFlagSegmentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateFlagSegmentResponse {
-        return try await FeatureFlagsMethods.createFlagSegment(
+        try await FeatureFlagsMethods.createFlagSegment(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -331,14 +331,14 @@ extension FeatureFlagsNamespace {
     /// the segment records.
     ///
     /// List all feature flag segments for a project.
-    public func listFlagSegments(
+    func listFlagSegments(
         projectIdOrName: String,
         withMetadata: Bool? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFlagSegmentsResponse {
-        return try await FeatureFlagsMethods.listFlagSegments(
+        try await FeatureFlagsMethods.listFlagSegments(
             config: config,
             projectIdOrName: projectIdOrName,
             withMetadata: withMetadata,
@@ -352,7 +352,7 @@ extension FeatureFlagsNamespace {
     /// the response includes segment metadata.
     ///
     /// Retrieve a feature flag segment by ID or slug.
-    public func getFlagSegment(
+    func getFlagSegment(
         projectIdOrName: String,
         segmentIdOrSlug: String,
         withMetadata: Bool? = nil,
@@ -360,7 +360,7 @@ extension FeatureFlagsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Segment {
-        return try await FeatureFlagsMethods.getFlagSegment(
+        try await FeatureFlagsMethods.getFlagSegment(
             config: config,
             projectIdOrName: projectIdOrName,
             segmentIdOrSlug: segmentIdOrSlug,
@@ -377,7 +377,7 @@ extension FeatureFlagsNamespace {
     ///
     /// Delete a feature flag segment.
     @discardableResult
-    public func deleteFlagSegment(
+    func deleteFlagSegment(
         projectIdOrName: String,
         segmentIdOrSlug: String,
         withMetadata: Bool? = nil,
@@ -385,7 +385,7 @@ extension FeatureFlagsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FeatureFlagsMethods.deleteFlagSegment(
+        try await FeatureFlagsMethods.deleteFlagSegment(
             config: config,
             projectIdOrName: projectIdOrName,
             segmentIdOrSlug: segmentIdOrSlug,
@@ -401,11 +401,11 @@ extension FeatureFlagsNamespace {
     /// add or remove values from the segment's include or exclude fields.
     ///
     /// Update an existing feature flag segment.
-    public func updateFlagSegment(
+    func updateFlagSegment(
         options: FeatureFlagsMethods.UpdateFlagSegmentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateFlagSegmentResponse {
-        return try await FeatureFlagsMethods.updateFlagSegment(
+        try await FeatureFlagsMethods.updateFlagSegment(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -416,13 +416,13 @@ extension FeatureFlagsNamespace {
     /// flags you need. The response includes the flags and status information for the deployment.
     ///
     /// Retrieve the feature flags of a deployment.
-    public func get(
+    func get(
         deploymentId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDeploymentFeatureFlagsResponse {
-        return try await FeatureFlagsMethods.getDeploymentFeatureFlags(
+        try await FeatureFlagsMethods.getDeploymentFeatureFlags(
             config: config,
             deploymentId: deploymentId,
             teamId: teamId,
@@ -435,13 +435,13 @@ extension FeatureFlagsNamespace {
     /// The response contains safe key metadata and does not include cleartext secrets.
     ///
     /// Gets all SDK keys for a project.
-    public func getSdkKeys(
+    func getSdkKeys(
         projectIdOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSdkKeysResponse {
-        return try await FeatureFlagsMethods.getSdkKeys(
+        try await FeatureFlagsMethods.getSdkKeys(
             config: config,
             projectIdOrName: projectIdOrName,
             teamId: teamId,
@@ -455,7 +455,7 @@ extension FeatureFlagsNamespace {
     /// when the key is created.
     ///
     /// Creates an SDK key.
-    public func createSdkKey(
+    func createSdkKey(
         projectIdOrName: String,
         sdkKeyType: CreateSdkKeyRequestBodySdkKeyType,
         environment: String,
@@ -464,7 +464,7 @@ extension FeatureFlagsNamespace {
         label: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FlagsSdkKeyWithSecrets {
-        return try await FeatureFlagsMethods.createSdkKey(
+        try await FeatureFlagsMethods.createSdkKey(
             config: config,
             projectIdOrName: projectIdOrName,
             sdkKeyType: sdkKeyType,
@@ -477,20 +477,20 @@ extension FeatureFlagsNamespace {
     }
 }
 
-extension FeatureFlagsNamespace {
+public extension FeatureFlagsNamespace {
     /// Deletes an SDK key from a project. Use `projectIdOrName` and `hashKey` to identify the project and key to
     /// remove. The operation removes the key rather than merely hiding it from the project’s key list.
     ///
     /// Deletes an SDK key.
     @discardableResult
-    public func deleteSdkKey(
+    func deleteSdkKey(
         projectIdOrName: String,
         hashKey: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FeatureFlagsMethods.deleteSdkKey(
+        try await FeatureFlagsMethods.deleteSdkKey(
             config: config,
             projectIdOrName: projectIdOrName,
             hashKey: hashKey,

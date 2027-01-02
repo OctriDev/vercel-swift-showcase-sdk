@@ -11,7 +11,6 @@ public indirect enum UpdateMicrofrontendsResponseCreator: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseCreator: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,15 +40,15 @@ extension UpdateMicrofrontendsResponseCreator: Codable {
 
 extension UpdateMicrofrontendsResponseCreator {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UpdateMicrofrontendsResponseCreatorUser.self, as: Self.updateMicrofrontendsResponseCreatorUser)
-        closest.offer(UpdateMicrofrontendsResponseCreatorApp.self, as: Self.updateMicrofrontendsResponseCreatorApp)
+        closest.offer(UpdateMicrofrontendsResponseCreatorUser.self, as: updateMicrofrontendsResponseCreatorUser)
+        closest.offer(UpdateMicrofrontendsResponseCreatorApp.self, as: updateMicrofrontendsResponseCreatorApp)
         closest.offer(
             UpdateMicrofrontendsResponseCreatorIntegration.self,
-            as: Self.updateMicrofrontendsResponseCreatorIntegration
+            as: updateMicrofrontendsResponseCreatorIntegration
         )
         closest.offer(
             UpdateMicrofrontendsResponseCreatorSystem.self,
-            as: Self.updateMicrofrontendsResponseCreatorSystem
+            as: updateMicrofrontendsResponseCreatorSystem
         )
     }
 }
@@ -59,22 +58,22 @@ extension UpdateMicrofrontendsResponseCreator {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseCreatorUser.self
         ) {
-            return             .updateMicrofrontendsResponseCreatorUser(value)
+            return .updateMicrofrontendsResponseCreatorUser(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseCreatorApp.self
         ) {
-            return             .updateMicrofrontendsResponseCreatorApp(value)
+            return .updateMicrofrontendsResponseCreatorApp(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseCreatorIntegration.self
         ) {
-            return             .updateMicrofrontendsResponseCreatorIntegration(value)
+            return .updateMicrofrontendsResponseCreatorIntegration(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseCreatorSystem.self
         ) {
-            return             .updateMicrofrontendsResponseCreatorSystem(value)
+            return .updateMicrofrontendsResponseCreatorSystem(value)
         }
         return nil
     }
@@ -90,7 +89,6 @@ public indirect enum UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourc
 }
 
 extension UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -122,11 +120,11 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvir
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self,
-            as: Self.updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
+            as: updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self,
-            as: Self.updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
+            as: updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -136,12 +134,12 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvir
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
+            return .updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
+            return .updateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -157,7 +155,6 @@ public indirect enum UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemE
 }
 
 extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -177,8 +174,10 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironments
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -187,11 +186,11 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironments
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self,
-            as: Self.updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
+            as: updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self,
-            as: Self.updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
+            as: updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -201,12 +200,12 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironments
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
+            return .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
+            return .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -222,7 +221,6 @@ public indirect enum UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemS
 }
 
 extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -242,8 +240,10 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem:
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container.encode(value)
-        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container.encode(value)
+        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container
+            .encode(value)
+        case let .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container
+            .encode(value)
         }
     }
 }
@@ -252,11 +252,11 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem 
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self,
-            as: Self.updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
+            as: updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
         )
         closest.offer(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self,
-            as: Self.updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
+            as: updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
         )
     }
 }
@@ -266,12 +266,12 @@ extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem 
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self
         ) {
-            return             .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
+            return .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self
         ) {
-            return             .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
+            return .updateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
         }
         return nil
     }
@@ -287,7 +287,6 @@ public indirect enum UpdateMicrofrontendsResponseDismissedToastsItemValue: Senda
 }
 
 extension UpdateMicrofrontendsResponseDismissedToastsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

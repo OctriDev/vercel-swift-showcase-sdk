@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Retrieves a virtual model configuration by its path slug. Use `ownerId` to scope the lookup to an owner, and
     /// `teamId` or `slug` to select the team on whose behalf to make the request. The response contains the matching
     /// VMC.
@@ -17,7 +17,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getAiGatewayVirtualModelConfigBySlug(
+    static func getAiGatewayVirtualModelConfigBySlug(
         config: ClientConfig,
         vmcSlug: String,
         ownerId: String? = nil,
@@ -33,7 +33,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("ownerId", value: ownerId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getAiGatewayVirtualModelConfigBySlug", options: requestOptions)
+            ], decoder: .json, operationId: "getAiGatewayVirtualModelConfigBySlug", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateAiGatewayVirtualModelConfigBySlug(
+    static func updateAiGatewayVirtualModelConfigBySlug(
         config: ClientConfig,
         vmcSlug: String,
         teamId: String? = nil,
@@ -59,7 +60,8 @@ extension AiGatewayMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "updateAiGatewayVirtualModelConfigBySlug", options: requestOptions)
+            ], decoder: .json, operationId: "updateAiGatewayVirtualModelConfigBySlug", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

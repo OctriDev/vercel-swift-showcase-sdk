@@ -22,14 +22,16 @@ public func sdkHeaders(_ values: [(String, String?)], cookies: [[String]] = []) 
 /// A header parameter in OpenAPI's simple style: array items join with commas
 /// and object members become key,value pairs, or key=value pairs when exploded.
 /// A decoded JSON object keeps no member order, so members go out sorted.
-public func sdkHeaderValue<T: Encodable>(_ value: T?, explode: Bool = false) throws -> String? {
+public func sdkHeaderValue(_ value: (some Encodable)?, explode: Bool = false) throws -> String? {
     try sdkParameterJson(value).map { sdkSimpleValue($0, explode: explode) }
 }
 
 /// One cookie parameter in OpenAPI's form style, percent-encoded: an exploded
 /// array repeats the name and an exploded object sends one pair per member.
-public func sdkCookie<T: Encodable>(_ name: String, _ value: T?, explode: Bool = true) throws -> [String] {
-    guard let wire = try sdkParameterJson(value) else { return [] }
+public func sdkCookie(_ name: String, _ value: (some Encodable)?, explode: Bool = true) throws -> [String] {
+    guard let wire = try sdkParameterJson(value) else {
+        return []
+    }
     let pair = { (key: String, item: JSONValue) in
         "\(key)=\(sdkEncodePathSegment(sdkSimpleValue(item, explode: false)))"
     }
@@ -44,34 +46,38 @@ public func sdkCookie<T: Encodable>(_ name: String, _ value: T?, explode: Bool =
 }
 
 /// The JSON text of a parameter whose content is application/json.
-public func sdkJsonParameter<T: Encodable>(_ value: T) throws -> String {
-    String(data: try sdkJsonEncoder().encode(value), encoding: .utf8) ?? ""
+public func sdkJsonParameter(_ value: some Encodable) throws -> String {
+    try String(data: sdkJsonEncoder().encode(value), encoding: .utf8) ?? ""
 }
 
 /// An omitted JSON-content parameter is not sent.
-public func sdkJsonParameter<T: Encodable>(_ value: T?) throws -> String? {
+public func sdkJsonParameter(_ value: (some Encodable)?) throws -> String? {
     try value.map { try sdkJsonParameter($0) }
 }
 
 /// A parameter's JSON form, so a model, list or scalar serializes by its wire
 /// names and formats. An omitted or null value has none.
-internal func sdkParameterJson<T: Encodable>(_ value: T?) throws -> JSONValue? {
-    guard let value else { return nil }
+func sdkParameterJson(_ value: (some Encodable)?) throws -> JSONValue? {
+    guard let value else {
+        return nil
+    }
     let wire = try sdkJsonDecoder().decode(JSONValue.self, from: sdkJsonEncoder().encode(value))
-    if case .null = wire { return nil }
+    if case .null = wire {
+        return nil
+    }
     return wire
 }
 
-internal func sdkSimpleValue(_ value: JSONValue, explode: Bool) -> String {
+func sdkSimpleValue(_ value: JSONValue, explode: Bool) -> String {
     switch value {
     case let .array(items):
-        return items.map(\.sdkWireValue).joined(separator: ",")
+        items.map(\.sdkWireValue).joined(separator: ",")
     case let .object(members):
-        return members.sorted { $0.key < $1.key }
+        members.sorted { $0.key < $1.key }
             .map { "\($0.key)\(explode ? "=" : ",")\($0.value.sdkWireValue)" }
             .joined(separator: ",")
     default:
-        return value.sdkWireValue
+        value.sdkWireValue
     }
 }
 
@@ -95,6 +101,8 @@ func sdkSetHeader(_ request: inout URLRequest, _ name: String, _ value: String) 
 extension Data {
     /// Appends the UTF-8 bytes of `string`. Used when assembling multipart bodies.
     mutating func appendStr(_ string: String) {
-        if let data = string.data(using: .utf8) { append(data) }
+        if let data = string.data(using: .utf8) {
+            append(data)
+        }
     }
 }

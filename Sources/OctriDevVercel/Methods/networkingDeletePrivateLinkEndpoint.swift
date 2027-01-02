@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Deletes a PrivateLink endpoint, including its project connections and installation records. Use this operation
     /// when you no longer need the endpoint or its associated records.
     ///
@@ -18,7 +18,7 @@ extension NetworkingMethods {
     ///   - projectId: The project ID the PrivateLink endpoint belongs to.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deletePrivateLinkEndpoint(
+    static func deletePrivateLinkEndpoint(
         config: ClientConfig,
         endpointId: String,
         projectId: String,
@@ -34,7 +34,8 @@ extension NetworkingMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deletePrivateLinkEndpoint", options: requestOptions)
+            ], decoder: .empty, operationId: "deletePrivateLinkEndpoint", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

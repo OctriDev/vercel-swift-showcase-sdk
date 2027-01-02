@@ -50,15 +50,15 @@ public struct GlobalConfigToken: Codable, Sendable, SdkResource {
     }
 }
 
-extension GlobalConfigToken {
-    public init(from decoder: Decoder) throws {
+public extension GlobalConfigToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.edgeConfigId = try container.sdkDecodeRequired(.edgeConfigId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.partialToken = try container.sdkDecodeRequired(.partialToken)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        edgeConfigId = try container.sdkDecodeRequired(.edgeConfigId)
+        id = try container.sdkDecodeRequired(.id)
+        label = try container.sdkDecodeRequired(.label)
+        partialToken = try container.sdkDecodeRequired(.partialToken)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }
 
@@ -98,14 +98,14 @@ public struct GlobalConfigItem: Codable, Sendable, SdkResource {
     }
 }
 
-extension GlobalConfigItem {
-    public init(from decoder: Decoder) throws {
+public extension GlobalConfigItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.edgeConfigId = try container.sdkDecodeRequired(.edgeConfigId)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        edgeConfigId = try container.sdkDecodeRequired(.edgeConfigId)
+        key = try container.sdkDecodeRequired(.key)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        value = try container.sdkDecodeIfPresent(.value)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }

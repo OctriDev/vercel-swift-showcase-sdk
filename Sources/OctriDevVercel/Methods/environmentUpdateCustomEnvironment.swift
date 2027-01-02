@@ -34,11 +34,11 @@ extension EnvironmentMethods {
         branchMatcher: UpdateCustomEnvironmentRequestBodyBranchMatcher? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateCustomEnvironmentResponse {
-        if let slug2 = slug2 {
+        if let slug2 {
             try validateLength("slug", slug2, max: 32)
         }
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 256)
         }
 
@@ -54,13 +54,14 @@ extension EnvironmentMethods {
                 "/v9/projects/",
                 sdkPathParameter("idOrName", idOrName),
                 "/custom-environments/",
-                sdkPathParameter("environmentSlugOrId", environmentSlugOrId)
+                sdkPathParameter("environmentSlugOrId", environmentSlugOrId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateCustomEnvironment", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateCustomEnvironment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -75,9 +76,9 @@ extension EnvironmentMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.slug2, forKey: SdkCodingKey("slug"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.branchMatcher, forKey: SdkCodingKey("branchMatcher"))
+            try keyedContainer.encodeIfPresent(slug2, forKey: SdkCodingKey("slug"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(branchMatcher, forKey: SdkCodingKey("branchMatcher"))
         }
     }
 }

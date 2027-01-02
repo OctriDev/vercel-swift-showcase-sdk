@@ -10,7 +10,6 @@ public indirect enum TeamSamlRolesValue: Sendable {
 }
 
 extension TeamSamlRolesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,8 +38,8 @@ extension TeamSamlRolesValue: Codable {
 
 extension TeamSamlRolesValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(TeamSamlRolesValueWithAccessGroupId.self, as: Self.teamSamlRolesValueWithAccessGroupId)
-        closest.offer(TeamSamlRolesValueWithTeamRoles.self, as: Self.teamSamlRolesValueWithTeamRoles)
+        closest.offer(TeamSamlRolesValueWithAccessGroupId.self, as: teamSamlRolesValueWithAccessGroupId)
+        closest.offer(TeamSamlRolesValueWithTeamRoles.self, as: teamSamlRolesValueWithTeamRoles)
     }
 }
 
@@ -49,12 +48,14 @@ extension TeamSamlRolesValue {
         if let value = try? container.decode(
             TeamSamlRolesValueWithAccessGroupId.self
         ) {
-            return             .teamSamlRolesValueWithAccessGroupId(value)
+            return .teamSamlRolesValueWithAccessGroupId(value)
         }
         if let value = try? container.decode(TeamSamlRolesValueWithTeamRoles.self) {
             return .teamSamlRolesValueWithTeamRoles(value)
         }
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
         return nil
     }
 }
@@ -75,10 +76,10 @@ public struct TeamMembershipEntitlementsItem: Codable, Sendable {
     }
 }
 
-extension TeamMembershipEntitlementsItem {
-    public init(from decoder: Decoder) throws {
+public extension TeamMembershipEntitlementsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.entitlement = try container.sdkDecodeRequired(.entitlement)
+        entitlement = try container.sdkDecodeRequired(.entitlement)
     }
 }
 
@@ -93,19 +94,19 @@ public struct TeamIpBucketsItem: Codable, Sendable {
         case supportUntil
     }
 
-    public init(bucket: String, `default`: Bool? = nil, supportUntil: Double? = nil) {
+    public init(bucket: String, default: Bool? = nil, supportUntil: Double? = nil) {
         self.bucket = bucket
-        self.`default` = `default`
+        self.default = `default`
         self.supportUntil = supportUntil
     }
 }
 
-extension TeamIpBucketsItem {
-    public init(from decoder: Decoder) throws {
+public extension TeamIpBucketsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        supportUntil = try container.sdkDecodeIfPresent(.supportUntil)
     }
 }
 
@@ -123,10 +124,10 @@ public struct TeamDefaultProjectJobsTypecheck: Codable, Sendable {
     }
 }
 
-extension TeamDefaultProjectJobsTypecheck {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultProjectJobsTypecheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targets = try container.sdkDecodeRequired(.targets)
+        targets = try container.sdkDecodeRequired(.targets)
     }
 }
 
@@ -144,10 +145,10 @@ public struct TeamDefaultProjectJobsMfeConfigPresent: Codable, Sendable {
     }
 }
 
-extension TeamDefaultProjectJobsMfeConfigPresent {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultProjectJobsMfeConfigPresent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targets = try container.sdkDecodeRequired(.targets)
+        targets = try container.sdkDecodeRequired(.targets)
     }
 }
 
@@ -170,11 +171,11 @@ public struct TeamDefaultDeploymentProtection: Codable, Sendable {
     }
 }
 
-extension TeamDefaultDeploymentProtection {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultDeploymentProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.passwordProtection = try container.sdkDecodeIfPresent(.passwordProtection)
-        self.ssoProtection = try container.sdkDecodeIfPresent(.ssoProtection)
+        passwordProtection = try container.sdkDecodeIfPresent(.passwordProtection)
+        ssoProtection = try container.sdkDecodeIfPresent(.ssoProtection)
     }
 }
 
@@ -203,12 +204,12 @@ public struct TeamDeploymentPolicyGitSourcesItemSourcesItemGitlab: Codable, Send
     }
 }
 
-extension TeamDeploymentPolicyGitSourcesItemSourcesItemGitlab {
-    public init(from decoder: Decoder) throws {
+public extension TeamDeploymentPolicyGitSourcesItemSourcesItemGitlab {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.namespace = try container.sdkDecodeRequired(.namespace)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.project = try container.sdkDecodeIfPresent(.project)
+        namespace = try container.sdkDecodeRequired(.namespace)
+        provider = try container.sdkDecodeRequired(.provider)
+        project = try container.sdkDecodeIfPresent(.project)
     }
 }
 
@@ -228,11 +229,11 @@ public struct TeamStrictDeploymentProtectionSettings: Codable, Sendable {
     }
 }
 
-extension TeamStrictDeploymentProtectionSettings {
-    public init(from decoder: Decoder) throws {
+public extension TeamStrictDeploymentProtectionSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -271,14 +272,14 @@ public struct TeamDeploymentStorageRollout: Codable, Sendable {
     }
 }
 
-extension TeamDeploymentStorageRollout {
-    public init(from decoder: Decoder) throws {
+public extension TeamDeploymentStorageRollout {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cohort = try container.sdkDecodeRequired(.cohort)
-        self.meteredAt = try container.sdkDecodeIfPresent(.meteredAt)
-        self.meterReason = try container.sdkDecodeIfPresent(.meterReason)
-        self.retentionAppliedAt = try container.sdkDecodeIfPresent(.retentionAppliedAt)
-        self.retentionOptOutAt = try container.sdkDecodeIfPresent(.retentionOptOutAt)
+        cohort = try container.sdkDecodeRequired(.cohort)
+        meteredAt = try container.sdkDecodeIfPresent(.meteredAt)
+        meterReason = try container.sdkDecodeIfPresent(.meterReason)
+        retentionAppliedAt = try container.sdkDecodeIfPresent(.retentionAppliedAt)
+        retentionOptOutAt = try container.sdkDecodeIfPresent(.retentionOptOutAt)
     }
 }
 
@@ -294,10 +295,10 @@ public struct TeamConnect: Codable, Sendable {
     }
 }
 
-extension TeamConnect {
-    public init(from decoder: Decoder) throws {
+public extension TeamConnect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -314,10 +315,10 @@ public struct TeamNsnbConfig: Codable, Sendable {
     }
 }
 
-extension TeamNsnbConfig {
-    public init(from decoder: Decoder) throws {
+public extension TeamNsnbConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.preference = try container.sdkDecodeRequired(.preference)
+        preference = try container.sdkDecodeRequired(.preference)
     }
 }
 
@@ -361,14 +362,14 @@ public struct TeamSaml: Codable, Sendable {
     }
 }
 
-extension TeamSaml {
-    public init(from decoder: Decoder) throws {
+public extension TeamSaml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enforced = try container.sdkDecodeRequired(.enforced)
-        self.connection = try container.sdkDecodeIfPresent(.connection)
-        self.defaultRedirectUri = try container.sdkDecodeIfPresent(.defaultRedirectUri)
-        self.directory = try container.sdkDecodeIfPresent(.directory)
-        self.roles = try container.sdkDecodeIfPresent(.roles)
+        enforced = try container.sdkDecodeRequired(.enforced)
+        connection = try container.sdkDecodeIfPresent(.connection)
+        defaultRedirectUri = try container.sdkDecodeIfPresent(.defaultRedirectUri)
+        directory = try container.sdkDecodeIfPresent(.directory)
+        roles = try container.sdkDecodeIfPresent(.roles)
     }
 }
 

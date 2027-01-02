@@ -9,7 +9,6 @@ public indirect enum StopSessionResponse: Sendable {
 }
 
 extension StopSessionResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension StopSessionResponse: Codable {
 
 extension StopSessionResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(StopSessionResponseWithOnlySession.self, as: Self.stopSessionResponseWithOnlySession)
-        closest.offer(StopSessionResponseWithSandbox.self, as: Self.stopSessionResponseWithSandbox)
+        closest.offer(StopSessionResponseWithOnlySession.self, as: stopSessionResponseWithOnlySession)
+        closest.offer(StopSessionResponseWithSandbox.self, as: stopSessionResponseWithSandbox)
     }
 }
 
@@ -68,10 +67,10 @@ public struct StopSessionResponseWithOnlySession: Codable, Sendable {
     }
 }
 
-extension StopSessionResponseWithOnlySession {
-    public init(from decoder: Decoder) throws {
+public extension StopSessionResponseWithOnlySession {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeRequired(.session)
+        session = try container.sdkDecodeRequired(.session)
     }
 }
 
@@ -97,11 +96,11 @@ public struct StopSessionResponseWithSandbox: Codable, Sendable {
     }
 }
 
-extension StopSessionResponseWithSandbox {
-    public init(from decoder: Decoder) throws {
+public extension StopSessionResponseWithSandbox {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sandbox = try container.sdkDecodeRequired(.sandbox)
-        self.session = try container.sdkDecodeRequired(.session)
-        self.snapshot = try container.sdkDecodeRequired(.snapshot)
+        sandbox = try container.sdkDecodeRequired(.sandbox)
+        session = try container.sdkDecodeRequired(.session)
+        snapshot = try container.sdkDecodeRequired(.snapshot)
     }
 }

@@ -9,20 +9,20 @@ extension SdkMethodTests {
     func testArtifactExists() async throws {
         let client = try mockClient()
         _ = try await client.artifacts.exists(
-                    hash: "12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            hash: "12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testArtifactQuery() async throws {
         let client = try mockClient()
         let example = try MethodExample("artifactQuery")
         let actual = try await client.artifacts.query(
-                    hashes: ["12HKQaOmR5t5Uy6vdcQsNIiZgHGB", "34HKQaOmR5t5Uy6vasdasdasdasd"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            hashes: ["12HKQaOmR5t5Uy6vdcQsNIiZgHGB", "34HKQaOmR5t5Uy6vasdasdasdasd"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -30,21 +30,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAllArtifacts")
         let actual = try await client.artifacts.deleteAll(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testDownloadArtifact() async throws {
         let client = try mockClient()
         let actual = try await client.artifacts.download(
-                    hash: "12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    xArtifactClientCi: "VERCEL",
-                    xArtifactClientInteractive: 0
-                )
+            hash: "12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            xArtifactClientCi: "VERCEL",
+            xArtifactClientInteractive: 0
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -52,21 +52,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("recordEvents")
         _ = try await client.artifacts.recordEvents(
-                    body: example.argument("body"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    xArtifactClientCi: "VERCEL",
-                    xArtifactClientInteractive: 0
-                )
+            body: example.argument("body"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            xArtifactClientCi: "VERCEL",
+            xArtifactClientInteractive: 0
+        )
     }
 
     func testStatus() async throws {
         let client = try mockClient()
         let example = try MethodExample("status")
         let actual = try await client.artifacts.status(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -74,19 +74,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uploadArtifact")
         let actual = try await client.artifacts.upload(
-                    options: ArtifactsMethods.UploadArtifactOptions(
-                        hash: "12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                        body: Data(base64Encoded: "ZXhhbXBsZQ==")!,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        xArtifactDuration: 400,
-                        xArtifactClientCi: "VERCEL",
-                        xArtifactClientInteractive: 0,
-                        xArtifactTag: "Tc0BmHvJYMIYJ62/zx87YqO0Flxk+5Ovip25NY825CQ=",
-                        xArtifactSha: "x-artifact-sha",
-                        xArtifactDirtyHash: "x-artifact-dirty-hash"
-                    )
-                )
+            options: ArtifactsMethods.UploadArtifactOptions(
+                hash: "12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+                body: XCTUnwrap(Data(base64Encoded: "ZXhhbXBsZQ==")),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                xArtifactDuration: 400,
+                xArtifactClientCi: "VERCEL",
+                xArtifactClientInteractive: 0,
+                xArtifactTag: "Tc0BmHvJYMIYJ62/zx87YqO0Flxk+5Ovip25NY825CQ=",
+                xArtifactSha: "x-artifact-sha",
+                xArtifactDirtyHash: "x-artifact-dirty-hash"
+            )
+        )
         try example.expect(actual)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Creates one or more environment variables for a project. Provide `key`, `value`, and `type`, and specify either
     /// `target` or `customEnvironmentIds`; use `upsert` to update an existing variable instead of creating a duplicate.
     ///
@@ -21,7 +21,7 @@ extension ProjectsMethods {
     ///   - upsert: Allow override of environment variable if it already exists
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createProjectEnv(
+    static func createProjectEnv(
         config: ClientConfig,
         idOrName: String,
         body: CreateProjectEnvRequestBody,
@@ -39,10 +39,11 @@ extension ProjectsMethods {
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createProjectEnv",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -56,7 +57,7 @@ extension ProjectsMethods {
     ///   - id: The unique ID for the environment variable to get the decrypted value.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getProjectEnv(
+    static func getProjectEnv(
         config: ClientConfig,
         idOrName: String,
         id: String,
@@ -71,7 +72,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getProjectEnv", options: requestOptions)
+            ], decoder: .json, operationId: "getProjectEnv", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

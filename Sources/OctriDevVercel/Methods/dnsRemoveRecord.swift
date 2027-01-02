@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DnsMethods {
+public extension DnsMethods {
     /// Deletes an existing DNS record from a domain. Supply the domain and record identifiers to select the record to
     /// remove. The response confirms removal of the specified record.
     ///
@@ -16,7 +16,7 @@ extension DnsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func removeRecord(
+    static func removeRecord(
         config: ClientConfig,
         domain: String,
         recordId: String,
@@ -30,13 +30,14 @@ extension DnsMethods {
                 "/v2/domains/",
                 sdkPathParameter("domain", domain),
                 "/records/",
-                sdkPathParameter("recordId", recordId)
+                sdkPathParameter("recordId", recordId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "removeRecord", options: requestOptions)
+            ], decoder: .json, operationId: "removeRecord", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

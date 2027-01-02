@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
+public extension DeploymentsMethods {
     /// Uploads a file for use in a deployment. Send the file content as the request body before creating the deployment
     /// that uses it. A successful response confirms the file is already uploaded or has been uploaded.
     ///
@@ -22,7 +22,7 @@ extension DeploymentsMethods {
     ///   - xVercelDigest: The file SHA1 used to check the integrity
     ///   - xNowDigest: The file SHA1 used to check the integrity
     ///   - xNowSize: The file size as an alternative to `Content-Length`
-    public static func uploadFile(
+    static func uploadFile(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -32,11 +32,11 @@ extension DeploymentsMethods {
         body: Data? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UploadFileResponse {
-        if let xVercelDigest = xVercelDigest {
+        if let xVercelDigest {
             try validateLength("x-vercel-digest", xVercelDigest, max: 40)
         }
 
-        if let xNowDigest = xNowDigest {
+        if let xNowDigest {
             try validateLength("x-now-digest", xNowDigest, max: 40)
         }
 
@@ -56,7 +56,8 @@ extension DeploymentsMethods {
                 ("x-vercel-digest", sdkHeaderValue(xVercelDigest)),
                 ("x-now-digest", sdkHeaderValue(xNowDigest)),
                 ("x-now-size", sdkHeaderValue(xNowSize)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

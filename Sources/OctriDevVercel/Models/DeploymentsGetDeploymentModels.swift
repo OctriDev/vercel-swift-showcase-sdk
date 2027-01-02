@@ -10,7 +10,6 @@ public indirect enum GetDeploymentResponse: Sendable {
 }
 
 extension GetDeploymentResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension GetDeploymentResponse: Codable {
 
 extension GetDeploymentResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(GetDeploymentResponseWithoutBootedAt.self, as: Self.getDeploymentResponseWithoutBootedAt)
-        closest.offer(GetDeploymentResponseLambdas.self, as: Self.getDeploymentResponseLambdas)
-        closest.offer(GetDeploymentResponseLambdasWithoutBuild.self, as: Self.getDeploymentResponseLambdasWithoutBuild)
+        closest.offer(GetDeploymentResponseWithoutBootedAt.self, as: getDeploymentResponseWithoutBootedAt)
+        closest.offer(GetDeploymentResponseLambdas.self, as: getDeploymentResponseLambdas)
+        closest.offer(GetDeploymentResponseLambdasWithoutBuild.self, as: getDeploymentResponseLambdasWithoutBuild)
     }
 }
 
@@ -50,7 +49,7 @@ extension GetDeploymentResponse {
         if let value = try? container.decode(
             GetDeploymentResponseWithoutBootedAt.self
         ) {
-            return             .getDeploymentResponseWithoutBootedAt(value)
+            return .getDeploymentResponseWithoutBootedAt(value)
         }
         if let value = try? container.decode(GetDeploymentResponseLambdas.self) {
             return .getDeploymentResponseLambdas(value)
@@ -58,7 +57,7 @@ extension GetDeploymentResponse {
         if let value = try? container.decode(
             GetDeploymentResponseLambdasWithoutBuild.self
         ) {
-            return             .getDeploymentResponseLambdasWithoutBuild(value)
+            return .getDeploymentResponseLambdasWithoutBuild(value)
         }
         return nil
     }
@@ -121,20 +120,20 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Rewr
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHostValueObject {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHostValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -168,14 +167,14 @@ public struct GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsI
     }
 }
 
-extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemWithTarget {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemWithTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.args = try container.sdkDecodeIfPresent(.args)
-        self.env = try container.sdkDecodeIfPresent(.env)
+        op = try container.sdkDecodeRequired(.op)
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        args = try container.sdkDecodeIfPresent(.args)
+        env = try container.sdkDecodeIfPresent(.env)
     }
 }
 
@@ -193,10 +192,10 @@ public struct GetDeploymentResponseLambdasFlagsObject: Codable, Sendable {
     }
 }
 
-extension GetDeploymentResponseLambdasFlagsObject {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasFlagsObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.definitions = try container.sdkDecodeRequired(.definitions)
+        definitions = try container.sdkDecodeRequired(.definitions)
     }
 }
 
@@ -208,7 +207,6 @@ public indirect enum GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveDest
 }
 
 extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveDestination: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -228,7 +226,8 @@ extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveDestination: Co
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .getDeploymentResponseLambdasRoutesItemWithCaseSensitiveDestinationService(value): try container.encode(value)
+        case let .getDeploymentResponseLambdasRoutesItemWithCaseSensitiveDestinationService(value): try container
+            .encode(value)
         }
     }
 }
@@ -245,7 +244,6 @@ public indirect enum GetDeploymentResponseLambdasServicesItemExperimentalService
 }
 
 extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -255,7 +253,8 @@ extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersI
         if let value = try? container.decode(
             GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHostValueObject.self
         ) {
-            self = .getDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHostValueObject(value)
+            self =
+                .getDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHostValueObject(value)
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -291,10 +290,10 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Buil
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueAffinity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
+        mode = try container.sdkDecodeRequired(.mode)
     }
 }
 
@@ -344,18 +343,18 @@ public struct GetDeploymentResponseLambdasWithoutBuildGitSourceVercel: Codable, 
     }
 }
 
-extension GetDeploymentResponseLambdasWithoutBuildGitSourceVercel {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasWithoutBuildGitSourceVercel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.commitMetadata = try container.sdkDecodeIfPresent(.commitMetadata)
-        self.org = try container.sdkDecodeIfPresent(.org)
-        self.prId = try container.sdkDecodeIfPresent(.prId)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoPushedAt = try container.sdkDecodeIfPresent(.repoPushedAt)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        sha = try container.sdkDecodeRequired(.sha)
+        type = try container.sdkDecodeRequired(.type)
+        commitMetadata = try container.sdkDecodeIfPresent(.commitMetadata)
+        org = try container.sdkDecodeIfPresent(.org)
+        prId = try container.sdkDecodeIfPresent(.prId)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoPushedAt = try container.sdkDecodeIfPresent(.repoPushedAt)
     }
 }
 
@@ -369,23 +368,25 @@ public struct GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItem
 
     public init(type: GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1beta {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -397,7 +398,6 @@ public indirect enum GetDeploymentResponseLambdasServicesItemExperimentalService
 }
 
 extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -407,7 +407,10 @@ extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersI
         if let value = try? container.decode(
             GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject.self
         ) {
-            self = .getDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject(value)
+            self =
+                .getDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -417,7 +420,9 @@ extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersI
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .getDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject(value):
+        case let .getDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -435,7 +440,6 @@ public indirect enum GetDeploymentResponseLambdasServicesItemExperimentalService
 }
 
 extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -445,7 +449,10 @@ extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Redirect
         if let value = try? container.decode(
             GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject.self
         ) {
-            self = .getDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject(value)
+            self =
+                .getDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -455,7 +462,9 @@ extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Redirect
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .getDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject(value):
+        case let .getDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObject(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -481,10 +490,10 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Buil
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResourcesRequests {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.memory = try container.sdkDecodeRequired(.memory)
+        memory = try container.sdkDecodeRequired(.memory)
     }
 }
 
@@ -494,7 +503,6 @@ public indirect enum GetDeploymentResponseLambdasServicesItemExperimentalService
 }
 
 extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemHasItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

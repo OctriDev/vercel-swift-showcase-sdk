@@ -18,24 +18,24 @@ public struct UpdateMicrofrontendsResponseCreatorIntegration: Codable, Sendable 
     ) throws {
         self.integration = integration
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseCreatorIntegration {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseCreatorIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integration = try container.sdkDecodeRequired(.integration)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        integration = try container.sdkDecodeRequired(.integration)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -51,24 +51,24 @@ public struct UpdateMicrofrontendsResponseEnvItemContentHintPostgresHost: Codabl
     public init(storeId: String, type: UpdateMicrofrontendsResponseEnvItemContentHintPostgresHostType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseEnvItemContentHintPostgresHost {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseEnvItemContentHintPostgresHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -97,12 +97,12 @@ public struct UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesI
     }
 }
 
-extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
+        org = try container.sdkDecodeRequired(.org)
+        provider = try container.sdkDecodeRequired(.provider)
+        repo = try container.sdkDecodeIfPresent(.repo)
     }
 }
 
@@ -118,24 +118,24 @@ public struct UpdateMicrofrontendsResponseEnvItemContentHintRedisUrl: Codable, S
     public init(storeId: String, type: UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseEnvItemContentHintRedisUrl {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseEnvItemContentHintRedisUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseEnvItemContentHintRedisUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -151,24 +151,24 @@ public struct UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrl: Codable
     public init(storeId: String, type: UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrl {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -181,23 +181,23 @@ public struct UpdateMicrofrontendsResponseCreatorSystem: Codable, Sendable {
 
     public init(type: UpdateMicrofrontendsResponseCreatorSystemType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseCreatorSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseCreatorSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseCreatorSystem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseCreatorSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseCreatorSystemType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseCreatorSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -213,10 +213,10 @@ public struct UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType: Coda
     }
 }
 
-extension UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 
@@ -274,33 +274,33 @@ public struct UpdateMicrofrontendsResponseLinkCursorOrigin: Codable, Sendable {
         self.createdAt = createdAt
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkCursorOriginType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseLinkCursorOriginType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkCursorOrigin {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkCursorOrigin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkCursorOriginType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        owner = try container.sdkDecodeRequired(.owner)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        repo = try container.sdkDecodeRequired(.repo)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseLinkCursorOriginType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -328,14 +328,14 @@ public struct UpdateMicrofrontendsResponseLinkGitlabDeployHooksItem: Codable, Se
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkGitlabDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkGitlabDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -345,7 +345,6 @@ public indirect enum UpdateMicrofrontendsResponseCreatorUserVia: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseCreatorUserVia: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -375,11 +374,11 @@ extension UpdateMicrofrontendsResponseCreatorUserVia {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseCreatorUserViaApp.self,
-            as: Self.updateMicrofrontendsResponseCreatorUserViaApp
+            as: updateMicrofrontendsResponseCreatorUserViaApp
         )
         closest.offer(
             UpdateMicrofrontendsResponseCreatorUserViaIntegration.self,
-            as: Self.updateMicrofrontendsResponseCreatorUserViaIntegration
+            as: updateMicrofrontendsResponseCreatorUserViaIntegration
         )
     }
 }
@@ -389,12 +388,12 @@ extension UpdateMicrofrontendsResponseCreatorUserVia {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseCreatorUserViaApp.self
         ) {
-            return             .updateMicrofrontendsResponseCreatorUserViaApp(value)
+            return .updateMicrofrontendsResponseCreatorUserViaApp(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseCreatorUserViaIntegration.self
         ) {
-            return             .updateMicrofrontendsResponseCreatorUserViaIntegration(value)
+            return .updateMicrofrontendsResponseCreatorUserViaIntegration(value)
         }
         return nil
     }
@@ -418,24 +417,24 @@ public struct UpdateMicrofrontendsResponseCreatorUserViaApp: Codable, Sendable {
     ) throws {
         self.app = app
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseCreatorUserViaAppType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseCreatorUserViaAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseCreatorUserViaApp {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseCreatorUserViaApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.app = try container.sdkDecodeRequired(.app)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseCreatorUserViaAppType.allCases.map(\.rawValue)
-            )
+        app = try container.sdkDecodeRequired(.app)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseCreatorUserViaAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -492,33 +491,33 @@ public struct UpdateMicrofrontendsResponseLinkGithubLimited: Codable, Sendable {
         self.repoOwnerId = repoOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkGithubLimitedType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseLinkGithubLimitedType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkGithubLimited {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkGithubLimited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkGithubLimitedType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseLinkGithubLimitedType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -546,14 +545,14 @@ public struct UpdateMicrofrontendsResponseLinkGithubLimitedDeployHooksItem: Coda
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkGithubLimitedDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkGithubLimitedDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -569,23 +568,23 @@ public struct UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl: Co
     public init(storeId: String, type: UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSslType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
+        )
     }
 }

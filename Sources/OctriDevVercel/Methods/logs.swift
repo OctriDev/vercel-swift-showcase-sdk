@@ -31,13 +31,14 @@ public enum LogsMethods {
                 sdkPathParameter("projectId", projectId),
                 "/deployments/",
                 sdkPathParameter("deploymentId", deploymentId),
-                "/runtime-logs"
+                "/runtime-logs",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRuntimeLogs", options: requestOptions)
+            ], decoder: .json, operationId: "getRuntimeLogs", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

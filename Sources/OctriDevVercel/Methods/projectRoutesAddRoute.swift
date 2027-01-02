@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectRoutesMethods {
+public extension ProjectRoutesMethods {
     /// Adds a routing rule to a project and stages a new routing-rule version. Supply a `route` with its `name` and
     /// route configuration; the route configuration must include `src`. Use `position` to choose where to insert the
     /// rule, or omit it to add the rule at the end.
@@ -20,7 +20,7 @@ extension ProjectRoutesMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - position: Controls where the route is inserted. Defaults to "end" if
     ///     omitted.
-    public static func addRoute(
+    static func addRoute(
         config: ClientConfig,
         projectId: String,
         route: AddRouteRequestBodyRoute,
@@ -38,7 +38,8 @@ extension ProjectRoutesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "addRoute", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "addRoute", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -52,7 +53,7 @@ extension ProjectRoutesMethods {
     ///   - routeIds: The IDs of the routes to delete
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteRoutes(
+    static func deleteRoutes(
         config: ClientConfig,
         projectId: String,
         routeIds: [String],
@@ -71,7 +72,8 @@ extension ProjectRoutesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "deleteRoutes", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "deleteRoutes", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -82,8 +84,8 @@ struct AddRouteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.route, forKey: SdkCodingKey("route"))
-        try keyedContainer.encodeIfPresent(self.position, forKey: SdkCodingKey("position"))
+        try keyedContainer.encode(route, forKey: SdkCodingKey("route"))
+        try keyedContainer.encodeIfPresent(position, forKey: SdkCodingKey("position"))
     }
 }
 
@@ -92,6 +94,6 @@ struct DeleteRoutesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.routeIds, forKey: SdkCodingKey("routeIds"))
+        try keyedContainer.encode(routeIds, forKey: SdkCodingKey("routeIds"))
     }
 }

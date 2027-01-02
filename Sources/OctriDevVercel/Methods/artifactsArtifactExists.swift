@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArtifactsMethods {
+public extension ArtifactsMethods {
     /// Checks whether an artifact with the specified hash exists in the cache. Use `hash` to identify the artifact; the
     /// response contains headers only and no body. The request otherwise has the same behavior as a `GET` request to
     /// the artifact path.
@@ -19,7 +19,7 @@ extension ArtifactsMethods {
     ///   - hash: The artifact hash
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func artifactExists(
+    static func artifactExists(
         config: ClientConfig,
         hash: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension ArtifactsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "artifactExists", options: requestOptions)
+            ], decoder: .empty, operationId: "artifactExists", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension ArtifactsMethods {
     ///   - hashes: artifact hashes
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func artifactQuery(
+    static func artifactQuery(
         config: ClientConfig,
         hashes: [String],
         teamId: String? = nil,
@@ -62,7 +63,8 @@ extension ArtifactsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "artifactQuery", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "artifactQuery", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -72,6 +74,6 @@ struct ArtifactQueryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.hashes, forKey: SdkCodingKey("hashes"))
+        try keyedContainer.encode(hashes, forKey: SdkCodingKey("hashes"))
     }
 }

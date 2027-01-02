@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
-    public struct ListRepositoryTagsOptions: Codable, Sendable {
+public extension VcrMethods {
+    struct ListRepositoryTagsOptions: Codable, Sendable {
         public var idOrName: String
         public var projectId: String
         public var limit: Int?
@@ -52,7 +52,7 @@ extension VcrMethods {
     ///   - sortOrder: Sort direction. Defaults to desc.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositoryTags(
+    static func listRepositoryTags(
         config: ClientConfig,
         options: ListRepositoryTagsOptions,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,8 @@ extension VcrMethods {
                 SdkQueryParameter("sortOrder", value: options.sortOrder),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listRepositoryTags", options: requestOptions)
+            ], decoder: .json, operationId: "listRepositoryTags", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -92,7 +93,7 @@ extension VcrMethods {
     ///   - sortOrder: Sort direction. Defaults to desc.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositoryTagsPaginated(
+    static func listRepositoryTagsPaginated(
         config: ClientConfig,
         options: ListRepositoryTagsOptions,
         requestOptions: RequestOptions? = nil
@@ -100,13 +101,13 @@ extension VcrMethods {
         sdkItems(listRepositoryTagsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListRepositoryTagsPage: Sendable {
+    struct ListRepositoryTagsPage: Sendable {
         public let data: ListRepositoryTagsResponse
         public let items: [ListRepositoryTagsResponseTagsItem]
         public let hasMore: Bool
     }
 
-    public static func listRepositoryTagsPages(
+    static func listRepositoryTagsPages(
         config: ClientConfig,
         options: ListRepositoryTagsOptions,
         requestOptions: RequestOptions? = nil
@@ -123,11 +124,17 @@ extension VcrMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.tags
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(ListRepositoryTagsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -15,24 +15,24 @@ public struct GetProjectsResponseEnvItemContentHintPostgresPrismaUrl: Codable, S
     public init(storeId: String, type: GetProjectsResponseEnvItemContentHintPostgresPrismaUrlType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectsResponseEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectsResponseEnvItemContentHintPostgresPrismaUrl {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseEnvItemContentHintPostgresPrismaUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectsResponseEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -51,24 +51,24 @@ public struct GetProjectsResponseCreatorIntegration: Codable, Sendable {
     ) throws {
         self.integration = integration
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectsResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectsResponseCreatorIntegration {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseCreatorIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integration = try container.sdkDecodeRequired(.integration)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        integration = try container.sdkDecodeRequired(.integration)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectsResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -96,14 +96,14 @@ public struct GetProjectsResponseLinkCursorOriginDeployHooksItem: Codable, Senda
     }
 }
 
-extension GetProjectsResponseLinkCursorOriginDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseLinkCursorOriginDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -131,14 +131,14 @@ public struct GetProjectsResponseLinkBitbucketDeployHooksItem: Codable, Sendable
     }
 }
 
-extension GetProjectsResponseLinkBitbucketDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseLinkBitbucketDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -154,24 +154,24 @@ public struct GetProjectsResponseEnvItemContentHintPostgresDatabase: Codable, Se
     public init(storeId: String, type: GetProjectsResponseEnvItemContentHintPostgresDatabaseType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintPostgresDatabaseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectsResponseEnvItemContentHintPostgresDatabaseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectsResponseEnvItemContentHintPostgresDatabase {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseEnvItemContentHintPostgresDatabase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintPostgresDatabaseType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectsResponseEnvItemContentHintPostgresDatabaseType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -187,24 +187,24 @@ public struct GetProjectsResponseEnvItemContentHintPostgresUser: Codable, Sendab
     public init(storeId: String, type: GetProjectsResponseEnvItemContentHintPostgresUserType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectsResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectsResponseEnvItemContentHintPostgresUser {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseEnvItemContentHintPostgresUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectsResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -261,25 +261,25 @@ public struct GetProjectsResponseLinkGithub: Codable, Sendable {
         self.repoOwnerId = repoOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum("type", self.type, GetProjectsResponseLinkGithubType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GetProjectsResponseLinkGithubType.allCases.map(\.rawValue))
     }
 }
 
-extension GetProjectsResponseLinkGithub {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseLinkGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum("type", self.type, GetProjectsResponseLinkGithubType.allCases.map(\.rawValue))
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum("type", type, GetProjectsResponseLinkGithubType.allCases.map(\.rawValue))
     }
 }
 
@@ -295,24 +295,24 @@ public struct GetProjectsResponseEnvItemContentHintFlagsConnectionString: Codabl
     public init(projectId: String, type: GetProjectsResponseEnvItemContentHintFlagsConnectionStringType) throws {
         self.projectId = projectId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectsResponseEnvItemContentHintFlagsConnectionString {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseEnvItemContentHintFlagsConnectionString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -328,10 +328,10 @@ public struct GetProjectsResponseInternalRoutesItemWithHasMitigate: Codable, Sen
     }
 }
 
-extension GetProjectsResponseInternalRoutesItemWithHasMitigate {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseInternalRoutesItemWithHasMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
+        action = try container.sdkDecodeRequired(.action)
     }
 }
 
@@ -354,17 +354,17 @@ public struct GetProjectsResponseCreatorUser: Codable, Sendable {
         self.type = type
         self.via = via
         self.user = user
-            try sdkValidateRawEnum("type", self.type, GetProjectsResponseCreatorUserType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GetProjectsResponseCreatorUserType.allCases.map(\.rawValue))
     }
 }
 
-extension GetProjectsResponseCreatorUser {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseCreatorUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.via = try container.sdkDecodeIfPresent(.via)
-        self.user = try container.sdkDecodeRequired(.user)
-            try sdkValidateRawEnum("type", self.type, GetProjectsResponseCreatorUserType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        via = try container.sdkDecodeIfPresent(.via)
+        user = try container.sdkDecodeRequired(.user)
+        try sdkValidateRawEnum("type", type, GetProjectsResponseCreatorUserType.allCases.map(\.rawValue))
     }
 }
 
@@ -380,24 +380,24 @@ public struct GetProjectsResponseEnvItemContentHintRedisRestApiUrl: Codable, Sen
     public init(storeId: String, type: GetProjectsResponseEnvItemContentHintRedisRestApiUrlType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintRedisRestApiUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetProjectsResponseEnvItemContentHintRedisRestApiUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetProjectsResponseEnvItemContentHintRedisRestApiUrl {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseEnvItemContentHintRedisRestApiUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetProjectsResponseEnvItemContentHintRedisRestApiUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetProjectsResponseEnvItemContentHintRedisRestApiUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -407,7 +407,6 @@ public indirect enum GetProjectsResponseCreatorUserVia: Sendable {
 }
 
 extension GetProjectsResponseCreatorUserVia: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -435,10 +434,10 @@ extension GetProjectsResponseCreatorUserVia: Codable {
 
 extension GetProjectsResponseCreatorUserVia {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(GetProjectsResponseCreatorUserViaApp.self, as: Self.getProjectsResponseCreatorUserViaApp)
+        closest.offer(GetProjectsResponseCreatorUserViaApp.self, as: getProjectsResponseCreatorUserViaApp)
         closest.offer(
             GetProjectsResponseCreatorUserViaIntegration.self,
-            as: Self.getProjectsResponseCreatorUserViaIntegration
+            as: getProjectsResponseCreatorUserViaIntegration
         )
     }
 }
@@ -448,12 +447,12 @@ extension GetProjectsResponseCreatorUserVia {
         if let value = try? container.decode(
             GetProjectsResponseCreatorUserViaApp.self
         ) {
-            return             .getProjectsResponseCreatorUserViaApp(value)
+            return .getProjectsResponseCreatorUserViaApp(value)
         }
         if let value = try? container.decode(
             GetProjectsResponseCreatorUserViaIntegration.self
         ) {
-            return             .getProjectsResponseCreatorUserViaIntegration(value)
+            return .getProjectsResponseCreatorUserViaIntegration(value)
         }
         return nil
     }
@@ -471,10 +470,10 @@ public struct GetProjectsResponseTrustedIpsWithOnlyDeploymentType: Codable, Send
     }
 }
 
-extension GetProjectsResponseTrustedIpsWithOnlyDeploymentType {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseTrustedIpsWithOnlyDeploymentType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 
@@ -490,10 +489,10 @@ public struct GetProjectsResponseInternalRoutesItemWithHasHasItemHeaderValue: Co
     }
 }
 
-extension GetProjectsResponseInternalRoutesItemWithHasHasItemHeaderValue {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseInternalRoutesItemWithHasHasItemHeaderValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeRequired(.eq)
+        eq = try container.sdkDecodeRequired(.eq)
     }
 }
 
@@ -521,14 +520,14 @@ public struct GetProjectsResponseLinkGitlabDeployHooksItem: Codable, Sendable {
     }
 }
 
-extension GetProjectsResponseLinkGitlabDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseLinkGitlabDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -586,24 +585,24 @@ public struct GetProjectsResponseLinkCursorOrigin: Codable, Sendable {
         self.createdAt = createdAt
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum("type", self.type, GetProjectsResponseLinkCursorOriginType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GetProjectsResponseLinkCursorOriginType.allCases.map(\.rawValue))
     }
 }
 
-extension GetProjectsResponseLinkCursorOrigin {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseLinkCursorOrigin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum("type", self.type, GetProjectsResponseLinkCursorOriginType.allCases.map(\.rawValue))
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        owner = try container.sdkDecodeRequired(.owner)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        repo = try container.sdkDecodeRequired(.repo)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum("type", type, GetProjectsResponseLinkCursorOriginType.allCases.map(\.rawValue))
     }
 }

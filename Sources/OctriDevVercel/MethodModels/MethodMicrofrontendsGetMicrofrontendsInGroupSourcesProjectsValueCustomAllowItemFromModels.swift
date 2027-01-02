@@ -17,7 +17,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesP
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFrom: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,9 +36,13 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValu
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value):
+        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(
+            value
+        ):
             try container.encode(value)
-        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value):
+        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -49,11 +52,11 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValu
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset
         )
     }
 }
@@ -63,12 +66,16 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValu
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(
+                value
+            )
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(
+                value
+            )
         }
         return nil
     }
@@ -84,7 +91,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesO
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -116,11 +122,11 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvider
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithSlugs.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithSlugs
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithSlugs
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset
         )
     }
 }
@@ -130,12 +136,12 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvider
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithSlugs.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithSlugs(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithSlugs(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedSourcesOidcProvidersValueItemToWithPreset(value)
         }
         return nil
     }
@@ -169,27 +175,29 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueI
         self.createdBy = createdBy
         self.integrationId = integrationId
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypassScope.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypass {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configurationId = try container.sdkDecodeRequired(.configurationId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        configurationId = try container.sdkDecodeRequired(.configurationId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueIntegrationAutomationBypassScope.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -233,11 +241,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBra
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -290,13 +298,13 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemCrons: Codable, Sendab
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemCrons {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemCrons {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.definitions = try container.sdkDecodeRequired(.definitions)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.enabledAt = try container.sdkDecodeRequired(.enabledAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        definitions = try container.sdkDecodeRequired(.definitions)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        enabledAt = try container.sdkDecodeRequired(.enabledAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }

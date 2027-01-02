@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Submits a request for the authenticated user to join the specified team. Include `joinedFrom.origin` to identify
     /// where the request originated, and provide the relevant repository or Git account details when applicable. A team
     /// owner must approve the request, and no more than 100 users can have pending access requests at the same time.
     ///
     /// Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to
     /// a team at the same time.
-    public static func requestAccessToTeam(
+    static func requestAccessToTeam(
         config: ClientConfig,
         teamId: String,
         joinedFrom: RequestAccessToTeamRequestBodyJoinedFrom,
@@ -40,7 +40,7 @@ extension TeamsMethods {
     ///
     /// Check the status of a join request. It'll respond with a 404 if the request has been declined. If no `userId`
     /// path segment was provided, this endpoint will instead return the status of the authenticated user.
-    public static func getTeamAccessRequest(
+    static func getTeamAccessRequest(
         config: ClientConfig,
         userId: String,
         teamId: String,
@@ -52,7 +52,7 @@ extension TeamsMethods {
                 "/v1/teams/",
                 sdkPathParameter("teamId", teamId),
                 "/request/",
-                sdkPathParameter("userId", userId)
+                sdkPathParameter("userId", userId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -68,6 +68,6 @@ struct RequestAccessToTeamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.joinedFrom, forKey: SdkCodingKey("joinedFrom"))
+        try keyedContainer.encode(joinedFrom, forKey: SdkCodingKey("joinedFrom"))
     }
 }

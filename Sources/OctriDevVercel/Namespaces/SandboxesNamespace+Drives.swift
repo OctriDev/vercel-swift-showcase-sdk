@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesNamespace {
+public extension SandboxesNamespace {
     /// Lists drives associated with a project in a paginated response. Use `projectId` to select the project unless the
     /// request uses a Vercel OIDC token scoped to one, and use `namePrefix` to filter by name when sorting by name.
     /// Continue through the results with the pagination cursor returned in the response.
     ///
     /// Retrieves a paginated list of drives belonging to a specific project.
-    public func listDrives(
+    func listDrives(
         options: SandboxesMethods.ListDrivesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDrivesResponse {
-        return try await SandboxesMethods.listDrives(config: config, options: options, requestOptions: requestOptions)
+        try await SandboxesMethods.listDrives(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists drives associated with a project in a paginated response. Use `projectId` to select the project unless the
@@ -25,11 +25,11 @@ extension SandboxesNamespace {
     /// Continue through the results with the pagination cursor returned in the response.
     ///
     /// Retrieves a paginated list of drives belonging to a specific project.
-    public func listDrivesPaginated(
+    func listDrivesPaginated(
         options: SandboxesMethods.ListDrivesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Drive, Swift.Error> {
-        return SandboxesMethods.listDrivesPaginated(config: config, options: options, requestOptions: requestOptions)
+        SandboxesMethods.listDrivesPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves a drive by its name or ID within a project. Supply `projectId` unless the request uses a Vercel OIDC
@@ -37,14 +37,14 @@ extension SandboxesNamespace {
     /// longer than 64 characters.
     ///
     /// Gets an existing drive by project and name or drive ID. Returns 404 if doesn't exist.
-    public func getDrive(
+    func getDrive(
         nameOrId: String,
         projectId: String? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDriveResponse {
-        return try await SandboxesMethods.getDrive(
+        try await SandboxesMethods.getDrive(
             config: config,
             nameOrId: nameOrId,
             projectId: projectId,
@@ -60,7 +60,7 @@ extension SandboxesNamespace {
     /// identifier.
     ///
     /// Gets an existing drive by project and name, or creates it when it does not exist.
-    public func getOrCreateDrive(
+    func getOrCreateDrive(
         name: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -69,7 +69,7 @@ extension SandboxesNamespace {
         region: GetOrCreateDriveRequestBodyRegion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetOrCreateDriveResponse {
-        return try await SandboxesMethods.getOrCreateDrive(
+        try await SandboxesMethods.getOrCreateDrive(
             config: config,
             name: name,
             teamId: teamId,
@@ -87,14 +87,14 @@ extension SandboxesNamespace {
     ///
     /// Deletes a drive by project and name. Attached drives cannot be deleted. Stop or replace the session currently
     /// using the drive before retrying deletion.
-    public func deleteDrive(
+    func deleteDrive(
         name: String,
         projectId: String? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteDriveResponse {
-        return try await SandboxesMethods.deleteDrive(
+        try await SandboxesMethods.deleteDrive(
             config: config,
             name: name,
             projectId: projectId,
@@ -109,7 +109,7 @@ extension SandboxesNamespace {
     /// response contains the created drive object.
     ///
     /// Fork the provided drive into a new one with the provided name, inheriting the region and max size.
-    public func forkDrive(
+    func forkDrive(
         name: String,
         name2: String,
         projectId: String? = nil,
@@ -117,7 +117,7 @@ extension SandboxesNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ForkDriveResponse {
-        return try await SandboxesMethods.forkDrive(
+        try await SandboxesMethods.forkDrive(
             config: config,
             name: name,
             name2: name2,

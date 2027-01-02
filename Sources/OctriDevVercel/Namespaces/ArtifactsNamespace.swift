@@ -30,7 +30,7 @@ public final class ArtifactsNamespace: Sendable {
         xArtifactClientInteractive: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ArtifactsMethods.recordEvents(
+        try await ArtifactsMethods.recordEvents(
             config: config,
             body: body,
             teamId: teamId,
@@ -51,7 +51,7 @@ public final class ArtifactsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StatusResponse {
-        return try await ArtifactsMethods.status(
+        try await ArtifactsMethods.status(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -68,7 +68,7 @@ public final class ArtifactsNamespace: Sendable {
         options: ArtifactsMethods.UploadArtifactOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UploadArtifactResponse {
-        return try await ArtifactsMethods.uploadArtifact(
+        try await ArtifactsMethods.uploadArtifact(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -89,7 +89,7 @@ public final class ArtifactsNamespace: Sendable {
         xArtifactClientInteractive: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await ArtifactsMethods.downloadArtifact(
+        try await ArtifactsMethods.downloadArtifact(
             config: config,
             hash: hash,
             teamId: teamId,
@@ -113,7 +113,7 @@ public final class ArtifactsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ArtifactsMethods.artifactExists(
+        try await ArtifactsMethods.artifactExists(
             config: config,
             hash: hash,
             teamId: teamId,
@@ -132,7 +132,7 @@ public final class ArtifactsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: ArtifactQueryResponseValue?] {
-        return try await ArtifactsMethods.artifactQuery(
+        try await ArtifactsMethods.artifactQuery(
             config: config,
             hashes: hashes,
             teamId: teamId,
@@ -151,7 +151,7 @@ public final class ArtifactsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteAllArtifactsResponse {
-        return try await ArtifactsMethods.deleteAllArtifacts(
+        try await ArtifactsMethods.deleteAllArtifacts(
             config: config,
             teamId: teamId,
             slug: slug,

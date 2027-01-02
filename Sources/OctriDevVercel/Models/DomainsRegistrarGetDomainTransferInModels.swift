@@ -11,7 +11,6 @@ public indirect enum GetDomainTransferInPermissionDeniedError: Sendable {
 }
 
 extension GetDomainTransferInPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -39,9 +38,9 @@ extension GetDomainTransferInPermissionDeniedError: Codable {
 extension GetDomainTransferInPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        default: return nil
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        default: nil
         }
     }
 }

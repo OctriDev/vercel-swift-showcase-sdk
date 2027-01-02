@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName` to identify the
     /// repository, and `n` to control the page size. Pass the opaque cursor from a previous response's `Link` header in
     /// `last` to continue listing.
@@ -21,7 +21,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - last: Opaque pagination cursor returned by a previous list response.
-    public static func getByTeamSlugByProjectSlugByRepositoryNameTagsList(
+    static func getByTeamSlugByProjectSlugByRepositoryNameTagsList(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -39,34 +39,35 @@ extension VcrMethods {
         try validateLength("repositoryName", repositoryName, max: 255)
         try sdkValidatePattern("repositoryName", repositoryName, #"^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$"#)
 
-        if let n = n {
+        if let n {
             try validateRange("n", Double(n), min: 1, max: 1000)
         }
 
-        if let last = last {
+        if let last {
             try validateLength("last", last, max: 1024)
         }
 
         let responseEnvelope: SdkResponse<GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse> =
             try await sdkRequest(
-            "GET",
-            [
-                "/v2/",
-                sdkPathParameter("teamSlug", teamSlug),
-                "/",
-                sdkPathParameter("projectSlug", projectSlug),
-                "/",
-                sdkPathParameter("repositoryName", repositoryName),
-                "/tags/list"
-            ].joined(),
-            config: config,
-            query: [
-                SdkQueryParameter("n", value: n),
-                SdkQueryParameter("last", value: last),
-            ],
-            decoder: .json,
-            operationId: "getByTeamSlugByProjectSlugByRepositoryNameTagsList",
-            options: requestOptions)
+                "GET",
+                [
+                    "/v2/",
+                    sdkPathParameter("teamSlug", teamSlug),
+                    "/",
+                    sdkPathParameter("projectSlug", projectSlug),
+                    "/",
+                    sdkPathParameter("repositoryName", repositoryName),
+                    "/tags/list",
+                ].joined(),
+                config: config,
+                query: [
+                    SdkQueryParameter("n", value: n),
+                    SdkQueryParameter("last", value: last),
+                ],
+                decoder: .json,
+                operationId: "getByTeamSlugByProjectSlugByRepositoryNameTagsList",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 }

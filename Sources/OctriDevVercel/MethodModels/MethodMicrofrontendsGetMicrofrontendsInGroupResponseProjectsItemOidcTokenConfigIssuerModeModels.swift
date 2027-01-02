@@ -64,59 +64,60 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfig:
         buildMachineElasticLastUpdated: Double? = nil,
         buildMachineElasticReason: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticReason? =
             nil,
-        buildMachineElasticTransition:
-                GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticTransition? = nil,
-                buildMachineSelection: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineSelection? =
-                    nil,
-                buildMachineType: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineType? =
-                    nil,
-                buildQueue: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildQueue? = nil,
-                elasticConcurrencyEnabled: Bool? = nil,
-                enableFunctionsBeta: Bool? = nil,
-                fluid: Bool? = nil,
-                functionDefaultMemoryType: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigFunctionDefaultMemoryType? =
-                    nil,
-                functionDefaultTimeout: Double? = nil,
-                functionZeroConfigFailover: Bool? = nil,
-                isNsnbDisabled: Bool? = nil,
-                elasticBuildMachine: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigElasticBuildMachine? =
-                    nil) {
-            self.functionDefaultRegions = functionDefaultRegions
-            self.buildMachineElasticLastUpdated = buildMachineElasticLastUpdated
-            self.buildMachineElasticReason = buildMachineElasticReason
-            self.buildMachineElasticTransition = buildMachineElasticTransition
-            self.buildMachineSelection = buildMachineSelection
-            self.buildMachineType = buildMachineType
-            self.buildQueue = buildQueue
-            self.elasticConcurrencyEnabled = elasticConcurrencyEnabled
-            self.enableFunctionsBeta = enableFunctionsBeta
-            self.fluid = fluid
-            self.functionDefaultMemoryType = functionDefaultMemoryType
-            self.functionDefaultTimeout = functionDefaultTimeout
-            self.functionZeroConfigFailover = functionZeroConfigFailover
-            self.isNsnbDisabled = isNsnbDisabled
-            self.elasticBuildMachine = elasticBuildMachine
-        }
+        buildMachineElasticTransition: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineElasticTransition? =
+            nil,
+        buildMachineSelection: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineSelection? =
+            nil,
+        buildMachineType: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildMachineType? =
+            nil,
+        buildQueue: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigBuildQueue? = nil,
+        elasticConcurrencyEnabled: Bool? = nil,
+        enableFunctionsBeta: Bool? = nil,
+        fluid: Bool? = nil,
+        functionDefaultMemoryType: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigFunctionDefaultMemoryType? =
+            nil,
+        functionDefaultTimeout: Double? = nil,
+        functionZeroConfigFailover: Bool? = nil,
+        isNsnbDisabled: Bool? = nil,
+        elasticBuildMachine: GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfigElasticBuildMachine? =
+            nil
+    ) {
+        self.functionDefaultRegions = functionDefaultRegions
+        self.buildMachineElasticLastUpdated = buildMachineElasticLastUpdated
+        self.buildMachineElasticReason = buildMachineElasticReason
+        self.buildMachineElasticTransition = buildMachineElasticTransition
+        self.buildMachineSelection = buildMachineSelection
+        self.buildMachineType = buildMachineType
+        self.buildQueue = buildQueue
+        self.elasticConcurrencyEnabled = elasticConcurrencyEnabled
+        self.enableFunctionsBeta = enableFunctionsBeta
+        self.fluid = fluid
+        self.functionDefaultMemoryType = functionDefaultMemoryType
+        self.functionDefaultTimeout = functionDefaultTimeout
+        self.functionZeroConfigFailover = functionZeroConfigFailover
+        self.isNsnbDisabled = isNsnbDisabled
+        self.elasticBuildMachine = elasticBuildMachine
+    }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemDefaultResourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.functionDefaultRegions = try container.sdkDecodeRequired(.functionDefaultRegions)
-        self.buildMachineElasticLastUpdated = try container.sdkDecodeIfPresent(.buildMachineElasticLastUpdated)
-        self.buildMachineElasticReason = try container.sdkDecodeIfPresent(.buildMachineElasticReason)
-        self.buildMachineElasticTransition = try container.sdkDecodeIfPresent(.buildMachineElasticTransition)
-        self.buildMachineSelection = try container.sdkDecodeIfPresent(.buildMachineSelection)
-        self.buildMachineType = try container.sdkDecodeIfPresent(.buildMachineType)
-        self.buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
-        self.elasticConcurrencyEnabled = try container.sdkDecodeIfPresent(.elasticConcurrencyEnabled)
-        self.enableFunctionsBeta = try container.sdkDecodeIfPresent(.enableFunctionsBeta)
-        self.fluid = try container.sdkDecodeIfPresent(.fluid)
-        self.functionDefaultMemoryType = try container.sdkDecodeIfPresent(.functionDefaultMemoryType)
-        self.functionDefaultTimeout = try container.sdkDecodeIfPresent(.functionDefaultTimeout)
-        self.functionZeroConfigFailover = try container.sdkDecodeIfPresent(.functionZeroConfigFailover)
-        self.isNsnbDisabled = try container.sdkDecodeIfPresent(.isNsnbDisabled)
-        self.elasticBuildMachine = try container.sdkDecodeIfPresent(.elasticBuildMachine)
+        functionDefaultRegions = try container.sdkDecodeRequired(.functionDefaultRegions)
+        buildMachineElasticLastUpdated = try container.sdkDecodeIfPresent(.buildMachineElasticLastUpdated)
+        buildMachineElasticReason = try container.sdkDecodeIfPresent(.buildMachineElasticReason)
+        buildMachineElasticTransition = try container.sdkDecodeIfPresent(.buildMachineElasticTransition)
+        buildMachineSelection = try container.sdkDecodeIfPresent(.buildMachineSelection)
+        buildMachineType = try container.sdkDecodeIfPresent(.buildMachineType)
+        buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
+        elasticConcurrencyEnabled = try container.sdkDecodeIfPresent(.elasticConcurrencyEnabled)
+        enableFunctionsBeta = try container.sdkDecodeIfPresent(.enableFunctionsBeta)
+        fluid = try container.sdkDecodeIfPresent(.fluid)
+        functionDefaultMemoryType = try container.sdkDecodeIfPresent(.functionDefaultMemoryType)
+        functionDefaultTimeout = try container.sdkDecodeIfPresent(.functionDefaultTimeout)
+        functionZeroConfigFailover = try container.sdkDecodeIfPresent(.functionZeroConfigFailover)
+        isNsnbDisabled = try container.sdkDecodeIfPresent(.isNsnbDisabled)
+        elasticBuildMachine = try container.sdkDecodeIfPresent(.elasticBuildMachine)
     }
 }
 
@@ -191,11 +192,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjects
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTrustedSourcesProjectsValueCustomAllowItemToWithPreset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.preset = try container.sdkDecodeRequired(.preset)
-        self.slugs = try container.sdkDecodeIfPresent(.slugs)
+        preset = try container.sdkDecodeRequired(.preset)
+        slugs = try container.sdkDecodeIfPresent(.slugs)
     }
 }
 
@@ -223,10 +224,10 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemBlobs: Codable, Sendab
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemBlobs {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemBlobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
+        isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
     }
 }
 
@@ -236,7 +237,6 @@ public indirect enum GetMicrofrontendsConfigForProjectResponseConfigApplications
 }
 
 extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRoutingDevelopmentLocal: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -290,11 +290,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesBo
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesBotFilter {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemSecurityManagedRulesBotFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -338,13 +338,13 @@ public struct GetMicrofrontendsConfigForProjectResponseConfig: Codable, Sendable
     }
 }
 
-extension GetMicrofrontendsConfigForProjectResponseConfig {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigForProjectResponseConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.applications = try container.sdkDecodeRequired(.applications)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        applications = try container.sdkDecodeRequired(.applications)
+        schema = try container.sdkDecodeIfPresent(.schema)
+        options = try container.sdkDecodeIfPresent(.options)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -363,7 +363,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemEnvItemTarget: 
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemTarget: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -428,15 +427,15 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValue:
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValue {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemSecurityRulesetsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
-        self.bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        action = try container.sdkDecodeRequired(.action)
+        actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
+        bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 
@@ -469,11 +468,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsI
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemAws {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItemAws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subnetIds = try container.sdkDecodeRequired(.subnetIds)
-        self.securityGroupId = try container.sdkDecodeIfPresent(.securityGroupId)
+        subnetIds = try container.sdkDecodeRequired(.subnetIds)
+        securityGroupId = try container.sdkDecodeIfPresent(.securityGroupId)
     }
 }
 
@@ -494,11 +493,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatc
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTargetsValueBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

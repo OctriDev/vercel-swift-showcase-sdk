@@ -93,26 +93,26 @@ public struct CreateDeploymentRequestBodyProjectSettings: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentRequestBodyProjectSettings {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentRequestBodyProjectSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
-        self.devCommand = try container.sdkDecodeIfPresent(.devCommand)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.installCommand = try container.sdkDecodeIfPresent(.installCommand)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
-        self.rootDirectory = try container.sdkDecodeIfPresent(.rootDirectory)
-        self.serverlessFunctionRegion = try container.sdkDecodeIfPresent(.serverlessFunctionRegion)
-        self.skipGitConnectDuringLink = try container.sdkDecodeIfPresent(.skipGitConnectDuringLink)
-        self.sourceFilesOutsideRootDirectory = try container.sdkDecodeIfPresent(.sourceFilesOutsideRootDirectory)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
+        devCommand = try container.sdkDecodeIfPresent(.devCommand)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        installCommand = try container.sdkDecodeIfPresent(.installCommand)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
+        rootDirectory = try container.sdkDecodeIfPresent(.rootDirectory)
+        serverlessFunctionRegion = try container.sdkDecodeIfPresent(.serverlessFunctionRegion)
+        skipGitConnectDuringLink = try container.sdkDecodeIfPresent(.skipGitConnectDuringLink)
+        sourceFilesOutsideRootDirectory = try container.sdkDecodeIfPresent(.sourceFilesOutsideRootDirectory)
         try sdkValidateConstraints()
     }
 }
 
-extension CreateDeploymentRequestBodyProjectSettings {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateDeploymentRequestBodyProjectSettings {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(buildCommand, forKey: .buildCommand)
         try container.encodeIfPresent(commandForIgnoringBuildStep, forKey: .commandForIgnoringBuildStep)
@@ -131,25 +131,25 @@ extension CreateDeploymentRequestBodyProjectSettings {
 
 extension CreateDeploymentRequestBodyProjectSettings {
     func sdkValidateConstraints() throws {
-        if let value = self.buildCommand {
+        if let value = buildCommand {
             try validateLength("buildCommand", value, min: nil, max: 256)
         }
-        if let value = self.commandForIgnoringBuildStep {
+        if let value = commandForIgnoringBuildStep {
             try validateLength("commandForIgnoringBuildStep", value, min: nil, max: 256)
         }
-        if let value = self.devCommand {
+        if let value = devCommand {
             try validateLength("devCommand", value, min: nil, max: 256)
         }
-        if let value = self.installCommand {
+        if let value = installCommand {
             try validateLength("installCommand", value, min: nil, max: 256)
         }
-        if let value = self.outputDirectory {
+        if let value = outputDirectory {
             try validateLength("outputDirectory", value, min: nil, max: 256)
         }
-        if let value = self.rootDirectory {
+        if let value = rootDirectory {
             try validateLength("rootDirectory", value, min: nil, max: 256)
         }
-        if let value = self.serverlessFunctionRegion {
+        if let value = serverlessFunctionRegion {
             try validateLength("serverlessFunctionRegion", value, min: nil, max: 4)
         }
     }
@@ -288,13 +288,13 @@ public struct CancelDeploymentResponseCreator: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseCreator {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        uid = try container.sdkDecodeRequired(.uid)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        type = try container.sdkDecodeIfPresent(.type)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -326,11 +326,11 @@ public struct CancelDeploymentResponseAliasError: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseAliasError {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -344,23 +344,23 @@ public struct CancelDeploymentResponseFunctionsValueExperimentalTriggersItemSche
 
     public init(type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1betaType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CancelDeploymentResponseFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -398,10 +398,10 @@ public struct CancelDeploymentResponseConfigResourceConfigBuildMachine: Codable,
     }
 }
 
-extension CancelDeploymentResponseConfigResourceConfigBuildMachine {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseConfigResourceConfigBuildMachine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.purchaseType = try container.sdkDecodeIfPresent(.purchaseType)
+        purchaseType = try container.sdkDecodeIfPresent(.purchaseType)
     }
 }
 
@@ -435,11 +435,11 @@ public struct GetDeploymentsResponseDeploymentsItemPlatformCreator: Codable, Sen
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemPlatformCreator {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemPlatformCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeRequired(.name)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
     }
 }
 
@@ -455,10 +455,10 @@ public struct CancelDeploymentResponseBuild: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseBuild {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseBuild {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.env = try container.sdkDecodeRequired(.env)
+        env = try container.sdkDecodeRequired(.env)
     }
 }
 
@@ -503,16 +503,16 @@ public struct CancelDeploymentResponseProjectSettingsSpeedInsights: Codable, Sen
     }
 }
 
-extension CancelDeploymentResponseProjectSettingsSpeedInsights {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseProjectSettingsSpeedInsights {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
-        self.dataReceivedAt = try container.sdkDecodeIfPresent(.dataReceivedAt)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
-        self.hasData = try container.sdkDecodeIfPresent(.hasData)
-        self.paidAt = try container.sdkDecodeIfPresent(.paidAt)
+        id = try container.sdkDecodeRequired(.id)
+        canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
+        dataReceivedAt = try container.sdkDecodeIfPresent(.dataReceivedAt)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
+        hasData = try container.sdkDecodeIfPresent(.hasData)
+        paidAt = try container.sdkDecodeIfPresent(.paidAt)
     }
 }
 
@@ -522,7 +522,6 @@ public indirect enum CancelDeploymentResponseAliasAssignedAt: Sendable {
 }
 
 extension CancelDeploymentResponseAliasAssignedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -580,25 +579,25 @@ public struct CancelDeploymentResponseImagesRemotePatternsItem: Codable, Sendabl
         hostname: String,
         pathname: String? = nil,
         port: String? = nil,
-        `protocol`: CancelDeploymentResponseImagesRemotePatternsItemProtocol? = nil,
+        protocol: CancelDeploymentResponseImagesRemotePatternsItemProtocol? = nil,
         search: String? = nil
     ) {
         self.hostname = hostname
         self.pathname = pathname
         self.port = port
-        self.`protocol` = `protocol`
+        self.protocol = `protocol`
         self.search = search
     }
 }
 
-extension CancelDeploymentResponseImagesRemotePatternsItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseImagesRemotePatternsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hostname = try container.sdkDecodeRequired(.hostname)
-        self.pathname = try container.sdkDecodeIfPresent(.pathname)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.`protocol` = try container.sdkDecodeIfPresent(.`protocol`)
-        self.search = try container.sdkDecodeIfPresent(.search)
+        hostname = try container.sdkDecodeRequired(.hostname)
+        pathname = try container.sdkDecodeIfPresent(.pathname)
+        port = try container.sdkDecodeIfPresent(.port)
+        self.protocol = try container.sdkDecodeIfPresent(.protocol)
+        search = try container.sdkDecodeIfPresent(.search)
     }
 }
 

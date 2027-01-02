@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccessGroupsMethods {
-    public struct ListAccessGroupsOptions: Codable, Sendable {
+public extension AccessGroupsMethods {
+    struct ListAccessGroupsOptions: Codable, Sendable {
         public var projectId: String?
         public var search: String?
         public var membersLimit: Int?
@@ -53,7 +53,7 @@ extension AccessGroupsMethods {
     ///   - next: Continuation cursor to retrieve the next page of results.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAccessGroups(
+    static func listAccessGroups(
         config: ClientConfig,
         options: ListAccessGroupsOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,8 @@ extension AccessGroupsMethods {
                 SdkQueryParameter("next", value: options.next),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listAccessGroups", options: requestOptions)
+            ], decoder: .json, operationId: "listAccessGroups", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -6,99 +6,99 @@ import Foundation
 import XCTest
 
 #if os(macOS) || os(Linux)
-final class CliGenerationTests: XCTestCase {
-    private struct Result {
-        let status: Int32
-        let output: Data
-        let error: String
+    final class CliGenerationTests: XCTestCase {
+        private struct Result {
+            let status: Int32
+            let output: Data
+            let error: String
 
-        var text: String { String(bytes: output, encoding: .utf8) ?? "" }
-    }
-
-    /// Runs the tool, which is built beside these tests.
-    private func run(_ arguments: [String], at address: String? = nil) throws -> Result {
-        let process = Process()
-        let output = Pipe()
-        let error = Pipe()
-        let products = Bundle(for: Self.self).bundleURL.deletingLastPathComponent()
-        process.executableURL = products.appendingPathComponent("octri-dev-vercel-cli")
-        process.arguments = arguments
-        // The credentials of whoever runs the tests are no part of them.
-        process.environment = Foundation.ProcessInfo.processInfo.environment.merging([
-            "OCTRI_DEV_VERCEL_BASE_URL": address ?? "",
-            "OCTRI_DEV_VERCEL_AUTH": "",
-            "VERCEL_TOKEN": "test-value",
-        ]) { $1 }
-        process.standardOutput = output
-        process.standardError = error
-        try process.run()
-        let printed = output.fileHandleForReading.readDataToEndOfFile()
-        let reported = error.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        return Result(
-            status: process.terminationStatus,
-            output: printed,
-            error: String(bytes: reported, encoding: .utf8) ?? ""
-        )
-    }
-
-    private func mockServer() throws -> String {
-        guard let address = Foundation.ProcessInfo.processInfo.environment["SDK_METHOD_TEST_BASE_URL"] else {
-            throw XCTSkip("./scripts/test starts the mock server these tests call")
+            var text: String { String(bytes: output, encoding: .utf8) ?? "" }
         }
-        return address
-    }
 
-    func testHelpListsEachCommandOnce() throws {
-        let names = OctriDevVercelCLI.commands.map(\.name)
-        let help = try run(["--help"])
+        /// Runs the tool, which is built beside these tests.
+        private func run(_ arguments: [String], at address: String? = nil) throws -> Result {
+            let process = Process()
+            let output = Pipe()
+            let error = Pipe()
+            let products = Bundle(for: Self.self).bundleURL.deletingLastPathComponent()
+            process.executableURL = products.appendingPathComponent("octri-dev-vercel-cli")
+            process.arguments = arguments
+            // The credentials of whoever runs the tests are no part of them.
+            process.environment = Foundation.ProcessInfo.processInfo.environment.merging([
+                "OCTRI_DEV_VERCEL_BASE_URL": address ?? "",
+                "OCTRI_DEV_VERCEL_AUTH": "",
+                "VERCEL_TOKEN": "test-value",
+            ]) { $1 }
+            process.standardOutput = output
+            process.standardError = error
+            try process.run()
+            let printed = output.fileHandleForReading.readDataToEndOfFile()
+            let reported = error.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            return Result(
+                status: process.terminationStatus,
+                output: printed,
+                error: String(bytes: reported, encoding: .utf8) ?? ""
+            )
+        }
 
-        XCTAssertEqual(Set(names).count, 459)
-        XCTAssertEqual(help.status, 0, help.error)
-        for name in names {
-            XCTAssertTrue(help.text.contains("  \(name) "), name)
+        private func mockServer() throws -> String {
+            guard let address = Foundation.ProcessInfo.processInfo.environment["SDK_METHOD_TEST_BASE_URL"] else {
+                throw XCTSkip("./scripts/test starts the mock server these tests call")
+            }
+            return address
+        }
+
+        func testHelpListsEachCommandOnce() throws {
+            let names = OctriDevVercelCLI.commands.map(\.name)
+            let help = try run(["--help"])
+
+            XCTAssertEqual(Set(names).count, 459)
+            XCTAssertEqual(help.status, 0, help.error)
+            for name in names {
+                XCTAssertTrue(help.text.contains("  \(name) "), name)
+            }
+        }
+
+        func testAnUnknownCommandIsWrongUsage() throws {
+            let result = try run(["no-such-command"])
+
+            XCTAssertEqual(result.status, 2)
+            XCTAssertTrue(result.error.contains("no-such-command"), result.error)
+        }
+
+        func testAMissingFlagIsWrongUsage() throws {
+            let result = try run(["read-access-group"])
+
+            XCTAssertEqual(result.status, 2)
+            XCTAssertTrue(result.error.contains("--id-or-name"), result.error)
+        }
+
+        func testAPageOfAListIsPrinted() throws {
+            let result = try run(["list-sessions"], at: mockServer())
+
+            XCTAssertEqual(result.status, 0, result.error)
+            XCTAssertNoThrow(try JSONSerialization.jsonObject(with: result.output), result.text)
+        }
+
+        func testAFileIsSavedOrPrinted() throws {
+            let path = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: path) }
+            let arguments = ["download-artifact", "--hash", "12HKQaOmR5t5Uy6vdcQsNIiZgHGB"]
+            let printed = try run(arguments, at: mockServer())
+            let saved = try run(arguments + ["--output-file", path.path], at: mockServer())
+
+            XCTAssertEqual(printed.status, 0, printed.error)
+            XCTAssertEqual(saved.status, 0, saved.error)
+            XCTAssertTrue(saved.output.isEmpty)
+            XCTAssertEqual(try Data(contentsOf: path), printed.output)
+        }
+
+        func testAnEmptyAnswerPrintsNothing() throws {
+            let result = try run(["delete-drain", "--id", "id-1"], at: mockServer())
+
+            XCTAssertEqual(result.status, 0, result.error)
+            XCTAssertEqual(result.text, "")
         }
     }
-
-    func testAnUnknownCommandIsWrongUsage() throws {
-        let result = try run(["no-such-command"])
-
-        XCTAssertEqual(result.status, 2)
-        XCTAssertTrue(result.error.contains("no-such-command"), result.error)
-    }
-
-    func testAMissingFlagIsWrongUsage() throws {
-        let result = try run(["read-access-group"])
-
-        XCTAssertEqual(result.status, 2)
-        XCTAssertTrue(result.error.contains("--id-or-name"), result.error)
-    }
-
-    func testAPageOfAListIsPrinted() throws {
-        let result = try run(["list-sessions"], at: mockServer())
-
-        XCTAssertEqual(result.status, 0, result.error)
-        XCTAssertNoThrow(try JSONSerialization.jsonObject(with: result.output), result.text)
-    }
-
-    func testAFileIsSavedOrPrinted() throws {
-        let path = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: path) }
-        let arguments = ["download-artifact", "--hash", "12HKQaOmR5t5Uy6vdcQsNIiZgHGB"]
-        let printed = try run(arguments, at: mockServer())
-        let saved = try run(arguments + ["--output-file", path.path], at: mockServer())
-
-        XCTAssertEqual(printed.status, 0, printed.error)
-        XCTAssertEqual(saved.status, 0, saved.error)
-        XCTAssertTrue(saved.output.isEmpty)
-        XCTAssertEqual(try Data(contentsOf: path), printed.output)
-    }
-
-    func testAnEmptyAnswerPrintsNothing() throws {
-        let result = try run(["delete-drain", "--id", "id-1"], at: mockServer())
-
-        XCTAssertEqual(result.status, 0, result.error)
-        XCTAssertEqual(result.text, "")
-    }
-}
 #endif

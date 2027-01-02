@@ -13,7 +13,6 @@ public indirect enum UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrinc
 }
 
 extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -33,7 +32,8 @@ extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal: Codab
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser(value): try container.encode(value)
+        case let .updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser(value): try container
+            .encode(value)
         case let .updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp(value): try container.encode(value)
         }
     }
@@ -43,11 +43,11 @@ extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser.self,
-            as: Self.updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser
+            as: updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser
         )
         closest.offer(
             UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp.self,
-            as: Self.updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp
+            as: updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp
         )
     }
 }
@@ -57,12 +57,12 @@ extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal {
         if let value = try? container.decode(
             UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser.self
         ) {
-            return             .updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser(value)
+            return .updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser(value)
         }
         if let value = try? container.decode(
             UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp.self
         ) {
-            return             .updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp(value)
+            return .updateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp(value)
         }
         return nil
     }
@@ -93,26 +93,26 @@ public struct UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp
         self.name = name
         self.type = type
         self.avatar = avatar
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppType.allCases.map(\.rawValue)
-            )
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -145,27 +145,27 @@ public struct UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUse
         self.username = username
         self.avatar = avatar
         self.name = name
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserType.allCases.map(\.rawValue)
-            )
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        username = try container.sdkDecodeRequired(.username)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipalUserType.allCases.map(\.rawValue)
+        )
     }
 }
 

@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("aggregateEvents")
         let actual = try await client.webAnalytics.aggregateEvents(
-                    options: WebAnalyticsMethods.AggregateEventsOptions(
-                        projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                        by: example.argument("by"),
-                        since: example.argument("since"),
-                        until: example.argument("until"),
-                        limit: 3,
-                        filter: "eventData/plan eq 'pro'",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: WebAnalyticsMethods.AggregateEventsOptions(
+                projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+                by: example.argument("by"),
+                since: example.argument("since"),
+                until: example.argument("until"),
+                limit: 3,
+                filter: "eventData/plan eq 'pro'",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,17 +28,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("aggregatePageviews")
         let actual = try await client.webAnalytics.aggregatePageviews(
-                    options: WebAnalyticsMethods.AggregatePageviewsOptions(
-                        projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                        by: example.argument("by"),
-                        since: example.argument("since"),
-                        until: example.argument("until"),
-                        limit: 3,
-                        filter: "requestPath eq '/docs'",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: WebAnalyticsMethods.AggregatePageviewsOptions(
+                projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+                by: example.argument("by"),
+                since: example.argument("since"),
+                until: example.argument("until"),
+                limit: 3,
+                filter: "requestPath eq '/docs'",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -46,13 +46,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("countEvents")
         let actual = try await client.webAnalytics.countEvents(
-                    projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                    since: example.argument("since"),
-                    until: example.argument("until"),
-                    filter: "eventName eq 'signup'",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+            since: example.argument("since"),
+            until: example.argument("until"),
+            filter: "eventName eq 'signup'",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -60,13 +60,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("countPageviews")
         let actual = try await client.webAnalytics.countPageviews(
-                    projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                    since: example.argument("since"),
-                    until: example.argument("until"),
-                    filter: "route eq '/home'",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+            since: example.argument("since"),
+            until: example.argument("until"),
+            filter: "route eq '/home'",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

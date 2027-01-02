@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksV2Methods {
+public extension ChecksV2Methods {
     /// Retrieves a single check run for a deployment. Use the deployment and check run identifiers to select the
     /// record. The response includes the run details and supports both runs backed by a project-level check and Vercel
     /// CI runs without a parent check.
@@ -18,7 +18,7 @@ extension ChecksV2Methods {
     ///   - checkRunId: The ID of the resource that will be updated.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDeploymentCheckRun(
+    static func getDeploymentCheckRun(
         config: ClientConfig,
         deploymentId: String,
         checkRunId: String,
@@ -32,13 +32,14 @@ extension ChecksV2Methods {
                 "/v2/deployments/",
                 sdkPathParameter("deploymentId", deploymentId),
                 "/check-runs/",
-                sdkPathParameter("checkRunId", checkRunId)
+                sdkPathParameter("checkRunId", checkRunId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDeploymentCheckRun", options: requestOptions)
+            ], decoder: .json, operationId: "getDeploymentCheckRun", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

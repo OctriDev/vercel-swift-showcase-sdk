@@ -70,21 +70,21 @@ public struct CreateStorageStoresBlobResponseStore: Codable, Sendable {
     }
 }
 
-extension CreateStorageStoresBlobResponseStore {
-    public init(from decoder: Decoder) throws {
+public extension CreateStorageStoresBlobResponseStore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectsMetadata = try container.sdkDecodeRequired(.projectsMetadata)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.usageQuotaExceeded = try container.sdkDecodeRequired(.usageQuotaExceeded)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.isTokenExpired = try container.sdkDecodeRequired(.isTokenExpired)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.projectFilter = try container.sdkDecodeIfPresent(.projectFilter)
-        self.totalConnectedProjects = try container.sdkDecodeIfPresent(.totalConnectedProjects)
-        self.access = try container.sdkDecodeIfPresent(.access)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
+        projectsMetadata = try container.sdkDecodeRequired(.projectsMetadata)
+        status = try container.sdkDecodeIfPresent(.status)
+        usageQuotaExceeded = try container.sdkDecodeRequired(.usageQuotaExceeded)
+        count = try container.sdkDecodeRequired(.count)
+        isTokenExpired = try container.sdkDecodeRequired(.isTokenExpired)
+        region = try container.sdkDecodeRequired(.region)
+        size = try container.sdkDecodeRequired(.size)
+        projectFilter = try container.sdkDecodeIfPresent(.projectFilter)
+        totalConnectedProjects = try container.sdkDecodeIfPresent(.totalConnectedProjects)
+        access = try container.sdkDecodeIfPresent(.access)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
     }
 }
 
@@ -163,10 +163,10 @@ public struct CreateStorageStoresBlobResponse: Codable, Sendable {
     }
 }
 
-extension CreateStorageStoresBlobResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateStorageStoresBlobResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.store = try container.sdkDecodeIfPresent(.store)
+        store = try container.sdkDecodeIfPresent(.store)
     }
 }
 
@@ -189,11 +189,11 @@ public struct GetStorageStoresByIdResponseStoreProjectsMetadataItemDeployments: 
     }
 }
 
-extension GetStorageStoresByIdResponseStoreProjectsMetadataItemDeployments {
-    public init(from decoder: Decoder) throws {
+public extension GetStorageStoresByIdResponseStoreProjectsMetadataItemDeployments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actions = try container.sdkDecodeRequired(.actions)
-        self.required = try container.sdkDecodeRequired(.required)
+        actions = try container.sdkDecodeRequired(.actions)
+        required = try container.sdkDecodeRequired(.required)
     }
 }
 
@@ -227,14 +227,14 @@ public struct GetStorageStoresByIdResponseStore: Codable, Sendable {
     }
 }
 
-extension GetStorageStoresByIdResponseStore {
-    public init(from decoder: Decoder) throws {
+public extension GetStorageStoresByIdResponseStore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectsMetadata = try container.sdkDecodeRequired(.projectsMetadata)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.usageQuotaExceeded = try container.sdkDecodeRequired(.usageQuotaExceeded)
-        self.projectFilter = try container.sdkDecodeIfPresent(.projectFilter)
-        self.totalConnectedProjects = try container.sdkDecodeIfPresent(.totalConnectedProjects)
+        projectsMetadata = try container.sdkDecodeRequired(.projectsMetadata)
+        status = try container.sdkDecodeIfPresent(.status)
+        usageQuotaExceeded = try container.sdkDecodeRequired(.usageQuotaExceeded)
+        projectFilter = try container.sdkDecodeIfPresent(.projectFilter)
+        totalConnectedProjects = try container.sdkDecodeIfPresent(.totalConnectedProjects)
     }
 }
 
@@ -275,12 +275,12 @@ public struct GetStorageStoresByIdResponseStoreProjectFilterGit: Codable, Sendab
     }
 }
 
-extension GetStorageStoresByIdResponseStoreProjectFilterGit {
-    public init(from decoder: Decoder) throws {
+public extension GetStorageStoresByIdResponseStoreProjectFilterGit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providers = try container.sdkDecodeRequired(.providers)
-        self.owners = try container.sdkDecodeIfPresent(.owners)
-        self.repos = try container.sdkDecodeIfPresent(.repos)
+        providers = try container.sdkDecodeRequired(.providers)
+        owners = try container.sdkDecodeIfPresent(.owners)
+        repos = try container.sdkDecodeIfPresent(.repos)
     }
 }
 
@@ -296,10 +296,10 @@ public struct CreateStorageStoresBlobResponseStoreProjectFilter: Codable, Sendab
     }
 }
 
-extension CreateStorageStoresBlobResponseStoreProjectFilter {
-    public init(from decoder: Decoder) throws {
+public extension CreateStorageStoresBlobResponseStoreProjectFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.git = try container.sdkDecodeIfPresent(.git)
+        git = try container.sdkDecodeIfPresent(.git)
     }
 }
 
@@ -309,7 +309,6 @@ public indirect enum GetStorageStoresByIdResponseStoreProjectFilterGitProviders:
 }
 
 extension GetStorageStoresByIdResponseStoreProjectFilterGitProviders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -352,10 +351,10 @@ public struct GetStorageStoresByIdResponseStoreProjectFilter: Codable, Sendable 
     }
 }
 
-extension GetStorageStoresByIdResponseStoreProjectFilter {
-    public init(from decoder: Decoder) throws {
+public extension GetStorageStoresByIdResponseStoreProjectFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.git = try container.sdkDecodeIfPresent(.git)
+        git = try container.sdkDecodeIfPresent(.git)
     }
 }
 
@@ -365,7 +364,6 @@ public indirect enum CreateStorageStoresBlobResponseStoreProjectFilterGitProvide
 }
 
 extension CreateStorageStoresBlobResponseStoreProjectFilterGitProviders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -418,11 +416,11 @@ public struct CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployment
     }
 }
 
-extension CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployments {
-    public init(from decoder: Decoder) throws {
+public extension CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actions = try container.sdkDecodeRequired(.actions)
-        self.required = try container.sdkDecodeRequired(.required)
+        actions = try container.sdkDecodeRequired(.actions)
+        required = try container.sdkDecodeRequired(.required)
     }
 }
 
@@ -441,11 +439,11 @@ public struct GetStorageStoresByIdResponseStoreProjectsMetadataItemDeploymentsAc
     }
 }
 
-extension GetStorageStoresByIdResponseStoreProjectsMetadataItemDeploymentsActionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetStorageStoresByIdResponseStoreProjectsMetadataItemDeploymentsActionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.slug = try container.sdkDecodeRequired(.slug)
+        environments = try container.sdkDecodeRequired(.environments)
+        slug = try container.sdkDecodeRequired(.slug)
     }
 }
 
@@ -499,19 +497,19 @@ public struct CreateStorageStoresBlobResponseStoreProjectsMetadataItem: Codable,
     }
 }
 
-extension CreateStorageStoresBlobResponseStoreProjectsMetadataItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateStorageStoresBlobResponseStoreProjectsMetadataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.environmentVariables = try container.sdkDecodeRequired(.environmentVariables)
-        self.envVarPrefix = try container.sdkDecodeIfPresent(.envVarPrefix)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.latestDeployment = try container.sdkDecodeIfPresent(.latestDeployment)
-        self.makeEnvVarsSensitive = try container.sdkDecodeIfPresent(.makeEnvVarsSensitive)
+        environments = try container.sdkDecodeRequired(.environments)
+        environmentVariables = try container.sdkDecodeRequired(.environmentVariables)
+        envVarPrefix = try container.sdkDecodeIfPresent(.envVarPrefix)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        latestDeployment = try container.sdkDecodeIfPresent(.latestDeployment)
+        makeEnvVarsSensitive = try container.sdkDecodeIfPresent(.makeEnvVarsSensitive)
     }
 }
 

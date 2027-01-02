@@ -26,7 +26,7 @@ public final class WebhooksNamespace: Sendable {
         projectIds: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateWebhookResponse {
-        return try await WebhooksMethods.createWebhook(
+        try await WebhooksMethods.createWebhook(
             config: config,
             url: url,
             events: events,
@@ -48,7 +48,7 @@ public final class WebhooksNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetWebhooksResponse {
-        return try await WebhooksMethods.getWebhooks(
+        try await WebhooksMethods.getWebhooks(
             config: config,
             projectId: projectId,
             teamId: teamId,
@@ -67,7 +67,7 @@ public final class WebhooksNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetWebhookResponse {
-        return try await WebhooksMethods.getWebhook(
+        try await WebhooksMethods.getWebhook(
             config: config,
             id: id,
             teamId: teamId,
@@ -87,7 +87,7 @@ public final class WebhooksNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await WebhooksMethods.deleteWebhook(
+        try await WebhooksMethods.deleteWebhook(
             config: config,
             id: id,
             teamId: teamId,

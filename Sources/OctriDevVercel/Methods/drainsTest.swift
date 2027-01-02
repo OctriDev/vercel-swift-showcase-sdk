@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DrainsMethods {
+public extension DrainsMethods {
     /// Validates a Drain delivery configuration by sending sample events. Provide `schemas` and `delivery` to check the
     /// configuration without creating or updating a Drain. The response reports the validation result.
     ///
@@ -16,7 +16,7 @@ extension DrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func testDrain(
+    static func testDrain(
         config: ClientConfig,
         schemas: [String: TestDrainRequestBodySchemasValue],
         delivery: TestDrainRequestDelivery,
@@ -33,7 +33,8 @@ extension DrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "testDrain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "testDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -44,7 +45,7 @@ struct TestDrainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.schemas, forKey: SdkCodingKey("schemas"))
-        try keyedContainer.encode(self.delivery, forKey: SdkCodingKey("delivery"))
+        try keyedContainer.encode(schemas, forKey: SdkCodingKey("schemas"))
+        try keyedContainer.encode(delivery, forKey: SdkCodingKey("delivery"))
     }
 }

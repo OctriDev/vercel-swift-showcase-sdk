@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Streams command output in real time as newline-delimited JSON (ND-JSON). Each stream entry includes output data
     /// and a stream type such as `stdout`, `stderr`, or `error`.
     ///
@@ -19,7 +19,7 @@ extension SandboxesMethods {
     ///   - cmdId: The unique identifier of the command to stream logs for.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSessionCommandLogs(
+    static func getSessionCommandLogs(
         config: ClientConfig,
         sessionId: String,
         cmdId: String,
@@ -34,7 +34,7 @@ extension SandboxesMethods {
                 sdkPathParameter("sessionId", sessionId),
                 "/cmd/",
                 sdkPathParameter("cmdId", cmdId),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             query: [
@@ -62,7 +62,7 @@ extension SandboxesMethods {
     ///   - sessionId: The unique identifier of the session to stop.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func stopSession(
+    static func stopSession(
         config: ClientConfig,
         sessionId: String,
         teamId: String? = nil,
@@ -76,7 +76,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "stopSession", options: requestOptions)
+            ], decoder: .json, operationId: "stopSession", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

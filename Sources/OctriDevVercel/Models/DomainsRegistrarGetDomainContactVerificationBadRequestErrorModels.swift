@@ -10,7 +10,6 @@ public indirect enum GetDomainContactVerificationBadRequestError: Sendable {
 }
 
 extension GetDomainContactVerificationBadRequestError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,17 +38,23 @@ extension GetDomainContactVerificationBadRequestError: Codable {
 
 extension GetDomainContactVerificationBadRequestError {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BoughtTooRecently.self, as: Self.boughtTooRecently)
-        closest.offer(DomainNotRegistered.self, as: Self.domainNotRegistered)
-        closest.offer(HttpApiDecodeError.self, as: Self.httpApiDecodeError)
+        closest.offer(BoughtTooRecently.self, as: boughtTooRecently)
+        closest.offer(DomainNotRegistered.self, as: domainNotRegistered)
+        closest.offer(HttpApiDecodeError.self, as: httpApiDecodeError)
     }
 }
 
 extension GetDomainContactVerificationBadRequestError {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BoughtTooRecently.self) { return .boughtTooRecently(value) }
-        if let value = try? container.decode(DomainNotRegistered.self) { return .domainNotRegistered(value) }
-        if let value = try? container.decode(HttpApiDecodeError.self) { return .httpApiDecodeError(value) }
+        if let value = try? container.decode(BoughtTooRecently.self) {
+            return .boughtTooRecently(value)
+        }
+        if let value = try? container.decode(DomainNotRegistered.self) {
+            return .domainNotRegistered(value)
+        }
+        if let value = try? container.decode(HttpApiDecodeError.self) {
+            return .httpApiDecodeError(value)
+        }
         return nil
     }
 }
@@ -62,7 +67,6 @@ public indirect enum GetDomainContactVerificationPermissionDeniedError: Sendable
 }
 
 extension GetDomainContactVerificationPermissionDeniedError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "code"
     }
@@ -90,9 +94,9 @@ extension GetDomainContactVerificationPermissionDeniedError: Codable {
 extension GetDomainContactVerificationPermissionDeniedError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "forbidden": return .forbidden(try Forbidden(from: decoder))
-        case "not_authorized_for_scope": return .notAuthorizedForScope(try NotAuthorizedForScope(from: decoder))
-        default: return nil
+        case "forbidden": try .forbidden(Forbidden(from: decoder))
+        case "not_authorized_for_scope": try .notAuthorizedForScope(NotAuthorizedForScope(from: decoder))
+        default: nil
         }
     }
 }
@@ -103,7 +107,6 @@ public indirect enum GetDomainContactVerificationResponse: Sendable {
 }
 
 extension GetDomainContactVerificationResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "verified"
     }
@@ -134,9 +137,9 @@ extension GetDomainContactVerificationResponse: Codable {
 extension GetDomainContactVerificationResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "true": return .contactVerified(try ContactVerified(from: decoder))
-        case "false": return .contactPendingVerification(try ContactPendingVerification(from: decoder))
-        default: return nil
+        case "true": try .contactVerified(ContactVerified(from: decoder))
+        case "false": try .contactPendingVerification(ContactPendingVerification(from: decoder))
+        default: nil
         }
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum AuthenticationMethods {}
 
-extension AuthenticationMethods {
+public extension AuthenticationMethods {
     /// Exchanges an integration authorization code or refresh token for an OIDC token response. Use the
     /// authorization-code flow after receiving a `code`, or the refresh flow with a `refresh_token`; each flow requires
     /// its corresponding `grant_type` and client credentials. Do not persist the returned `id_token`, because it
@@ -20,7 +20,7 @@ extension AuthenticationMethods {
     /// receives the OIDC token. They log the user in based on this token and redirects the user back to the Vercel
     /// account using deep-link parameters included the redirectLoginUrl. Providers should not persist the returned
     /// `id_token` in a database since the token will expire. See **Authentication with SSO** for more details.
-    public static func exchangeSsoToken(
+    static func exchangeSsoToken(
         config: ClientConfig,
         body: ExchangeSsoTokenRequestBody,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AuthenticationMethods {
             "POST",
             "/v1/integrations/sso/token",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "exchangeSsoToken",
             options: requestOptions

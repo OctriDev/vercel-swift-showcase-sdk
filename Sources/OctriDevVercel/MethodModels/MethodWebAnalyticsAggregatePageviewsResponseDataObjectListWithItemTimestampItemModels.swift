@@ -90,33 +90,33 @@ public struct AggregatePageviewsResponseDataObjectListWithItemTimestampItem: Cod
         self.utmSource = utmSource
         self.utmTerm = utmTerm
         self.visitorId = visitorId
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension AggregatePageviewsResponseDataObjectListWithItemTimestampItem {
-    public init(from decoder: Decoder) throws {
+public extension AggregatePageviewsResponseDataObjectListWithItemTimestampItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.browserName = try container.sdkDecodeIfPresent(.browserName)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.deviceType = try container.sdkDecodeIfPresent(.deviceType)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.osName = try container.sdkDecodeIfPresent(.osName)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.projectName = try container.sdkDecodeIfPresent(.projectName)
-        self.referrerHostname = try container.sdkDecodeIfPresent(.referrerHostname)
-        self.requestHostname = try container.sdkDecodeIfPresent(.requestHostname)
-        self.requestPath = try container.sdkDecodeIfPresent(.requestPath)
-        self.route = try container.sdkDecodeIfPresent(.route)
-        self.utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
-        self.utmContent = try container.sdkDecodeIfPresent(.utmContent)
-        self.utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
-        self.utmSource = try container.sdkDecodeIfPresent(.utmSource)
-        self.utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
-        self.visitorId = try container.sdkDecodeIfPresent(.visitorId)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        browserName = try container.sdkDecodeIfPresent(.browserName)
+        country = try container.sdkDecodeIfPresent(.country)
+        deviceType = try container.sdkDecodeIfPresent(.deviceType)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        osName = try container.sdkDecodeIfPresent(.osName)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        projectName = try container.sdkDecodeIfPresent(.projectName)
+        referrerHostname = try container.sdkDecodeIfPresent(.referrerHostname)
+        requestHostname = try container.sdkDecodeIfPresent(.requestHostname)
+        requestPath = try container.sdkDecodeIfPresent(.requestPath)
+        route = try container.sdkDecodeIfPresent(.route)
+        utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
+        utmContent = try container.sdkDecodeIfPresent(.utmContent)
+        utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
+        utmSource = try container.sdkDecodeIfPresent(.utmSource)
+        utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
+        visitorId = try container.sdkDecodeIfPresent(.visitorId)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 
@@ -204,33 +204,33 @@ public struct AggregatePageviewsResponseDataObjectListWithItemBrowserNameItem: C
     }
 }
 
-extension AggregatePageviewsResponseDataObjectListWithItemBrowserNameItem {
-    public init(from decoder: Decoder) throws {
+public extension AggregatePageviewsResponseDataObjectListWithItemBrowserNameItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.browserName = try container.sdkDecodeRequired(.browserName)
-        self.country = try container.sdkDecodeRequired(.country)
-        self.deviceType = try container.sdkDecodeRequired(.deviceType)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.flags = try container.sdkDecodeRequired(.flags)
-        self.osName = try container.sdkDecodeRequired(.osName)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
-        self.referrerHostname = try container.sdkDecodeRequired(.referrerHostname)
-        self.requestHostname = try container.sdkDecodeRequired(.requestHostname)
-        self.requestPath = try container.sdkDecodeRequired(.requestPath)
-        self.route = try container.sdkDecodeRequired(.route)
-        self.utmCampaign = try container.sdkDecodeRequired(.utmCampaign)
-        self.utmContent = try container.sdkDecodeRequired(.utmContent)
-        self.utmMedium = try container.sdkDecodeRequired(.utmMedium)
-        self.utmSource = try container.sdkDecodeRequired(.utmSource)
-        self.utmTerm = try container.sdkDecodeRequired(.utmTerm)
-        self.visitorId = try container.sdkDecodeRequired(.visitorId)
+        browserName = try container.sdkDecodeRequired(.browserName)
+        country = try container.sdkDecodeRequired(.country)
+        deviceType = try container.sdkDecodeRequired(.deviceType)
+        environment = try container.sdkDecodeRequired(.environment)
+        flags = try container.sdkDecodeRequired(.flags)
+        osName = try container.sdkDecodeRequired(.osName)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
+        referrerHostname = try container.sdkDecodeRequired(.referrerHostname)
+        requestHostname = try container.sdkDecodeRequired(.requestHostname)
+        requestPath = try container.sdkDecodeRequired(.requestPath)
+        route = try container.sdkDecodeRequired(.route)
+        utmCampaign = try container.sdkDecodeRequired(.utmCampaign)
+        utmContent = try container.sdkDecodeRequired(.utmContent)
+        utmMedium = try container.sdkDecodeRequired(.utmMedium)
+        utmSource = try container.sdkDecodeRequired(.utmSource)
+        utmTerm = try container.sdkDecodeRequired(.utmTerm)
+        visitorId = try container.sdkDecodeRequired(.visitorId)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension AggregatePageviewsResponseDataObjectListWithItemBrowserNameItem {
-    public func encode(to encoder: Encoder) throws {
+public extension AggregatePageviewsResponseDataObjectListWithItemBrowserNameItem {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(browserName, forKey: .browserName)
@@ -272,12 +272,12 @@ public struct AggregateEventsResponse: Codable, Sendable {
     }
 }
 
-extension AggregateEventsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AggregateEventsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.version = try container.sdkDecodeRequired(.version)
+        data = try container.sdkDecodeRequired(.data)
+        query = try container.sdkDecodeRequired(.query)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -299,12 +299,12 @@ public struct CountPageviewsResponse: Codable, Sendable {
     }
 }
 
-extension CountPageviewsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CountPageviewsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.version = try container.sdkDecodeRequired(.version)
+        data = try container.sdkDecodeRequired(.data)
+        query = try container.sdkDecodeRequired(.query)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -326,12 +326,12 @@ public struct CountPageviewsResponseQuery: Codable, Sendable {
     }
 }
 
-extension CountPageviewsResponseQuery {
-    public init(from decoder: Decoder) throws {
+public extension CountPageviewsResponseQuery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.since = try container.sdkDecodeRequired(.since)
-        self.until = try container.sdkDecodeRequired(.until)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
+        since = try container.sdkDecodeRequired(.since)
+        until = try container.sdkDecodeRequired(.until)
+        filter = try container.sdkDecodeIfPresent(.filter)
     }
 }
 
@@ -345,7 +345,6 @@ public indirect enum AggregatePageviewsResponseData: Sendable {
 }
 
 extension AggregatePageviewsResponseData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([AggregatePageviewsResponseDataObjectListWithItemTimestampItem].self) {
@@ -363,7 +362,8 @@ extension AggregatePageviewsResponseData: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .aggregatePageviewsResponseDataObjectListWithItemTimestampItemList(value): try container.encode(value)
-        case let .aggregatePageviewsResponseDataObjectListWithItemBrowserNameItemList(value): try container.encode(value)
+        case let .aggregatePageviewsResponseDataObjectListWithItemBrowserNameItemList(value): try container
+            .encode(value)
         }
     }
 }
@@ -398,14 +398,14 @@ public struct AggregatePageviewsResponseQuery: Codable, Sendable {
     }
 }
 
-extension AggregatePageviewsResponseQuery {
-    public init(from decoder: Decoder) throws {
+public extension AggregatePageviewsResponseQuery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.since = try container.sdkDecodeRequired(.since)
-        self.until = try container.sdkDecodeRequired(.until)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
-        self.groupBy = try container.sdkDecodeIfPresent(.groupBy)
+        limit = try container.sdkDecodeRequired(.limit)
+        since = try container.sdkDecodeRequired(.since)
+        until = try container.sdkDecodeRequired(.until)
+        filter = try container.sdkDecodeIfPresent(.filter)
+        groupBy = try container.sdkDecodeIfPresent(.groupBy)
     }
 }
 
@@ -522,35 +522,35 @@ public struct AggregateEventsResponseDataObjectListWithItemBrowserNameItem: Coda
     }
 }
 
-extension AggregateEventsResponseDataObjectListWithItemBrowserNameItem {
-    public init(from decoder: Decoder) throws {
+public extension AggregateEventsResponseDataObjectListWithItemBrowserNameItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.browserName = try container.sdkDecodeRequired(.browserName)
-        self.country = try container.sdkDecodeRequired(.country)
-        self.deviceType = try container.sdkDecodeRequired(.deviceType)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.eventData = try container.sdkDecodeRequired(.eventData)
-        self.eventName = try container.sdkDecodeRequired(.eventName)
-        self.flags = try container.sdkDecodeRequired(.flags)
-        self.osName = try container.sdkDecodeRequired(.osName)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
-        self.referrerHostname = try container.sdkDecodeRequired(.referrerHostname)
-        self.requestHostname = try container.sdkDecodeRequired(.requestHostname)
-        self.requestPath = try container.sdkDecodeRequired(.requestPath)
-        self.route = try container.sdkDecodeRequired(.route)
-        self.utmCampaign = try container.sdkDecodeRequired(.utmCampaign)
-        self.utmContent = try container.sdkDecodeRequired(.utmContent)
-        self.utmMedium = try container.sdkDecodeRequired(.utmMedium)
-        self.utmSource = try container.sdkDecodeRequired(.utmSource)
-        self.utmTerm = try container.sdkDecodeRequired(.utmTerm)
-        self.visitorId = try container.sdkDecodeRequired(.visitorId)
+        browserName = try container.sdkDecodeRequired(.browserName)
+        country = try container.sdkDecodeRequired(.country)
+        deviceType = try container.sdkDecodeRequired(.deviceType)
+        environment = try container.sdkDecodeRequired(.environment)
+        eventData = try container.sdkDecodeRequired(.eventData)
+        eventName = try container.sdkDecodeRequired(.eventName)
+        flags = try container.sdkDecodeRequired(.flags)
+        osName = try container.sdkDecodeRequired(.osName)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
+        referrerHostname = try container.sdkDecodeRequired(.referrerHostname)
+        requestHostname = try container.sdkDecodeRequired(.requestHostname)
+        requestPath = try container.sdkDecodeRequired(.requestPath)
+        route = try container.sdkDecodeRequired(.route)
+        utmCampaign = try container.sdkDecodeRequired(.utmCampaign)
+        utmContent = try container.sdkDecodeRequired(.utmContent)
+        utmMedium = try container.sdkDecodeRequired(.utmMedium)
+        utmSource = try container.sdkDecodeRequired(.utmSource)
+        utmTerm = try container.sdkDecodeRequired(.utmTerm)
+        visitorId = try container.sdkDecodeRequired(.visitorId)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension AggregateEventsResponseDataObjectListWithItemBrowserNameItem {
-    public func encode(to encoder: Encoder) throws {
+public extension AggregateEventsResponseDataObjectListWithItemBrowserNameItem {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(browserName, forKey: .browserName)
@@ -594,11 +594,11 @@ public struct CountEventsResponseQuery: Codable, Sendable {
     }
 }
 
-extension CountEventsResponseQuery {
-    public init(from decoder: Decoder) throws {
+public extension CountEventsResponseQuery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.since = try container.sdkDecodeRequired(.since)
-        self.until = try container.sdkDecodeRequired(.until)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
+        since = try container.sdkDecodeRequired(.since)
+        until = try container.sdkDecodeRequired(.until)
+        filter = try container.sdkDecodeIfPresent(.filter)
     }
 }

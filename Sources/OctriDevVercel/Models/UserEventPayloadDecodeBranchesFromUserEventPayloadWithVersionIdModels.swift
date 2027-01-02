@@ -11,16 +11,20 @@ extension UserEventPayload {
         if let value = try? container.decode(UserEventPayloadWithCustomAndCn.self) {
             return .userEventPayloadWithCustomAndCn(value)
         }
-        if let value = try? container.decode(UserEventPayloadWithCns.self) { return .userEventPayloadWithCns(value) }
+        if let value = try? container.decode(UserEventPayloadWithCns.self) {
+            return .userEventPayloadWithCns(value)
+        }
         if let value = try? container.decode(
             UserEventPayloadWithCnAndOptionalIdWithoutCustom.self
         ) {
-            return             .userEventPayloadWithCnAndOptionalIdWithoutCustom(value)
+            return .userEventPayloadWithCnAndOptionalIdWithoutCustom(value)
         }
         if let value = try? container.decode(UserEventPayloadWithNewTeamAndId.self) {
             return .userEventPayloadWithNewTeamAndId(value)
         }
-        if let value = try? container.decode(UserEventPayloadWithDst.self) { return .userEventPayloadWithDst(value) }
+        if let value = try? container.decode(UserEventPayloadWithDst.self) {
+            return .userEventPayloadWithDst(value)
+        }
         if let value = try? container.decode(UserEventPayloadWithCnAndId.self) {
             return .userEventPayloadWithCnAndId(value)
         }
@@ -39,7 +43,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyConfiguration.self
         ) {
-            return             .userEventPayloadWithOnlyConfiguration(value)
+            return .userEventPayloadWithOnlyConfiguration(value)
         }
         return nil
     }
@@ -52,7 +56,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithBuildsEnabledWithoutPassive.self
         ) {
-            return             .userEventPayloadWithBuildsEnabledWithoutPassive(value)
+            return .userEventPayloadWithBuildsEnabledWithoutPassive(value)
         }
         if let value = try? container.decode(UserEventPayloadWithPassive.self) {
             return .userEventPayloadWithPassive(value)
@@ -60,12 +64,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOptionalProjectNameAndConfigurationWithoutBuildsEnabled.self
         ) {
-            return             .userEventPayloadWithOptionalProjectNameAndConfigurationWithoutBuildsEnabled(value)
+            return .userEventPayloadWithOptionalProjectNameAndConfigurationWithoutBuildsEnabled(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithNewNameAndConfiguration.self
         ) {
-            return             .userEventPayloadWithNewNameAndConfiguration(value)
+            return .userEventPayloadWithNewNameAndConfiguration(value)
         }
         if let value = try? container.decode(UserEventPayloadWithOptionalHost.self) {
             return .userEventPayloadWithOptionalHost(value)
@@ -73,17 +77,17 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyGithubLogin.self
         ) {
-            return             .userEventPayloadWithOnlyGithubLogin(value)
+            return .userEventPayloadWithOnlyGithubLogin(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithHostAndGithubLogin.self
         ) {
-            return             .userEventPayloadWithHostAndGithubLogin(value)
+            return .userEventPayloadWithHostAndGithubLogin(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOptionalGitlabName.self
         ) {
-            return             .userEventPayloadWithOptionalGitlabName(value)
+            return .userEventPayloadWithOptionalGitlabName(value)
         }
         if let value = try? container.decode(UserEventPayloadWithGitlabUserId.self) {
             return .userEventPayloadWithGitlabUserId(value)
@@ -91,17 +95,17 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOptionalBitbucketName.self
         ) {
-            return             .userEventPayloadWithOptionalBitbucketName(value)
+            return .userEventPayloadWithOptionalBitbucketName(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithBitbucketAccountId.self
         ) {
-            return             .userEventPayloadWithBitbucketAccountId(value)
+            return .userEventPayloadWithBitbucketAccountId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithAcceptedTokenCount.self
         ) {
-            return             .userEventPayloadWithAcceptedTokenCount(value)
+            return .userEventPayloadWithAcceptedTokenCount(value)
         }
         return nil
     }
@@ -114,7 +118,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithPrevPurchasedAmount.self
         ) {
-            return             .userEventPayloadWithPrevPurchasedAmount(value)
+            return .userEventPayloadWithPrevPurchasedAmount(value)
         }
         if let value = try? container.decode(UserEventPayloadWithMetricName.self) {
             return .userEventPayloadWithMetricName(value)
@@ -122,7 +126,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlySuffixAndReason.self
         ) {
-            return             .userEventPayloadWithOnlySuffixAndReason(value)
+            return .userEventPayloadWithOnlySuffixAndReason(value)
         }
         if let value = try? container.decode(UserEventPayloadWithStatus.self) {
             return .userEventPayloadWithStatus(value)
@@ -130,11 +134,13 @@ extension UserEventPayload {
         if let value = try? container.decode(UserEventPayloadWithOnlySuffix.self) {
             return .userEventPayloadWithOnlySuffix(value)
         }
-        if let value = try? container.decode(UserEventPayloadTeam.self) { return .userEventPayloadTeam(value) }
+        if let value = try? container.decode(UserEventPayloadTeam.self) {
+            return .userEventPayloadTeam(value)
+        }
         if let value = try? container.decode(
             UserEventPayloadWithObjectOldSsoProtection.self
         ) {
-            return             .userEventPayloadWithObjectOldSsoProtection(value)
+            return .userEventPayloadWithObjectOldSsoProtection(value)
         }
         if let value = try? container.decode(UserEventPayloadWithHookName.self) {
             return .userEventPayloadWithHookName(value)
@@ -145,7 +151,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithCheckIdWithoutNext.self
         ) {
-            return             .userEventPayloadWithCheckIdWithoutNext(value)
+            return .userEventPayloadWithCheckIdWithoutNext(value)
         }
         if let value = try? container.decode(DeploymentCheckUpdatedPayload.self) {
             return .deploymentCheckUpdatedPayload(value)
@@ -186,12 +192,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithStringListProjectIdsWithoutConfirmedScopes.self
         ) {
-            return             .userEventPayloadWithStringListProjectIdsWithoutConfirmedScopes(value)
+            return .userEventPayloadWithStringListProjectIdsWithoutConfirmedScopes(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithMxPriorityWithoutAction.self
         ) {
-            return             .userEventPayloadWithMxPriorityWithoutAction(value)
+            return .userEventPayloadWithMxPriorityWithoutAction(value)
         }
         if let value = try? container.decode(UserEventPayloadWithPreviousValue.self) {
             return .userEventPayloadWithPreviousValue(value)
@@ -199,7 +205,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithValueWithoutMxPriority.self
         ) {
-            return             .userEventPayloadWithValueWithoutMxPriority(value)
+            return .userEventPayloadWithValueWithoutMxPriority(value)
         }
         return nil
     }
@@ -212,7 +218,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyNameAndZone.self
         ) {
-            return             .userEventPayloadWithOnlyNameAndZone(value)
+            return .userEventPayloadWithOnlyNameAndZone(value)
         }
         if let value = try? container.decode(UserEventPayloadWithPrice.self) {
             return .userEventPayloadWithPrice(value)
@@ -235,7 +241,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithCustomNameservers.self
         ) {
-            return             .userEventPayloadWithCustomNameservers(value)
+            return .userEventPayloadWithCustomNameservers(value)
         }
         if let value = try? container.decode(UserEventPayloadWithOnlyDomain.self) {
             return .userEventPayloadWithOnlyDomain(value)
@@ -246,7 +252,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyDomainAndZone.self
         ) {
-            return             .userEventPayloadWithOnlyDomainAndZone(value)
+            return .userEventPayloadWithOnlyDomainAndZone(value)
         }
         if let value = try? container.decode(UserEventPayloadWithPreviousZone.self) {
             return .userEventPayloadWithPreviousZone(value)
@@ -263,12 +269,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithNullableDestinationId.self
         ) {
-            return             .userEventPayloadWithNullableDestinationId(value)
+            return .userEventPayloadWithNullableDestinationId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithDestinationIdAndNonNullDestinationId.self
         ) {
-            return             .userEventPayloadWithDestinationIdAndNonNullDestinationId(value)
+            return .userEventPayloadWithDestinationIdAndNonNullDestinationId(value)
         }
         if let value = try? container.decode(UserEventPayloadWithRenew.self) {
             return .userEventPayloadWithRenew(value)
@@ -276,12 +282,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOptionalPriceAndName.self
         ) {
-            return             .userEventPayloadWithOptionalPriceAndName(value)
+            return .userEventPayloadWithOptionalPriceAndName(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyNameAndName.self
         ) {
-            return             .userEventPayloadWithOnlyNameAndName(value)
+            return .userEventPayloadWithOnlyNameAndName(value)
         }
         if let value = try? container.decode(UserEventPayloadWithDrainName.self) {
             return .userEventPayloadWithDrainName(value)
@@ -289,17 +295,21 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyDrainUrlAndIntegrationName.self
         ) {
-            return             .userEventPayloadWithOnlyDrainUrlAndIntegrationName(value)
+            return .userEventPayloadWithOnlyDrainUrlAndIntegrationName(value)
         }
         if let value = try? container.decode(UserEventPayloadWithSrcImages.self) {
             return .userEventPayloadWithSrcImages(value)
         }
-        if let value = try? container.decode(UserEventPayloadWithTags.self) { return .userEventPayloadWithTags(value) }
-        if let value = try? container.decode(UserEventPayloadWithPath.self) { return .userEventPayloadWithPath(value) }
+        if let value = try? container.decode(UserEventPayloadWithTags.self) {
+            return .userEventPayloadWithTags(value)
+        }
+        if let value = try? container.decode(UserEventPayloadWithPath.self) {
+            return .userEventPayloadWithPath(value)
+        }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName.self
         ) {
-            return             .userEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName(value)
+            return .userEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName(value)
         }
         return nil
     }
@@ -312,22 +322,22 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithEdgeConfigDigestWithoutEdgeConfigBackupVersionId.self
         ) {
-            return             .userEventPayloadWithEdgeConfigDigestWithoutEdgeConfigBackupVersionId(value)
+            return .userEventPayloadWithEdgeConfigDigestWithoutEdgeConfigBackupVersionId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithEdgeConfigBackupVersionId.self
         ) {
-            return             .userEventPayloadWithEdgeConfigBackupVersionId(value)
+            return .userEventPayloadWithEdgeConfigBackupVersionId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithEdgeConfigSchema.self
         ) {
-            return             .userEventPayloadWithEdgeConfigSchema(value)
+            return .userEventPayloadWithEdgeConfigSchema(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOptionalEdgeConfigDigest.self
         ) {
-            return             .userEventPayloadWithOptionalEdgeConfigDigest(value)
+            return .userEventPayloadWithOptionalEdgeConfigDigest(value)
         }
         if let value = try? container.decode(UserEventPayloadWithEdgeConfig.self) {
             return .userEventPayloadWithEdgeConfig(value)
@@ -335,17 +345,17 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithEdgeConfigTokenId.self
         ) {
-            return             .userEventPayloadWithEdgeConfigTokenId(value)
+            return .userEventPayloadWithEdgeConfigTokenId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithEdgeConfigTokenIds.self
         ) {
-            return             .userEventPayloadWithEdgeConfigTokenIds(value)
+            return .userEventPayloadWithEdgeConfigTokenIds(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyEmailAndName.self
         ) {
-            return             .userEventPayloadWithOnlyEmailAndName(value)
+            return .userEventPayloadWithOnlyEmailAndName(value)
         }
         if let value = try? container.decode(UserEventPayloadWithPreviousRule.self) {
             return .userEventPayloadWithPreviousRule(value)
@@ -356,12 +366,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithDeletedUidAndEmailDomain.self
         ) {
-            return             .userEventPayloadWithDeletedUidAndEmailDomain(value)
+            return .userEventPayloadWithDeletedUidAndEmailDomain(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentId.self
         ) {
-            return             .userEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentId(value)
+            return .userEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentId(value)
         }
         return nil
     }
@@ -374,22 +384,22 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugs.self
         ) {
-            return             .userEventPayloadWithUpdateDiffAndCustomEnvironmentSlugs(value)
+            return .userEventPayloadWithUpdateDiffAndCustomEnvironmentSlugs(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentId.self
         ) {
-            return             .userEventPayloadWithCustomEnvironmentSlugsAndDeploymentId(value)
+            return .userEventPayloadWithCustomEnvironmentSlugsAndDeploymentId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithVisibilityConfig.self
         ) {
-            return             .userEventPayloadWithVisibilityConfig(value)
+            return .userEventPayloadWithVisibilityConfig(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithApplyToAllCustomEnvironments.self
         ) {
-            return             .userEventPayloadWithApplyToAllCustomEnvironments(value)
+            return .userEventPayloadWithApplyToAllCustomEnvironments(value)
         }
         if let value = try? container.decode(UserEventPayloadWithEnvId.self) {
             return .userEventPayloadWithEnvId(value)
@@ -400,27 +410,27 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithNullableExpiresAt.self
         ) {
-            return             .userEventPayloadWithNullableExpiresAt(value)
+            return .userEventPayloadWithNullableExpiresAt(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithStringScopeAndProjectIdWithoutExpiresAt.self
         ) {
-            return             .userEventPayloadWithStringScopeAndProjectIdWithoutExpiresAt(value)
+            return .userEventPayloadWithStringScopeAndProjectIdWithoutExpiresAt(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceConfigVersionAndProjectId.self
         ) {
-            return             .userEventPayloadWithChoiceConfigVersionAndProjectId(value)
+            return .userEventPayloadWithChoiceConfigVersionAndProjectId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyConfigVersion.self
         ) {
-            return             .userEventPayloadWithOnlyConfigVersion(value)
+            return .userEventPayloadWithOnlyConfigVersion(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOptionalConfigChangeCount.self
         ) {
-            return             .userEventPayloadWithOptionalConfigChangeCount(value)
+            return .userEventPayloadWithOptionalConfigChangeCount(value)
         }
         if let value = try? container.decode(UserEventPayloadWithRestore.self) {
             return .userEventPayloadWithRestore(value)

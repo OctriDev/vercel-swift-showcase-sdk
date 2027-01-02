@@ -34,14 +34,14 @@ public struct NamedSandboxNetworkPolicy: Codable, Sendable {
     }
 }
 
-extension NamedSandboxNetworkPolicy {
-    public init(from decoder: Decoder) throws {
+public extension NamedSandboxNetworkPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.allowedCidrs = try container.sdkDecodeIfPresent(.allowedCidrs)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.deniedCidrs = try container.sdkDecodeIfPresent(.deniedCidrs)
-        self.s3Key = try container.sdkDecodeIfPresent(.s3Key)
+        mode = try container.sdkDecodeRequired(.mode)
+        allowedCidrs = try container.sdkDecodeIfPresent(.allowedCidrs)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        deniedCidrs = try container.sdkDecodeIfPresent(.deniedCidrs)
+        s3Key = try container.sdkDecodeIfPresent(.s3Key)
     }
 }
 
@@ -103,17 +103,17 @@ public struct SessionCommand: Codable, Sendable {
     }
 }
 
-extension SessionCommand {
-    public init(from decoder: Decoder) throws {
+public extension SessionCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.args = try container.sdkDecodeRequired(.args)
-        self.cwd = try container.sdkDecodeRequired(.cwd)
-        self.exitCode = try container.sdkDecodeIfPresent(.exitCode)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.durationMs = try container.sdkDecodeIfPresent(.durationMs)
+        args = try container.sdkDecodeRequired(.args)
+        cwd = try container.sdkDecodeRequired(.cwd)
+        exitCode = try container.sdkDecodeIfPresent(.exitCode)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        durationMs = try container.sdkDecodeIfPresent(.durationMs)
     }
 }
 
@@ -278,34 +278,34 @@ public struct Session: Codable, Sendable {
     }
 }
 
-extension Session {
-    public init(from decoder: Decoder) throws {
+public extension Session {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.cwd = try container.sdkDecodeRequired(.cwd)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.memory = try container.sdkDecodeRequired(.memory)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.requestedAt = try container.sdkDecodeRequired(.requestedAt)
-        self.runtime = try container.sdkDecodeRequired(.runtime)
-        self.sourceSandboxName = try container.sdkDecodeRequired(.sourceSandboxName)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.vcpus = try container.sdkDecodeRequired(.vcpus)
-        self.abortedAt = try container.sdkDecodeIfPresent(.abortedAt)
-        self.activeCpuDurationMs = try container.sdkDecodeIfPresent(.activeCpuDurationMs)
-        self.architecture = try container.sdkDecodeIfPresent(.architecture)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
-        self.networkTransfer = try container.sdkDecodeIfPresent(.networkTransfer)
-        self.requestedStopAt = try container.sdkDecodeIfPresent(.requestedStopAt)
-        self.snapshottedAt = try container.sdkDecodeIfPresent(.snapshottedAt)
-        self.sourceSnapshotId = try container.sdkDecodeIfPresent(.sourceSnapshotId)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.stoppedAt = try container.sdkDecodeIfPresent(.stoppedAt)
-        self.v0 = try container.sdkDecodeIfPresent(.v0)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        cwd = try container.sdkDecodeRequired(.cwd)
+        id = try container.sdkDecodeRequired(.id)
+        memory = try container.sdkDecodeRequired(.memory)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        region = try container.sdkDecodeRequired(.region)
+        requestedAt = try container.sdkDecodeRequired(.requestedAt)
+        runtime = try container.sdkDecodeRequired(.runtime)
+        sourceSandboxName = try container.sdkDecodeRequired(.sourceSandboxName)
+        status = try container.sdkDecodeRequired(.status)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        vcpus = try container.sdkDecodeRequired(.vcpus)
+        abortedAt = try container.sdkDecodeIfPresent(.abortedAt)
+        activeCpuDurationMs = try container.sdkDecodeIfPresent(.activeCpuDurationMs)
+        architecture = try container.sdkDecodeIfPresent(.architecture)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
+        networkTransfer = try container.sdkDecodeIfPresent(.networkTransfer)
+        requestedStopAt = try container.sdkDecodeIfPresent(.requestedStopAt)
+        snapshottedAt = try container.sdkDecodeIfPresent(.snapshottedAt)
+        sourceSnapshotId = try container.sdkDecodeIfPresent(.sourceSnapshotId)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        stoppedAt = try container.sdkDecodeIfPresent(.stoppedAt)
+        v0 = try container.sdkDecodeIfPresent(.v0)
     }
 }
 
@@ -335,13 +335,13 @@ public struct SandboxPublicRoute: Codable, Sendable {
     }
 }
 
-extension SandboxPublicRoute {
-    public init(from decoder: Decoder) throws {
+public extension SandboxPublicRoute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.port = try container.sdkDecodeRequired(.port)
-        self.subdomain = try container.sdkDecodeRequired(.subdomain)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.system = try container.sdkDecodeIfPresent(.system)
+        port = try container.sdkDecodeRequired(.port)
+        subdomain = try container.sdkDecodeRequired(.subdomain)
+        url = try container.sdkDecodeRequired(.url)
+        system = try container.sdkDecodeIfPresent(.system)
     }
 }
 

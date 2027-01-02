@@ -15,24 +15,24 @@ public struct FilterProjectEnvsResponseWithKeyContentHintPostgresDatabase: Codab
     public init(storeId: String, type: FilterProjectEnvsResponseWithKeyContentHintPostgresDatabaseType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintPostgresDatabaseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithKeyContentHintPostgresDatabaseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithKeyContentHintPostgresDatabase {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithKeyContentHintPostgresDatabase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintPostgresDatabaseType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithKeyContentHintPostgresDatabaseType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -51,24 +51,26 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemConte
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUserType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -88,24 +90,26 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemConte
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKeyType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -137,27 +141,29 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemConte
         self.integrationProductId = integrationProductId
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.integrationProductId = try container.sdkDecodeRequired(.integrationProductId)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretType.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        integrationProductId = try container.sdkDecodeRequired(.integrationProductId)
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecretType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -176,24 +182,24 @@ public struct FilterProjectEnvsResponseWithKeyContentHintRedisRestApiReadOnlyTok
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithKeyContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithKeyContentHintRedisRestApiReadOnlyToken {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithKeyContentHintRedisRestApiReadOnlyToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithKeyContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -212,24 +218,24 @@ public struct FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStor
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreIdType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreIdType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreIdType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintBlobStoreIdType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -249,24 +255,26 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemConte
     ) throws {
         self.projectId = projectId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionStringType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionStringType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -371,30 +379,30 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItem: Cod
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItem {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.securityIssues = try container.sdkDecodeRequired(.securityIssues)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-        self.configurationId = try container.sdkDecodeIfPresent(.configurationId)
-        self.contentHint = try container.sdkDecodeIfPresent(.contentHint)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
-        self.decrypted = try container.sdkDecodeIfPresent(.decrypted)
-        self.edgeConfigId = try container.sdkDecodeIfPresent(.edgeConfigId)
-        self.edgeConfigTokenId = try container.sdkDecodeIfPresent(.edgeConfigTokenId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.sunsetSecretId = try container.sdkDecodeIfPresent(.sunsetSecretId)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
+        key = try container.sdkDecodeRequired(.key)
+        securityIssues = try container.sdkDecodeRequired(.securityIssues)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        configurationId = try container.sdkDecodeIfPresent(.configurationId)
+        contentHint = try container.sdkDecodeIfPresent(.contentHint)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
+        decrypted = try container.sdkDecodeIfPresent(.decrypted)
+        edgeConfigId = try container.sdkDecodeIfPresent(.edgeConfigId)
+        edgeConfigTokenId = try container.sdkDecodeIfPresent(.edgeConfigTokenId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        id = try container.sdkDecodeIfPresent(.id)
+        sunsetSecretId = try container.sdkDecodeIfPresent(.sunsetSecretId)
+        system = try container.sdkDecodeIfPresent(.system)
+        target = try container.sdkDecodeIfPresent(.target)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
     }
 }
 
@@ -410,24 +418,24 @@ public struct FilterProjectEnvsResponseWithKeyContentHintPostgresUser: Codable, 
     public init(storeId: String, type: FilterProjectEnvsResponseWithKeyContentHintPostgresUserType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithKeyContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithKeyContentHintPostgresUser {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithKeyContentHintPostgresUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithKeyContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -458,27 +466,27 @@ public struct FilterProjectEnvsResponseWithKeyContentHintIntegrationStoreSecret:
         self.integrationProductId = integrationProductId
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintIntegrationStoreSecretType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithKeyContentHintIntegrationStoreSecretType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithKeyContentHintIntegrationStoreSecret {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithKeyContentHintIntegrationStoreSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.integrationProductId = try container.sdkDecodeRequired(.integrationProductId)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintIntegrationStoreSecretType.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        integrationProductId = try container.sdkDecodeRequired(.integrationProductId)
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithKeyContentHintIntegrationStoreSecretType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -498,24 +506,26 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemConte
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPoolingType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -531,24 +541,24 @@ public struct FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteToken: Cod
     public init(storeId: String, type: FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteTokenType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteToken {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithKeyContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -568,23 +578,25 @@ public struct FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemConte
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteTokenType.allCases
+                .map(\.rawValue)
+        )
     }
 }

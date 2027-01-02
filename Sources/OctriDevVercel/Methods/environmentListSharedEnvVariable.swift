@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnvironmentMethods {
-    public struct ListSharedEnvVariableOptions: Codable, Sendable {
+public extension EnvironmentMethods {
+    struct ListSharedEnvVariableOptions: Codable, Sendable {
         public var search: String?
         public var projectId: String?
         public var ids: String?
@@ -57,7 +57,7 @@ extension EnvironmentMethods {
     ///   - excludeProjectId2: Filter SharedEnvVariables that belong to a project
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listSharedEnvVariable(
+    static func listSharedEnvVariable(
         config: ClientConfig,
         options: ListSharedEnvVariableOptions,
         requestOptions: RequestOptions? = nil
@@ -76,7 +76,8 @@ extension EnvironmentMethods {
                 SdkQueryParameter("exclude-projectId", value: options.excludeProjectId2),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listSharedEnvVariable", options: requestOptions)
+            ], decoder: .json, operationId: "listSharedEnvVariable", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

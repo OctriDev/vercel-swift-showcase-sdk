@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksV2Methods {
-    public struct UpdateDeploymentCheckRunOptions: Codable, Sendable {
+public extension ChecksV2Methods {
+    struct UpdateDeploymentCheckRunOptions: Codable, Sendable {
         public var deploymentId: String
         public var checkRunId: String
         public var teamId: String?
@@ -57,7 +57,7 @@ extension ChecksV2Methods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateDeploymentCheckRun(
+    static func updateDeploymentCheckRun(
         config: ClientConfig,
         options: UpdateDeploymentCheckRunOptions,
         requestOptions: RequestOptions? = nil
@@ -75,13 +75,14 @@ extension ChecksV2Methods {
                 "/v2/deployments/",
                 sdkPathParameter("deploymentId", options.deploymentId),
                 "/check-runs/",
-                sdkPathParameter("checkRunId", options.checkRunId)
+                sdkPathParameter("checkRunId", options.checkRunId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateDeploymentCheckRun", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateDeploymentCheckRun", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -120,22 +121,22 @@ struct UpdateDeploymentCheckRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("externalId"))
-        try keyedContainer.encodeIfPresent(self.externalUrl, forKey: SdkCodingKey("externalUrl"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.output, forKey: SdkCodingKey("output"))
-        try keyedContainer.encodeIfPresent(self.completedAt, forKey: SdkCodingKey("completedAt"))
-        try keyedContainer.encodeIfPresent(self.conclusion, forKey: SdkCodingKey("conclusion"))
-        try keyedContainer.encodeIfPresent(self.conclusionText, forKey: SdkCodingKey("conclusionText"))
+        try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("externalId"))
+        try keyedContainer.encodeIfPresent(externalUrl, forKey: SdkCodingKey("externalUrl"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(output, forKey: SdkCodingKey("output"))
+        try keyedContainer.encodeIfPresent(completedAt, forKey: SdkCodingKey("completedAt"))
+        try keyedContainer.encodeIfPresent(conclusion, forKey: SdkCodingKey("conclusion"))
+        try keyedContainer.encodeIfPresent(conclusionText, forKey: SdkCodingKey("conclusionText"))
     }
 
     init(options: ChecksV2Methods.UpdateDeploymentCheckRunOptions) {
-        self.externalId = options.externalId
-        self.externalUrl = options.externalUrl
-        self.status = options.status
-        self.output = options.output
-        self.completedAt = options.completedAt
-        self.conclusion = options.conclusion
-        self.conclusionText = options.conclusionText
+        externalId = options.externalId
+        externalUrl = options.externalUrl
+        status = options.status
+        output = options.output
+        completedAt = options.completedAt
+        conclusion = options.conclusion
+        conclusionText = options.conclusionText
     }
 }

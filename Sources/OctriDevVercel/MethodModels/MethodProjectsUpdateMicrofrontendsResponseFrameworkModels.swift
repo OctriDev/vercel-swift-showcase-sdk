@@ -132,15 +132,15 @@ public struct CreateProjectResponseLastAliasRequest: Codable, Sendable {
     }
 }
 
-extension CreateProjectResponseLastAliasRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseLastAliasRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fromDeploymentId = try container.sdkDecodeIfPresent(.fromDeploymentId)
-        self.jobStatus = try container.sdkDecodeRequired(.jobStatus)
-        self.requestedAt = try container.sdkDecodeRequired(.requestedAt)
-        self.toDeploymentId = try container.sdkDecodeRequired(.toDeploymentId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.fromRollingReleaseId = try container.sdkDecodeIfPresent(.fromRollingReleaseId)
+        fromDeploymentId = try container.sdkDecodeIfPresent(.fromDeploymentId)
+        jobStatus = try container.sdkDecodeRequired(.jobStatus)
+        requestedAt = try container.sdkDecodeRequired(.requestedAt)
+        toDeploymentId = try container.sdkDecodeRequired(.toDeploymentId)
+        type = try container.sdkDecodeRequired(.type)
+        fromRollingReleaseId = try container.sdkDecodeIfPresent(.fromRollingReleaseId)
     }
 }
 
@@ -172,7 +172,6 @@ public indirect enum ListProjectsResponseWithProjectsDefaultResourceConfigProjec
 }
 
 extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemDismissedToastsItemValueObjectCurrentValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -215,8 +214,8 @@ extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemDismi
 
 public typealias ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHostDeployHooksList =
     [
-    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHostDeployHooksItem
-]
+        ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHostDeployHooksItem
+    ]
 
 public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHost: Codable,
     Sendable {
@@ -277,34 +276,36 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
         self.repoOwnerId = repoOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHostType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHost {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        host = try container.sdkDecodeRequired(.host)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubCustomHostType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -366,14 +367,14 @@ public struct ListProjectsResponseItemDeploymentExpiration: Codable, Sendable {
     }
 }
 
-extension ListProjectsResponseItemDeploymentExpiration {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemDeploymentExpiration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentsToKeep = try container.sdkDecodeIfPresent(.deploymentsToKeep)
-        self.expirationDays = try container.sdkDecodeIfPresent(.expirationDays)
-        self.expirationDaysCanceled = try container.sdkDecodeIfPresent(.expirationDaysCanceled)
-        self.expirationDaysErrored = try container.sdkDecodeIfPresent(.expirationDaysErrored)
-        self.expirationDaysProduction = try container.sdkDecodeIfPresent(.expirationDaysProduction)
+        deploymentsToKeep = try container.sdkDecodeIfPresent(.deploymentsToKeep)
+        expirationDays = try container.sdkDecodeIfPresent(.expirationDays)
+        expirationDaysCanceled = try container.sdkDecodeIfPresent(.expirationDaysCanceled)
+        expirationDaysErrored = try container.sdkDecodeIfPresent(.expirationDaysErrored)
+        expirationDaysProduction = try container.sdkDecodeIfPresent(.expirationDaysProduction)
     }
 }
 
@@ -395,11 +396,11 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorAppApp {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorAppApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
     }
 }
 
@@ -425,12 +426,12 @@ public struct UpdateProjectResponseResourceConfigElasticBuildMachine: Codable, S
     }
 }
 
-extension UpdateProjectResponseResourceConfigElasticBuildMachine {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseResourceConfigElasticBuildMachine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cores = try container.sdkDecodeRequired(.cores)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.memory = try container.sdkDecodeRequired(.memory)
+        cores = try container.sdkDecodeRequired(.cores)
+        label = try container.sdkDecodeRequired(.label)
+        memory = try container.sdkDecodeRequired(.memory)
     }
 }
 
@@ -470,11 +471,11 @@ public struct ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTr
     }
 }
 
-extension ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithSlugs {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsTrustedSourcesOidcProvidersValueToWithSlugs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slugs = try container.sdkDecodeRequired(.slugs)
-        self.preset = try container.sdkDecodeIfPresent(.preset)
+        slugs = try container.sdkDecodeRequired(.slugs)
+        preset = try container.sdkDecodeIfPresent(.preset)
     }
 }
 
@@ -519,28 +520,28 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
 
     public init(
         createDeployments: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemGitProviderOptionsCreateDeployments,
-        consolidatedGitCommitStatus:
-                ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsGitProviderOptionsConsolidatedGitCommitStatus? =
-                    nil,
-                disableRepositoryDispatchEvents: Bool? = nil,
-                gitCommitStatus: Bool? = nil,
-                requireVerifiedCommits: Bool? = nil) {
-            self.createDeployments = createDeployments
-            self.consolidatedGitCommitStatus = consolidatedGitCommitStatus
-            self.disableRepositoryDispatchEvents = disableRepositoryDispatchEvents
-            self.gitCommitStatus = gitCommitStatus
-            self.requireVerifiedCommits = requireVerifiedCommits
-        }
+        consolidatedGitCommitStatus: ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsGitProviderOptionsConsolidatedGitCommitStatus? =
+            nil,
+        disableRepositoryDispatchEvents: Bool? = nil,
+        gitCommitStatus: Bool? = nil,
+        requireVerifiedCommits: Bool? = nil
+    ) {
+        self.createDeployments = createDeployments
+        self.consolidatedGitCommitStatus = consolidatedGitCommitStatus
+        self.disableRepositoryDispatchEvents = disableRepositoryDispatchEvents
+        self.gitCommitStatus = gitCommitStatus
+        self.requireVerifiedCommits = requireVerifiedCommits
+    }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemGitProviderOptions {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemGitProviderOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createDeployments = try container.sdkDecodeRequired(.createDeployments)
-        self.consolidatedGitCommitStatus = try container.sdkDecodeIfPresent(.consolidatedGitCommitStatus)
-        self.disableRepositoryDispatchEvents = try container.sdkDecodeIfPresent(.disableRepositoryDispatchEvents)
-        self.gitCommitStatus = try container.sdkDecodeIfPresent(.gitCommitStatus)
-        self.requireVerifiedCommits = try container.sdkDecodeIfPresent(.requireVerifiedCommits)
+        createDeployments = try container.sdkDecodeRequired(.createDeployments)
+        consolidatedGitCommitStatus = try container.sdkDecodeIfPresent(.consolidatedGitCommitStatus)
+        disableRepositoryDispatchEvents = try container.sdkDecodeIfPresent(.disableRepositoryDispatchEvents)
+        gitCommitStatus = try container.sdkDecodeIfPresent(.gitCommitStatus)
+        requireVerifiedCommits = try container.sdkDecodeIfPresent(.requireVerifiedCommits)
     }
 }
 

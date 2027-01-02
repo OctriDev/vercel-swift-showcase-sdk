@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Revokes a team's access to a VCR repository. Supply the repository and project identifiers, then identify the
     /// team whose permission you want to remove. The operation removes the team's repository-wide access grant.
     ///
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - teamId2: ID of a team that is granted access to a repository.
     ///   - teamSlug: Slug of a team that is granted access to a repository.
-    public static func removeRepositoryPermission(
+    static func removeRepositoryPermission(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -32,12 +32,12 @@ extension VcrMethods {
     ) async throws -> SdkEmptyResponse {
         try validateLength("idOrName", idOrName, max: 255)
 
-        if let teamId2 = teamId2 {
+        if let teamId2 {
             try validateLength("teamId", teamId2, max: 64)
             try sdkValidatePattern("teamId", teamId2, #"^team_[a-zA-Z0-9]+$"#)
         }
 
-        if let teamSlug = teamSlug {
+        if let teamSlug {
             try validateLength("teamSlug", teamSlug, max: 64)
             try sdkValidatePattern("teamSlug", teamSlug, #"^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$"#)
         }
@@ -52,7 +52,8 @@ extension VcrMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .empty, operationId: "removeRepositoryPermission", options: requestOptions)
+            ], body: requestBody, decoder: .empty, operationId: "removeRepositoryPermission", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -63,7 +64,7 @@ struct RemoveRepositoryPermissionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.teamId2, forKey: SdkCodingKey("teamId"))
-        try keyedContainer.encodeIfPresent(self.teamSlug, forKey: SdkCodingKey("teamSlug"))
+        try keyedContainer.encodeIfPresent(teamId2, forKey: SdkCodingKey("teamId"))
+        try keyedContainer.encodeIfPresent(teamSlug, forKey: SdkCodingKey("teamSlug"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Deletes a feature flag segment from a project. Use `projectIdOrName` and `segmentIdOrSlug` to identify the
     /// project and segment to remove. Set `withMetadata` to include metadata in the response when the operation returns
     /// a representation.
@@ -20,7 +20,7 @@ extension FeatureFlagsMethods {
     ///   - withMetadata: Whether to include metadata
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteFlagSegment(
+    static func deleteFlagSegment(
         config: ClientConfig,
         projectIdOrName: String,
         segmentIdOrSlug: String,
@@ -35,14 +35,15 @@ extension FeatureFlagsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/feature-flags/segments/",
-                sdkPathParameter("segmentIdOrSlug", segmentIdOrSlug)
+                sdkPathParameter("segmentIdOrSlug", segmentIdOrSlug),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("withMetadata", value: withMetadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteFlagSegment", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteFlagSegment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

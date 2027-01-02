@@ -5,85 +5,81 @@ import Foundation
 @testable import OctriDevVercel
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testCreateCheck() async throws {
         let client = try mockClient()
         let example = try MethodExample("createCheck")
         let actual = try await client.checks.create(
-                    options: ChecksMethods.CreateCheckOptions(
-                        deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                        name: "Performance Check",
-                        blocking: true,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        path: "/",
-                        detailsUrl: "http://example.com",
-                        externalId: "1234abc",
-                        rerequestable: true
-                    )
-                )
+            options: ChecksMethods.CreateCheckOptions(
+                deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+                name: "Performance Check",
+                blocking: true,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                path: "/",
+                detailsUrl: "http://example.com",
+                externalId: "1234abc",
+                rerequestable: true
+            )
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testGetCheck() async throws {
         let client = try mockClient()
         let example = try MethodExample("getCheck")
         let actual = try await client.checks.get(
-                    deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                    checkId: "check_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+            checkId: "check_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testListChecks() async throws {
         let client = try mockClient()
         let example = try MethodExample("listChecks")
         let actual = try await client.checks.list(
-                    deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRerequestCheck() async throws {
         let client = try mockClient()
         let example = try MethodExample("rerequestCheck")
         let actual = try await client.checks.rerequest(
-                    deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                    checkId: "check_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                    autoUpdate: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+            checkId: "check_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+            autoUpdate: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testUpdateCheck() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateCheck")
         let actual = try await client.checks.update(
-                    options: ChecksMethods.UpdateCheckOptions(
-                        deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                        checkId: "check_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        name: "Performance Check",
-                        path: "/",
-                        status: example.argument("status"),
-                        conclusion: example.argument("conclusion"),
-                        detailsUrl: "https://example.com/check/run/1234abc",
-                        output: example.argument("output"),
-                        externalId: "1234abc"
-                    )
-                )
+            options: ChecksMethods.UpdateCheckOptions(
+                deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+                checkId: "check_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                name: "Performance Check",
+                path: "/",
+                status: example.argument("status"),
+                conclusion: example.argument("conclusion"),
+                detailsUrl: "https://example.com/check/run/1234abc",
+                output: example.argument("output"),
+                externalId: "1234abc"
+            )
+        )
         try example.expect(actual)
     }
 }

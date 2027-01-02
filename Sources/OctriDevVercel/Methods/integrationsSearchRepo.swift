@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IntegrationsMethods {
+public extension IntegrationsMethods {
     /// Searches for Git repositories linked to a namespace for a supported provider. Use `namespaceId` and `provider`
     /// to narrow the search, or omit them to let the API infer values from the authenticated user; `query` can filter
     /// the repositories. Supply `host` when using a custom Git host.
@@ -21,7 +21,7 @@ extension IntegrationsMethods {
     ///     Enterprise Server
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func searchRepo(
+    static func searchRepo(
         config: ClientConfig,
         query: String? = nil,
         namespaceId: SearchRepoNamespaceId? = nil,
@@ -44,7 +44,8 @@ extension IntegrationsMethods {
                 SdkQueryParameter("host", value: host),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "searchRepo", options: requestOptions)
+            ], decoder: .json, operationId: "searchRepo", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

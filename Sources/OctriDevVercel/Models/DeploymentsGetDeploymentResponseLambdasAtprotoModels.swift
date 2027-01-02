@@ -9,7 +9,6 @@ public indirect enum GetDeploymentResponseLambdasAtproto: Sendable {
 }
 
 extension GetDeploymentResponseLambdasAtproto: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension GetDeploymentResponseLambdasAtproto {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDeploymentResponseLambdasAtprotoWithEnabledFalse.self,
-            as: Self.getDeploymentResponseLambdasAtprotoWithEnabledFalse
+            as: getDeploymentResponseLambdasAtprotoWithEnabledFalse
         )
         closest.offer(
             GetDeploymentResponseLambdasAtprotoWithSubscription.self,
-            as: Self.getDeploymentResponseLambdasAtprotoWithSubscription
+            as: getDeploymentResponseLambdasAtprotoWithSubscription
         )
     }
 }
@@ -53,12 +52,12 @@ extension GetDeploymentResponseLambdasAtproto {
         if let value = try? container.decode(
             GetDeploymentResponseLambdasAtprotoWithEnabledFalse.self
         ) {
-            return             .getDeploymentResponseLambdasAtprotoWithEnabledFalse(value)
+            return .getDeploymentResponseLambdasAtprotoWithEnabledFalse(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasAtprotoWithSubscription.self
         ) {
-            return             .getDeploymentResponseLambdasAtprotoWithSubscription(value)
+            return .getDeploymentResponseLambdasAtprotoWithSubscription(value)
         }
         return nil
     }
@@ -90,13 +89,13 @@ public struct GetDeploymentResponseLambdasGitSourceGitlabWithRef: Codable, Senda
     }
 }
 
-extension GetDeploymentResponseLambdasGitSourceGitlabWithRef {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasGitSourceGitlabWithRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.sha = try container.sdkDecodeRequired(.sha)
-        self.type = try container.sdkDecodeRequired(.type)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        ref = try container.sdkDecodeRequired(.ref)
+        sha = try container.sdkDecodeRequired(.sha)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -121,11 +120,11 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Rout
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHost {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -186,19 +185,19 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Rewr
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValueObject {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }

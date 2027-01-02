@@ -22,10 +22,10 @@ public struct ConnectConnectorProjectConnectionList: Codable, Sendable, SdkResou
     }
 }
 
-extension ConnectConnectorProjectConnectionList {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorProjectConnectionList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.projects = try container.sdkDecodeRequired(.projects)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        projects = try container.sdkDecodeRequired(.projects)
     }
 }

@@ -21,10 +21,10 @@ public struct VcrRepositoryList: Codable, Sendable, SdkResource {
     }
 }
 
-extension VcrRepositoryList {
-    public init(from decoder: Decoder) throws {
+public extension VcrRepositoryList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repositories = try container.sdkDecodeRequired(.repositories)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        repositories = try container.sdkDecodeRequired(.repositories)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }

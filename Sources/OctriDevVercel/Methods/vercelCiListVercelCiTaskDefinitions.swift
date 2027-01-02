@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Lists the task definitions associated with a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and
     /// `runAttempt` to select the run. Each result includes its task definition identifier, name, operation,
     /// dependencies, and creation time.
@@ -17,7 +17,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listVercelCiTaskDefinitions(
+    static func listVercelCiTaskDefinitions(
         config: ClientConfig,
         invocationId: String,
         attempt: String,
@@ -38,7 +38,7 @@ extension VercelCiMethods {
                 sdkPathParameter("jobDefinitionId", jobDefinitionId),
                 "/runs/",
                 sdkPathParameter("runAttempt", runAttempt),
-                "/task-definitions"
+                "/task-definitions",
             ].joined(),
             config: config,
             query: [
@@ -52,8 +52,9 @@ extension VercelCiMethods {
                 "401": ListVercelCiTaskDefinitionsUnauthorizedError.self,
                 "403": ListVercelCiTaskDefinitionsPermissionDeniedError.self,
                 "429": ListVercelCiTaskDefinitionsRateLimitError.self,
-                "500": ListVercelCiTaskDefinitionsInternalServerError.self
-            ])
+                "500": ListVercelCiTaskDefinitionsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

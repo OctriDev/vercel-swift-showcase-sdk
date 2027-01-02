@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnvironmentMethods {
+public extension EnvironmentMethods {
     /// Lists custom environments configured for a project. Use `gitBranch` to filter the results to environments
     /// associated with a specific Git branch.
     ///
@@ -18,7 +18,7 @@ extension EnvironmentMethods {
     ///   - gitBranch: Fetch custom environments for a specific git branch
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listEnvironmentCustom(
+    static func listEnvironmentCustom(
         config: ClientConfig,
         idOrName: String,
         gitBranch: String? = nil,
@@ -34,7 +34,8 @@ extension EnvironmentMethods {
                 SdkQueryParameter("gitBranch", value: gitBranch),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listEnvironmentCustom", options: requestOptions)
+            ], decoder: .json, operationId: "listEnvironmentCustom", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension EnvironmentMethods {
     ///     project
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getCustomEnvironment(
+    static func getCustomEnvironment(
         config: ClientConfig,
         idOrName: String,
         environmentSlugOrId: String,
@@ -63,13 +64,14 @@ extension EnvironmentMethods {
                 "/v9/projects/",
                 sdkPathParameter("idOrName", idOrName),
                 "/custom-environments/",
-                sdkPathParameter("environmentSlugOrId", environmentSlugOrId)
+                sdkPathParameter("environmentSlugOrId", environmentSlugOrId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getCustomEnvironment", options: requestOptions)
+            ], decoder: .json, operationId: "getCustomEnvironment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

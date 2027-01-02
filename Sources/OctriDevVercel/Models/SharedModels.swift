@@ -12,7 +12,6 @@ public indirect enum GlobalConfigItemValue: Sendable {
 }
 
 extension GlobalConfigItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -89,12 +88,12 @@ public struct Pagination: Codable, Sendable {
     }
 }
 
-extension Pagination {
-    public init(from decoder: Decoder) throws {
+public extension Pagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
+        count = try container.sdkDecodeRequired(.count)
+        next = try container.sdkDecodeIfPresent(.next)
+        prev = try container.sdkDecodeIfPresent(.prev)
     }
 }
 

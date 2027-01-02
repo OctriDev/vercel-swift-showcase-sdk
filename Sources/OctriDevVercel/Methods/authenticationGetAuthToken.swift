@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthenticationMethods {
+public extension AuthenticationMethods {
     /// Retrieves metadata for an authentication token belonging to the authenticated user. Use `tokenId` to identify
     /// the token, or pass `current` to retrieve metadata for the token used to authenticate the request.
     ///
@@ -17,7 +17,7 @@ extension AuthenticationMethods {
     ///   - tokenId: The identifier of the token to retrieve. The special value
     ///     "current" may be supplied, which returns the metadata for the token that the
     ///     current HTTP request is authenticated with.
-    public static func getAuthToken(
+    static func getAuthToken(
         config: ClientConfig,
         tokenId: String,
         requestOptions: RequestOptions? = nil
@@ -47,7 +47,7 @@ extension AuthenticationMethods {
     ///     when tokenId is current.
     ///   - logoutSource: The product the caller is logging out of. Only applies when
     ///     reason is logout and tokenId is current.
-    public static func deleteAuthToken(
+    static func deleteAuthToken(
         config: ClientConfig,
         tokenId: String,
         reason: DeleteAuthTokenReason? = nil,
@@ -61,7 +61,8 @@ extension AuthenticationMethods {
             query: [
                 SdkQueryParameter("reason", value: reason),
                 SdkQueryParameter("logoutSource", value: logoutSource),
-            ], decoder: .json, operationId: "deleteAuthToken", options: requestOptions)
+            ], decoder: .json, operationId: "deleteAuthToken", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -54,16 +54,16 @@ public struct ConnectConnectorUpdateDataTypeGithub: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataTypeGithub {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.appSlug = try container.sdkDecodeIfPresent(.appSlug)
-        self.appName = try container.sdkDecodeIfPresent(.appName)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.extras = try container.sdkDecodeIfPresent(.extras)
-        if let value = self.appId {
+        appId = try container.sdkDecodeIfPresent(.appId)
+        appSlug = try container.sdkDecodeIfPresent(.appSlug)
+        appName = try container.sdkDecodeIfPresent(.appName)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        extras = try container.sdkDecodeIfPresent(.extras)
+        if let value = appId {
             try validateRange(
                 "appId",
                 Double(value),
@@ -99,12 +99,12 @@ public struct ConnectConnectorUpdateDataTypeSlackSlackTeam: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataTypeSlackSlackTeam {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeSlackSlackTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        domain = try container.sdkDecodeIfPresent(.domain)
     }
 }
 
@@ -129,12 +129,12 @@ public struct ConnectConnectorCreateDataTypeSnowflakeWif: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorCreateDataTypeSnowflakeWif {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataTypeSnowflakeWif {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientName = try container.sdkDecodeIfPresent(.clientName)
-        self.accountIdentifier = try container.sdkDecodeIfPresent(.accountIdentifier)
-        self.extras = try container.sdkDecodeIfPresent(.extras)
+        clientName = try container.sdkDecodeIfPresent(.clientName)
+        accountIdentifier = try container.sdkDecodeIfPresent(.accountIdentifier)
+        extras = try container.sdkDecodeIfPresent(.extras)
     }
 }
 
@@ -176,14 +176,14 @@ public struct ConnectProjectConnection: Codable, Sendable, SdkResource {
     }
 }
 
-extension ConnectProjectConnection {
-    public init(from decoder: Decoder) throws {
+public extension ConnectProjectConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorId = try container.sdkDecodeRequired(.connectorId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.enabledEnvironments = try container.sdkDecodeRequired(.enabledEnvironments)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        connectorId = try container.sdkDecodeRequired(.connectorId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        enabledEnvironments = try container.sdkDecodeRequired(.enabledEnvironments)
+        project = try container.sdkDecodeRequired(.project)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -240,17 +240,17 @@ public struct ConnectConnectorAppTokens: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorAppTokens {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorAppTokens {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.crossInstallation = try container.sdkDecodeRequired(.crossInstallation)
-        self.isStaticCredential = try container.sdkDecodeRequired(.isStaticCredential)
-        self.supportsRefinement = try container.sdkDecodeRequired(.supportsRefinement)
-        self.permissionsUrl = try container.sdkDecodeIfPresent(.permissionsUrl)
-        self.requiresReinstallation = try container.sdkDecodeIfPresent(.requiresReinstallation)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.supportedAuthorizationDetails = try container.sdkDecodeIfPresent(.supportedAuthorizationDetails)
-        self.supportsResources = try container.sdkDecodeIfPresent(.supportsResources)
+        crossInstallation = try container.sdkDecodeRequired(.crossInstallation)
+        isStaticCredential = try container.sdkDecodeRequired(.isStaticCredential)
+        supportsRefinement = try container.sdkDecodeRequired(.supportsRefinement)
+        permissionsUrl = try container.sdkDecodeIfPresent(.permissionsUrl)
+        requiresReinstallation = try container.sdkDecodeIfPresent(.requiresReinstallation)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        supportedAuthorizationDetails = try container.sdkDecodeIfPresent(.supportedAuthorizationDetails)
+        supportsResources = try container.sdkDecodeIfPresent(.supportsResources)
     }
 }
 
@@ -271,11 +271,11 @@ public struct ConnectConnectorUpdateDataTypeSalesforce: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataTypeSalesforce {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeSalesforce {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consumerKey = try container.sdkDecodeIfPresent(.consumerKey)
-        self.loginHost = try container.sdkDecodeIfPresent(.loginHost)
+        consumerKey = try container.sdkDecodeIfPresent(.consumerKey)
+        loginHost = try container.sdkDecodeIfPresent(.loginHost)
     }
 }
 
@@ -293,8 +293,8 @@ public struct ConnectError: Codable, Sendable {
     }
 }
 
-extension ConnectError {
-    public init(from decoder: Decoder) throws {
+public extension ConnectError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -326,13 +326,13 @@ public struct ConnectConnectorUpdateDataTypeLinearOwnerOrganization: Codable, Se
     }
 }
 
-extension ConnectConnectorUpdateDataTypeLinearOwnerOrganization {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeLinearOwnerOrganization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.logoUrl = try container.sdkDecodeIfPresent(.logoUrl)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        name = try container.sdkDecodeRequired(.name)
+        logoUrl = try container.sdkDecodeIfPresent(.logoUrl)
     }
 }
 
@@ -342,7 +342,6 @@ public indirect enum ConnectConnectorSupportsIcon: Sendable {
 }
 
 extension ConnectConnectorSupportsIcon: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Bool.self) {
@@ -382,10 +381,10 @@ public struct ConnectConnectorUpdateDataTypePhoton: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataTypePhoton {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypePhoton {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repairWebhook = try container.sdkDecodeIfPresent(.repairWebhook)
+        repairWebhook = try container.sdkDecodeIfPresent(.repairWebhook)
     }
 }
 
@@ -406,11 +405,11 @@ public struct ConnectConnectorCreateDataTypeSalesforce: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorCreateDataTypeSalesforce {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataTypeSalesforce {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consumerKey = try container.sdkDecodeRequired(.consumerKey)
-        self.loginHost = try container.sdkDecodeRequired(.loginHost)
+        consumerKey = try container.sdkDecodeRequired(.consumerKey)
+        loginHost = try container.sdkDecodeRequired(.loginHost)
     }
 }
 
@@ -451,36 +450,36 @@ public struct ConnectConnectorCreateDataTypeGithub: Codable, Sendable {
         self.clientId = clientId
         self.owner = owner
         self.extras = extras
-            try validateRange(
-                "appId",
-                Double(self.appId),
-                min: nil,
-                max: nil,
-                exclusiveMin: 0,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "appId",
+            Double(self.appId),
+            min: nil,
+            max: nil,
+            exclusiveMin: 0,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ConnectConnectorCreateDataTypeGithub {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataTypeGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeRequired(.appId)
-        self.appSlug = try container.sdkDecodeRequired(.appSlug)
-        self.appName = try container.sdkDecodeRequired(.appName)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.extras = try container.sdkDecodeIfPresent(.extras)
-            try validateRange(
-                "appId",
-                Double(self.appId),
-                min: nil,
-                max: nil,
-                exclusiveMin: 0,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        appId = try container.sdkDecodeRequired(.appId)
+        appSlug = try container.sdkDecodeRequired(.appSlug)
+        appName = try container.sdkDecodeRequired(.appName)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        extras = try container.sdkDecodeIfPresent(.extras)
+        try validateRange(
+            "appId",
+            Double(appId),
+            min: nil,
+            max: nil,
+            exclusiveMin: 0,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -512,12 +511,12 @@ public struct ConnectConnectorCreateDataTypeApiKeyValuesItem: Codable, Sendable 
     }
 }
 
-extension ConnectConnectorCreateDataTypeApiKeyValuesItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataTypeApiKeyValuesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        scope = try container.sdkDecodeIfPresent(.scope)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try validateRange(
                 "expiresAt",
                 Double(value),

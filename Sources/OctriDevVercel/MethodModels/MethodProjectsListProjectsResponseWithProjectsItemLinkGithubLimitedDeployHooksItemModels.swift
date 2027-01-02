@@ -32,14 +32,14 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubLimitedDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGithubLimitedDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -54,7 +54,6 @@ public indirect enum ListProjectsResponse: Sendable {
 }
 
 extension ListProjectsResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -85,11 +84,11 @@ extension ListProjectsResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegion.self,
-            as: Self.listProjectsResponseWithProjectsItemServerlessFunctionRegion
+            as: listProjectsResponseWithProjectsItemServerlessFunctionRegion
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemDefaultResourceConfig.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfig
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfig
         )
     }
 }
@@ -102,12 +101,12 @@ extension ListProjectsResponse {
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemServerlessFunctionRegion.self
         ) {
-            return             .listProjectsResponseWithProjectsItemServerlessFunctionRegion(value)
+            return .listProjectsResponseWithProjectsItemServerlessFunctionRegion(value)
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfig.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfig(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfig(value)
         }
         return nil
     }
@@ -163,19 +162,19 @@ public struct UploadProjectAvatarResponseAliasItem: Codable, Sendable {
     }
 }
 
-extension UploadProjectAvatarResponseAliasItem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseAliasItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.configuredBy = try container.sdkDecodeIfPresent(.configuredBy)
-        self.configuredChangedAt = try container.sdkDecodeIfPresent(.configuredChangedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        domain = try container.sdkDecodeRequired(.domain)
+        environment = try container.sdkDecodeRequired(.environment)
+        target = try container.sdkDecodeRequired(.target)
+        configuredBy = try container.sdkDecodeIfPresent(.configuredBy)
+        configuredChangedAt = try container.sdkDecodeIfPresent(.configuredChangedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
     }
 }
 
@@ -226,11 +225,11 @@ public struct DeleteProjectAvatarResponseAliasItemDeploymentBranchMatcher: Codab
     }
 }
 
-extension DeleteProjectAvatarResponseAliasItemDeploymentBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseAliasItemDeploymentBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -290,14 +289,14 @@ public struct UpdateProjectResponseRollingReleaseGateChecksItem: Codable, Sendab
     }
 }
 
-extension UpdateProjectResponseRollingReleaseGateChecksItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseRollingReleaseGateChecksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.excludePaths = try container.sdkDecodeIfPresent(.excludePaths)
-        self.excludeStatusCodes = try container.sdkDecodeIfPresent(.excludeStatusCodes)
-        self.ingestWatermarkSeconds = try container.sdkDecodeIfPresent(.ingestWatermarkSeconds)
-        self.significanceLevel = try container.sdkDecodeIfPresent(.significanceLevel)
+        type = try container.sdkDecodeRequired(.type)
+        excludePaths = try container.sdkDecodeIfPresent(.excludePaths)
+        excludeStatusCodes = try container.sdkDecodeIfPresent(.excludeStatusCodes)
+        ingestWatermarkSeconds = try container.sdkDecodeIfPresent(.ingestWatermarkSeconds)
+        significanceLevel = try container.sdkDecodeIfPresent(.significanceLevel)
     }
 }
 
@@ -330,24 +329,26 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     ) throws {
         self.integration = integration
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaIntegrationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaIntegrationType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaIntegration {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integration = try container.sdkDecodeRequired(.integration)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaIntegrationType.allCases.map(\.rawValue)
-            )
+        integration = try container.sdkDecodeRequired(.integration)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemCreatorUserViaIntegrationType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 

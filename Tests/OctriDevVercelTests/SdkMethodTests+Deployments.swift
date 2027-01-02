@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelDeployment")
         let actual = try await client.deployments.cancel(
-                    id: "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -21,27 +21,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDeployment")
         let actual = try await client.deployments.create(
-                    options: DeploymentsMethods.CreateDeploymentOptions(
-                        name: "my-instant-deployment",
-                        forceNew: example.argument("forceNew"),
-                        skipAutoDetectionConfirmation: example.argument("forceNew"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        buildMachine: example.argument("buildMachine"),
-                        customEnvironmentSlugOrId: "staging",
-                        deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
-                        files: example.argument("files"),
-                        gitAccessToken: "gitAccessToken",
-                        gitMetadata: example.argument("gitMetadata"),
-                        gitSource: example.argument("gitSource"),
-                        meta: example.argument("meta"),
-                        monorepoManager: "monorepoManager",
-                        project: "my-deployment-project",
-                        projectSettings: example.argument("projectSettings"),
-                        target: "production",
-                        withLatestCommit: false
-                    )
-                )
+            options: DeploymentsMethods.CreateDeploymentOptions(
+                name: "my-instant-deployment",
+                forceNew: example.argument("forceNew"),
+                skipAutoDetectionConfirmation: example.argument("forceNew"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                buildMachine: example.argument("buildMachine"),
+                customEnvironmentSlugOrId: "staging",
+                deploymentId: "dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6",
+                files: example.argument("files"),
+                gitAccessToken: "gitAccessToken",
+                gitMetadata: example.argument("gitMetadata"),
+                gitSource: example.argument("gitSource"),
+                meta: example.argument("meta"),
+                monorepoManager: "monorepoManager",
+                project: "my-deployment-project",
+                projectSettings: example.argument("projectSettings"),
+                target: "production",
+                withLatestCommit: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -49,11 +49,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteDeployment")
         let actual = try await client.deployments.delete(
-                    id: "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
-                    url: "https://files-orcin-xi.vercel.app/",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
+            url: "https://files-orcin-xi.vercel.app/",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -61,11 +61,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDeployment")
         let actual = try await client.deployments.get(
-                    idOrUrl: "dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ",
-                    withGitRepoInfo: "true",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrUrl: "dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ",
+            withGitRepoInfo: "true",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -73,21 +73,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDeploymentEvents")
         let actual = try await client.deployments.getEvents(
-                    options: DeploymentsMethods.GetDeploymentEventsOptions(
-                        idOrUrl: "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
-                        direction: example.argument("direction"),
-                        follow: 1,
-                        limit: 100,
-                        name: "bld_cotnkcr76",
-                        since: 1540095775941,
-                        until: 1540106318643,
-                        statusCode: example.argument("statusCode"),
-                        delimiter: 1,
-                        builds: 1,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: DeploymentsMethods.GetDeploymentEventsOptions(
+                idOrUrl: "dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd",
+                direction: example.argument("direction"),
+                follow: 1,
+                limit: 100,
+                name: "bld_cotnkcr76",
+                since: 1_540_095_775_941,
+                until: 1_540_106_318_643,
+                statusCode: example.argument("statusCode"),
+                delimiter: 1,
+                builds: 1,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -95,25 +95,25 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDeployments")
         let actual = try await client.deployments.getDeployments(
-                    options: DeploymentsMethods.GetDeploymentsOptions(
-                        app: "docs",
-                        from: 1612948664566,
-                        limit: 10,
-                        projectId: "QmXGTs7mvAMMC7WW5ebrM33qKG32QK3h4vmQMjmY",
-                        projectIds: ["prj_123", "prj_456"],
-                        target: "production",
-                        to: 1612948664566,
-                        users: "kr1PsOIzqEL5Xg6M4VZcZosf,K4amb7K9dAt5R2vBJWF32bmY",
-                        since: 1540095775941,
-                        until: 1540095775951,
-                        state: "BUILDING,READY",
-                        rollbackCandidate: false,
-                        branch: "branch",
-                        sha: "sha",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: DeploymentsMethods.GetDeploymentsOptions(
+                app: "docs",
+                from: 1_612_948_664_566,
+                limit: 10,
+                projectId: "QmXGTs7mvAMMC7WW5ebrM33qKG32QK3h4vmQMjmY",
+                projectIds: ["prj_123", "prj_456"],
+                target: "production",
+                to: 1_612_948_664_566,
+                users: "kr1PsOIzqEL5Xg6M4VZcZosf,K4amb7K9dAt5R2vBJWF32bmY",
+                since: 1_540_095_775_941,
+                until: 1_540_095_775_951,
+                state: "BUILDING,READY",
+                rollbackCandidate: false,
+                branch: "branch",
+                sha: "sha",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -121,10 +121,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDeploymentFiles")
         let actual = try await client.deployments.listFiles(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -132,30 +132,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateIntegrationDeploymentAction")
         _ = try await client.deployments.updateAction(
-                    options: DeploymentsMethods.UpdateIntegrationDeploymentActionOptions(
-                        deploymentId: "deployment-1",
-                        integrationConfigurationId: "integrationConfiguration-1",
-                        resourceId: "resource-1",
-                        action: "action",
-                        status: example.argument("status"),
-                        statusText: "active",
-                        statusUrl: "https://example.com",
-                        outcomes: example.argument("outcomes")
-                    )
-                )
+            options: DeploymentsMethods.UpdateIntegrationDeploymentActionOptions(
+                deploymentId: "deployment-1",
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1",
+                action: "action",
+                status: example.argument("status"),
+                statusText: "active",
+                statusUrl: "https://example.com",
+                outcomes: example.argument("outcomes")
+            )
+        )
     }
 
     func testUploadFile() async throws {
         let client = try mockClient()
         let example = try MethodExample("uploadFile")
         let actual = try await client.deployments.uploadFile(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    xVercelDigest: "x-vercel-digest",
-                    xNowDigest: "x-now-digest",
-                    xNowSize: 1,
-                    body: Data(base64Encoded: "ZXhhbXBsZQ==")!
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            xVercelDigest: "x-vercel-digest",
+            xNowDigest: "x-now-digest",
+            xNowSize: 1,
+            body: XCTUnwrap(Data(base64Encoded: "ZXhhbXBsZQ=="))
+        )
         try example.expect(actual)
     }
 }

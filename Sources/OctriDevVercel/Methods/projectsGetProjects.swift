@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves project information using the project's ID or name. Use the `teamId` or `slug` query parameter to make
     /// the request on behalf of a team.
     ///
@@ -17,7 +17,7 @@ extension ProjectsMethods {
     ///   - idOrName: The unique project identifier or the project name
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getProjects(
+    static func getProjects(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getProjects", options: requestOptions)
+            ], decoder: .json, operationId: "getProjects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

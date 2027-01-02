@@ -10,7 +10,6 @@ public indirect enum GetFirewallConfigResponseRulesItemWithValidFalseConditionGr
 }
 
 extension GetFirewallConfigResponseRulesItemWithValidFalseConditionGroupItemConditionsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -89,15 +88,15 @@ public struct GetFirewallConfigResponseRulesItemWithValidTrueActionMitigate: Cod
     }
 }
 
-extension GetFirewallConfigResponseRulesItemWithValidTrueActionMitigate {
-    public init(from decoder: Decoder) throws {
+public extension GetFirewallConfigResponseRulesItemWithValidTrueActionMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
-        self.bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        action = try container.sdkDecodeRequired(.action)
+        actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
+        bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 
@@ -147,17 +146,17 @@ public struct GetFirewallConfigResponseRulesItemWithValidFalse: Codable, Sendabl
     }
 }
 
-extension GetFirewallConfigResponseRulesItemWithValidFalse {
-    public init(from decoder: Decoder) throws {
+public extension GetFirewallConfigResponseRulesItemWithValidFalse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.valid = try container.sdkDecodeRequired(.valid)
-        self.validationErrors = try container.sdkDecodeRequired(.validationErrors)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        action = try container.sdkDecodeRequired(.action)
+        active = try container.sdkDecodeRequired(.active)
+        conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        valid = try container.sdkDecodeRequired(.valid)
+        validationErrors = try container.sdkDecodeRequired(.validationErrors)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -191,14 +190,14 @@ public struct GetFirewallConfigResponseRulesItemWithValidFalseConditionGroupItem
     }
 }
 
-extension GetFirewallConfigResponseRulesItemWithValidFalseConditionGroupItemConditionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetFirewallConfigResponseRulesItemWithValidFalseConditionGroupItemConditionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.neg = try container.sdkDecodeIfPresent(.neg)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        op = try container.sdkDecodeRequired(.op)
+        type = try container.sdkDecodeRequired(.type)
+        key = try container.sdkDecodeIfPresent(.key)
+        neg = try container.sdkDecodeIfPresent(.neg)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 

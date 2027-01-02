@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiNamespace {
+public extension VercelCiNamespace {
     /// Searches task logs across multiple invocation attempts and returns only invocations and tasks with matching
     /// lines. Supply up to 50 unique invocation attempts in `invocation` and a search string in `search`; matching is
     /// case-insensitive. When more than 1,000 lines match, the response keeps the newest lines.
@@ -15,7 +15,7 @@ extension VercelCiNamespace {
     /// Searches the task logs of up to 50 invocation attempts at once, for example the most recent runs of a branch
     /// from `GET /v2/vercel-ci/invocations`. Only invocations and tasks with matching lines are returned. When more
     /// than 1000 lines match, the newest are kept.
-    public func searchLogs(
+    func searchLogs(
         invocation: [String],
         search: String,
         level: [SearchVercelCiLogsLevel]? = nil,
@@ -23,7 +23,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchVercelCiLogsResponse {
-        return try await VercelCiMethods.searchVercelCiLogs(
+        try await VercelCiMethods.searchVercelCiLogs(
             config: config,
             invocation: invocation,
             search: search,

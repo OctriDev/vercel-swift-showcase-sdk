@@ -98,35 +98,35 @@ public struct AggregateEventsResponseDataObjectListWithItemTimestampItem: Codabl
         self.utmSource = utmSource
         self.utmTerm = utmTerm
         self.visitorId = visitorId
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension AggregateEventsResponseDataObjectListWithItemTimestampItem {
-    public init(from decoder: Decoder) throws {
+public extension AggregateEventsResponseDataObjectListWithItemTimestampItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.browserName = try container.sdkDecodeIfPresent(.browserName)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.deviceType = try container.sdkDecodeIfPresent(.deviceType)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.eventData = try container.sdkDecodeIfPresent(.eventData)
-        self.eventName = try container.sdkDecodeIfPresent(.eventName)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.osName = try container.sdkDecodeIfPresent(.osName)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.projectName = try container.sdkDecodeIfPresent(.projectName)
-        self.referrerHostname = try container.sdkDecodeIfPresent(.referrerHostname)
-        self.requestHostname = try container.sdkDecodeIfPresent(.requestHostname)
-        self.requestPath = try container.sdkDecodeIfPresent(.requestPath)
-        self.route = try container.sdkDecodeIfPresent(.route)
-        self.utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
-        self.utmContent = try container.sdkDecodeIfPresent(.utmContent)
-        self.utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
-        self.utmSource = try container.sdkDecodeIfPresent(.utmSource)
-        self.utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
-        self.visitorId = try container.sdkDecodeIfPresent(.visitorId)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        browserName = try container.sdkDecodeIfPresent(.browserName)
+        country = try container.sdkDecodeIfPresent(.country)
+        deviceType = try container.sdkDecodeIfPresent(.deviceType)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        eventData = try container.sdkDecodeIfPresent(.eventData)
+        eventName = try container.sdkDecodeIfPresent(.eventName)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        osName = try container.sdkDecodeIfPresent(.osName)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        projectName = try container.sdkDecodeIfPresent(.projectName)
+        referrerHostname = try container.sdkDecodeIfPresent(.referrerHostname)
+        requestHostname = try container.sdkDecodeIfPresent(.requestHostname)
+        requestPath = try container.sdkDecodeIfPresent(.requestPath)
+        route = try container.sdkDecodeIfPresent(.route)
+        utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
+        utmContent = try container.sdkDecodeIfPresent(.utmContent)
+        utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
+        utmSource = try container.sdkDecodeIfPresent(.utmSource)
+        utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
+        visitorId = try container.sdkDecodeIfPresent(.visitorId)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 
@@ -148,12 +148,12 @@ public struct AggregatePageviewsResponse: Codable, Sendable {
     }
 }
 
-extension AggregatePageviewsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AggregatePageviewsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.version = try container.sdkDecodeRequired(.version)
+        data = try container.sdkDecodeRequired(.data)
+        query = try container.sdkDecodeRequired(.query)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -167,7 +167,6 @@ public indirect enum AggregateEventsResponseData: Sendable {
 }
 
 extension AggregateEventsResponseData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([AggregateEventsResponseDataObjectListWithItemTimestampItem].self) {
@@ -208,12 +207,12 @@ public struct CountEventsResponse: Codable, Sendable {
     }
 }
 
-extension CountEventsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CountEventsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.version = try container.sdkDecodeRequired(.version)
+        data = try container.sdkDecodeRequired(.data)
+        query = try container.sdkDecodeRequired(.query)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -247,14 +246,14 @@ public struct AggregateEventsResponseQuery: Codable, Sendable {
     }
 }
 
-extension AggregateEventsResponseQuery {
-    public init(from decoder: Decoder) throws {
+public extension AggregateEventsResponseQuery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.since = try container.sdkDecodeRequired(.since)
-        self.until = try container.sdkDecodeRequired(.until)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
-        self.groupBy = try container.sdkDecodeIfPresent(.groupBy)
+        limit = try container.sdkDecodeRequired(.limit)
+        since = try container.sdkDecodeRequired(.since)
+        until = try container.sdkDecodeRequired(.until)
+        filter = try container.sdkDecodeIfPresent(.filter)
+        groupBy = try container.sdkDecodeIfPresent(.groupBy)
     }
 }
 

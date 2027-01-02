@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct FilterProjectEnvsOptions: Codable, Sendable {
+public extension ProjectsMethods {
+    struct FilterProjectEnvsOptions: Codable, Sendable {
         public var idOrName: String
         public var gitBranch: String?
         public var decrypt: FilterProjectEnvsDecrypt?
@@ -57,7 +57,7 @@ extension ProjectsMethods {
     ///     project
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func filterProjectEnvs(
+    static func filterProjectEnvs(
         config: ClientConfig,
         options: FilterProjectEnvsOptions,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,8 @@ extension ProjectsMethods {
                 SdkQueryParameter("customEnvironmentSlug", value: options.customEnvironmentSlug),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "filterProjectEnvs", options: requestOptions)
+            ], decoder: .json, operationId: "filterProjectEnvs", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Retrieves the availability status for a specific domain. Use `domain` to check whether the name is available
     /// before attempting to purchase it. If it is available, you can purchase it through the single-domain or
     /// multiple-domain purchase endpoint.
     ///
     /// Get availability for a specific domain. If the domain is available, it can be purchased using the Buy a domain
     /// endpoint or the Buy multiple domains endpoint.
-    public static func getDomainAvailability(
+    static func getDomainAvailability(
         config: ClientConfig,
         domain: DomainName,
         teamId: String? = nil,
@@ -36,8 +36,9 @@ extension DomainsRegistrarMethods {
                 "403": NotAuthorizedForScope.self,
                 "404": NotFound.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension DomainsRegistrarMethods {
     ///
     /// - Parameters:
     ///   - domains: an array of at most 50 item(s)
-    public static func getBulkAvailability(
+    static func getBulkAvailability(
         config: ClientConfig,
         domains: [DomainName],
         teamId: String? = nil,
@@ -76,8 +77,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -87,6 +89,6 @@ struct GetBulkAvailabilityRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.domains, forKey: SdkCodingKey("domains"))
+        try keyedContainer.encode(domains, forKey: SdkCodingKey("domains"))
     }
 }

@@ -15,8 +15,8 @@ public struct ListVercelCiBranchesRateLimitError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -37,11 +37,11 @@ public struct ListVercelCiBranchesUnauthorizedErrorError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -57,8 +57,8 @@ public struct ListVercelCiBranchesInternalServerError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -79,11 +79,11 @@ public struct ListVercelCiBranchesPermissionDeniedErrorError: Codable, Sendable 
     }
 }
 
-extension ListVercelCiBranchesPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -99,8 +99,8 @@ public struct ListVercelCiBranchesUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -118,8 +118,8 @@ public struct ListVercelCiBranchesPermissionDeniedError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -140,11 +140,11 @@ public struct ListVercelCiBranchesInternalServerErrorError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -169,12 +169,12 @@ public struct ListVercelCiBranchesRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }

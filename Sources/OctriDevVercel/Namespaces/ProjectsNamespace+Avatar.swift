@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Uploads an image to use as the avatar for a project identified by its ID or name. Send the raw image bytes and
     /// declare the image type with the `Content-Type` header; accepted formats are JPG, PNG, and SVG. SVG images are
     /// sanitized and optimized before storage, and the response returns the updated project.
@@ -17,14 +17,14 @@ extension ProjectsNamespace {
     /// server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual
     /// upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in
     /// the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
-    public func uploadAvatar(
+    func uploadAvatar(
         idOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
         body: Data? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UploadProjectAvatarResponse {
-        return try await ProjectsMethods.uploadProjectAvatar(
+        try await ProjectsMethods.uploadProjectAvatar(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -40,13 +40,13 @@ extension ProjectsNamespace {
     ///
     /// Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next
     /// production deploy can run auto-detection again. Does not delete the stored image.
-    public func deleteAvatar(
+    func deleteAvatar(
         idOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteProjectAvatarResponse {
-        return try await ProjectsMethods.deleteProjectAvatar(
+        try await ProjectsMethods.deleteProjectAvatar(
             config: config,
             idOrName: idOrName,
             teamId: teamId,

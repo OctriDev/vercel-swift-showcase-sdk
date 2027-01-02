@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Creates a drive with the specified name or retrieves the existing drive with that name in the project. Use
     /// `projectId` to associate the drive with a project unless your Vercel OIDC token is scoped to one; configure its
     /// size with `maxSizeBytes` and storage location with `region`. The response includes the drive object and its
@@ -26,7 +26,7 @@ extension SandboxesMethods {
     ///     bytes. Defaults to 1 TiB when omitted (1 GiB for Hobby). The maximum quota
     ///     is 16 TiB. Request a quota above 16 TiB at https://vercel.com/help.
     ///   - region: Region where the drive is stored. Defaults to iad1.
-    public static func getOrCreateDrive(
+    static func getOrCreateDrive(
         config: ClientConfig,
         name: String,
         teamId: String? = nil,
@@ -48,7 +48,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "getOrCreateDrive", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "getOrCreateDrive", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -87,8 +88,8 @@ struct GetOrCreateDriveRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encodeIfPresent(self.maxSizeBytes, forKey: SdkCodingKey("maxSizeBytes"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encodeIfPresent(maxSizeBytes, forKey: SdkCodingKey("maxSizeBytes"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
     }
 }

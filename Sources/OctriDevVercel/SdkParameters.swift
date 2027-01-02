@@ -13,7 +13,7 @@ public struct SdkQueryParameter: Sendable {
     /// The pairs an object parameter sends under its members' names.
     var memberPairs: [(name: String, value: String)] = []
 
-    public init<T>(_ name: String, value: T?) {
+    public init(_ name: String, value: (some Any)?) {
         self.name = name
         // A JSON null has no query form; it is omitted like an absent value.
         if case .null? = value as? JSONValue {
@@ -28,7 +28,7 @@ public struct SdkQueryParameter: Sendable {
         values = value.map { [$0.rawValue] } ?? []
     }
 
-    public init<T>(_ name: String, values source: [T]?, style: String = "form", explode: Bool = true) {
+    public init(_ name: String, values source: [some Any]?, style: String = "form", explode: Bool = true) {
         self.name = name
         let items = source?.map { sdkWireString($0) } ?? []
         let delimiter = style == "spaceDelimited" ? " " : (style == "pipeDelimited" ? "|" : ",")
@@ -50,7 +50,7 @@ public struct SdkQueryParameter: Sendable {
     /// A structured parameter in its declared style: in brackets (deepObject), one
     /// pair per member (exploded form), or its members and values joined. A value
     /// that is not an object goes out alone.
-    public init<T: Encodable>(_ name: String, object source: T?, style: String = "form", explode: Bool = true) throws {
+    public init(_ name: String, object source: (some Encodable)?, style: String = "form", explode: Bool = true) throws {
         self.name = name
         let wire = try sdkParameterJson(source)
         if style == "deepObject" {
@@ -83,7 +83,7 @@ public struct SdkQueryParameter: Sendable {
 
 /// The pairs of a value in `deepObject` style: `name[key]=value` for an object,
 /// `name[]=value` for a list, and `name[0][key]=value` for a list of objects.
-internal func sdkBracketPairs(_ name: String, _ value: JSONValue) -> [(name: String, value: String)] {
+func sdkBracketPairs(_ name: String, _ value: JSONValue) -> [(name: String, value: String)] {
     switch value {
     case .null:
         return []
@@ -106,7 +106,7 @@ internal func sdkBracketPairs(_ name: String, _ value: JSONValue) -> [(name: Str
 
 /// An object query value's pairs: one per member (exploded form), or its
 /// members and values joined.
-internal func sdkObjectQueryPairs(
+func sdkObjectQueryPairs(
     _ name: String,
     _ members: [String: JSONValue],
     style: String,
@@ -125,7 +125,9 @@ internal func sdkObjectQueryPairs(
             joined += [key, sdkSimpleValue(member, explode: false)]
         }
     }
-    if !joined.isEmpty { pairs.append((name, joined.joined(separator: delimiter))) }
+    if !joined.isEmpty {
+        pairs.append((name, joined.joined(separator: delimiter)))
+    }
     return pairs
 }
 
@@ -137,11 +139,11 @@ public func sdkEncodePathSegment(_ value: String) -> String {
 
 /// A path parameter's text, encoded. An empty one, `.` and `..` would address
 /// another resource than the caller means, so they are refused.
-public func sdkPathParameter<T>(_ name: String, _ value: T) throws -> String {
+public func sdkPathParameter(_ name: String, _ value: some Any) throws -> String {
     try sdkCheckedPathSegment(name, sdkEncodePathSegment(sdkWireString(value)))
 }
 
-internal func sdkCheckedPathSegment(_ name: String, _ segment: String) throws -> String {
+func sdkCheckedPathSegment(_ name: String, _ segment: String) throws -> String {
     guard !segment.isEmpty, segment != ".", segment != ".." else {
         throw SdkValidationError(
             field: name, code: "path", message: "Validation failed for '\(name)': it may not be empty, '.' or '..'"
@@ -160,11 +162,13 @@ public func sdkPathSegment(_ name: String, _ items: [String], style: String, exp
 /// A path parameter by its JSON form: an object is its "k,v" pairs, or "k=v"
 /// members when exploded. A decoded JSON object keeps no member order, so
 /// members go out sorted.
-public func sdkPathSegment<T: Encodable>(_ name: String, value: T, style: String, explode: Bool) throws -> String {
+public func sdkPathSegment(_ name: String, value: some Encodable, style: String, explode: Bool) throws -> String {
     switch try sdkParameterJson(value) {
     case let .object(members):
         let pairs = members.sorted { $0.key < $1.key }.compactMap { member -> (String, String)? in
-            if case .null = member.value { return nil }
+            if case .null = member.value {
+                return nil
+            }
             return (member.key, member.value.sdkWireValue)
         }
         return try sdkStyledPathSegment(name, pairs, keyed: true, style: style, explode: explode)
@@ -175,12 +179,14 @@ public func sdkPathSegment<T: Encodable>(_ name: String, value: T, style: String
     }
 }
 
-internal func sdkStyledPathSegment(
+func sdkStyledPathSegment(
     _ name: String, _ pairs: [(String, String)], keyed: Bool, style: String, explode: Bool
 ) throws -> String {
     let texts = pairs.flatMap { pair -> [String] in
         let (key, item) = (sdkEncodePathSegment(pair.0), sdkEncodePathSegment(pair.1))
-        if !explode { return keyed ? [key, item] : [item] }
+        if !explode {
+            return keyed ? [key, item] : [item]
+        }
         return keyed || style == "matrix" ? ["\(key)=\(item)"] : [item]
     }
     switch style {

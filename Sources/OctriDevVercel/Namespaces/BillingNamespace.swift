@@ -31,7 +31,7 @@ public final class BillingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ListBillingChargesResponse, Swift.Error> {
-        return try await BillingMethods.listBillingCharges(
+        try await BillingMethods.listBillingCharges(
             config: config,
             from: from,
             to: to,
@@ -52,7 +52,7 @@ public final class BillingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ListContractCommitmentsResponse, Swift.Error> {
-        return try await BillingMethods.listContractCommitments(
+        try await BillingMethods.listContractCommitments(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -77,7 +77,7 @@ public final class BillingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BuyCreditsResponse {
-        return try await BillingMethods.buyCredits(
+        try await BillingMethods.buyCredits(
             config: config,
             item: item,
             source: source,

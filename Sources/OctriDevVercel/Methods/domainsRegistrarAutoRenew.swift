@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Updates whether a domain is set to renew automatically. Set `autoRenew` to `true` or `false` to enable or
     /// disable automatic renewal for the specified domain. A 204 response confirms the setting was updated and contains
     /// no response body.
     ///
     /// Update the auto-renew setting for a domain
-    public static func updateDomainAutoRenew(
+    static func updateDomainAutoRenew(
         config: ClientConfig,
         domain: DomainName,
         autoRenew: Bool,
@@ -39,8 +39,9 @@ extension DomainsRegistrarMethods {
                 "403": UpdateDomainAutoRenewPermissionDeniedError.self,
                 "404": DomainNotFound.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -50,6 +51,6 @@ struct UpdateDomainAutoRenewRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.autoRenew, forKey: SdkCodingKey("autoRenew"))
+        try keyedContainer.encode(autoRenew, forKey: SdkCodingKey("autoRenew"))
     }
 }

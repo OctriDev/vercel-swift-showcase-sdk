@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Submits a credit purchase for a Vercel team using the default payment method on file; the purchase is charged
     /// immediately through a Stripe invoice. Set `item.creditType` to `v0`, `gateway`, or `agent` and provide a
     /// positive integer `item.amount`. You can use the `source` query parameter to identify the caller; it defaults to
@@ -24,7 +24,7 @@ extension BillingMethods {
     ///     specified.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func buyCredits(
+    static func buyCredits(
         config: ClientConfig,
         item: BuyCreditsRequestBodyItem,
         source: String? = nil,
@@ -42,7 +42,8 @@ extension BillingMethods {
                 SdkQueryParameter("source", value: source),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "buyCredits", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "buyCredits", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -52,6 +53,6 @@ struct BuyCreditsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.item, forKey: SdkCodingKey("item"))
+        try keyedContainer.encode(item, forKey: SdkCodingKey("item"))
     }
 }

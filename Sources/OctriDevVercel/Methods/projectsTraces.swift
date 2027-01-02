@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves the OpenTelemetry trace associated with a Vercel CLI request. Provide the project identifier and
     /// request identifier to locate the trace. The response includes the trace spans and identifier, and may include
     /// resource data and a root span identifier.
@@ -19,7 +19,7 @@ extension ProjectsMethods {
     ///   - requestId: The Vercel CLI request ID associated with the trace
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getProjectTrace(
+    static func getProjectTrace(
         config: ClientConfig,
         projectId: String,
         requestId: String,
@@ -40,7 +40,8 @@ extension ProjectsMethods {
                 SdkQueryParameter("requestId", value: requestId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getProjectTrace", options: requestOptions)
+            ], decoder: .json, operationId: "getProjectTrace", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -56,7 +57,7 @@ extension ProjectsMethods {
     ///   - hostname: The deployment hostname to scope the trace session to.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createTraceSession(
+    static func createTraceSession(
         config: ClientConfig,
         projectId: String,
         hostname: String,
@@ -73,7 +74,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createTraceSession", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createTraceSession", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -84,7 +86,7 @@ struct CreateTraceSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encode(self.hostname, forKey: SdkCodingKey("hostname"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(hostname, forKey: SdkCodingKey("hostname"))
     }
 }

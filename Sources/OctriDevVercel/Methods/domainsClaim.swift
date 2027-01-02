@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Claims ownership of a domain for the authenticated user's team by verifying a TXT record. First add the record
     /// returned by GET /domains/:domain/verification to `_vercel.{domain}` in your DNS configuration. Once verified,
     /// ownership transfers to your team even if another user or team currently owns the domain.
@@ -21,7 +21,7 @@ extension DomainsMethods {
     ///   - domain: The domain name to claim ownership of
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func claimDomainOwnership(
+    static func claimDomainOwnership(
         config: ClientConfig,
         domain: String,
         teamId: String? = nil,
@@ -35,7 +35,8 @@ extension DomainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "claimDomainOwnership", options: requestOptions)
+            ], decoder: .json, operationId: "claimDomainOwnership", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

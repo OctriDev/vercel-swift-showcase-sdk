@@ -11,7 +11,6 @@ public indirect enum ListTeamFlagsV2ResponseDataItem: Sendable {
 }
 
 extension ListTeamFlagsV2ResponseDataItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "typeName"
     }
@@ -39,9 +38,9 @@ extension ListTeamFlagsV2ResponseDataItem: Codable {
 extension ListTeamFlagsV2ResponseDataItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "flag": return .flag(try Flag(from: decoder))
-        case "marketplaceFlag": return .marketplaceFlag(try MarketplaceFlag(from: decoder))
-        default: return nil
+        case "flag": try .flag(Flag(from: decoder))
+        case "marketplaceFlag": try .marketplaceFlag(MarketplaceFlag(from: decoder))
+        default: nil
         }
     }
 }

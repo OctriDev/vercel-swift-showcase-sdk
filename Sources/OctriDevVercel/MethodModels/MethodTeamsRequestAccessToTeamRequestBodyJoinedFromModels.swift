@@ -53,15 +53,15 @@ public struct RequestAccessToTeamRequestBodyJoinedFrom: Codable, Sendable {
     }
 }
 
-extension RequestAccessToTeamRequestBodyJoinedFrom {
-    public init(from decoder: Decoder) throws {
+public extension RequestAccessToTeamRequestBodyJoinedFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoPath = try container.sdkDecodeIfPresent(.repoPath)
-        self.gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
-        self.gitUserLogin = try container.sdkDecodeIfPresent(.gitUserLogin)
+        origin = try container.sdkDecodeRequired(.origin)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoPath = try container.sdkDecodeIfPresent(.repoPath)
+        gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
+        gitUserLogin = try container.sdkDecodeIfPresent(.gitUserLogin)
     }
 }
 
@@ -86,7 +86,6 @@ public indirect enum GetTeamMembersResponseMembersItemJoinedFromGitUserId: Senda
 }
 
 extension GetTeamMembersResponseMembersItemJoinedFromGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -137,10 +136,10 @@ public struct UpdateTeamRequestBodyStrictConnectors: Codable, Sendable {
     }
 }
 
-extension UpdateTeamRequestBodyStrictConnectors {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamRequestBodyStrictConnectors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -199,20 +198,20 @@ public struct GetTeamMembersResponseMembersItemJoinedFrom: Codable, Sendable {
     }
 }
 
-extension GetTeamMembersResponseMembersItemJoinedFrom {
-    public init(from decoder: Decoder) throws {
+public extension GetTeamMembersResponseMembersItemJoinedFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.dsyncConnectedAt = try container.sdkDecodeIfPresent(.dsyncConnectedAt)
-        self.dsyncUserId = try container.sdkDecodeIfPresent(.dsyncUserId)
-        self.gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
-        self.gitUserLogin = try container.sdkDecodeIfPresent(.gitUserLogin)
-        self.idpUserId = try container.sdkDecodeIfPresent(.idpUserId)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoPath = try container.sdkDecodeIfPresent(.repoPath)
-        self.ssoConnectedAt = try container.sdkDecodeIfPresent(.ssoConnectedAt)
-        self.ssoUserId = try container.sdkDecodeIfPresent(.ssoUserId)
+        origin = try container.sdkDecodeRequired(.origin)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        dsyncConnectedAt = try container.sdkDecodeIfPresent(.dsyncConnectedAt)
+        dsyncUserId = try container.sdkDecodeIfPresent(.dsyncUserId)
+        gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
+        gitUserLogin = try container.sdkDecodeIfPresent(.gitUserLogin)
+        idpUserId = try container.sdkDecodeIfPresent(.idpUserId)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoPath = try container.sdkDecodeIfPresent(.repoPath)
+        ssoConnectedAt = try container.sdkDecodeIfPresent(.ssoConnectedAt)
+        ssoUserId = try container.sdkDecodeIfPresent(.ssoUserId)
     }
 }
 
@@ -255,10 +254,10 @@ public struct GetTeamAccessRequestResponseGitlab: Codable, Sendable {
     }
 }
 
-extension GetTeamAccessRequestResponseGitlab {
-    public init(from decoder: Decoder) throws {
+public extension GetTeamAccessRequestResponseGitlab {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
+        login = try container.sdkDecodeIfPresent(.login)
     }
 }
 
@@ -304,17 +303,17 @@ public struct RequestAccessToTeamResponse: Codable, Sendable {
     }
 }
 
-extension RequestAccessToTeamResponse {
-    public init(from decoder: Decoder) throws {
+public extension RequestAccessToTeamResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
-        self.confirmed = try container.sdkDecodeRequired(.confirmed)
-        self.github = try container.sdkDecodeIfPresent(.github)
-        self.gitlab = try container.sdkDecodeIfPresent(.gitlab)
-        self.teamName = try container.sdkDecodeRequired(.teamName)
-        self.teamSlug = try container.sdkDecodeRequired(.teamSlug)
-        self.accessRequestedAt = try container.sdkDecodeIfPresent(.accessRequestedAt)
-        self.joinedFrom = try container.sdkDecodeIfPresent(.joinedFrom)
+        bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
+        confirmed = try container.sdkDecodeRequired(.confirmed)
+        github = try container.sdkDecodeIfPresent(.github)
+        gitlab = try container.sdkDecodeIfPresent(.gitlab)
+        teamName = try container.sdkDecodeRequired(.teamName)
+        teamSlug = try container.sdkDecodeRequired(.teamSlug)
+        accessRequestedAt = try container.sdkDecodeIfPresent(.accessRequestedAt)
+        joinedFrom = try container.sdkDecodeIfPresent(.joinedFrom)
     }
 }
 
@@ -334,21 +333,21 @@ public struct UpdateTeamMemberRequestBodyProjectsItem: Codable, Sendable {
     public init(projectId: String, role: UpdateTeamMemberRequestBodyProjectsItemRole?) throws {
         self.projectId = projectId
         self.role = role
-            try validateLength("projectId", self.projectId, min: nil, max: 256)
+        try validateLength("projectId", self.projectId, min: nil, max: 256)
     }
 }
 
-extension UpdateTeamMemberRequestBodyProjectsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamMemberRequestBodyProjectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.role = try container.sdkDecodeIfPresent(.role)
-            try validateLength("projectId", self.projectId, min: nil, max: 256)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        role = try container.sdkDecodeIfPresent(.role)
+        try validateLength("projectId", projectId, min: nil, max: 256)
     }
 }
 
-extension UpdateTeamMemberRequestBodyProjectsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateTeamMemberRequestBodyProjectsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(projectId, forKey: .projectId)
         try container.encode(role, forKey: .role)
@@ -372,7 +371,6 @@ public indirect enum RequestAccessToTeamResponseJoinedFromGitUserId: Sendable {
 }
 
 extension RequestAccessToTeamResponseJoinedFromGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -438,13 +436,13 @@ public struct CreateTeamRequestBodyAttributionUtm: Codable, Sendable {
     }
 }
 
-extension CreateTeamRequestBodyAttributionUtm {
-    public init(from decoder: Decoder) throws {
+public extension CreateTeamRequestBodyAttributionUtm {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.utmSource = try container.sdkDecodeIfPresent(.utmSource)
-        self.utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
-        self.utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
-        self.utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
+        utmSource = try container.sdkDecodeIfPresent(.utmSource)
+        utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
+        utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
+        utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
     }
 }
 
@@ -461,10 +459,10 @@ public struct GetTeamAccessRequestResponseGithub: Codable, Sendable {
     }
 }
 
-extension GetTeamAccessRequestResponseGithub {
-    public init(from decoder: Decoder) throws {
+public extension GetTeamAccessRequestResponseGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
+        login = try container.sdkDecodeIfPresent(.login)
     }
 }
 
@@ -481,10 +479,10 @@ public struct UpdateTeamMemberResponse: Codable, Sendable {
     }
 }
 
-extension UpdateTeamMemberResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamMemberResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -515,13 +513,13 @@ public struct GetTeamMembersResponsePagination: Codable, Sendable {
     }
 }
 
-extension GetTeamMembersResponsePagination {
-    public init(from decoder: Decoder) throws {
+public extension GetTeamMembersResponsePagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.hasNext = try container.sdkDecodeRequired(.hasNext)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
+        count = try container.sdkDecodeRequired(.count)
+        hasNext = try container.sdkDecodeRequired(.hasNext)
+        next = try container.sdkDecodeIfPresent(.next)
+        prev = try container.sdkDecodeIfPresent(.prev)
     }
 }
 
@@ -555,13 +553,13 @@ public struct CreateTeamRequestBodyAttribution: Codable, Sendable {
     }
 }
 
-extension CreateTeamRequestBodyAttribution {
-    public init(from decoder: Decoder) throws {
+public extension CreateTeamRequestBodyAttribution {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionReferrer = try container.sdkDecodeIfPresent(.sessionReferrer)
-        self.landingPage = try container.sdkDecodeIfPresent(.landingPage)
-        self.pageBeforeConversionPage = try container.sdkDecodeIfPresent(.pageBeforeConversionPage)
-        self.utm = try container.sdkDecodeIfPresent(.utm)
+        sessionReferrer = try container.sdkDecodeIfPresent(.sessionReferrer)
+        landingPage = try container.sdkDecodeIfPresent(.landingPage)
+        pageBeforeConversionPage = try container.sdkDecodeIfPresent(.pageBeforeConversionPage)
+        utm = try container.sdkDecodeIfPresent(.utm)
     }
 }
 
@@ -580,10 +578,10 @@ public struct UpdateTeamRequestBodyDefaultDeploymentProtectionSsoProtection: Cod
     }
 }
 
-extension UpdateTeamRequestBodyDefaultDeploymentProtectionSsoProtection {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamRequestBodyDefaultDeploymentProtectionSsoProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 

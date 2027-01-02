@@ -7,29 +7,28 @@ import Foundation
     import FoundationNetworking
 #endif
 
-internal let requestIdHeaders = ["x-request-id", "openai-request-id", "x-amzn-requestid", "request-id"]
-// A request to an operation that declares its own server goes there, unless the
-// consumer configured a base URL.
-internal let operationServers: [String: String] = [:]
+let requestIdHeaders = ["x-request-id", "openai-request-id", "x-amzn-requestid", "request-id"]
+/// A request to an operation that declares its own server goes there, unless the
+/// consumer configured a base URL.
+let operationServers: [String: String] = [:]
 
-// URLSession.shared is unavailable on Windows; use a module-level instance instead.
+/// URLSession.shared is unavailable on Windows; use a module-level instance instead.
 let sdkUrlSession = URLSession(configuration: .default)
 
 /// The session API calls go through. The redirect rules sit on the session because
 /// FoundationNetworking ignores a delegate given to a single task.
-internal let sdkApiSession = URLSession(configuration: .default, delegate: SdkRedirects(), delegateQueue: nil)
+let sdkApiSession = URLSession(configuration: .default, delegate: SdkRedirects(), delegateQueue: nil)
 
 /// The session token requests go through. Their form holds the client secret or a
 /// refresh token, so they follow a redirect only inside their origin.
-internal let sdkTokenSession = URLSession(
+let sdkTokenSession = URLSession(
     configuration: .default,
     delegate: SdkRedirects(sameOriginOnly: true),
     delegateQueue: nil
 )
 
-internal final class SdkRedirects: NSObject, URLSessionTaskDelegate, Sendable {
-
-    internal let sameOriginOnly: Bool
+final class SdkRedirects: NSObject, URLSessionTaskDelegate, Sendable {
+    let sameOriginOnly: Bool
 
     init(sameOriginOnly: Bool = false) {
         self.sameOriginOnly = sameOriginOnly
@@ -42,7 +41,6 @@ internal final class SdkRedirects: NSObject, URLSessionTaskDelegate, Sendable {
         newRequest request: URLRequest,
         completionHandler: @escaping (URLRequest?) -> Void
     ) {
-
         if sameOriginOnly, response.url.map(sdkOrigin) != request.url.map(sdkOrigin) {
             completionHandler(nil)
             return
@@ -55,14 +53,18 @@ internal final class SdkRedirects: NSObject, URLSessionTaskDelegate, Sendable {
 // The headers and query parameters the API's security schemes send a credential
 // in. They go to the API's own origin (scheme, host and port) and to no other,
 // also when a redirect or a next-page link names one.
-internal let sdkCredentialHeaders = ["Authorization", "Proxy-Authorization", "Cookie"]
-internal let sdkCredentialQuery: Set<String> = []
+let sdkCredentialHeaders = ["Authorization", "Proxy-Authorization", "Cookie"]
+let sdkCredentialQuery: Set<String> = []
 
 /// The request a redirect leads to, or nil to hand the redirect back as the answer,
 /// as for one from https to http. URLSession would pass on a declared API key.
 func sdkRedirectedRequest(task: URLSessionTask, response: HTTPURLResponse, proposed: URLRequest) -> URLRequest? {
-    guard let source = response.url, let target = proposed.url else { return proposed }
-    if source.scheme?.lowercased() == "https", target.scheme?.lowercased() != "https" { return nil }
+    guard let source = response.url, let target = proposed.url else {
+        return proposed
+    }
+    if source.scheme?.lowercased() == "https", target.scheme?.lowercased() != "https" {
+        return nil
+    }
     var request = proposed
     if sdkOrigin(source) != sdkOrigin(target) || task.originalRequest?.url.map(sdkOrigin) != sdkOrigin(target) {
         sdkDropCredentialHeaders(&request)
@@ -75,12 +77,12 @@ func sdkRedirectedRequest(task: URLSessionTask, response: HTTPURLResponse, propo
 }
 
 /// The scheme, host and port a URL addresses.
-internal func sdkOrigin(_ url: URL) -> String {
+func sdkOrigin(_ url: URL) -> String {
     let scheme = url.scheme?.lowercased() ?? ""
     return "\(scheme)://\(url.host?.lowercased() ?? ""):\(url.port ?? (scheme == "https" ? 443 : 80))"
 }
 
-internal func sdkDropCredentialHeaders(_ request: inout URLRequest) {
+func sdkDropCredentialHeaders(_ request: inout URLRequest) {
     for name in sdkCredentialHeaders { request.setValue(nil, forHTTPHeaderField: name) }
 }
 
@@ -98,16 +100,20 @@ func sdkAdvice(_ statusCode: Int, headers: some Swift.Sequence<String>, url: Str
 }
 
 /// Sets the headers of one call. A `foreign` origin gets none that carries a credential.
-internal func sdkSetHeaders(
+func sdkSetHeaders(
     _ request: inout URLRequest, _ headers: [(key: String, value: String)], foreign: Bool
 ) throws {
     for (key, value) in headers { try sdkSetHeader(&request, key, value) }
-    if foreign { sdkDropCredentialHeaders(&request) }
+    if foreign {
+        sdkDropCredentialHeaders(&request)
+    }
 }
 
 /// `url` without the query parameters that carry a credential, the others as they were.
-internal func sdkWithoutCredentialQuery(_ url: String) -> String {
-    guard let mark = url.firstIndex(of: "?") else { return url }
+func sdkWithoutCredentialQuery(_ url: String) -> String {
+    guard let mark = url.firstIndex(of: "?") else {
+        return url
+    }
     let kept = url[url.index(after: mark)...].split(separator: "&").filter { pair in
         let name = pair.prefix { $0 != "=" }.replacingOccurrences(of: "+", with: " ")
         return !sdkCredentialQuery.contains(name.removingPercentEncoding ?? name)
@@ -116,15 +122,17 @@ internal func sdkWithoutCredentialQuery(_ url: String) -> String {
 }
 
 /// The base URL a call goes to, without a trailing slash: paths start with one.
-internal func sdkRequestBase(_ config: ClientConfig, operationId: String) -> String {
+func sdkRequestBase(_ config: ClientConfig, operationId: String) -> String {
     var base = config.baseUrl ?? operationServers[operationId] ?? sdkDefaultBaseUrl
     while base.hasSuffix("/") { base.removeLast() }
     return base
 }
 
 /// Whether `path` is a link the API returned (a next page) that leaves its origin.
-internal func sdkLeavesOrigin(_ config: ClientConfig, operationId: String, path: String) -> Bool {
-    guard path.hasPrefix("http://") || path.hasPrefix("https://") else { return false }
+func sdkLeavesOrigin(_ config: ClientConfig, operationId: String, path: String) -> Bool {
+    guard path.hasPrefix("http://") || path.hasPrefix("https://") else {
+        return false
+    }
     let base = URL(string: sdkRequestBase(config, operationId: operationId))
     return base.map(sdkOrigin) != URL(string: path).map(sdkOrigin)
 }
@@ -132,7 +140,7 @@ internal func sdkLeavesOrigin(_ config: ClientConfig, operationId: String, path:
 /// Innermost handler: performs the actual URLSession call and assembles an
 /// SdkRawResponse. Non-2xx responses are returned as-is so middleware can
 /// inspect them; only transport-level errors throw.
-internal func coreTransport(_ req: SdkRequest, timeout: TimeInterval) async throws -> SdkRawResponse {
+func coreTransport(_ req: SdkRequest, timeout: TimeInterval) async throws -> SdkRawResponse {
     guard let url = URL(string: req.url) else {
         throw SdkNetworkError(cause: URLError(.badURL))
     }
@@ -163,8 +171,10 @@ internal func coreTransport(_ req: SdkRequest, timeout: TimeInterval) async thro
 }
 
 /// Reads a response into memory, or into the file `saveDownload` names.
-internal func sdkFetch(_ request: URLRequest, timeout: TimeInterval) async throws -> (Data, URLResponse) {
-    guard let file = SdkDownloadFile.current else { return try await sdkApiSession.data(for: request) }
+func sdkFetch(_ request: URLRequest, timeout: TimeInterval) async throws -> (Data, URLResponse) {
+    guard let file = SdkDownloadFile.current else {
+        return try await sdkApiSession.data(for: request)
+    }
     let (response, chunks) = try await SdkStreamingTransport(file: file).open(request, timeout: timeout)
     var body = Data()
     for try await chunk in chunks { body.append(chunk) }
@@ -189,7 +199,7 @@ public func saveDownload(to file: URL, _ call: () async throws -> Data) async th
     return file
 }
 
-internal func flattenHeaders(_ response: HTTPURLResponse) -> [String: String] {
+func flattenHeaders(_ response: HTTPURLResponse) -> [String: String] {
     var result: [String: String] = [:]
     for (key, value) in response.allHeaderFields {
         if let k = key as? String {

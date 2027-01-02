@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UserMethods {
-    public struct ListUserEventsOptions: Codable, Sendable {
+public extension UserMethods {
+    struct ListUserEventsOptions: Codable, Sendable {
         public var limit: Double?
         public var since: String?
         public var until: String?
@@ -74,7 +74,7 @@ extension UserMethods {
     ///     field for each event.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listUserEvents(
+    static func listUserEvents(
         config: ClientConfig,
         options: ListUserEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,8 @@ extension UserMethods {
                 SdkQueryParameter("withPayload", value: options.withPayload),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listUserEvents", options: requestOptions)
+            ], decoder: .json, operationId: "listUserEvents", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

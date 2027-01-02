@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Lists domains associated with a project. Use the query parameters to filter by environment, branch, redirect, or
     /// verification status, and to control the result limit and sort order.
     ///
     /// Retrieve the domains associated with a given project by passing either the project `id` or `name` in the URL.
-    public func listDomains(
+    func listDomains(
         options: ProjectsMethods.ListProjectsDomainsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProjectsDomainsResponse {
-        return try await ProjectsMethods.listProjectsDomains(
+        try await ProjectsMethods.listProjectsDomains(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -27,14 +27,14 @@ extension ProjectsNamespace {
     /// the domain and inspect its configuration and verification status.
     ///
     /// Get project domain by project id/name and domain name.
-    public func getDomain(
+    func getDomain(
         idOrName: String,
         domain: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectDomainResponse {
-        return try await ProjectsMethods.getProjectDomain(
+        try await ProjectsMethods.getProjectDomain(
             config: config,
             idOrName: idOrName,
             domain: domain,
@@ -48,7 +48,7 @@ extension ProjectsNamespace {
     /// only the configuration fields you want to change; `redirectStatusCode` accepts 301, 302, 307, 308, or null.
     ///
     /// Update a project domain's configuration, including the name, git branch and redirect of the domain.
-    public func updateDomain(
+    func updateDomain(
         idOrName: String,
         domain: String,
         teamId: String? = nil,
@@ -58,7 +58,7 @@ extension ProjectsNamespace {
         redirectStatusCode: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateProjectDomainResponse {
-        return try await ProjectsMethods.updateProjectDomain(
+        try await ProjectsMethods.updateProjectDomain(
             config: config,
             idOrName: idOrName,
             domain: domain,
@@ -76,7 +76,7 @@ extension ProjectsNamespace {
     ///
     /// Remove a domain from a project by passing the domain name and by specifying the project by either passing the
     /// project `id` or `name` in the URL.
-    public func removeDomain(
+    func removeDomain(
         idOrName: String,
         domain: String,
         teamId: String? = nil,
@@ -84,7 +84,7 @@ extension ProjectsNamespace {
         removeRedirects: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await ProjectsMethods.removeProjectDomain(
+        try await ProjectsMethods.removeProjectDomain(
             config: config,
             idOrName: idOrName,
             domain: domain,
@@ -104,11 +104,11 @@ extension ProjectsNamespace {
     /// will return `verified = false`, and the domain will need to be verified according to the `verification`
     /// challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project,
     /// the request will fail with a `400` status code.
-    public func addDomain(
+    func addDomain(
         options: ProjectsMethods.AddProjectDomainOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddProjectDomainResponse {
-        return try await ProjectsMethods.addProjectDomain(
+        try await ProjectsMethods.addProjectDomain(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -121,11 +121,11 @@ extension ProjectsNamespace {
     ///
     /// Move one project's domain to another project. Also allows the move of all redirects pointed to that domain in
     /// the same project.
-    public func moveDomain(
+    func moveDomain(
         options: ProjectsMethods.MoveProjectDomainOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> MoveProjectDomainResponse {
-        return try await ProjectsMethods.moveProjectDomain(
+        try await ProjectsMethods.moveProjectDomain(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -137,14 +137,14 @@ extension ProjectsNamespace {
     ///
     /// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's
     /// `verification` challenge.
-    public func verifyDomain(
+    func verifyDomain(
         idOrName: String,
         domain: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerifyProjectDomainResponse {
-        return try await ProjectsMethods.verifyProjectDomain(
+        try await ProjectsMethods.verifyProjectDomain(
             config: config,
             idOrName: idOrName,
             domain: domain,

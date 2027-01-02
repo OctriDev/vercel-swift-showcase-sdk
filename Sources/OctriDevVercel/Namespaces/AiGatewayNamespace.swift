@@ -22,7 +22,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayVirtualModelConfig {
-        return try await AiGatewayMethods.createAiGatewayVirtualModelConfig(
+        try await AiGatewayMethods.createAiGatewayVirtualModelConfig(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -44,7 +44,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetAiGatewayVirtualModelConfigResponse {
-        return try await AiGatewayMethods.getAiGatewayVirtualModelConfig(
+        try await AiGatewayMethods.getAiGatewayVirtualModelConfig(
             config: config,
             ownerId: ownerId,
             virtualModelSlug: virtualModelSlug,
@@ -65,7 +65,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayVirtualModelConfig {
-        return try await AiGatewayMethods.updateAiGatewayVirtualModelConfig(
+        try await AiGatewayMethods.updateAiGatewayVirtualModelConfig(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -88,7 +88,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AiGatewayMethods.deleteAiGatewayVirtualModelConfig(
+        try await AiGatewayMethods.deleteAiGatewayVirtualModelConfig(
             config: config,
             virtualModelSlug: virtualModelSlug,
             ownerId: ownerId,
@@ -116,7 +116,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayVirtualModelConfigList {
-        return try await AiGatewayMethods.listAiGatewayVirtualModelConfigs(
+        try await AiGatewayMethods.listAiGatewayVirtualModelConfigs(
             config: config,
             ownerId: ownerId,
             limit: limit,
@@ -143,7 +143,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AiGatewayVirtualModelConfig, Swift.Error> {
-        return AiGatewayMethods.listAiGatewayVirtualModelConfigsPaginated(
+        AiGatewayMethods.listAiGatewayVirtualModelConfigsPaginated(
             config: config,
             ownerId: ownerId,
             limit: limit,
@@ -167,7 +167,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayVirtualModelConfig {
-        return try await AiGatewayMethods.getAiGatewayVirtualModelConfigBySlug(
+        try await AiGatewayMethods.getAiGatewayVirtualModelConfigBySlug(
             config: config,
             vmcSlug: vmcSlug,
             ownerId: ownerId,
@@ -187,7 +187,7 @@ public final class AiGatewayNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayVirtualModelConfig {
-        return try await AiGatewayMethods.updateAiGatewayVirtualModelConfigBySlug(
+        try await AiGatewayMethods.updateAiGatewayVirtualModelConfigBySlug(
             config: config,
             vmcSlug: vmcSlug,
             teamId: teamId,
@@ -197,13 +197,13 @@ public final class AiGatewayNamespace: Sendable {
     }
 }
 
-extension AiGatewayNamespace {
+public extension AiGatewayNamespace {
     /// Deletes a virtual model configuration identified by its path slug using a soft delete. Specify `vmcSlug` to
     /// select the configuration, and optionally use `ownerId`, `teamId`, or `slug` to scope the operation.
     ///
     /// Delete a virtual model config by path slug (soft delete)
     @discardableResult
-    public func deleteVirtualModelConfigBySlug(
+    func deleteVirtualModelConfigBySlug(
         vmcSlug: String,
         ownerId: String? = nil,
         updatedBy: String? = nil,
@@ -213,7 +213,7 @@ extension AiGatewayNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AiGatewayMethods.deleteAiGatewayVirtualModelConfigBySlug(
+        try await AiGatewayMethods.deleteAiGatewayVirtualModelConfigBySlug(
             config: config,
             vmcSlug: vmcSlug,
             ownerId: ownerId,
@@ -231,13 +231,13 @@ extension AiGatewayNamespace {
     /// configurations.
     ///
     /// List the authenticated team's active and archived custom routers.
-    public func listRouters(
+    func listRouters(
         ownerId: String? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayRouterList {
-        return try await AiGatewayMethods.listAiGatewayRouters(
+        try await AiGatewayMethods.listAiGatewayRouters(
             config: config,
             ownerId: ownerId,
             teamId: teamId,
@@ -250,12 +250,12 @@ extension AiGatewayNamespace {
     /// needed. A 201 response returns the created rule, including its identifier and configuration.
     ///
     /// Create a routing rule
-    public func createRule(
+    func createRule(
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayRule {
-        return try await AiGatewayMethods.createAiGatewayRule(
+        try await AiGatewayMethods.createAiGatewayRule(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -270,7 +270,7 @@ extension AiGatewayNamespace {
     /// List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With
     /// either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts
     /// the team's rules server-side, which is fine at current rule counts.
-    public func listRules(
+    func listRules(
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = nil,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -278,7 +278,7 @@ extension AiGatewayNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayRuleList {
-        return try await AiGatewayMethods.listAiGatewayRules(
+        try await AiGatewayMethods.listAiGatewayRules(
             config: config,
             includeDisabled: includeDisabled,
             limit: limit,
@@ -296,7 +296,7 @@ extension AiGatewayNamespace {
     /// List the authenticated team's routing rules, oldest first. Without `limit` or `cursor`, returns every rule. With
     /// either, returns one page and a `nextCursor` for the next page (null on the last page). Paging reads and sorts
     /// the team's rules server-side, which is fine at current rule counts.
-    public func listRulesPaginated(
+    func listRulesPaginated(
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = nil,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -304,7 +304,7 @@ extension AiGatewayNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AiGatewayRule, Swift.Error> {
-        return AiGatewayMethods.listAiGatewayRulesPaginated(
+        AiGatewayMethods.listAiGatewayRulesPaginated(
             config: config,
             includeDisabled: includeDisabled,
             limit: limit,
@@ -320,12 +320,12 @@ extension AiGatewayNamespace {
     /// configuration.
     ///
     /// Update a routing rule (enabled, action, or description)
-    public func updateRule(
+    func updateRule(
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayRule {
-        return try await AiGatewayMethods.updateAiGatewayRule(
+        try await AiGatewayMethods.updateAiGatewayRule(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -339,13 +339,13 @@ extension AiGatewayNamespace {
     ///
     /// Delete a routing rule (soft delete)
     @discardableResult
-    public func deleteRule(
+    func deleteRule(
         ruleId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AiGatewayMethods.deleteAiGatewayRule(
+        try await AiGatewayMethods.deleteAiGatewayRule(
             config: config,
             ruleId: ruleId,
             teamId: teamId,
@@ -362,7 +362,7 @@ extension AiGatewayNamespace {
     /// list, optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns one
     /// page ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging
     /// still reads the full merge server-side: the gateway meter list it joins has no cursor.
-    public func listBudgets(
+    func listBudgets(
         scopeType: ListAiGatewayBudgetsScopeType? = nil,
         includeDefaultCovered: ListAiGatewayBudgetsIncludeDefaultCovered? = nil,
         limit: Int? = nil,
@@ -371,7 +371,7 @@ extension AiGatewayNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayBudgetList {
-        return try await AiGatewayMethods.listAiGatewayBudgets(
+        try await AiGatewayMethods.listAiGatewayBudgets(
             config: config,
             scopeType: scopeType,
             includeDefaultCovered: includeDefaultCovered,
@@ -384,7 +384,7 @@ extension AiGatewayNamespace {
     }
 }
 
-extension AiGatewayNamespace {
+public extension AiGatewayNamespace {
     /// Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
     /// `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results.
     /// Paged responses include `nextCursor` and `defaultCoveredCounts`.
@@ -393,7 +393,7 @@ extension AiGatewayNamespace {
     /// list, optionally filtered by scope. Without `limit` or `cursor`, returns every budget. With either, returns one
     /// page ordered by `quotaEntityId` plus `nextCursor` (null on the last page) and `defaultCoveredCounts`. Paging
     /// still reads the full merge server-side: the gateway meter list it joins has no cursor.
-    public func listBudgetsPaginated(
+    func listBudgetsPaginated(
         scopeType: ListAiGatewayBudgetsScopeType? = nil,
         includeDefaultCovered: ListAiGatewayBudgetsIncludeDefaultCovered? = nil,
         limit: Int? = nil,
@@ -402,7 +402,7 @@ extension AiGatewayNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AiGatewayBudget, Swift.Error> {
-        return AiGatewayMethods.listAiGatewayBudgetsPaginated(
+        AiGatewayMethods.listAiGatewayBudgetsPaginated(
             config: config,
             scopeType: scopeType,
             includeDefaultCovered: includeDefaultCovered,
@@ -419,11 +419,11 @@ extension AiGatewayNamespace {
     /// the saved budget and its current spend and configuration.
     ///
     /// Create or update a team-, project-, or user-scope AI Gateway budget.
-    public func upsertBudget(
+    func upsertBudget(
         options: AiGatewayMethods.UpsertAiGatewayBudgetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayBudget {
-        return try await AiGatewayMethods.upsertAiGatewayBudget(
+        try await AiGatewayMethods.upsertAiGatewayBudget(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -435,7 +435,7 @@ extension AiGatewayNamespace {
     /// configuration.
     ///
     /// Archive a team-, project-, or user-scope AI Gateway budget.
-    public func archiveBudget(
+    func archiveBudget(
         scopeType: ArchiveAiGatewayBudgetScopeType,
         projectId: String? = nil,
         userId: String? = nil,
@@ -443,7 +443,7 @@ extension AiGatewayNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayBudget {
-        return try await AiGatewayMethods.archiveAiGatewayBudget(
+        try await AiGatewayMethods.archiveAiGatewayBudget(
             config: config,
             scopeType: scopeType,
             projectId: projectId,
@@ -460,12 +460,12 @@ extension AiGatewayNamespace {
     ///
     /// List the team's AI Gateway budget defaults as a flat per-scope list (one row per team/project/api-key/user scope
     /// with a default set). An empty list is a normal state for the dashboard.
-    public func listBudgetDefaults(
+    func listBudgetDefaults(
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayBudgetDefaultList {
-        return try await AiGatewayMethods.listAiGatewayBudgetDefaults(
+        try await AiGatewayMethods.listAiGatewayBudgetDefaults(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -477,7 +477,7 @@ extension AiGatewayNamespace {
     /// owners and admins have authority to manage these defaults. The response returns the saved default configuration.
     ///
     /// Create or update an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
-    public func upsertBudgetDefault(
+    func upsertBudgetDefault(
         scopeType: UpsertAiGatewayBudgetDefaultRequestBodyScopeType,
         limitAmount: Double,
         teamId: String? = nil,
@@ -486,7 +486,7 @@ extension AiGatewayNamespace {
         alertThresholds: [Int]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayBudgetDefault {
-        return try await AiGatewayMethods.upsertAiGatewayBudgetDefault(
+        try await AiGatewayMethods.upsertAiGatewayBudgetDefault(
             config: config,
             scopeType: scopeType,
             limitAmount: limitAmount,
@@ -504,13 +504,13 @@ extension AiGatewayNamespace {
     ///
     /// Delete an AI Gateway budget default for one scope. Team-level authority only (owners/admins).
     @discardableResult
-    public func archiveBudgetDefault(
+    func archiveBudgetDefault(
         scopeType: ArchiveAiGatewayBudgetDefaultScopeType,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AiGatewayMethods.archiveAiGatewayBudgetDefault(
+        try await AiGatewayMethods.archiveAiGatewayBudgetDefault(
             config: config,
             scopeType: scopeType,
             teamId: teamId,

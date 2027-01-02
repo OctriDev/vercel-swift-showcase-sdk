@@ -26,7 +26,7 @@ public final class KmsNamespace: Sendable {
         message: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SignKmsMessageResponse {
-        return try await KmsMethods.signKmsMessage(
+        try await KmsMethods.signKmsMessage(
             config: config,
             issuerId: issuerId,
             message: message,
@@ -48,7 +48,7 @@ public final class KmsNamespace: Sendable {
         ttl: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SignKmsTokenResponse {
-        return try await KmsMethods.signKmsToken(
+        try await KmsMethods.signKmsToken(
             config: config,
             issuerId: issuerId,
             claims: claims,
@@ -69,7 +69,7 @@ public final class KmsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListKmsIssuersResponse {
-        return try await KmsMethods.listKmsIssuers(
+        try await KmsMethods.listKmsIssuers(
             config: config,
             limit: limit,
             next: next,
@@ -89,7 +89,7 @@ public final class KmsNamespace: Sendable {
         options: KmsMethods.CreateKmsIssuerOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateKmsIssuerResponse {
-        return try await KmsMethods.createKmsIssuer(config: config, options: options, requestOptions: requestOptions)
+        try await KmsMethods.createKmsIssuer(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Creates a signing key for a KMS issuer. Use `activation` to choose automatic or manual activation, and
@@ -102,7 +102,7 @@ public final class KmsNamespace: Sendable {
         options: KmsMethods.CreateKmsSigningKeyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateKmsSigningKeyResponse {
-        return try await KmsMethods.createKmsSigningKey(
+        try await KmsMethods.createKmsSigningKey(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -122,7 +122,7 @@ public final class KmsNamespace: Sendable {
         revokePreviousAfterHours: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivateKmsSigningKeyResponse {
-        return try await KmsMethods.activateKmsSigningKey(
+        try await KmsMethods.activateKmsSigningKey(
             config: config,
             issuerId: issuerId,
             keyId: keyId,
@@ -144,7 +144,7 @@ public final class KmsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeKmsSigningKeyResponse {
-        return try await KmsMethods.revokeKmsSigningKey(
+        try await KmsMethods.revokeKmsSigningKey(
             config: config,
             issuerId: issuerId,
             keyId: keyId,
@@ -167,7 +167,7 @@ public final class KmsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetKmsIssuerResponse {
-        return try await KmsMethods.getKmsIssuer(
+        try await KmsMethods.getKmsIssuer(
             config: config,
             issuerId: issuerId,
             teamId: teamId,
@@ -177,12 +177,12 @@ public final class KmsNamespace: Sendable {
     }
 }
 
-extension KmsNamespace {
+public extension KmsNamespace {
     /// Updates a KMS issuer's name or claims schema. Include one or both fields to change; pass `null` for
     /// `claimsSchema` to remove the schema. The response contains the updated issuer.
     ///
     /// Update a KMS issuer's name or claims schema.
-    public func updateIssuer(
+    func updateIssuer(
         issuerId: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -190,7 +190,7 @@ extension KmsNamespace {
         claimsSchema: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateKmsIssuerResponse {
-        return try await KmsMethods.updateKmsIssuer(
+        try await KmsMethods.updateKmsIssuer(
             config: config,
             issuerId: issuerId,
             teamId: teamId,
@@ -206,13 +206,13 @@ extension KmsNamespace {
     ///
     /// Delete a KMS issuer and its signing keys.
     @discardableResult
-    public func deleteIssuer(
+    func deleteIssuer(
         issuerId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await KmsMethods.deleteKmsIssuer(
+        try await KmsMethods.deleteKmsIssuer(
             config: config,
             issuerId: issuerId,
             teamId: teamId,
@@ -226,7 +226,7 @@ extension KmsNamespace {
     /// to signed tokens. The response returns the created policy.
     ///
     /// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
-    public func createIssuerPolicy(
+    func createIssuerPolicy(
         issuerId: String,
         kind: CreateKmsIssuerPolicyRequestBodyKind,
         projectId: String,
@@ -236,7 +236,7 @@ extension KmsNamespace {
         tokenClaims: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateKmsIssuerPolicyResponse {
-        return try await KmsMethods.createKmsIssuerPolicy(
+        try await KmsMethods.createKmsIssuerPolicy(
             config: config,
             issuerId: issuerId,
             kind: kind,
@@ -254,7 +254,7 @@ extension KmsNamespace {
     /// `tokenClaims` to remove the claims.
     ///
     /// Update an existing KMS issuer policy's environments or token claims.
-    public func updateIssuerPolicy(
+    func updateIssuerPolicy(
         issuerId: String,
         kind: UpdateKmsIssuerPolicyKind,
         policyKey: String,
@@ -264,7 +264,7 @@ extension KmsNamespace {
         tokenClaims: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateKmsIssuerPolicyResponse {
-        return try await KmsMethods.updateKmsIssuerPolicy(
+        try await KmsMethods.updateKmsIssuerPolicy(
             config: config,
             issuerId: issuerId,
             kind: kind,
@@ -282,7 +282,7 @@ extension KmsNamespace {
     ///
     /// Remove a policy from a KMS issuer.
     @discardableResult
-    public func deleteIssuerPolicy(
+    func deleteIssuerPolicy(
         issuerId: String,
         kind: DeleteKmsIssuerPolicyKind,
         policyKey: String,
@@ -290,7 +290,7 @@ extension KmsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await KmsMethods.deleteKmsIssuerPolicy(
+        try await KmsMethods.deleteKmsIssuerPolicy(
             config: config,
             issuerId: issuerId,
             kind: kind,

@@ -19,7 +19,6 @@ public indirect enum ConnectConnectorCreateDataRequest: Sendable {
 }
 
 extension ConnectConnectorCreateDataRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -60,35 +59,35 @@ extension ConnectConnectorCreateDataRequest {
     static func offerMembersFromConnectConnectorCreateDataRequestTypeOauth(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ConnectConnectorCreateDataRequestTypeOauth.self,
-            as: Self.connectConnectorCreateDataRequestTypeOauth
+            as: connectConnectorCreateDataRequestTypeOauth
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeApiKey.self,
-            as: Self.connectConnectorCreateDataRequestTypeApiKey
+            as: connectConnectorCreateDataRequestTypeApiKey
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeGithub.self,
-            as: Self.connectConnectorCreateDataRequestTypeGithub
+            as: connectConnectorCreateDataRequestTypeGithub
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeLinear.self,
-            as: Self.connectConnectorCreateDataRequestTypeLinear
+            as: connectConnectorCreateDataRequestTypeLinear
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeLinq.self,
-            as: Self.connectConnectorCreateDataRequestTypeLinq
+            as: connectConnectorCreateDataRequestTypeLinq
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeSalesforce.self,
-            as: Self.connectConnectorCreateDataRequestTypeSalesforce
+            as: connectConnectorCreateDataRequestTypeSalesforce
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeSendblue.self,
-            as: Self.connectConnectorCreateDataRequestTypeSendblue
+            as: connectConnectorCreateDataRequestTypeSendblue
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeSlack.self,
-            as: Self.connectConnectorCreateDataRequestTypeSlack
+            as: connectConnectorCreateDataRequestTypeSlack
         )
     }
 }
@@ -99,15 +98,15 @@ extension ConnectConnectorCreateDataRequest {
     ) {
         closest.offer(
             ConnectConnectorCreateDataRequestTypeSnowflake.self,
-            as: Self.connectConnectorCreateDataRequestTypeSnowflake
+            as: connectConnectorCreateDataRequestTypeSnowflake
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypeSnowflakeWif.self,
-            as: Self.connectConnectorCreateDataRequestTypeSnowflakeWif
+            as: connectConnectorCreateDataRequestTypeSnowflakeWif
         )
         closest.offer(
             ConnectConnectorCreateDataRequestTypePhoton.self,
-            as: Self.connectConnectorCreateDataRequestTypePhoton
+            as: connectConnectorCreateDataRequestTypePhoton
         )
     }
 }
@@ -117,59 +116,61 @@ extension ConnectConnectorCreateDataRequest {
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeOauth.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeOauth(value)
+            return .connectConnectorCreateDataRequestTypeOauth(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeApiKey.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeApiKey(value)
+            return .connectConnectorCreateDataRequestTypeApiKey(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeGithub.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeGithub(value)
+            return .connectConnectorCreateDataRequestTypeGithub(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeLinear.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeLinear(value)
+            return .connectConnectorCreateDataRequestTypeLinear(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeLinq.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeLinq(value)
+            return .connectConnectorCreateDataRequestTypeLinq(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeSalesforce.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeSalesforce(value)
+            return .connectConnectorCreateDataRequestTypeSalesforce(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeSendblue.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeSendblue(value)
+            return .connectConnectorCreateDataRequestTypeSendblue(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeSlack.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeSlack(value)
+            return .connectConnectorCreateDataRequestTypeSlack(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeSnowflake.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeSnowflake(value)
+            return .connectConnectorCreateDataRequestTypeSnowflake(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypeSnowflakeWif.self
         ) {
-            return             .connectConnectorCreateDataRequestTypeSnowflakeWif(value)
+            return .connectConnectorCreateDataRequestTypeSnowflakeWif(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataRequestTypePhoton.self
         ) {
-            return             .connectConnectorCreateDataRequestTypePhoton(value)
+            return .connectConnectorCreateDataRequestTypePhoton(value)
         }
-        if let value = try? container.decode([String: JSONValue].self) { return .jsonValue(value) }
+        if let value = try? container.decode([String: JSONValue].self) {
+            return .jsonValue(value)
+        }
         return nil
     }
 }
@@ -180,7 +181,6 @@ public indirect enum ConnectConnectorCreateResultCreatedBy: Sendable {
 }
 
 extension ConnectConnectorCreateResultCreatedBy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -210,11 +210,11 @@ extension ConnectConnectorCreateResultCreatedBy {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ConnectConnectorCreateResultCreatedByUser.self,
-            as: Self.connectConnectorCreateResultCreatedByUser
+            as: connectConnectorCreateResultCreatedByUser
         )
         closest.offer(
             ConnectConnectorCreateResultCreatedByProject.self,
-            as: Self.connectConnectorCreateResultCreatedByProject
+            as: connectConnectorCreateResultCreatedByProject
         )
     }
 }
@@ -224,12 +224,12 @@ extension ConnectConnectorCreateResultCreatedBy {
         if let value = try? container.decode(
             ConnectConnectorCreateResultCreatedByUser.self
         ) {
-            return             .connectConnectorCreateResultCreatedByUser(value)
+            return .connectConnectorCreateResultCreatedByUser(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateResultCreatedByProject.self
         ) {
-            return             .connectConnectorCreateResultCreatedByProject(value)
+            return .connectConnectorCreateResultCreatedByProject(value)
         }
         return nil
     }
@@ -241,7 +241,6 @@ public indirect enum ConnectConnectorCreateResultUpdatedBy: Sendable {
 }
 
 extension ConnectConnectorCreateResultUpdatedBy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -271,11 +270,11 @@ extension ConnectConnectorCreateResultUpdatedBy {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ConnectConnectorCreateResultUpdatedByUser.self,
-            as: Self.connectConnectorCreateResultUpdatedByUser
+            as: connectConnectorCreateResultUpdatedByUser
         )
         closest.offer(
             ConnectConnectorCreateResultUpdatedByProject.self,
-            as: Self.connectConnectorCreateResultUpdatedByProject
+            as: connectConnectorCreateResultUpdatedByProject
         )
     }
 }
@@ -285,12 +284,12 @@ extension ConnectConnectorCreateResultUpdatedBy {
         if let value = try? container.decode(
             ConnectConnectorCreateResultUpdatedByUser.self
         ) {
-            return             .connectConnectorCreateResultUpdatedByUser(value)
+            return .connectConnectorCreateResultUpdatedByUser(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateResultUpdatedByProject.self
         ) {
-            return             .connectConnectorCreateResultUpdatedByProject(value)
+            return .connectConnectorCreateResultUpdatedByProject(value)
         }
         return nil
     }
@@ -307,7 +306,6 @@ public indirect enum ConnectCreateConnectorRequestTriggerDestination: Sendable {
 }
 
 extension ConnectCreateConnectorRequestTriggerDestination: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -338,15 +336,15 @@ extension ConnectCreateConnectorRequestTriggerDestination {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment.self,
-            as: Self.connectCreateConnectorRequestTriggerDestinationDefaultDeployment
+            as: connectCreateConnectorRequestTriggerDestinationDefaultDeployment
         )
         closest.offer(
             ConnectCreateConnectorRequestTriggerDestinationBranch.self,
-            as: Self.connectCreateConnectorRequestTriggerDestinationBranch
+            as: connectCreateConnectorRequestTriggerDestinationBranch
         )
         closest.offer(
             ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment.self,
-            as: Self.connectCreateConnectorRequestTriggerDestinationCustomEnvironment
+            as: connectCreateConnectorRequestTriggerDestinationCustomEnvironment
         )
     }
 }
@@ -356,17 +354,17 @@ extension ConnectCreateConnectorRequestTriggerDestination {
         if let value = try? container.decode(
             ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment.self
         ) {
-            return             .connectCreateConnectorRequestTriggerDestinationDefaultDeployment(value)
+            return .connectCreateConnectorRequestTriggerDestinationDefaultDeployment(value)
         }
         if let value = try? container.decode(
             ConnectCreateConnectorRequestTriggerDestinationBranch.self
         ) {
-            return             .connectCreateConnectorRequestTriggerDestinationBranch(value)
+            return .connectCreateConnectorRequestTriggerDestinationBranch(value)
         }
         if let value = try? container.decode(
             ConnectCreateConnectorRequestTriggerDestinationCustomEnvironment.self
         ) {
-            return             .connectCreateConnectorRequestTriggerDestinationCustomEnvironment(value)
+            return .connectCreateConnectorRequestTriggerDestinationCustomEnvironment(value)
         }
         return nil
     }
@@ -512,44 +510,44 @@ public struct ConnectCreateConnectorRequestRequest: Codable, Sendable {
     }
 }
 
-extension ConnectCreateConnectorRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension ConnectCreateConnectorRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.icon = try container.sdkDecodeIfPresent(.icon)
-        self.backgroundColor = try container.sdkDecodeIfPresent(.backgroundColor)
-        self.accentColor = try container.sdkDecodeIfPresent(.accentColor)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.service = try container.sdkDecodeIfPresent(.service)
-        self.connectionMethod = try container.sdkDecodeIfPresent(.connectionMethod)
-        self.params = try container.sdkDecodeIfPresent(.params)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.uid = try container.sdkDecodeIfPresent(.uid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
-        self.triggerType = try container.sdkDecodeIfPresent(.triggerType)
-        self.triggerVerificationInput = try container.sdkDecodeIfPresent(.triggerVerificationInput)
-        self.triggerRegistrationInput = try container.sdkDecodeIfPresent(.triggerRegistrationInput)
-        self.triggerDestination = try container.sdkDecodeIfPresent(.triggerDestination)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        if let value = self.icon {
+        data = try container.sdkDecodeRequired(.data)
+        icon = try container.sdkDecodeIfPresent(.icon)
+        backgroundColor = try container.sdkDecodeIfPresent(.backgroundColor)
+        accentColor = try container.sdkDecodeIfPresent(.accentColor)
+        type = try container.sdkDecodeIfPresent(.type)
+        service = try container.sdkDecodeIfPresent(.service)
+        connectionMethod = try container.sdkDecodeIfPresent(.connectionMethod)
+        params = try container.sdkDecodeIfPresent(.params)
+        target = try container.sdkDecodeIfPresent(.target)
+        uid = try container.sdkDecodeIfPresent(.uid)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        environments = try container.sdkDecodeIfPresent(.environments)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
+        triggerType = try container.sdkDecodeIfPresent(.triggerType)
+        triggerVerificationInput = try container.sdkDecodeIfPresent(.triggerVerificationInput)
+        triggerRegistrationInput = try container.sdkDecodeIfPresent(.triggerRegistrationInput)
+        triggerDestination = try container.sdkDecodeIfPresent(.triggerDestination)
+        events = try container.sdkDecodeIfPresent(.events)
+        if let value = icon {
             try sdkValidatePattern("icon", value, #"^[0-9a-fA-F]{40}$"#)
         }
-        if let value = self.backgroundColor {
+        if let value = backgroundColor {
             try sdkValidatePattern("backgroundColor", value, #"^#[0-9a-fA-F]{6}$"#)
         }
-        if let value = self.accentColor {
+        if let value = accentColor {
             try sdkValidatePattern("accentColor", value, #"^#[0-9a-fA-F]{6}$"#)
         }
-        if let value = self.connectionMethod {
+        if let value = connectionMethod {
             try validateLength("connectionMethod", value, min: nil, max: 64)
         }
-        if let value = self.target {
+        if let value = target {
             try validateLength("target", value, min: nil, max: 64)
         }
-        if let value = self.environments {
+        if let value = environments {
             try validateItems("environments", value, min: 1, max: nil)
         }
     }
@@ -578,15 +576,15 @@ public struct ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment: 
     }
 }
 
-extension ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment {
-    public init(from decoder: Decoder) throws {
+public extension ConnectCreateConnectorRequestTriggerDestinationDefaultDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        if let value = self.projectId {
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        path = try container.sdkDecodeIfPresent(.path)
+        if let value = projectId {
             try validateLength("projectId", value, min: 1, max: nil)
         }
-        if let value = self.path {
+        if let value = path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }

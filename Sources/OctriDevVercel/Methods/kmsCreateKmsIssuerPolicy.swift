@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
+public extension KmsMethods {
     /// Creates a policy on a KMS issuer that grants a project's deployments permission to sign with the issuer. Supply
     /// `kind`, `projectId`, and at least one `environments` entry; optionally include `tokenClaims` for claims to add
     /// to signed tokens. The response returns the created policy.
@@ -24,7 +24,7 @@ extension KmsMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - tokenClaims: The claims that KMS should include in signed JWTs for this
     ///     policy.
-    public static func createKmsIssuerPolicy(
+    static func createKmsIssuerPolicy(
         config: ClientConfig,
         issuerId: String,
         kind: CreateKmsIssuerPolicyRequestBodyKind,
@@ -51,7 +51,8 @@ extension KmsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createKmsIssuerPolicy", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createKmsIssuerPolicy", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -72,9 +73,9 @@ struct CreateKmsIssuerPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.kind, forKey: SdkCodingKey("kind"))
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encode(self.environments, forKey: SdkCodingKey("environments"))
-        try keyedContainer.encodeIfPresent(self.tokenClaims, forKey: SdkCodingKey("tokenClaims"))
+        try keyedContainer.encode(kind, forKey: SdkCodingKey("kind"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(environments, forKey: SdkCodingKey("environments"))
+        try keyedContainer.encodeIfPresent(tokenClaims, forKey: SdkCodingKey("tokenClaims"))
     }
 }

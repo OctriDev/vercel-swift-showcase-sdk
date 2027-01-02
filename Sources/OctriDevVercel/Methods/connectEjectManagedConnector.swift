@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
+public extension ConnectMethods {
     /// Disconnects a managed connector from its provider-side manager. Use this operation when you want the connector
     /// to stop being managed by that provider.
     ///
@@ -15,7 +15,7 @@ extension ConnectMethods {
     ///
     /// - Parameters:
     ///   - connector: Stable connector ID or URL-encoded team-scoped UID.
-    public static func ejectManagedConnector(
+    static func ejectManagedConnector(
         config: ClientConfig,
         connector: String,
         slug: String? = nil,
@@ -27,7 +27,8 @@ extension ConnectMethods {
             config: config,
             query: [
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "ejectManagedConnector", options: requestOptions)
+            ], decoder: .json, operationId: "ejectManagedConnector", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

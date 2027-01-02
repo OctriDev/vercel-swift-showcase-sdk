@@ -19,7 +19,7 @@ enum DeploymentsCommands: CommandGroup {
                 "--delimiter",
                 "--builds",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runGetDeploymentEvents
         ),
@@ -52,7 +52,7 @@ enum DeploymentsCommands: CommandGroup {
                 "--project",
                 "--project-settings",
                 "--target",
-                "--with-latest-commit"
+                "--with-latest-commit",
             ],
             run: runCreateDeployment
         ),
@@ -92,7 +92,7 @@ enum DeploymentsCommands: CommandGroup {
                 "--branch",
                 "--sha",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runGetDeployments
         ),

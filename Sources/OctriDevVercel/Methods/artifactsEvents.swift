@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArtifactsMethods {
+public extension ArtifactsMethods {
     /// Records artifact cache usage events for a team or user. Send an array of events, each with a `sessionId`,
     /// `source`, `hash`, and `event`; include `duration` for `HIT` events. Use the client headers to identify the CI
     /// environment and whether the client is interactive.
@@ -24,7 +24,7 @@ extension ArtifactsMethods {
     ///     where this artifact is downloaded.
     ///   - xArtifactClientInteractive: 1 if the client is an interactive shell.
     ///     Otherwise 0
-    public static func recordEvents(
+    static func recordEvents(
         config: ClientConfig,
         body: [RecordEventsRequestBodyItem],
         teamId: String? = nil,
@@ -33,11 +33,11 @@ extension ArtifactsMethods {
         xArtifactClientInteractive: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        if let xArtifactClientCi = xArtifactClientCi {
+        if let xArtifactClientCi {
             try validateLength("x-artifact-client-ci", xArtifactClientCi, max: 50)
         }
 
-        if let xArtifactClientInteractive = xArtifactClientInteractive {
+        if let xArtifactClientInteractive {
             try validateRange("x-artifact-client-interactive", Double(xArtifactClientInteractive), min: 0, max: 1)
         }
 
@@ -49,13 +49,14 @@ extension ArtifactsMethods {
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .empty,
             operationId: "recordEvents",
             extraHeaders: sdkHeaders([
                 ("x-artifact-client-ci", sdkHeaderValue(xArtifactClientCi)),
                 ("x-artifact-client-interactive", sdkHeaderValue(xArtifactClientInteractive)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

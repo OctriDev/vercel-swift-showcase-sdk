@@ -11,7 +11,6 @@ public indirect enum GetRollingReleaseBillingStatusResponse: Sendable {
 }
 
 extension GetRollingReleaseBillingStatusResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -43,19 +42,19 @@ extension GetRollingReleaseBillingStatusResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetRollingReleaseBillingStatusResponsePlanNotSupported.self,
-            as: Self.getRollingReleaseBillingStatusResponsePlanNotSupported
+            as: getRollingReleaseBillingStatusResponsePlanNotSupported
         )
         closest.offer(
             GetRollingReleaseBillingStatusResponseUnlimited.self,
-            as: Self.getRollingReleaseBillingStatusResponseUnlimited
+            as: getRollingReleaseBillingStatusResponseUnlimited
         )
         closest.offer(
             GetRollingReleaseBillingStatusResponseNoAvailableSlots.self,
-            as: Self.getRollingReleaseBillingStatusResponseNoAvailableSlots
+            as: getRollingReleaseBillingStatusResponseNoAvailableSlots
         )
         closest.offer(
             GetRollingReleaseBillingStatusResponseAvailableSlots.self,
-            as: Self.getRollingReleaseBillingStatusResponseAvailableSlots
+            as: getRollingReleaseBillingStatusResponseAvailableSlots
         )
     }
 }
@@ -65,22 +64,22 @@ extension GetRollingReleaseBillingStatusResponse {
         if let value = try? container.decode(
             GetRollingReleaseBillingStatusResponsePlanNotSupported.self
         ) {
-            return             .getRollingReleaseBillingStatusResponsePlanNotSupported(value)
+            return .getRollingReleaseBillingStatusResponsePlanNotSupported(value)
         }
         if let value = try? container.decode(
             GetRollingReleaseBillingStatusResponseUnlimited.self
         ) {
-            return             .getRollingReleaseBillingStatusResponseUnlimited(value)
+            return .getRollingReleaseBillingStatusResponseUnlimited(value)
         }
         if let value = try? container.decode(
             GetRollingReleaseBillingStatusResponseNoAvailableSlots.self
         ) {
-            return             .getRollingReleaseBillingStatusResponseNoAvailableSlots(value)
+            return .getRollingReleaseBillingStatusResponseNoAvailableSlots(value)
         }
         if let value = try? container.decode(
             GetRollingReleaseBillingStatusResponseAvailableSlots.self
         ) {
-            return             .getRollingReleaseBillingStatusResponseAvailableSlots(value)
+            return .getRollingReleaseBillingStatusResponseAvailableSlots(value)
         }
         return nil
     }
@@ -96,7 +95,6 @@ public indirect enum UpdateRollingReleaseConfigResponse: Sendable {
 }
 
 extension UpdateRollingReleaseConfigResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -126,11 +124,11 @@ extension UpdateRollingReleaseConfigResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateRollingReleaseConfigResponseWithAnyRollingRelease.self,
-            as: Self.updateRollingReleaseConfigResponseWithAnyRollingRelease
+            as: updateRollingReleaseConfigResponseWithAnyRollingRelease
         )
         closest.offer(
             UpdateRollingReleaseConfigResponseWithObjectRollingRelease.self,
-            as: Self.updateRollingReleaseConfigResponseWithObjectRollingRelease
+            as: updateRollingReleaseConfigResponseWithObjectRollingRelease
         )
     }
 }
@@ -140,12 +138,12 @@ extension UpdateRollingReleaseConfigResponse {
         if let value = try? container.decode(
             UpdateRollingReleaseConfigResponseWithAnyRollingRelease.self
         ) {
-            return             .updateRollingReleaseConfigResponseWithAnyRollingRelease(value)
+            return .updateRollingReleaseConfigResponseWithAnyRollingRelease(value)
         }
         if let value = try? container.decode(
             UpdateRollingReleaseConfigResponseWithObjectRollingRelease.self
         ) {
-            return             .updateRollingReleaseConfigResponseWithObjectRollingRelease(value)
+            return .updateRollingReleaseConfigResponseWithObjectRollingRelease(value)
         }
         return nil
     }
@@ -170,25 +168,25 @@ public struct GetRollingReleaseBillingStatusResponsePlanNotSupported: Codable, S
         self.availableSlots = availableSlots
         self.message = message
         self.reason = reason
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponsePlanNotSupportedReason.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "reason",
+            self.reason,
+            GetRollingReleaseBillingStatusResponsePlanNotSupportedReason.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetRollingReleaseBillingStatusResponsePlanNotSupported {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseBillingStatusResponsePlanNotSupported {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableSlots = try container.sdkDecodeRequired(.availableSlots)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponsePlanNotSupportedReason.allCases.map(\.rawValue)
-            )
+        availableSlots = try container.sdkDecodeRequired(.availableSlots)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
+        try sdkValidateRawEnum(
+            "reason",
+            reason,
+            GetRollingReleaseBillingStatusResponsePlanNotSupportedReason.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -227,13 +225,13 @@ public struct UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingR
     }
 }
 
-extension UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingReleaseStagesItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingReleaseStagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
-        self.requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        requireApproval = try container.sdkDecodeIfPresent(.requireApproval)
     }
 }
 
@@ -253,10 +251,10 @@ public struct UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingR
     }
 }
 
-extension UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension UpdateRollingReleaseConfigResponseWithObjectRollingReleaseRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stages = try container.sdkDecodeIfPresent(.stages)
+        stages = try container.sdkDecodeIfPresent(.stages)
     }
 }
 
@@ -279,25 +277,25 @@ public struct GetRollingReleaseBillingStatusResponseAvailableSlots: Codable, Sen
         self.availableSlots = availableSlots
         self.message = message
         self.reason = reason
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponseAvailableSlotsReason.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "reason",
+            self.reason,
+            GetRollingReleaseBillingStatusResponseAvailableSlotsReason.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetRollingReleaseBillingStatusResponseAvailableSlots {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseBillingStatusResponseAvailableSlots {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableSlots = try container.sdkDecodeRequired(.availableSlots)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponseAvailableSlotsReason.allCases.map(\.rawValue)
-            )
+        availableSlots = try container.sdkDecodeRequired(.availableSlots)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
+        try sdkValidateRawEnum(
+            "reason",
+            reason,
+            GetRollingReleaseBillingStatusResponseAvailableSlotsReason.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -313,10 +311,10 @@ public struct UpdateRollingReleaseConfigResponseWithObjectRollingRelease: Codabl
     }
 }
 
-extension UpdateRollingReleaseConfigResponseWithObjectRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension UpdateRollingReleaseConfigResponseWithObjectRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
+        rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
     }
 }
 
@@ -339,25 +337,25 @@ public struct GetRollingReleaseBillingStatusResponseUnlimited: Codable, Sendable
         self.availableSlots = availableSlots
         self.message = message
         self.reason = reason
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponseUnlimitedReason.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "reason",
+            self.reason,
+            GetRollingReleaseBillingStatusResponseUnlimitedReason.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetRollingReleaseBillingStatusResponseUnlimited {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseBillingStatusResponseUnlimited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableSlots = try container.sdkDecodeRequired(.availableSlots)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponseUnlimitedReason.allCases.map(\.rawValue)
-            )
+        availableSlots = try container.sdkDecodeRequired(.availableSlots)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
+        try sdkValidateRawEnum(
+            "reason",
+            reason,
+            GetRollingReleaseBillingStatusResponseUnlimitedReason.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -384,26 +382,26 @@ public struct GetRollingReleaseBillingStatusResponseNoAvailableSlots: Codable, S
         self.enabledProjects = enabledProjects
         self.message = message
         self.reason = reason
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponseNoAvailableSlotsReason.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "reason",
+            self.reason,
+            GetRollingReleaseBillingStatusResponseNoAvailableSlotsReason.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetRollingReleaseBillingStatusResponseNoAvailableSlots {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseBillingStatusResponseNoAvailableSlots {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableSlots = try container.sdkDecodeRequired(.availableSlots)
-        self.enabledProjects = try container.sdkDecodeRequired(.enabledProjects)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
-            try sdkValidateRawEnum(
-                "reason",
-                self.reason,
-                GetRollingReleaseBillingStatusResponseNoAvailableSlotsReason.allCases.map(\.rawValue)
-            )
+        availableSlots = try container.sdkDecodeRequired(.availableSlots)
+        enabledProjects = try container.sdkDecodeRequired(.enabledProjects)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
+        try sdkValidateRawEnum(
+            "reason",
+            reason,
+            GetRollingReleaseBillingStatusResponseNoAvailableSlotsReason.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -419,10 +417,10 @@ public struct UpdateRollingReleaseConfigResponseWithAnyRollingRelease: Codable, 
     }
 }
 
-extension UpdateRollingReleaseConfigResponseWithAnyRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension UpdateRollingReleaseConfigResponseWithAnyRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
+        rollingRelease = try container.sdkDecodeIfPresent(.rollingRelease)
     }
 }
 

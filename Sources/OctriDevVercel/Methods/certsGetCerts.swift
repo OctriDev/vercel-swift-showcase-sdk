@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CertsMethods {
+public extension CertsMethods {
     /// Lists certificates available to the authenticated user or team. Use `teamId` or `slug` to scope the request to a
     /// team. The response includes certificate details and pagination information.
     ///
@@ -16,7 +16,7 @@ extension CertsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getCerts(
+    static func getCerts(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -29,7 +29,8 @@ extension CertsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getCerts", options: requestOptions)
+            ], decoder: .json, operationId: "getCerts", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -43,7 +44,7 @@ extension CertsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - cns: The common names the cert should be issued for
-    public static func issueCert(
+    static func issueCert(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -59,7 +60,8 @@ extension CertsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "issueCert", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "issueCert", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -69,6 +71,6 @@ struct IssueCertRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.cns, forKey: SdkCodingKey("cns"))
+        try keyedContainer.encodeIfPresent(cns, forKey: SdkCodingKey("cns"))
     }
 }

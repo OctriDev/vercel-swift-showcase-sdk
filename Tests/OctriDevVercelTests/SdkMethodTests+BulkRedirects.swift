@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteRedirects")
         let actual = try await client.bulkRedirects.deleteRedirects(
-                    projectId: "project-1",
-                    redirects: ["redirects"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "Example Name"
-                )
+            projectId: "project-1",
+            redirects: ["redirects"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("editRedirect")
         let actual = try await client.bulkRedirects.editRedirect(
-                    projectId: "project-1",
-                    redirect: example.argument("redirect"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "Example Name",
-                    restore: false
-                )
+            projectId: "project-1",
+            redirect: example.argument("redirect"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "Example Name",
+            restore: false
+        )
         try example.expect(actual)
     }
 
@@ -37,19 +37,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRedirects")
         let actual = try await client.bulkRedirects.getRedirects(
-                    options: BulkRedirectsMethods.GetRedirectsOptions(
-                        projectId: "project-1",
-                        versionId: "version-1",
-                        q: "q",
-                        diff: example.argument("diff"),
-                        page: 1,
-                        perPage: 10,
-                        sortBy: example.argument("sortBy"),
-                        sortOrder: example.argument("sortOrder"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: BulkRedirectsMethods.GetRedirectsOptions(
+                projectId: "project-1",
+                versionId: "version-1",
+                q: "q",
+                diff: example.argument("diff"),
+                page: 1,
+                perPage: 10,
+                sortBy: example.argument("sortBy"),
+                sortOrder: example.argument("sortOrder"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -57,10 +57,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVersions")
         let actual = try await client.bulkRedirects.getVersions(
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -68,12 +68,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("restoreRedirects")
         let actual = try await client.bulkRedirects.restoreRedirects(
-                    projectId: "project-1",
-                    redirects: ["redirects"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "Example Name"
-                )
+            projectId: "project-1",
+            redirects: ["redirects"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -81,14 +81,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("stageRedirects")
         let actual = try await client.bulkRedirects.stageRedirects(
-                    projectId: "project-1",
-                    teamId: "team-1",
-                    teamId2: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    overwrite: false,
-                    name: "Example Name",
-                    redirects: []
-                )
+            projectId: "project-1",
+            teamId: "team-1",
+            teamId2: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            overwrite: false,
+            name: "Example Name",
+            redirects: []
+        )
         try example.expect(actual)
     }
 
@@ -96,13 +96,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateVersion")
         let actual = try await client.bulkRedirects.updateVersion(
-                    projectId: "project-1",
-                    id: "id-1",
-                    action: example.argument("action"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "Example Name"
-                )
+            projectId: "project-1",
+            id: "id-1",
+            action: example.argument("action"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 }

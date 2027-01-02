@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCustomEnvironment")
         let actual = try await client.environment.createCustom(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    slug2: "slug",
-                    description: "example text",
-                    branchMatcher: example.argument("branchMatcher"),
-                    copyEnvVarsFrom: "copyEnvVarsFrom"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            slug2: "slug",
+            description: "example text",
+            branchMatcher: example.argument("branchMatcher"),
+            copyEnvVarsFrom: "copyEnvVarsFrom"
+        )
         try example.expect(actual)
     }
 
@@ -25,13 +25,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSharedEnvVariable")
         let actual = try await client.environment.createSharedEnvVariable(
-                    evs: example.argument("evs"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    type: example.argument("type"),
-                    target: example.argument("target"),
-                    projectId: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE", "prj_2WjyKQmM8ZnGcJsPWMrHRCRV"]
-                )
+            evs: example.argument("evs"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            type: example.argument("type"),
+            target: example.argument("target"),
+            projectId: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE", "prj_2WjyKQmM8ZnGcJsPWMrHRCRV"]
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteSharedEnvVariable")
         let actual = try await client.environment.deleteSharedEnvVariable(
-                    ids: ["env_abc123", "env_abc124"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            ids: ["env_abc123", "env_abc124"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -50,11 +50,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getCustomEnvironment")
         let actual = try await client.environment.getCustom(
-                    idOrName: "Example Name",
-                    environmentSlugOrId: "environmentSlugOr-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            environmentSlugOrId: "environmentSlugOr-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSharedEnvVar")
         let actual = try await client.environment.getSharedEnvVar(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -73,11 +73,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listEnvironmentCustom")
         let actual = try await client.environment.listCustom(
-                    idOrName: "Example Name",
-                    gitBranch: "gitBranch",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            gitBranch: "gitBranch",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -85,18 +85,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSharedEnvVariable")
         let actual = try await client.environment.listSharedEnvVariable(
-                    options: EnvironmentMethods.ListSharedEnvVariableOptions(
-                        search: "search",
-                        projectId: "prj_2WjyKQmM8ZnGcJsPWMrHRHrE",
-                        ids: "env_2WjyKQmM8ZnGcJsPWMrHRHrE,env_2WjyKQmM8ZnGcJsPWMrHRCRV",
-                        excludeIds: "env_2WjyKQmM8ZnGcJsPWMrHRHrE,env_2WjyKQmM8ZnGcJsPWMrHRCRV",
-                        excludeIds2: "env_2WjyKQmM8ZnGcJsPWMrHRHrE,env_2WjyKQmM8ZnGcJsPWMrHRCRV",
-                        excludeProjectId: "prj_2WjyKQmM8ZnGcJsPWMrHRHrE",
-                        excludeProjectId2: "prj_2WjyKQmM8ZnGcJsPWMrHRHrE",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: EnvironmentMethods.ListSharedEnvVariableOptions(
+                search: "search",
+                projectId: "prj_2WjyKQmM8ZnGcJsPWMrHRHrE",
+                ids: "env_2WjyKQmM8ZnGcJsPWMrHRHrE,env_2WjyKQmM8ZnGcJsPWMrHRCRV",
+                excludeIds: "env_2WjyKQmM8ZnGcJsPWMrHRHrE,env_2WjyKQmM8ZnGcJsPWMrHRCRV",
+                excludeIds2: "env_2WjyKQmM8ZnGcJsPWMrHRHrE,env_2WjyKQmM8ZnGcJsPWMrHRCRV",
+                excludeProjectId: "prj_2WjyKQmM8ZnGcJsPWMrHRHrE",
+                excludeProjectId2: "prj_2WjyKQmM8ZnGcJsPWMrHRHrE",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -104,12 +104,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeCustomEnvironment")
         let actual = try await client.environment.removeCustom(
-                    idOrName: "Example Name",
-                    environmentSlugOrId: "environmentSlugOr-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    deleteUnassignedEnvironmentVariables: false
-                )
+            idOrName: "Example Name",
+            environmentSlugOrId: "environmentSlugOr-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            deleteUnassignedEnvironmentVariables: false
+        )
         try example.expect(actual)
     }
 
@@ -117,11 +117,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("unlinkSharedEnvVariable")
         let actual = try await client.environment.unlinkSharedEnvVariable(
-                    id: "id-1",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -129,14 +129,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateCustomEnvironment")
         let actual = try await client.environment.updateCustom(
-                    idOrName: "Example Name",
-                    environmentSlugOrId: "environmentSlugOr-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    slug2: "slug",
-                    description: "example text",
-                    branchMatcher: example.argument("branchMatcher")
-                )
+            idOrName: "Example Name",
+            environmentSlugOrId: "environmentSlugOr-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            slug2: "slug",
+            description: "example text",
+            branchMatcher: example.argument("branchMatcher")
+        )
         try example.expect(actual)
     }
 
@@ -144,10 +144,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSharedEnvVariable")
         let actual = try await client.environment.updateSharedEnvVariable(
-                    updates: example.argument("updates"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            updates: example.argument("updates"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

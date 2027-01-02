@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository `owner` and `repo` in the
     /// request body, and use `teamId` or `slug` to perform the request on behalf of a team. A 202 response confirms
     /// acceptance and provides an `analysisId` to check the analysis status.
@@ -17,7 +17,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createVercelCiTaskAnalysis(
+    static func createVercelCiTaskAnalysis(
         config: ClientConfig,
         owner: String,
         repo: String,
@@ -47,8 +47,9 @@ extension VercelCiMethods {
                 "401": CreateVercelCiTaskAnalysisUnauthorizedError.self,
                 "403": CreateVercelCiTaskAnalysisPermissionDeniedError.self,
                 "429": CreateVercelCiTaskAnalysisRateLimitError.self,
-                "500": CreateVercelCiTaskAnalysisInternalServerError.self
-            ])
+                "500": CreateVercelCiTaskAnalysisInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -61,7 +62,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVercelCiTaskAnalysis(
+    static func getVercelCiTaskAnalysis(
         config: ClientConfig,
         analysisId: String,
         teamId: String? = nil,
@@ -83,8 +84,9 @@ extension VercelCiMethods {
                 "401": GetVercelCiTaskAnalysisUnauthorizedError.self,
                 "403": GetVercelCiTaskAnalysisPermissionDeniedError.self,
                 "429": GetVercelCiTaskAnalysisRateLimitError.self,
-                "500": GetVercelCiTaskAnalysisInternalServerError.self
-            ])
+                "500": GetVercelCiTaskAnalysisInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -95,7 +97,7 @@ struct CreateVercelCiTaskAnalysisRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.owner, forKey: SdkCodingKey("owner"))
-        try keyedContainer.encode(self.repo, forKey: SdkCodingKey("repo"))
+        try keyedContainer.encode(owner, forKey: SdkCodingKey("owner"))
+        try keyedContainer.encode(repo, forKey: SdkCodingKey("repo"))
     }
 }

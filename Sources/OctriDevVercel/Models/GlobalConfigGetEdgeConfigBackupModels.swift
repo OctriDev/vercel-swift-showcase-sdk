@@ -9,7 +9,6 @@ public indirect enum GetEdgeConfigBackupResponse: Sendable {
 }
 
 extension GetEdgeConfigBackupResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension GetEdgeConfigBackupResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetEdgeConfigBackupResponseWithOptionalUser.self,
-            as: Self.getEdgeConfigBackupResponseWithOptionalUser
+            as: getEdgeConfigBackupResponseWithOptionalUser
         )
-        closest.offer(GetEdgeConfigBackupResponseWithUser.self, as: Self.getEdgeConfigBackupResponseWithUser)
+        closest.offer(GetEdgeConfigBackupResponseWithUser.self, as: getEdgeConfigBackupResponseWithUser)
     }
 }
 
@@ -50,12 +49,12 @@ extension GetEdgeConfigBackupResponse {
         if let value = try? container.decode(
             GetEdgeConfigBackupResponseWithOptionalUser.self
         ) {
-            return             .getEdgeConfigBackupResponseWithOptionalUser(value)
+            return .getEdgeConfigBackupResponseWithOptionalUser(value)
         }
         if let value = try? container.decode(
             GetEdgeConfigBackupResponseWithUser.self
         ) {
-            return             .getEdgeConfigBackupResponseWithUser(value)
+            return .getEdgeConfigBackupResponseWithUser(value)
         }
         return nil
     }
@@ -82,13 +81,13 @@ public struct GetEdgeConfigBackupResponseWithOptionalUserBackupItemsValue: Codab
     }
 }
 
-extension GetEdgeConfigBackupResponseWithOptionalUserBackupItemsValue {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithOptionalUserBackupItemsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        value = try container.sdkDecodeIfPresent(.value)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -116,14 +115,14 @@ public struct GetEdgeConfigBackupResponseWithUserUser: Codable, Sendable {
     }
 }
 
-extension GetEdgeConfigBackupResponseWithUserUser {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithUserUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeRequired(.email)
+        id = try container.sdkDecodeRequired(.id)
+        username = try container.sdkDecodeRequired(.username)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -151,14 +150,14 @@ public struct GetEdgeConfigBackupResponseWithOptionalUserUser: Codable, Sendable
     }
 }
 
-extension GetEdgeConfigBackupResponseWithOptionalUserUser {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithOptionalUserUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeRequired(.email)
+        id = try container.sdkDecodeRequired(.id)
+        username = try container.sdkDecodeRequired(.username)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -183,13 +182,13 @@ public struct GetEdgeConfigBackupResponseWithUserBackupItemsValue: Codable, Send
     }
 }
 
-extension GetEdgeConfigBackupResponseWithUserBackupItemsValue {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithUserBackupItemsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        value = try container.sdkDecodeIfPresent(.value)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -219,13 +218,13 @@ public struct GetEdgeConfigBackupResponseWithOptionalUserMetadata: Codable, Send
     }
 }
 
-extension GetEdgeConfigBackupResponseWithOptionalUserMetadata {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithOptionalUserMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.itemsBytes = try container.sdkDecodeIfPresent(.itemsBytes)
-        self.itemsCount = try container.sdkDecodeIfPresent(.itemsCount)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        itemsBytes = try container.sdkDecodeIfPresent(.itemsBytes)
+        itemsCount = try container.sdkDecodeIfPresent(.itemsCount)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
     }
 }
 
@@ -257,13 +256,13 @@ public struct GetEdgeConfigBackupResponseWithOptionalUserBackup: Codable, Sendab
     }
 }
 
-extension GetEdgeConfigBackupResponseWithOptionalUserBackup {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithOptionalUserBackup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.digest = try container.sdkDecodeRequired(.digest)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        digest = try container.sdkDecodeRequired(.digest)
+        items = try container.sdkDecodeRequired(.items)
+        slug = try container.sdkDecodeRequired(.slug)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -293,13 +292,13 @@ public struct GetEdgeConfigBackupResponseWithUserMetadata: Codable, Sendable {
     }
 }
 
-extension GetEdgeConfigBackupResponseWithUserMetadata {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithUserMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.itemsBytes = try container.sdkDecodeIfPresent(.itemsBytes)
-        self.itemsCount = try container.sdkDecodeIfPresent(.itemsCount)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        itemsBytes = try container.sdkDecodeIfPresent(.itemsBytes)
+        itemsCount = try container.sdkDecodeIfPresent(.itemsCount)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
     }
 }
 
@@ -334,14 +333,14 @@ public struct GetEdgeConfigBackupResponseWithOptionalUser: Codable, Sendable {
     }
 }
 
-extension GetEdgeConfigBackupResponseWithOptionalUser {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithOptionalUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backup = try container.sdkDecodeRequired(.backup)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        backup = try container.sdkDecodeRequired(.backup)
+        id = try container.sdkDecodeRequired(.id)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -375,14 +374,14 @@ public struct GetEdgeConfigBackupResponseWithUser: Codable, Sendable {
     }
 }
 
-extension GetEdgeConfigBackupResponseWithUser {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backup = try container.sdkDecodeRequired(.backup)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.user = try container.sdkDecodeRequired(.user)
+        backup = try container.sdkDecodeRequired(.backup)
+        id = try container.sdkDecodeRequired(.id)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        user = try container.sdkDecodeRequired(.user)
     }
 }
 
@@ -414,12 +413,12 @@ public struct GetEdgeConfigBackupResponseWithUserBackup: Codable, Sendable {
     }
 }
 
-extension GetEdgeConfigBackupResponseWithUserBackup {
-    public init(from decoder: Decoder) throws {
+public extension GetEdgeConfigBackupResponseWithUserBackup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.digest = try container.sdkDecodeRequired(.digest)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        digest = try container.sdkDecodeRequired(.digest)
+        items = try container.sdkDecodeRequired(.items)
+        slug = try container.sdkDecodeRequired(.slug)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }

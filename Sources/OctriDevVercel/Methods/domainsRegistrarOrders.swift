@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Retrieves information about a domain order using its order ID. Use the response to inspect the domains included
     /// in the order and its current status. The status is one of `draft`, `purchasing`, `completed`, or `failed`.
     ///
     /// Get information about a domain order by its ID
-    public static func getOrder(
+    static func getOrder(
         config: ClientConfig,
         orderId: OrderId,
         teamId: String? = nil,
@@ -34,8 +34,9 @@ extension DomainsRegistrarMethods {
                 "403": GetOrderPermissionDeniedError.self,
                 "404": NotFound.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

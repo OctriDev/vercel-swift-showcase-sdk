@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
-    public struct CreateFlagSegmentOptions: Codable, Sendable {
+public extension FeatureFlagsMethods {
+    struct CreateFlagSegmentOptions: Codable, Sendable {
         public var projectIdOrName: String
         public var slug: String
         public var label: String
@@ -54,7 +54,7 @@ extension FeatureFlagsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug2: The Team slug to perform the request on behalf of.
     ///   - createdBy: The entity who created the segment
-    public static func createFlagSegment(
+    static func createFlagSegment(
         config: ClientConfig,
         options: CreateFlagSegmentOptions,
         requestOptions: RequestOptions? = nil
@@ -66,13 +66,14 @@ extension FeatureFlagsMethods {
             [
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", options.projectIdOrName),
-                "/feature-flags/segments"
+                "/feature-flags/segments",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug2),
-            ], body: requestBody, decoder: .json, operationId: "createFlagSegment", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createFlagSegment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -87,20 +88,20 @@ struct CreateFlagSegmentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.slug, forKey: SdkCodingKey("slug"))
-        try keyedContainer.encode(self.label, forKey: SdkCodingKey("label"))
-        try keyedContainer.encode(self.data, forKey: SdkCodingKey("data"))
-        try keyedContainer.encode(self.hint, forKey: SdkCodingKey("hint"))
-        try keyedContainer.encodeIfPresent(self.createdBy, forKey: SdkCodingKey("createdBy"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(slug, forKey: SdkCodingKey("slug"))
+        try keyedContainer.encode(label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(data, forKey: SdkCodingKey("data"))
+        try keyedContainer.encode(hint, forKey: SdkCodingKey("hint"))
+        try keyedContainer.encodeIfPresent(createdBy, forKey: SdkCodingKey("createdBy"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 
     init(options: FeatureFlagsMethods.CreateFlagSegmentOptions) {
-        self.slug = options.slug
-        self.label = options.label
-        self.data = options.data
-        self.hint = options.hint
-        self.createdBy = options.createdBy
-        self.description = options.description
+        slug = options.slug
+        label = options.label
+        data = options.data
+        hint = options.hint
+        createdBy = options.createdBy
+        description = options.description
     }
 }

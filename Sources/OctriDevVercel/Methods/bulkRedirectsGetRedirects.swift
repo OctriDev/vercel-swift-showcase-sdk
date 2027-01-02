@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BulkRedirectsMethods {
-    public struct GetRedirectsOptions: Codable, Sendable {
+public extension BulkRedirectsMethods {
+    struct GetRedirectsOptions: Codable, Sendable {
         public var projectId: String
         public var versionId: String?
         public var q: String?
@@ -53,7 +53,7 @@ extension BulkRedirectsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRedirects(
+    static func getRedirects(
         config: ClientConfig,
         options: GetRedirectsOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,8 @@ extension BulkRedirectsMethods {
                 SdkQueryParameter("sort_order", value: options.sortOrder),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "getRedirects", options: requestOptions)
+            ], decoder: .json, operationId: "getRedirects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

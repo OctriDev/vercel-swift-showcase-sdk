@@ -25,11 +25,11 @@ public struct RequestDeleteRequestBodyReasonsItem: Codable, Sendable {
     }
 }
 
-extension RequestDeleteRequestBodyReasonsItem {
-    public init(from decoder: Decoder) throws {
+public extension RequestDeleteRequestBodyReasonsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.description = try container.sdkDecodeRequired(.description)
+        slug = try container.sdkDecodeRequired(.slug)
+        description = try container.sdkDecodeRequired(.description)
     }
 }
 
@@ -46,10 +46,10 @@ public struct GetAuthUserResponse: Codable, Sendable {
     }
 }
 
-extension GetAuthUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetAuthUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeRequired(.user)
+        user = try container.sdkDecodeRequired(.user)
     }
 }
 
@@ -75,12 +75,12 @@ public struct RequestDeleteResponse: Codable, Sendable {
     }
 }
 
-extension RequestDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension RequestDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.message = try container.sdkDecodeRequired(.message)
+        email = try container.sdkDecodeRequired(.email)
+        id = try container.sdkDecodeRequired(.id)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -98,9 +98,9 @@ public struct ListUserEventsResponse: Codable, Sendable {
     }
 }
 
-extension ListUserEventsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUserEventsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.events = try container.sdkDecodeRequired(.events)
+        events = try container.sdkDecodeRequired(.events)
     }
 }

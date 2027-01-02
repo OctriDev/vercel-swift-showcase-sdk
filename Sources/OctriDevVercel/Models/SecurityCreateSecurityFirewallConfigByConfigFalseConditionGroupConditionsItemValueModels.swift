@@ -10,7 +10,6 @@ public indirect enum CreateSecurityFirewallConfigByConfigVersionActivateRulesWit
 }
 
 extension CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalseConditionGroupConditionsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -57,8 +56,8 @@ extension CreateSecurityFirewallConfigByConfigVersionActivateRulesWithValidFalse
 
 public typealias CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupItemConditionsList =
     [
-    CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupItemConditionsItem
-]
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesWithValidTrueConditionGroupItemConditionsItem
+    ]
 
 public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueConditionGroupItem: Codable,
     Sendable {
@@ -76,10 +75,10 @@ public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesIt
     }
 }
 
-extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueConditionGroupItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueConditionGroupItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conditions = try container.sdkDecodeRequired(.conditions)
+        conditions = try container.sdkDecodeRequired(.conditions)
     }
 }
 
@@ -99,11 +98,11 @@ public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesIt
     }
 }
 
-extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateRedirect {
-    public init(from decoder: Decoder) throws {
+public extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateRedirect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.permanent = try container.sdkDecodeRequired(.permanent)
+        location = try container.sdkDecodeRequired(.location)
+        permanent = try container.sdkDecodeRequired(.permanent)
     }
 }
 
@@ -124,10 +123,10 @@ public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesIt
     }
 }
 
-extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseAction {
-    public init(from decoder: Decoder) throws {
+public extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mitigate = try container.sdkDecodeIfPresent(.mitigate)
+        mitigate = try container.sdkDecodeIfPresent(.mitigate)
     }
 }
 
@@ -137,7 +136,6 @@ public indirect enum CreateSecurityFirewallConfigByConfigVersionActivateResponse
 }
 
 extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidTrueActionMitigateLogHeaders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -170,8 +168,8 @@ extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWi
 
 public typealias CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseConditionGroupList =
     [
-    CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseConditionGroupItem
-]
+        CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseConditionGroupItem
+    ]
 
 public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalse: Codable, Sendable {
     public var action: CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseAction
@@ -216,17 +214,17 @@ public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesIt
     }
 }
 
-extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalse {
-    public init(from decoder: Decoder) throws {
+public extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.valid = try container.sdkDecodeRequired(.valid)
-        self.validationErrors = try container.sdkDecodeRequired(.validationErrors)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        action = try container.sdkDecodeRequired(.action)
+        active = try container.sdkDecodeRequired(.active)
+        conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        valid = try container.sdkDecodeRequired(.valid)
+        validationErrors = try container.sdkDecodeRequired(.validationErrors)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -264,14 +262,14 @@ public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesIt
     }
 }
 
-extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateRateLimit {
-    public init(from decoder: Decoder) throws {
+public extension CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItemWithValidFalseActionMitigateRateLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algo = try container.sdkDecodeRequired(.algo)
-        self.keys = try container.sdkDecodeRequired(.keys)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.window = try container.sdkDecodeRequired(.window)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        algo = try container.sdkDecodeRequired(.algo)
+        keys = try container.sdkDecodeRequired(.keys)
+        limit = try container.sdkDecodeRequired(.limit)
+        window = try container.sdkDecodeRequired(.window)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 

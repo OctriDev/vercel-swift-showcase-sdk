@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Requests a rollback that points production traffic to a previous production deployment. Use `projectId` to
     /// identify the project and `deploymentId` to select the deployment to roll back to; optionally provide
     /// `description` to record the reason. A successful response confirms that the rollback request was created.
     ///
     /// Allows users to rollback to a deployment.
     @discardableResult
-    public func requestRollback(
+    func requestRollback(
         projectId: String,
         deploymentId: String,
         description: String? = nil,
@@ -22,7 +22,7 @@ extension ProjectsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.requestRollback(
+        try await ProjectsMethods.requestRollback(
             config: config,
             projectId: projectId,
             deploymentId: deploymentId,
@@ -38,13 +38,13 @@ extension ProjectsNamespace {
     ///
     /// Updates the reason for a rollback, without changing the rollback status itself.
     @discardableResult
-    public func updateRollbackDescription(
+    func updateRollbackDescription(
         projectId: String,
         deploymentId: String,
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.updateProjectsRollbackDescription(
+        try await ProjectsMethods.updateProjectsRollbackDescription(
             config: config,
             projectId: projectId,
             deploymentId: deploymentId,

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
-    public struct CreateKmsIssuerOptions: Codable, Sendable {
+public extension KmsMethods {
+    struct CreateKmsIssuerOptions: Codable, Sendable {
         public var name: String
         public var teamId: String?
         public var slug: String?
@@ -57,7 +57,7 @@ extension KmsMethods {
     ///   - importKeyId: The key id to use as the imported key's JWT/JWKS `kid`. Only
     ///     allowed when `importKey` is provided. Not required to be unique; the
     ///     addressable key id is the server-minted `keyId` returned in the response.
-    public static func createKmsIssuer(
+    static func createKmsIssuer(
         config: ClientConfig,
         options: CreateKmsIssuerOptions,
         requestOptions: RequestOptions? = nil
@@ -76,7 +76,8 @@ extension KmsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createKmsIssuer", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createKmsIssuer", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -108,20 +109,20 @@ struct CreateKmsIssuerRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.algorithm, forKey: SdkCodingKey("algorithm"))
-        try keyedContainer.encodeIfPresent(self.claimsSchema, forKey: SdkCodingKey("claimsSchema"))
-        try keyedContainer.encodeIfPresent(self.policy, forKey: SdkCodingKey("policy"))
-        try keyedContainer.encodeIfPresent(self.importKey, forKey: SdkCodingKey("importKey"))
-        try keyedContainer.encodeIfPresent(self.importKeyId, forKey: SdkCodingKey("importKeyId"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(algorithm, forKey: SdkCodingKey("algorithm"))
+        try keyedContainer.encodeIfPresent(claimsSchema, forKey: SdkCodingKey("claimsSchema"))
+        try keyedContainer.encodeIfPresent(policy, forKey: SdkCodingKey("policy"))
+        try keyedContainer.encodeIfPresent(importKey, forKey: SdkCodingKey("importKey"))
+        try keyedContainer.encodeIfPresent(importKeyId, forKey: SdkCodingKey("importKeyId"))
     }
 
     init(options: KmsMethods.CreateKmsIssuerOptions) {
-        self.name = options.name
-        self.algorithm = options.algorithm
-        self.claimsSchema = options.claimsSchema
-        self.policy = options.policy
-        self.importKey = options.importKey
-        self.importKeyId = options.importKeyId
+        name = options.name
+        algorithm = options.algorithm
+        claimsSchema = options.claimsSchema
+        policy = options.policy
+        importKey = options.importKey
+        importKeyId = options.importKeyId
     }
 }

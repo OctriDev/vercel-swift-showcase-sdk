@@ -22,7 +22,7 @@ public final class DrainsNamespace: Sendable {
         options: DrainsMethods.CreateDrainOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateDrainResponse {
-        return try await DrainsMethods.createDrain(config: config, options: options, requestOptions: requestOptions)
+        try await DrainsMethods.createDrain(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists drains owned by the authenticated team. Use `projectId` to filter the results and `includeMetadata` to
@@ -36,7 +36,7 @@ public final class DrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDrainsResponse {
-        return try await DrainsMethods.getDrains(
+        try await DrainsMethods.getDrains(
             config: config,
             projectId: projectId,
             includeMetadata: includeMetadata,
@@ -57,7 +57,7 @@ public final class DrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DrainsMethods.deleteDrain(
+        try await DrainsMethods.deleteDrain(
             config: config,
             id: id,
             teamId: teamId,
@@ -76,7 +76,7 @@ public final class DrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDrainResponse {
-        return try await DrainsMethods.getDrain(
+        try await DrainsMethods.getDrain(
             config: config,
             id: id,
             teamId: teamId,
@@ -94,7 +94,7 @@ public final class DrainsNamespace: Sendable {
         options: DrainsMethods.UpdateDrainOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateDrainResponse {
-        return try await DrainsMethods.updateDrain(config: config, options: options, requestOptions: requestOptions)
+        try await DrainsMethods.updateDrain(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Validates a Drain delivery configuration by sending sample events. Provide `schemas` and `delivery` to check the
@@ -108,7 +108,7 @@ public final class DrainsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TestDrainResponse {
-        return try await DrainsMethods.testDrain(
+        try await DrainsMethods.testDrain(
             config: config,
             schemas: schemas,
             delivery: delivery,

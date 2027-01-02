@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Forks a source drive into a new drive that inherits the source drive's region and maximum size. Provide the new
     /// drive's name in the request body and identify the project unless your Vercel OIDC token is scoped to one. The
     /// response contains the created drive object.
@@ -22,7 +22,7 @@ extension SandboxesMethods {
     ///     unless using a Vercel OIDC token scoped to a project.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func forkDrive(
+    static func forkDrive(
         config: ClientConfig,
         name: String,
         name2: String,
@@ -47,7 +47,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "forkDrive", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "forkDrive", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -57,6 +58,6 @@ struct ForkDriveRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name2, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name2, forKey: SdkCodingKey("name"))
     }
 }

@@ -62,23 +62,37 @@ public indirect enum ListProjectsResponseWithProjectsItemDefaultResourceConfigPr
 }
 
 extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
-            Self.offerMembersFromListProjectsResponseWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(to: &closest)
-            Self.offerMembersFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresUrlNonPooling(to: &closest)
-            Self.offerMembersFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintFlagsConnectionString(to: &closest)
+            Self
+                .offerMembersFromListProjectsResponseWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresUrlNonPooling(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintFlagsConnectionString(
+                    to: &closest
+                )
             if let member = closest.member {
                 self = member
                 return
             }
         }
-        if let value = Self.decodeBranchesFromListProjectsWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(from: container) {
+        if let value = Self
+            .decodeBranchesFromListProjectsWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(
+                from: container
+            ) {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresPassword(
+                from: container
+            ) {
             self = value
             return
         }
@@ -86,8 +100,16 @@ extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemE
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromListProjectsWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromListProjectsWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(
+            to: encoder
+        ) {
+            return
+        }
+        if try encodeBranchesFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresPassword(
+            to: encoder
+        ) {
+            return
+        }
     }
 }
 
@@ -97,35 +119,39 @@ extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemE
     ) {
         closest.offer(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisUrl
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisUrl
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken
         )
         closest.offer(
-            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.listProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken
+                .self,
+            as: listProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl
         )
     }
 }
@@ -135,36 +161,42 @@ extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemE
         to closest: inout SdkClosestMember<Self>
     ) {
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser
         )
         closest.offer(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -174,8 +206,9 @@ extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemE
         to closest: inout SdkClosestMember<Self>
     ) {
         closest.offer(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString.self,
-            as: Self.listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString
+                .self,
+            as: listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString
         )
     }
 }
@@ -187,62 +220,92 @@ extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemE
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisUrl.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisUrl(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisUrl(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken.self
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken.self
+            ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken(value)
+            return .listProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken.self
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey.self
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling.self
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl.self
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost(
+                value
+            )
         }
         return nil
     }
@@ -255,71 +318,107 @@ extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemE
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase(
+                value
+            )
         }
         if let value = try? container.decode(
             ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret.self
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString.self
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString
+                .self
         ) {
-            return             .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString(value)
+            return .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString(
+                value
+            )
         }
         return nil
     }
 }
 
 extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHint {
-    func encodeBranchesFromListProjectsWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(to encoder: Encoder)
+    func encodeBranchesFromListProjectsWithProjectsDefaultResourceConfigProjectsEnvContentHintRedisUrl(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
         case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisUrl(value):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiUrl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiToken(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken(value):
+        case let .listProjectsResponseWithProjectsDefaultResourceConfigProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobReadWriteToken(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobStoreId(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintBlobWebhookPublicKey(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNonPooling(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPrismaUrl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUser(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresHost(
+            value
+        ):
             try container.encode(value)
             return true
         default: return false
@@ -328,23 +427,35 @@ extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemE
 }
 
 extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHint {
-    func encodeBranchesFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresPassword(to encoder: Encoder)
+    func encodeBranchesFromListProjectsProjectsDefaultResourceConfigProjectsEnvContentHintPostgresPassword(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresPassword(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresDatabase(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintPostgresUrlNoSsl(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintIntegrationStoreSecret(
+            value
+        ):
             try container.encode(value)
             return true
-        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString(value):
+        case let .listProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemEnvItemContentHintFlagsConnectionString(
+            value
+        ):
             try container.encode(value)
             return true
         default: return false
@@ -365,10 +476,10 @@ public struct UploadProjectAvatarResponsePasswordProtection: Codable, Sendable {
     }
 }
 
-extension UploadProjectAvatarResponsePasswordProtection {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponsePasswordProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 
@@ -417,15 +528,15 @@ public struct UploadProjectAvatarResponseSecurityRulesetsValue: Codable, Sendabl
     }
 }
 
-extension UploadProjectAvatarResponseSecurityRulesetsValue {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseSecurityRulesetsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
-        self.bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        action = try container.sdkDecodeRequired(.action)
+        actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
+        bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 

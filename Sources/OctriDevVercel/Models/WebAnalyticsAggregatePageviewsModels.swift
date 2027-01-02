@@ -9,7 +9,6 @@ public indirect enum AggregatePageviewsBy: Sendable {
 }
 
 extension AggregatePageviewsBy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -42,7 +41,6 @@ public indirect enum AggregatePageviewsSince: Sendable {
 }
 
 extension AggregatePageviewsSince: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -84,7 +82,6 @@ public indirect enum AggregatePageviewsUntil: Sendable {
 }
 
 extension AggregatePageviewsUntil: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {

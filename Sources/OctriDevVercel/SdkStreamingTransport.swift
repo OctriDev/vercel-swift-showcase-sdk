@@ -81,7 +81,9 @@ final class SdkStreamingTransport: NSObject, URLSessionDataDelegate, @unchecked 
         lock.lock()
         let waiting = responseContinuation != nil
         lock.unlock()
-        if waiting { finish(throwing: SdkTimeoutError(elapsed: timeout), cancelTransport: true) }
+        if waiting {
+            finish(throwing: SdkTimeoutError(elapsed: timeout), cancelTransport: true)
+        }
     }
 
     private func attach(session: URLSession, task: URLSessionDataTask) {

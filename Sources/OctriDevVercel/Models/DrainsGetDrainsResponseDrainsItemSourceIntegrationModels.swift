@@ -30,27 +30,27 @@ public struct GetDrainsResponseDrainsItemSourceIntegration: Codable, Sendable {
         self.kind = kind
         self.externalResourceId = externalResourceId
         self.resourceId = resourceId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetDrainsResponseDrainsItemSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            GetDrainsResponseDrainsItemSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainsResponseDrainsItemSourceIntegration {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemSourceIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetDrainsResponseDrainsItemSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        kind = try container.sdkDecodeRequired(.kind)
+        externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            GetDrainsResponseDrainsItemSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -159,7 +159,7 @@ public struct GetDrainsResponseDrainsItemDeliveryS3ServerSideEncryption: SdkOpen
 }
 
 public enum GetDrainsResponseDrainsItemDeliveryInternalType: String, CaseIterable, Codable, Sendable {
-    case `internal` = "internal"
+    case `internal`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)
@@ -397,7 +397,7 @@ public struct GetDrainsResponseDrainsItemDeliveryValueS3ObjectAcl: SdkOpenEnum {
 }
 
 public enum GetDrainsResponseDrainsItemDeliveryValueInternalType: String, CaseIterable, Codable, Sendable {
-    case `internal` = "internal"
+    case `internal`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
-    public struct UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions: Codable,
+public extension MarketplaceMethods {
+    struct UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions: Codable,
         Sendable {
         public var integrationConfigurationId: String
         public var resourceId: String
@@ -54,7 +54,7 @@ extension MarketplaceMethods {
     /// provide its required `slug` and `origin`, along with any other fields you want to change.
     ///
     /// Patch an existing experimentation item
-    public static func updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+    static func updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
         config: ClientConfig,
         options: UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,10 @@ extension MarketplaceMethods {
             try validateLength("description", description, max: 1024)
         }
 
-        let requestBody = UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdRequestBody(options: options)
+        let requestBody =
+            UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdRequestBody(
+                options: options
+            )
 
         let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
             "PATCH",
@@ -81,15 +84,16 @@ extension MarketplaceMethods {
                 "/resources/",
                 sdkPathParameter("resourceId", options.resourceId),
                 "/experimentation/items/",
-                sdkPathParameter("itemId", options.itemId)
+                sdkPathParameter("itemId", options.itemId),
             ].joined(),
             config: config,
             body: requestBody,
             decoder: .empty,
             operationId: """
-    updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentat\
-    ionItemsByItemId
-    """, options: requestOptions)
+            updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentat\
+            ionItemsByItemId
+            """, options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -97,7 +101,7 @@ extension MarketplaceMethods {
     /// and `itemId` to identify the item to remove.
     ///
     /// Delete an existing experimentation item
-    public static func deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+    static func deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
@@ -112,14 +116,15 @@ extension MarketplaceMethods {
                 "/resources/",
                 sdkPathParameter("resourceId", resourceId),
                 "/experimentation/items/",
-                sdkPathParameter("itemId", itemId)
+                sdkPathParameter("itemId", itemId),
             ].joined(),
             config: config,
             decoder: .empty,
             operationId: """
-    deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentat\
-    ionItemsByItemId
-    """, options: requestOptions)
+            deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentat\
+            ionItemsByItemId
+            """, options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -145,26 +150,27 @@ struct UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExper
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.slug, forKey: SdkCodingKey("slug"))
-        try keyedContainer.encode(self.origin, forKey: SdkCodingKey("origin"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.category, forKey: SdkCodingKey("category"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.isArchived, forKey: SdkCodingKey("isArchived"))
-        try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("createdAt"))
-        try keyedContainer.encodeIfPresent(self.updatedAt, forKey: SdkCodingKey("updatedAt"))
+        try keyedContainer.encode(slug, forKey: SdkCodingKey("slug"))
+        try keyedContainer.encode(origin, forKey: SdkCodingKey("origin"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(category, forKey: SdkCodingKey("category"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(isArchived, forKey: SdkCodingKey("isArchived"))
+        try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("createdAt"))
+        try keyedContainer.encodeIfPresent(updatedAt, forKey: SdkCodingKey("updatedAt"))
     }
 
     init(
-        options: MarketplaceMethods.UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions
+        options: MarketplaceMethods
+            .UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions
     ) {
-        self.slug = options.slug
-        self.origin = options.origin
-        self.name = options.name
-        self.category = options.category
-        self.description = options.description
-        self.isArchived = options.isArchived
-        self.createdAt = options.createdAt
-        self.updatedAt = options.updatedAt
+        slug = options.slug
+        origin = options.origin
+        name = options.name
+        category = options.category
+        description = options.description
+        isArchived = options.isArchived
+        createdAt = options.createdAt
+        updatedAt = options.updatedAt
     }
 }

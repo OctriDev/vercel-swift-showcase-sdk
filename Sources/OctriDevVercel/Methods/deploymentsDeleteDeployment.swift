@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
+public extension DeploymentsMethods {
     /// Deletes a deployment identified by its ID or URL. Pass `url` to identify a deployment or alias URL; when
     /// provided, `url` takes precedence over `id`. You can obtain a deployment ID by listing deployments.
     ///
@@ -20,7 +20,7 @@ extension DeploymentsMethods {
     ///     ignored
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteDeployment(
+    static func deleteDeployment(
         config: ClientConfig,
         id: String,
         url: String? = nil,
@@ -36,7 +36,8 @@ extension DeploymentsMethods {
                 SdkQueryParameter("url", value: url),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteDeployment", options: requestOptions)
+            ], decoder: .json, operationId: "deleteDeployment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createApiKeys")
         let actual = try await client.apiKeys.create(
-                    purpose: "purpose",
-                    projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    name: "API Key for App 123",
-                    expiresAt: 1,
-                    aiGatewayQuota: example.argument("aiGatewayQuota"),
-                    metadata: example.argument("metadata")
-                )
+            purpose: "purpose",
+            projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+            name: "API Key for App 123",
+            expiresAt: 1,
+            aiGatewayQuota: example.argument("aiGatewayQuota"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createApiKeys", "401")
         await example.expectError(401) {
-        try await client.apiKeys.create(
-                    purpose: "purpose",
-                    projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    name: "API Key for App 123",
-                    expiresAt: 1,
-                    aiGatewayQuota: example.argument("aiGatewayQuota"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.apiKeys.create(
+                purpose: "purpose",
+                projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+                name: "API Key for App 123",
+                expiresAt: 1,
+                aiGatewayQuota: example.argument("aiGatewayQuota"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 }

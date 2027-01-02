@@ -58,23 +58,37 @@ public indirect enum FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsIt
 }
 
 extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
-            Self.offerMembersFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(to: &closest)
-            Self.offerMembersFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresUrlNonPooling(to: &closest)
-            Self.offerMembersFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintFlagsConnectionString(to: &closest)
+            Self
+                .offerMembersFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresUrlNonPooling(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintFlagsConnectionString(
+                    to: &closest
+                )
             if let member = closest.member {
                 self = member
                 return
             }
         }
-        if let value = Self.decodeBranchesFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(from: container) {
+        if let value = Self
+            .decodeBranchesFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(
+                from: container
+            ) {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresPassword(
+                from: container
+            ) {
             self = value
             return
         }
@@ -82,8 +96,16 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(
+            to: encoder
+        ) {
+            return
+        }
+        if try encodeBranchesFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresPassword(
+            to: encoder
+        ) {
+            return
+        }
     }
 }
 
@@ -93,35 +115,35 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
     ) {
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrl.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrl
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrl
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreId.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreId
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreId
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrl.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrl
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrl
         )
     }
 }
@@ -132,35 +154,35 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
     ) {
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrl.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrl
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHost.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHost
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHost
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPassword.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPassword
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPassword
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabase.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabase
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabase
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSsl.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSsl
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -171,7 +193,7 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
     ) {
         closest.offer(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString.self,
-            as: Self.filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString
+            as: filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString
         )
     }
 }
@@ -183,62 +205,64 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrl(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken(
+                value
+            )
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreId.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreId(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrl(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrl.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrl(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHost.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHost(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -251,34 +275,38 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPassword.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPassword(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabase.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabase(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSsl(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintIntegrationStoreSecret(
+                value
+            )
         }
         if let value = try? container.decode(
             FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString.self
         ) {
-            return             .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString(value)
+            return .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintFlagsConnectionString(value)
         }
         return nil
     }
 }
 
 extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint {
-    func encodeBranchesFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(to encoder: Encoder)
+    func encodeBranchesFromFilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisUrl(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
@@ -291,7 +319,9 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
         case let .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiToken(value):
             try container.encode(value)
             return true
-        case let .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken(value):
+        case let .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintRedisRestApiReadOnlyToken(
+            value
+        ):
             try container.encode(value)
             return true
         case let .filterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHintBlobReadWriteToken(value):
@@ -324,7 +354,9 @@ extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHi
 }
 
 extension FilterProjectEnvsResponseWithHiddenProductionEnvCountEnvsItemContentHint {
-    func encodeBranchesFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresPassword(to encoder: Encoder)
+    func encodeBranchesFromFilterProjectEnvsWithHiddenProductionEnvCountEnvsContentHintPostgresPassword(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
@@ -360,24 +392,24 @@ public struct FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSsl: Codab
     public init(storeId: String, type: FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSslType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSsl {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSsl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithKeyContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -396,24 +428,24 @@ public struct FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgres
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser {
-    public init(from decoder: Decoder) throws {
+public extension FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FilterProjectEnvsResponseWithPaginationEnvsItemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 

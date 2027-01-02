@@ -10,32 +10,32 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createWebhook")
         let actual = try await client.webhooks.create(
-                    url: "https://example.com",
-                    events: example.argument("events"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    projectIds: ["a"]
-                )
+            url: "https://example.com",
+            events: example.argument("events"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            projectIds: ["a"]
+        )
         try example.expect(actual)
     }
 
     func testDeleteWebhook() async throws {
         let client = try mockClient()
         _ = try await client.webhooks.delete(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testGetWebhook() async throws {
         let client = try mockClient()
         let example = try MethodExample("getWebhook")
         let actual = try await client.webhooks.getWebhook(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getWebhooks")
         let actual = try await client.webhooks.get(
-                    projectId: "a",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "a",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

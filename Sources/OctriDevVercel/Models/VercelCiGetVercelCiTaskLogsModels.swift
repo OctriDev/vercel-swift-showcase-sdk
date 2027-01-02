@@ -13,7 +13,6 @@ public indirect enum GetVercelCiTaskLogsResponseTasksItemConclusion: Sendable {
 }
 
 extension GetVercelCiTaskLogsResponseTasksItemConclusion: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -45,19 +44,19 @@ extension GetVercelCiTaskLogsResponseTasksItemConclusion {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded.self,
-            as: Self.getVercelCiTaskLogsResponseTasksItemConclusionSucceeded
+            as: getVercelCiTaskLogsResponseTasksItemConclusionSucceeded
         )
         closest.offer(
             GetVercelCiTaskLogsResponseTasksItemConclusionCached.self,
-            as: Self.getVercelCiTaskLogsResponseTasksItemConclusionCached
+            as: getVercelCiTaskLogsResponseTasksItemConclusionCached
         )
         closest.offer(
             GetVercelCiTaskLogsResponseTasksItemConclusionFailed.self,
-            as: Self.getVercelCiTaskLogsResponseTasksItemConclusionFailed
+            as: getVercelCiTaskLogsResponseTasksItemConclusionFailed
         )
         closest.offer(
             GetVercelCiTaskLogsResponseTasksItemConclusionSkipped.self,
-            as: Self.getVercelCiTaskLogsResponseTasksItemConclusionSkipped
+            as: getVercelCiTaskLogsResponseTasksItemConclusionSkipped
         )
     }
 }
@@ -67,22 +66,22 @@ extension GetVercelCiTaskLogsResponseTasksItemConclusion {
         if let value = try? container.decode(
             GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded.self
         ) {
-            return             .getVercelCiTaskLogsResponseTasksItemConclusionSucceeded(value)
+            return .getVercelCiTaskLogsResponseTasksItemConclusionSucceeded(value)
         }
         if let value = try? container.decode(
             GetVercelCiTaskLogsResponseTasksItemConclusionCached.self
         ) {
-            return             .getVercelCiTaskLogsResponseTasksItemConclusionCached(value)
+            return .getVercelCiTaskLogsResponseTasksItemConclusionCached(value)
         }
         if let value = try? container.decode(
             GetVercelCiTaskLogsResponseTasksItemConclusionFailed.self
         ) {
-            return             .getVercelCiTaskLogsResponseTasksItemConclusionFailed(value)
+            return .getVercelCiTaskLogsResponseTasksItemConclusionFailed(value)
         }
         if let value = try? container.decode(
             GetVercelCiTaskLogsResponseTasksItemConclusionSkipped.self
         ) {
-            return             .getVercelCiTaskLogsResponseTasksItemConclusionSkipped(value)
+            return .getVercelCiTaskLogsResponseTasksItemConclusionSkipped(value)
         }
         return nil
     }
@@ -109,13 +108,13 @@ public struct GetVercelCiTaskLogsRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -134,11 +133,11 @@ public struct GetVercelCiTaskLogsUnauthorizedErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -154,8 +153,8 @@ public struct GetVercelCiTaskLogsUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -173,24 +172,24 @@ public struct GetVercelCiTaskLogsResponseTasksItemConclusionFailed: Codable, Sen
     public init(result: GetVercelCiTaskLogsResponseTasksItemConclusionFailedResult, reason: String) throws {
         self.result = result
         self.reason = reason
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionFailedResult.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "result",
+            self.result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionFailedResult.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiTaskLogsResponseTasksItemConclusionFailed {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsResponseTasksItemConclusionFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.reason = try container.sdkDecodeRequired(.reason)
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionFailedResult.allCases.map(\.rawValue)
-            )
+        result = try container.sdkDecodeRequired(.result)
+        reason = try container.sdkDecodeRequired(.reason)
+        try sdkValidateRawEnum(
+            "result",
+            result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionFailedResult.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -206,8 +205,8 @@ public struct GetVercelCiTaskLogsInternalServerError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -225,8 +224,8 @@ public struct GetVercelCiTaskLogsPermissionDeniedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -241,23 +240,23 @@ public struct GetVercelCiTaskLogsResponseTasksItemConclusionCached: Codable, Sen
 
     public init(result: GetVercelCiTaskLogsResponseTasksItemConclusionCachedResult) throws {
         self.result = result
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionCachedResult.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "result",
+            self.result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionCachedResult.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiTaskLogsResponseTasksItemConclusionCached {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsResponseTasksItemConclusionCached {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionCachedResult.allCases.map(\.rawValue)
-            )
+        result = try container.sdkDecodeRequired(.result)
+        try sdkValidateRawEnum(
+            "result",
+            result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionCachedResult.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -276,11 +275,11 @@ public struct GetVercelCiTaskLogsInternalServerErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -299,11 +298,11 @@ public struct GetVercelCiTaskLogsPermissionDeniedErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -319,8 +318,8 @@ public struct GetVercelCiTaskLogsRateLimitError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -335,23 +334,23 @@ public struct GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded: Codable, 
 
     public init(result: GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResult) throws {
         self.result = result
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResult.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "result",
+            self.result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResult.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsResponseTasksItemConclusionSucceeded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResult.allCases.map(\.rawValue)
-            )
+        result = try container.sdkDecodeRequired(.result)
+        try sdkValidateRawEnum(
+            "result",
+            result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionSucceededResult.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -367,24 +366,24 @@ public struct GetVercelCiTaskLogsResponseTasksItemConclusionSkipped: Codable, Se
     public init(result: GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResult, reason: String) throws {
         self.result = result
         self.reason = reason
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResult.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "result",
+            self.result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResult.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiTaskLogsResponseTasksItemConclusionSkipped {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsResponseTasksItemConclusionSkipped {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.reason = try container.sdkDecodeRequired(.reason)
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResult.allCases.map(\.rawValue)
-            )
+        result = try container.sdkDecodeRequired(.result)
+        reason = try container.sdkDecodeRequired(.reason)
+        try sdkValidateRawEnum(
+            "result",
+            result,
+            GetVercelCiTaskLogsResponseTasksItemConclusionSkippedResult.allCases.map(\.rawValue)
+        )
     }
 }
 

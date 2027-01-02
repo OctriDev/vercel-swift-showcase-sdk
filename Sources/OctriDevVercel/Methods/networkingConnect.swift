@@ -9,7 +9,7 @@ import Foundation
 
 public enum NetworkingMethods {}
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Lists Secure Compute networks. Use the inclusion parameters to control whether hosted zones, peering
     /// connections, and associated projects appear in the results, and use `search` to filter networks. The inclusion
     /// parameters default to `true` when omitted.
@@ -24,7 +24,7 @@ extension NetworkingMethods {
     ///   - search: The query to use as a filter for returned networks
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listNetworks(
+    static func listNetworks(
         config: ClientConfig,
         includeHostedZones: Bool? = nil,
         includePeeringConnections: Bool? = nil,
@@ -34,7 +34,7 @@ extension NetworkingMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Network] {
-        if let search = search {
+        if let search {
             try validateLength("search", search, max: 255)
         }
 
@@ -49,7 +49,8 @@ extension NetworkingMethods {
                 SdkQueryParameter("search", value: search),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listNetworks", options: requestOptions)
+            ], decoder: .json, operationId: "listNetworks", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

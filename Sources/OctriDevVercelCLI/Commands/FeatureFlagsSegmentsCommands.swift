@@ -36,7 +36,7 @@ enum FeatureFlagsSegmentsCommands: CommandGroup {
                 "--label",
                 "--description",
                 "--data",
-                "--hint"
+                "--hint",
             ],
             run: runUpdateFlagSegment
         ),

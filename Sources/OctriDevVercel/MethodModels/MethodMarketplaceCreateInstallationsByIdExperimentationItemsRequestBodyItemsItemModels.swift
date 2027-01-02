@@ -53,9 +53,9 @@ public struct CreateInstallationsByIntegrationConfigurationIdResourcesByResource
         self.isArchived = isArchived
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try validateLength("id", self.id, min: nil, max: 1024)
-            try validateLength("slug", self.slug, min: nil, max: 1024)
-            try validateLength("origin", self.origin, min: nil, max: 2048)
+        try validateLength("id", self.id, min: nil, max: 1024)
+        try validateLength("slug", self.slug, min: nil, max: 1024)
+        try validateLength("origin", self.origin, min: nil, max: 2048)
         if let value = self.name {
             try validateLength("name", value, min: nil, max: 1024)
         }
@@ -65,25 +65,25 @@ public struct CreateInstallationsByIntegrationConfigurationIdResourcesByResource
     }
 }
 
-extension CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequestBodyItemsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequestBodyItemsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.isArchived = try container.sdkDecodeIfPresent(.isArchived)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try validateLength("id", self.id, min: nil, max: 1024)
-            try validateLength("slug", self.slug, min: nil, max: 1024)
-            try validateLength("origin", self.origin, min: nil, max: 2048)
-        if let value = self.name {
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        origin = try container.sdkDecodeRequired(.origin)
+        category = try container.sdkDecodeIfPresent(.category)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        isArchived = try container.sdkDecodeIfPresent(.isArchived)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try validateLength("id", id, min: nil, max: 1024)
+        try validateLength("slug", slug, min: nil, max: 1024)
+        try validateLength("origin", origin, min: nil, max: 2048)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 1024)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
@@ -128,14 +128,14 @@ public struct GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperi
     }
 }
 
-extension GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation {
-    public init(from decoder: Decoder) throws {
+public extension GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.edgeConfigId = try container.sdkDecodeIfPresent(.edgeConfigId)
-        self.edgeConfigSyncingEnabled = try container.sdkDecodeIfPresent(.edgeConfigSyncingEnabled)
-        self.edgeConfigTokenId = try container.sdkDecodeIfPresent(.edgeConfigTokenId)
-        self.globalConfigId = try container.sdkDecodeIfPresent(.globalConfigId)
-        self.globalConfigSyncingEnabled = try container.sdkDecodeIfPresent(.globalConfigSyncingEnabled)
+        edgeConfigId = try container.sdkDecodeIfPresent(.edgeConfigId)
+        edgeConfigSyncingEnabled = try container.sdkDecodeIfPresent(.edgeConfigSyncingEnabled)
+        edgeConfigTokenId = try container.sdkDecodeIfPresent(.edgeConfigTokenId)
+        globalConfigId = try container.sdkDecodeIfPresent(.globalConfigId)
+        globalConfigSyncingEnabled = try container.sdkDecodeIfPresent(.globalConfigSyncingEnabled)
     }
 }
 
@@ -194,18 +194,18 @@ public struct GetIntegrationResourcesResponseResourcesItem: Codable, Sendable {
     }
 }
 
-extension GetIntegrationResourcesResponseResourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension GetIntegrationResourcesResponseResourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.internalId = try container.sdkDecodeRequired(.internalId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.partnerId = try container.sdkDecodeRequired(.partnerId)
-        self.productId = try container.sdkDecodeRequired(.productId)
-        self.billingPlanId = try container.sdkDecodeIfPresent(.billingPlanId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.notification = try container.sdkDecodeIfPresent(.notification)
-        self.protocolSettings = try container.sdkDecodeIfPresent(.protocolSettings)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        internalId = try container.sdkDecodeRequired(.internalId)
+        name = try container.sdkDecodeRequired(.name)
+        partnerId = try container.sdkDecodeRequired(.partnerId)
+        productId = try container.sdkDecodeRequired(.productId)
+        billingPlanId = try container.sdkDecodeIfPresent(.billingPlanId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        notification = try container.sdkDecodeIfPresent(.notification)
+        protocolSettings = try container.sdkDecodeIfPresent(.protocolSettings)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -242,11 +242,11 @@ public struct SubmitBillingDataRequestBodyBillingObject: Codable, Sendable {
     }
 }
 
-extension SubmitBillingDataRequestBodyBillingObject {
-    public init(from decoder: Decoder) throws {
+public extension SubmitBillingDataRequestBodyBillingObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.discounts = try container.sdkDecodeIfPresent(.discounts)
+        items = try container.sdkDecodeRequired(.items)
+        discounts = try container.sdkDecodeIfPresent(.discounts)
     }
 }
 
@@ -279,13 +279,13 @@ public struct UpdateResourceRequestBodySecretsObjectSecretsItem: Codable, Sendab
     }
 }
 
-extension UpdateResourceRequestBodySecretsObjectSecretsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateResourceRequestBodySecretsObjectSecretsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-        self.environmentOverrides = try container.sdkDecodeIfPresent(.environmentOverrides)
+        name = try container.sdkDecodeRequired(.name)
+        value = try container.sdkDecodeRequired(.value)
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        environmentOverrides = try container.sdkDecodeIfPresent(.environmentOverrides)
     }
 }
 
@@ -304,11 +304,11 @@ public struct GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrl
     }
 }
 
-extension GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.url = try container.sdkDecodeRequired(.url)
+        target = try container.sdkDecodeRequired(.target)
+        url = try container.sdkDecodeRequired(.url)
     }
 }
 
@@ -346,12 +346,12 @@ public struct UpdateResourceSecretsRequestBodySecretsItemEnvironmentOverrides: C
     }
 }
 
-extension UpdateResourceSecretsRequestBodySecretsItemEnvironmentOverrides {
-    public init(from decoder: Decoder) throws {
+public extension UpdateResourceSecretsRequestBodySecretsItemEnvironmentOverrides {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.development = try container.sdkDecodeIfPresent(.development)
-        self.preview = try container.sdkDecodeIfPresent(.preview)
-        self.production = try container.sdkDecodeIfPresent(.production)
+        development = try container.sdkDecodeIfPresent(.development)
+        preview = try container.sdkDecodeIfPresent(.preview)
+        production = try container.sdkDecodeIfPresent(.production)
     }
 }
 
@@ -408,8 +408,8 @@ public struct SubmitInvoiceRequestBodyItemsItem: Codable, Sendable {
         self.start = start
         self.end = end
         self.details = details
-            try sdkValidatePattern("price", self.price, #"^[0-9]+(\.[0-9]+)?$"#)
-            try sdkValidatePattern("total", self.total, #"^[0-9]+(\.[0-9]+)?$"#)
+        try sdkValidatePattern("price", self.price, #"^[0-9]+(\.[0-9]+)?$"#)
+        try sdkValidatePattern("total", self.total, #"^[0-9]+(\.[0-9]+)?$"#)
         if let value = self.start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
@@ -419,25 +419,25 @@ public struct SubmitInvoiceRequestBodyItemsItem: Codable, Sendable {
     }
 }
 
-extension SubmitInvoiceRequestBodyItemsItem {
-    public init(from decoder: Decoder) throws {
+public extension SubmitInvoiceRequestBodyItemsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.price = try container.sdkDecodeRequired(.price)
-        self.quantity = try container.sdkDecodeRequired(.quantity)
-        self.units = try container.sdkDecodeRequired(.units)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.details = try container.sdkDecodeIfPresent(.details)
-            try sdkValidatePattern("price", self.price, #"^[0-9]+(\.[0-9]+)?$"#)
-            try sdkValidatePattern("total", self.total, #"^[0-9]+(\.[0-9]+)?$"#)
-        if let value = self.start {
+        billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
+        name = try container.sdkDecodeRequired(.name)
+        price = try container.sdkDecodeRequired(.price)
+        quantity = try container.sdkDecodeRequired(.quantity)
+        units = try container.sdkDecodeRequired(.units)
+        total = try container.sdkDecodeRequired(.total)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        start = try container.sdkDecodeIfPresent(.start)
+        end = try container.sdkDecodeIfPresent(.end)
+        details = try container.sdkDecodeIfPresent(.details)
+        try sdkValidatePattern("price", price, #"^[0-9]+(\.[0-9]+)?$"#)
+        try sdkValidatePattern("total", total, #"^[0-9]+(\.[0-9]+)?$"#)
+        if let value = start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
-        if let value = self.end {
+        if let value = end {
             try sdkValidateDateTime("end", sdkWireString(value))
         }
     }
@@ -475,16 +475,16 @@ public struct ImportResourceRequestBodyCustomClaims: Codable, Sendable {
     }
 }
 
-extension ImportResourceRequestBodyCustomClaims {
-    public init(from decoder: Decoder) throws {
+public extension ImportResourceRequestBodyCustomClaims {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.roles = try container.sdkDecodeIfPresent(.roles)
-        self.defaultRole = try container.sdkDecodeIfPresent(.defaultRole)
-        self.claimRules = try container.sdkDecodeIfPresent(.claimRules)
-        if let value = self.roles {
+        roles = try container.sdkDecodeIfPresent(.roles)
+        defaultRole = try container.sdkDecodeIfPresent(.defaultRole)
+        claimRules = try container.sdkDecodeIfPresent(.claimRules)
+        if let value = roles {
             try validateItems("roles", value, min: nil, max: 32)
         }
-        if let value = self.defaultRole {
+        if let value = defaultRole {
             try validateLength("defaultRole", value, min: nil, max: 32)
         }
     }
@@ -505,11 +505,11 @@ public struct UpdateInstallationRequestBodyBillingPlanHighlightedDetailsItem: Co
     }
 }
 
-extension UpdateInstallationRequestBodyBillingPlanHighlightedDetailsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInstallationRequestBodyBillingPlanHighlightedDetailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        label = try container.sdkDecodeRequired(.label)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -574,18 +574,18 @@ public struct GetInvoiceResponseItemsItem: Codable, Sendable {
     }
 }
 
-extension GetInvoiceResponseItemsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetInvoiceResponseItemsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.price = try container.sdkDecodeRequired(.price)
-        self.quantity = try container.sdkDecodeRequired(.quantity)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.units = try container.sdkDecodeRequired(.units)
-        self.details = try container.sdkDecodeIfPresent(.details)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.start = try container.sdkDecodeIfPresent(.start)
+        billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
+        name = try container.sdkDecodeRequired(.name)
+        price = try container.sdkDecodeRequired(.price)
+        quantity = try container.sdkDecodeRequired(.quantity)
+        total = try container.sdkDecodeRequired(.total)
+        units = try container.sdkDecodeRequired(.units)
+        details = try container.sdkDecodeIfPresent(.details)
+        end = try container.sdkDecodeIfPresent(.end)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        start = try container.sdkDecodeIfPresent(.start)
     }
 }

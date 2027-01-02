@@ -22,7 +22,7 @@ public final class GlobalConfigNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GetEdgeConfigsResponseItem] {
-        return try await GlobalConfigMethods.getEdgeConfigs(
+        try await GlobalConfigMethods.getEdgeConfigs(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -41,7 +41,7 @@ public final class GlobalConfigNamespace: Sendable {
         items: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateEdgeConfigResponse {
-        return try await GlobalConfigMethods.createEdgeConfig(
+        try await GlobalConfigMethods.createEdgeConfig(
             config: config,
             slug: slug,
             teamId: teamId,
@@ -61,7 +61,7 @@ public final class GlobalConfigNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetEdgeConfigResponse {
-        return try await GlobalConfigMethods.getEdgeConfig(
+        try await GlobalConfigMethods.getEdgeConfig(
             config: config,
             edgeConfigId: edgeConfigId,
             teamId: teamId,
@@ -81,7 +81,7 @@ public final class GlobalConfigNamespace: Sendable {
         slug2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateEdgeConfigResponse {
-        return try await GlobalConfigMethods.updateEdgeConfig(
+        try await GlobalConfigMethods.updateEdgeConfig(
             config: config,
             edgeConfigId: edgeConfigId,
             slug: slug,
@@ -102,7 +102,7 @@ public final class GlobalConfigNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await GlobalConfigMethods.deleteEdgeConfig(
+        try await GlobalConfigMethods.deleteEdgeConfig(
             config: config,
             edgeConfigId: edgeConfigId,
             teamId: teamId,
@@ -121,7 +121,7 @@ public final class GlobalConfigNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GlobalConfigItem] {
-        return try await GlobalConfigMethods.getEdgeConfigItems(
+        try await GlobalConfigMethods.getEdgeConfigItems(
             config: config,
             edgeConfigId: edgeConfigId,
             teamId: teamId,
@@ -141,7 +141,7 @@ public final class GlobalConfigNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PatchEdgeConfigItemsResponse {
-        return try await GlobalConfigMethods.patchEdgeConfigItems(
+        try await GlobalConfigMethods.patchEdgeConfigItems(
             config: config,
             edgeConfigId: edgeConfigId,
             items: items,
@@ -161,7 +161,7 @@ public final class GlobalConfigNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await GlobalConfigMethods.getEdgeConfigSchema(
+        try await GlobalConfigMethods.getEdgeConfigSchema(
             config: config,
             edgeConfigId: edgeConfigId,
             teamId: teamId,
@@ -171,12 +171,12 @@ public final class GlobalConfigNamespace: Sendable {
     }
 }
 
-extension GlobalConfigNamespace {
+public extension GlobalConfigNamespace {
     /// Updates the schema for a Global Config. Supply the required `definition` object; use `dryRun` to request a
     /// schema update without applying it, if supported by the API.
     ///
     /// Update a Global Config's schema.
-    public func patchEdgeConfigSchema(
+    func patchEdgeConfigSchema(
         edgeConfigId: String,
         definition: JSONValue,
         dryRun: String? = nil,
@@ -184,7 +184,7 @@ extension GlobalConfigNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await GlobalConfigMethods.patchEdgeConfigSchema(
+        try await GlobalConfigMethods.patchEdgeConfigSchema(
             config: config,
             edgeConfigId: edgeConfigId,
             definition: definition,
@@ -200,13 +200,13 @@ extension GlobalConfigNamespace {
     ///
     /// Deletes the schema of existing Global Config.
     @discardableResult
-    public func deleteEdgeConfigSchema(
+    func deleteEdgeConfigSchema(
         edgeConfigId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await GlobalConfigMethods.deleteEdgeConfigSchema(
+        try await GlobalConfigMethods.deleteEdgeConfigSchema(
             config: config,
             edgeConfigId: edgeConfigId,
             teamId: teamId,
@@ -219,14 +219,14 @@ extension GlobalConfigNamespace {
     /// `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin with `ecfg_`.
     ///
     /// Returns a specific Global Config Item.
-    public func getEdgeConfigItem(
+    func getEdgeConfigItem(
         edgeConfigId: String,
         edgeConfigItemKey: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GlobalConfigItem {
-        return try await GlobalConfigMethods.getEdgeConfigItem(
+        try await GlobalConfigMethods.getEdgeConfigItem(
             config: config,
             edgeConfigId: edgeConfigId,
             edgeConfigItemKey: edgeConfigItemKey,
@@ -241,13 +241,13 @@ extension GlobalConfigNamespace {
     /// token representation.
     ///
     /// Returns all tokens of a Global Config.
-    public func getEdgeConfigTokens(
+    func getEdgeConfigTokens(
         edgeConfigId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GlobalConfigToken] {
-        return try await GlobalConfigMethods.getEdgeConfigTokens(
+        try await GlobalConfigMethods.getEdgeConfigTokens(
             config: config,
             edgeConfigId: edgeConfigId,
             teamId: teamId,
@@ -261,7 +261,7 @@ extension GlobalConfigNamespace {
     ///
     /// Deletes one or more tokens of an existing Global Config.
     @discardableResult
-    public func deleteEdgeConfigTokens(
+    func deleteEdgeConfigTokens(
         edgeConfigId: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -269,7 +269,7 @@ extension GlobalConfigNamespace {
         ids: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await GlobalConfigMethods.deleteEdgeConfigTokens(
+        try await GlobalConfigMethods.deleteEdgeConfigTokens(
             config: config,
             edgeConfigId: edgeConfigId,
             teamId: teamId,
@@ -285,14 +285,14 @@ extension GlobalConfigNamespace {
     /// token for backwards compatibility.
     ///
     /// Return meta data about a Global Config token.
-    public func getEdgeConfigToken(
+    func getEdgeConfigToken(
         edgeConfigId: String,
         token: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GlobalConfigToken {
-        return try await GlobalConfigMethods.getEdgeConfigToken(
+        try await GlobalConfigMethods.getEdgeConfigToken(
             config: config,
             edgeConfigId: edgeConfigId,
             token: token,
@@ -306,14 +306,14 @@ extension GlobalConfigNamespace {
     /// 52 characters. The 201 response includes the new token and its ID.
     ///
     /// Adds a token to an existing Global Config.
-    public func createEdgeConfigToken(
+    func createEdgeConfigToken(
         edgeConfigId: String,
         label: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateEdgeConfigTokenResponse {
-        return try await GlobalConfigMethods.createEdgeConfigToken(
+        try await GlobalConfigMethods.createEdgeConfigToken(
             config: config,
             edgeConfigId: edgeConfigId,
             label: label,
@@ -328,14 +328,14 @@ extension GlobalConfigNamespace {
     /// request in a team context.
     ///
     /// Retrieves a specific version of a Global Config from backup storage.
-    public func getEdgeConfigBackup(
+    func getEdgeConfigBackup(
         edgeConfigId: String,
         edgeConfigBackupVersionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetEdgeConfigBackupResponse {
-        return try await GlobalConfigMethods.getEdgeConfigBackup(
+        try await GlobalConfigMethods.getEdgeConfigBackup(
             config: config,
             edgeConfigId: edgeConfigId,
             edgeConfigBackupVersionId: edgeConfigBackupVersionId,
@@ -346,20 +346,20 @@ extension GlobalConfigNamespace {
     }
 }
 
-extension GlobalConfigNamespace {
+public extension GlobalConfigNamespace {
     /// Restores a specific backup version of a Global Config. Use `edgeConfigId` and `edgeConfigBackupVersionId` to
     /// select the Global Config and the version to restore. The response reports the resulting digest, previous digest,
     /// restored backup version, and status.
     ///
     /// Restores a Global Config backup.
-    public func restoreEdgeConfigBackup(
+    func restoreEdgeConfigBackup(
         edgeConfigId: String,
         edgeConfigBackupVersionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RestoreEdgeConfigBackupResponse {
-        return try await GlobalConfigMethods.restoreEdgeConfigBackup(
+        try await GlobalConfigMethods.restoreEdgeConfigBackup(
             config: config,
             edgeConfigId: edgeConfigId,
             edgeConfigBackupVersionId: edgeConfigBackupVersionId,
@@ -374,7 +374,7 @@ extension GlobalConfigNamespace {
     /// information.
     ///
     /// Returns backups of a Global Config.
-    public func getEdgeConfigBackups(
+    func getEdgeConfigBackups(
         edgeConfigId: String,
         next: String? = nil,
         limit: Double? = nil,
@@ -383,7 +383,7 @@ extension GlobalConfigNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetEdgeConfigBackupsResponse {
-        return try await GlobalConfigMethods.getEdgeConfigBackups(
+        try await GlobalConfigMethods.getEdgeConfigBackups(
             config: config,
             edgeConfigId: edgeConfigId,
             next: next,

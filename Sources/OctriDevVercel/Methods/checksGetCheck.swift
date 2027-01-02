@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ChecksMethods {
     /// Retrieves the details of a single check for a deployment. Use `deploymentId` and `checkId` to identify the
     /// deployment and check. This operation is closing down and will be removed on a date not specified in the API
     /// definition.
@@ -21,8 +22,7 @@ extension ChecksMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func getCheck(
+    static func getCheck(
         config: ClientConfig,
         deploymentId: String,
         checkId: String,
@@ -36,13 +36,14 @@ extension ChecksMethods {
                 "/v1/deployments/",
                 sdkPathParameter("deploymentId", deploymentId),
                 "/checks/",
-                sdkPathParameter("checkId", checkId)
+                sdkPathParameter("checkId", checkId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getCheck", options: requestOptions)
+            ], decoder: .json, operationId: "getCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

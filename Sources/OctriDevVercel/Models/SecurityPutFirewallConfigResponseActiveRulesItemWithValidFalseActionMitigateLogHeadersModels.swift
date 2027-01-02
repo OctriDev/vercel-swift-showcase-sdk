@@ -9,7 +9,6 @@ public indirect enum PutFirewallConfigResponseActiveRulesItemWithValidFalseActio
 }
 
 extension PutFirewallConfigResponseActiveRulesItemWithValidFalseActionMitigateLogHeaders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -46,7 +45,6 @@ public indirect enum PutFirewallConfigResponseActiveRulesItemWithValidTrueAction
 }
 
 extension PutFirewallConfigResponseActiveRulesItemWithValidTrueActionMitigateLogHeaders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -111,15 +109,15 @@ public struct PutFirewallConfigResponseActiveRulesItemWithValidTrueActionMitigat
     }
 }
 
-extension PutFirewallConfigResponseActiveRulesItemWithValidTrueActionMitigate {
-    public init(from decoder: Decoder) throws {
+public extension PutFirewallConfigResponseActiveRulesItemWithValidTrueActionMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
-        self.bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        action = try container.sdkDecodeRequired(.action)
+        actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
+        bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 
@@ -130,7 +128,6 @@ public indirect enum PutFirewallConfigResponseActiveRulesItemWithValidFalseCondi
 }
 
 extension PutFirewallConfigResponseActiveRulesItemWithValidFalseConditionGroupItemConditionsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

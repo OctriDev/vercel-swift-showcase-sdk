@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Creates or updates an AI Gateway budget default for one scope. Supply `scopeType` and `limitAmount`; only team
     /// owners and admins have authority to manage these defaults. The response returns the saved default configuration.
     ///
@@ -17,7 +17,7 @@ extension AiGatewayMethods {
     ///   - limitAmount: Default budget limit in dollars.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func upsertAiGatewayBudgetDefault(
+    static func upsertAiGatewayBudgetDefault(
         config: ClientConfig,
         scopeType: UpsertAiGatewayBudgetDefaultRequestBodyScopeType,
         limitAmount: Double,
@@ -43,7 +43,8 @@ extension AiGatewayMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "upsertAiGatewayBudgetDefault", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "upsertAiGatewayBudgetDefault", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension AiGatewayMethods {
     ///   - scopeType: The budget default scope to delete.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func archiveAiGatewayBudgetDefault(
+    static func archiveAiGatewayBudgetDefault(
         config: ClientConfig,
         scopeType: ArchiveAiGatewayBudgetDefaultScopeType,
         teamId: String? = nil,
@@ -72,7 +73,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("scopeType", value: scopeType),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "archiveAiGatewayBudgetDefault", options: requestOptions)
+            ], decoder: .empty, operationId: "archiveAiGatewayBudgetDefault", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -107,9 +109,9 @@ struct UpsertAiGatewayBudgetDefaultRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.scopeType, forKey: SdkCodingKey("scopeType"))
-        try keyedContainer.encode(self.limitAmount, forKey: SdkCodingKey("limitAmount"))
-        try keyedContainer.encodeIfPresent(self.refreshPeriod, forKey: SdkCodingKey("refreshPeriod"))
-        try keyedContainer.encodeIfPresent(self.alertThresholds, forKey: SdkCodingKey("alertThresholds"))
+        try keyedContainer.encode(scopeType, forKey: SdkCodingKey("scopeType"))
+        try keyedContainer.encode(limitAmount, forKey: SdkCodingKey("limitAmount"))
+        try keyedContainer.encodeIfPresent(refreshPeriod, forKey: SdkCodingKey("refreshPeriod"))
+        try keyedContainer.encodeIfPresent(alertThresholds, forKey: SdkCodingKey("alertThresholds"))
     }
 }

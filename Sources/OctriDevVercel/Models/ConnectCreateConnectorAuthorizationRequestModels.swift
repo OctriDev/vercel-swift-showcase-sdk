@@ -22,7 +22,6 @@ public indirect enum CreateConnectorAuthorizationRequestRequestSubject: Sendable
 }
 
 extension CreateConnectorAuthorizationRequestRequestSubject: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -55,26 +54,26 @@ extension CreateConnectorAuthorizationRequestRequestSubject {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateConnectorAuthorizationRequestRequestSubjectTypeApp.self,
-            as: Self.createConnectorAuthorizationRequestRequestSubjectTypeApp,
+            as: createConnectorAuthorizationRequestRequestSubjectTypeApp,
             keeping: \.additionalProperties
         )
         closest.offer(
             CreateConnectorAuthorizationRequestRequestSubjectTypeUser.self,
-            as: Self.createConnectorAuthorizationRequestRequestSubjectTypeUser,
+            as: createConnectorAuthorizationRequestRequestSubjectTypeUser,
             keeping: \.additionalProperties
         )
         closest.offer(
             CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer.self,
-            as: Self.createConnectorAuthorizationRequestRequestSubjectTypeJwtBearer,
+            as: createConnectorAuthorizationRequestRequestSubjectTypeJwtBearer,
             keeping: \.additionalProperties
         )
         closest.offer(
             CreateConnectorAuthorizationRequestRequestSubjectTypeToken.self,
-            as: Self.createConnectorAuthorizationRequestRequestSubjectTypeToken
+            as: createConnectorAuthorizationRequestRequestSubjectTypeToken
         )
         closest.offer(
             CreateConnectorAuthorizationRequestRequestSubjectTypeOther.self,
-            as: Self.createConnectorAuthorizationRequestRequestSubjectTypeOther,
+            as: createConnectorAuthorizationRequestRequestSubjectTypeOther,
             keeping: \.additionalProperties
         )
     }
@@ -85,27 +84,27 @@ extension CreateConnectorAuthorizationRequestRequestSubject {
         if let value = try? container.decode(
             CreateConnectorAuthorizationRequestRequestSubjectTypeApp.self
         ) {
-            return             .createConnectorAuthorizationRequestRequestSubjectTypeApp(value)
+            return .createConnectorAuthorizationRequestRequestSubjectTypeApp(value)
         }
         if let value = try? container.decode(
             CreateConnectorAuthorizationRequestRequestSubjectTypeUser.self
         ) {
-            return             .createConnectorAuthorizationRequestRequestSubjectTypeUser(value)
+            return .createConnectorAuthorizationRequestRequestSubjectTypeUser(value)
         }
         if let value = try? container.decode(
             CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer.self
         ) {
-            return             .createConnectorAuthorizationRequestRequestSubjectTypeJwtBearer(value)
+            return .createConnectorAuthorizationRequestRequestSubjectTypeJwtBearer(value)
         }
         if let value = try? container.decode(
             CreateConnectorAuthorizationRequestRequestSubjectTypeToken.self
         ) {
-            return             .createConnectorAuthorizationRequestRequestSubjectTypeToken(value)
+            return .createConnectorAuthorizationRequestRequestSubjectTypeToken(value)
         }
         if let value = try? container.decode(
             CreateConnectorAuthorizationRequestRequestSubjectTypeOther.self
         ) {
-            return             .createConnectorAuthorizationRequestRequestSubjectTypeOther(value)
+            return .createConnectorAuthorizationRequestRequestSubjectTypeOther(value)
         }
         return nil
     }
@@ -123,10 +122,10 @@ public struct CreateConnectorAuthorizationRequestRequestSubjectTypeOtherValue: C
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeOtherValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeOtherValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -145,11 +144,11 @@ public struct CreateConnectorAuthorizationRequestRequestSubjectTypeToken: Codabl
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeToken {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.token = try container.sdkDecodeRequired(.token)
+        type = try container.sdkDecodeRequired(.type)
+        token = try container.sdkDecodeRequired(.token)
     }
 }
 
@@ -185,20 +184,20 @@ public struct CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer: Co
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sub = try container.sdkDecodeIfPresent(.sub)
-        self.iss = try container.sdkDecodeIfPresent(.iss)
-        self.aud = try container.sdkDecodeIfPresent(.aud)
-        self.additionalClaims = try container.sdkDecodeIfPresent(.additionalClaims)
+        type = try container.sdkDecodeRequired(.type)
+        sub = try container.sdkDecodeIfPresent(.sub)
+        iss = try container.sdkDecodeIfPresent(.iss)
+        aud = try container.sdkDecodeIfPresent(.aud)
+        additionalClaims = try container.sdkDecodeIfPresent(.additionalClaims)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeJwtBearer {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
@@ -233,18 +232,18 @@ public struct CreateConnectorAuthorizationRequestRequestSubjectTypeUser: Codable
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeUser {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.issuer = try container.sdkDecodeIfPresent(.issuer)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        issuer = try container.sdkDecodeIfPresent(.issuer)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeUser {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeUser {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
@@ -267,16 +266,16 @@ public struct CreateConnectorAuthorizationRequestRequestSubjectTypeApp: Codable,
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeApp {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeApp {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeApp {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
@@ -297,16 +296,16 @@ public struct CreateConnectorAuthorizationRequestRequestSubjectTypeOther: Codabl
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeOther {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeOther {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestSubjectTypeOther {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestSubjectTypeOther {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)

@@ -13,7 +13,6 @@ public indirect enum PatchEdgeConfigItemsRequestItemsItem: Sendable {
 }
 
 extension PatchEdgeConfigItemsRequestItemsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -45,19 +44,19 @@ extension PatchEdgeConfigItemsRequestItemsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             PatchEdgeConfigItemsRequestItemsItemCreate.self,
-            as: Self.patchEdgeConfigItemsRequestItemsItemCreate
+            as: patchEdgeConfigItemsRequestItemsItemCreate
         )
         closest.offer(
             PatchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate.self,
-            as: Self.patchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate
+            as: patchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate
         )
         closest.offer(
             PatchEdgeConfigItemsRequestItemsItemWithDescription.self,
-            as: Self.patchEdgeConfigItemsRequestItemsItemWithDescription
+            as: patchEdgeConfigItemsRequestItemsItemWithDescription
         )
         closest.offer(
             PatchEdgeConfigItemsRequestItemsItemDelete.self,
-            as: Self.patchEdgeConfigItemsRequestItemsItemDelete
+            as: patchEdgeConfigItemsRequestItemsItemDelete
         )
     }
 }
@@ -67,22 +66,22 @@ extension PatchEdgeConfigItemsRequestItemsItem {
         if let value = try? container.decode(
             PatchEdgeConfigItemsRequestItemsItemCreate.self
         ) {
-            return             .patchEdgeConfigItemsRequestItemsItemCreate(value)
+            return .patchEdgeConfigItemsRequestItemsItemCreate(value)
         }
         if let value = try? container.decode(
             PatchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate.self
         ) {
-            return             .patchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate(value)
+            return .patchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate(value)
         }
         if let value = try? container.decode(
             PatchEdgeConfigItemsRequestItemsItemWithDescription.self
         ) {
-            return             .patchEdgeConfigItemsRequestItemsItemWithDescription(value)
+            return .patchEdgeConfigItemsRequestItemsItemWithDescription(value)
         }
         if let value = try? container.decode(
             PatchEdgeConfigItemsRequestItemsItemDelete.self
         ) {
-            return             .patchEdgeConfigItemsRequestItemsItemDelete(value)
+            return .patchEdgeConfigItemsRequestItemsItemDelete(value)
         }
         return nil
     }
@@ -120,31 +119,31 @@ public struct PatchEdgeConfigItemsRequestItemsItemDelete: Codable, Sendable {
         self.value = value
         self.description = description
         self.clear = clear
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
+        try validateLength("key", self.key, min: nil, max: 256)
+        try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemDelete {
-    public init(from decoder: Decoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemDelete {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
-        if let value = self.description {
+        operation = try container.sdkDecodeRequired(.operation)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeIfPresent(.value)
+        description = try container.sdkDecodeIfPresent(.description)
+        try validateLength("key", key, min: nil, max: 256)
+        try sdkValidatePattern("key", key, #"^[\w-]+$"#)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemDelete {
-    public func encode(to encoder: Encoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemDelete {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(operation, forKey: .operation)
         try container.encode(key, forKey: .key)
@@ -177,31 +176,31 @@ public struct PatchEdgeConfigItemsRequestItemsItemWithDescription: Codable, Send
         self.key = key
         self.description = description
         self.value = value
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
+        try validateLength("key", self.key, min: nil, max: 256)
+        try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemWithDescription {
-    public init(from decoder: Decoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemWithDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.value = try container.sdkDecodeIfPresent(.value)
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
-        if let value = self.description {
+        operation = try container.sdkDecodeRequired(.operation)
+        key = try container.sdkDecodeRequired(.key)
+        description = try container.sdkDecodeIfPresent(.description)
+        value = try container.sdkDecodeIfPresent(.value)
+        try validateLength("key", key, min: nil, max: 256)
+        try sdkValidatePattern("key", key, #"^[\w-]+$"#)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemWithDescription {
-    public func encode(to encoder: Encoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemWithDescription {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(operation, forKey: .operation)
         try container.encode(key, forKey: .key)
@@ -242,31 +241,31 @@ public struct PatchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate: C
         self.value = value
         self.description = description
         self.clear = clear
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
+        try validateLength("key", self.key, min: nil, max: 256)
+        try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate {
-    public init(from decoder: Decoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
-        if let value = self.description {
+        operation = try container.sdkDecodeRequired(.operation)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
+        description = try container.sdkDecodeIfPresent(.description)
+        try validateLength("key", key, min: nil, max: 256)
+        try sdkValidatePattern("key", key, #"^[\w-]+$"#)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate {
-    public func encode(to encoder: Encoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemWithValueAndOperationUpdate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(operation, forKey: .operation)
         try container.encode(key, forKey: .key)
@@ -308,31 +307,31 @@ public struct PatchEdgeConfigItemsRequestItemsItemCreate: Codable, Sendable {
         self.value = value
         self.description = description
         self.clear = clear
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
+        try validateLength("key", self.key, min: nil, max: 256)
+        try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemCreate {
-    public init(from decoder: Decoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try validateLength("key", self.key, min: nil, max: 256)
-            try sdkValidatePattern("key", self.key, #"^[\w-]+$"#)
-        if let value = self.description {
+        operation = try container.sdkDecodeRequired(.operation)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
+        description = try container.sdkDecodeIfPresent(.description)
+        try validateLength("key", key, min: nil, max: 256)
+        try sdkValidatePattern("key", key, #"^[\w-]+$"#)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension PatchEdgeConfigItemsRequestItemsItemCreate {
-    public func encode(to encoder: Encoder) throws {
+public extension PatchEdgeConfigItemsRequestItemsItemCreate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(operation, forKey: .operation)
         try container.encode(key, forKey: .key)

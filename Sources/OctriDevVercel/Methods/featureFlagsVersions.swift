@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
-    public struct ListFlagVersionsOptions: Codable, Sendable {
+public extension FeatureFlagsMethods {
+    struct ListFlagVersionsOptions: Codable, Sendable {
         public var projectIdOrName: String
         public var flagIdOrSlug: String
         public var limit: Double?
@@ -51,7 +51,7 @@ extension FeatureFlagsMethods {
     ///   - withMetadata: Whether to include metadata
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listFlagVersions(
+    static func listFlagVersions(
         config: ClientConfig,
         options: ListFlagVersionsOptions,
         requestOptions: RequestOptions? = nil
@@ -67,7 +67,7 @@ extension FeatureFlagsMethods {
                 sdkPathParameter("projectIdOrName", options.projectIdOrName),
                 "/feature-flags/flags/",
                 sdkPathParameter("flagIdOrSlug", options.flagIdOrSlug),
-                "/versions"
+                "/versions",
             ].joined(),
             config: config,
             query: [
@@ -77,7 +77,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("withMetadata", value: options.withMetadata),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listFlagVersions", options: requestOptions)
+            ], decoder: .json, operationId: "listFlagVersions", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

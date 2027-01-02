@@ -32,14 +32,14 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkBitbucketDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -64,11 +64,11 @@ public struct UploadProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowI
     }
 }
 
-extension UploadProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.preset = try container.sdkDecodeRequired(.preset)
-        self.slugs = try container.sdkDecodeIfPresent(.slugs)
+        preset = try container.sdkDecodeRequired(.preset)
+        slugs = try container.sdkDecodeIfPresent(.slugs)
     }
 }
 
@@ -146,27 +146,27 @@ public struct CreateProjectEnvRequestBodyItem: Codable, Sendable {
     }
 }
 
-extension CreateProjectEnvRequestBodyItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectEnvRequestBodyItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.comment = try container.sdkDecodeIfPresent(.comment)
-        self.customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
-        if let value = self.gitBranch {
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        target = try container.sdkDecodeIfPresent(.target)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        comment = try container.sdkDecodeIfPresent(.comment)
+        customEnvironmentIds = try container.sdkDecodeIfPresent(.customEnvironmentIds)
+        if let value = gitBranch {
             try validateLength("gitBranch", value, min: nil, max: 250)
         }
-        if let value = self.comment {
+        if let value = comment {
             try validateLength("comment", value, min: nil, max: 500)
         }
     }
 }
 
-extension CreateProjectEnvRequestBodyItem {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateProjectEnvRequestBodyItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(key, forKey: .key)
         try container.encode(value, forKey: .value)
@@ -218,10 +218,10 @@ public struct CreateProjectResponseGitComments: Codable, Sendable {
     }
 }
 
-extension CreateProjectResponseGitComments {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseGitComments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.onCommit = try container.sdkDecodeRequired(.onCommit)
-        self.onPullRequest = try container.sdkDecodeRequired(.onPullRequest)
+        onCommit = try container.sdkDecodeRequired(.onCommit)
+        onPullRequest = try container.sdkDecodeRequired(.onPullRequest)
     }
 }

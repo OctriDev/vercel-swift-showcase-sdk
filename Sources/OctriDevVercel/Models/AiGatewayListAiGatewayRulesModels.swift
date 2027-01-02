@@ -19,11 +19,11 @@ public struct AiGatewayRuleList: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayRuleList {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayRuleList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
-        self.rules = try container.sdkDecodeRequired(.rules)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        rules = try container.sdkDecodeRequired(.rules)
     }
 }
 

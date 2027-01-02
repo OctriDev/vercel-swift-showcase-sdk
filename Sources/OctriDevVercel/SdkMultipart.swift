@@ -29,12 +29,12 @@ public struct SdkMultipartField: Sendable {
         Self(name: name, data: file.data, filename: file.filename, contentType: file.contentType)
     }
 
-    public static func scalar<T>(_ name: String, _ value: T) -> Self {
+    public static func scalar(_ name: String, _ value: some Any) -> Self {
         Self(name: name, data: Data(sdkWireString(value).utf8), filename: nil, contentType: nil)
     }
 
     /// What a union holds: the content of a file, a plain text, or a structure as JSON.
-    public static func json<T: Encodable>(_ name: String, _ value: T, contentType: String? = nil) throws -> Self {
+    public static func json(_ name: String, _ value: some Encodable, contentType: String? = nil) throws -> Self {
         if let content = (value as? SdkFileContent)?.fileContent {
             return Self(name: name, data: content, filename: name, contentType: "application/octet-stream")
         }
@@ -71,7 +71,9 @@ public func sdkEncodeMultipart(_ fields: [SdkMultipartField]) -> SdkEncodedMulti
             disposition += "; filename=\"\(safeFilename)\""
         }
         body.appendStr("\(disposition)\r\n")
-        if let contentType = field.contentType { body.appendStr("Content-Type: \(contentType)\r\n") }
+        if let contentType = field.contentType {
+            body.appendStr("Content-Type: \(contentType)\r\n")
+        }
         body.appendStr("\r\n")
         body.append(field.data)
         body.appendStr("\r\n")

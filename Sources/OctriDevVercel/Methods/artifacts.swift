@@ -9,8 +9,8 @@ import Foundation
 
 public enum ArtifactsMethods {}
 
-extension ArtifactsMethods {
-    public struct UploadArtifactOptions: Codable, Sendable {
+public extension ArtifactsMethods {
+    struct UploadArtifactOptions: Codable, Sendable {
         public var hash: String
         public var body: Data
         public var teamId: String?
@@ -70,7 +70,7 @@ extension ArtifactsMethods {
     ///     artifact.
     ///   - xArtifactDirtyHash: A hash representing uncommitted changes in the working
     ///     directory when this artifact was generated.
-    public static func uploadArtifact(
+    static func uploadArtifact(
         config: ClientConfig,
         options: UploadArtifactOptions,
         requestOptions: RequestOptions? = nil
@@ -114,7 +114,8 @@ extension ArtifactsMethods {
                 ("x-artifact-tag", sdkHeaderValue(options.xArtifactTag)),
                 ("x-artifact-sha", sdkHeaderValue(options.xArtifactSha)),
                 ("x-artifact-dirty-hash", sdkHeaderValue(options.xArtifactDirtyHash)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -12,7 +12,6 @@ public indirect enum GetConnectorTokenRequestSubject: Sendable {
 }
 
 extension GetConnectorTokenRequestSubject: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -45,23 +44,23 @@ extension GetConnectorTokenRequestSubject {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetConnectorTokenRequestSubjectTypeApp.self,
-            as: Self.getConnectorTokenRequestSubjectTypeApp,
+            as: getConnectorTokenRequestSubjectTypeApp,
             keeping: \.additionalProperties
         )
         closest.offer(
             GetConnectorTokenRequestSubjectTypeUser.self,
-            as: Self.getConnectorTokenRequestSubjectTypeUser,
+            as: getConnectorTokenRequestSubjectTypeUser,
             keeping: \.additionalProperties
         )
         closest.offer(
             GetConnectorTokenRequestSubjectTypeJwtBearer.self,
-            as: Self.getConnectorTokenRequestSubjectTypeJwtBearer,
+            as: getConnectorTokenRequestSubjectTypeJwtBearer,
             keeping: \.additionalProperties
         )
-        closest.offer(GetConnectorTokenRequestSubjectTypeToken.self, as: Self.getConnectorTokenRequestSubjectTypeToken)
+        closest.offer(GetConnectorTokenRequestSubjectTypeToken.self, as: getConnectorTokenRequestSubjectTypeToken)
         closest.offer(
             GetConnectorTokenRequestSubjectTypeOther.self,
-            as: Self.getConnectorTokenRequestSubjectTypeOther,
+            as: getConnectorTokenRequestSubjectTypeOther,
             keeping: \.additionalProperties
         )
     }
@@ -72,27 +71,27 @@ extension GetConnectorTokenRequestSubject {
         if let value = try? container.decode(
             GetConnectorTokenRequestSubjectTypeApp.self
         ) {
-            return             .getConnectorTokenRequestSubjectTypeApp(value)
+            return .getConnectorTokenRequestSubjectTypeApp(value)
         }
         if let value = try? container.decode(
             GetConnectorTokenRequestSubjectTypeUser.self
         ) {
-            return             .getConnectorTokenRequestSubjectTypeUser(value)
+            return .getConnectorTokenRequestSubjectTypeUser(value)
         }
         if let value = try? container.decode(
             GetConnectorTokenRequestSubjectTypeJwtBearer.self
         ) {
-            return             .getConnectorTokenRequestSubjectTypeJwtBearer(value)
+            return .getConnectorTokenRequestSubjectTypeJwtBearer(value)
         }
         if let value = try? container.decode(
             GetConnectorTokenRequestSubjectTypeToken.self
         ) {
-            return             .getConnectorTokenRequestSubjectTypeToken(value)
+            return .getConnectorTokenRequestSubjectTypeToken(value)
         }
         if let value = try? container.decode(
             GetConnectorTokenRequestSubjectTypeOther.self
         ) {
-            return             .getConnectorTokenRequestSubjectTypeOther(value)
+            return .getConnectorTokenRequestSubjectTypeOther(value)
         }
         return nil
     }
@@ -112,16 +111,16 @@ public struct GetConnectorTokenRequestSubjectTypeOther: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeOther {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeOther {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeOther {
-    public func encode(to encoder: Encoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeOther {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
@@ -160,20 +159,20 @@ public struct GetConnectorTokenRequestSubjectTypeJwtBearer: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeJwtBearer {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeJwtBearer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sub = try container.sdkDecodeIfPresent(.sub)
-        self.iss = try container.sdkDecodeIfPresent(.iss)
-        self.aud = try container.sdkDecodeIfPresent(.aud)
-        self.additionalClaims = try container.sdkDecodeIfPresent(.additionalClaims)
+        type = try container.sdkDecodeRequired(.type)
+        sub = try container.sdkDecodeIfPresent(.sub)
+        iss = try container.sdkDecodeIfPresent(.iss)
+        aud = try container.sdkDecodeIfPresent(.aud)
+        additionalClaims = try container.sdkDecodeIfPresent(.additionalClaims)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeJwtBearer {
-    public func encode(to encoder: Encoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeJwtBearer {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
@@ -199,11 +198,11 @@ public struct GetConnectorTokenRequestSubjectTypeToken: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeToken {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.token = try container.sdkDecodeRequired(.token)
+        type = try container.sdkDecodeRequired(.type)
+        token = try container.sdkDecodeRequired(.token)
     }
 }
 
@@ -219,10 +218,10 @@ public struct GetConnectorTokenRequestSubjectTypeOtherValue: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeOtherValue {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeOtherValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -246,18 +245,18 @@ public struct GetConnectorTokenRequestSubjectTypeUser: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeUser {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.issuer = try container.sdkDecodeIfPresent(.issuer)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        issuer = try container.sdkDecodeIfPresent(.issuer)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeUser {
-    public func encode(to encoder: Encoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeUser {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
@@ -280,16 +279,16 @@ public struct GetConnectorTokenRequestSubjectTypeApp: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeApp {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension GetConnectorTokenRequestSubjectTypeApp {
-    public func encode(to encoder: Encoder) throws {
+public extension GetConnectorTokenRequestSubjectTypeApp {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)

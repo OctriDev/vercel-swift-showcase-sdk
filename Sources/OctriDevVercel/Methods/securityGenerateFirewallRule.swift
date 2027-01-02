@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// Generates a firewall rule from a natural-language description for the selected project or team context. Use
     /// `projectId`, `teamId`, or `slug` to scope the request, then inspect the returned `rule` or `error`.
     ///
@@ -16,7 +16,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func generateFirewallRule(
+    static func generateFirewallRule(
         config: ClientConfig,
         projectId: String? = nil,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension SecurityMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "generateFirewallRule", options: requestOptions)
+            ], decoder: .json, operationId: "generateFirewallRule", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

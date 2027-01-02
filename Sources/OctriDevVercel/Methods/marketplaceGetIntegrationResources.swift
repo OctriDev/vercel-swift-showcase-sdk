@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Lists the resources associated with an integration installation. Use the installation identifier to retrieve its
     /// resources, including each resource's partner and product identifiers and its name.
     ///
     /// Get all resources for a given installation ID.
-    public static func getIntegrationResources(
+    static func getIntegrationResources(
         config: ClientConfig,
         integrationConfigurationId: String,
         requestOptions: RequestOptions? = nil
@@ -22,7 +22,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/resources"
+                "/resources",
             ].joined(),
             config: config,
             decoder: .json,
@@ -42,7 +42,7 @@ extension MarketplaceMethods {
     ///     (installation) the resource belongs to
     ///   - resourceId: The ID provided by the 3rd party provider for the given
     ///     resource
-    public static func getIntegrationResource(
+    static func getIntegrationResource(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
@@ -54,7 +54,7 @@ extension MarketplaceMethods {
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/resources/",
-                sdkPathParameter("resourceId", resourceId)
+                sdkPathParameter("resourceId", resourceId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -68,7 +68,7 @@ extension MarketplaceMethods {
     /// installation and resource to remove. A 204 response confirms the deletion without returning a response body.
     ///
     /// Delete a resource owned by the selected installation ID.
-    public static func deleteIntegrationResource(
+    static func deleteIntegrationResource(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
@@ -80,7 +80,7 @@ extension MarketplaceMethods {
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/resources/",
-                sdkPathParameter("resourceId", resourceId)
+                sdkPathParameter("resourceId", resourceId),
             ].joined(),
             config: config,
             decoder: .empty,

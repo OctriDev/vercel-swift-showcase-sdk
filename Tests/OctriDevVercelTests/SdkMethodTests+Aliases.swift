@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("assignAlias")
         let actual = try await client.aliases.assignAlias(
-                    id: example.argument("id"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    alias: "my-alias.vercel.app",
-                    redirect: example.argument("redirect")
-                )
+            id: example.argument("id"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            alias: "my-alias.vercel.app",
+            redirect: example.argument("redirect")
+        )
         try example.expect(actual)
     }
 
@@ -23,10 +23,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAlias")
         let actual = try await client.aliases.deleteAlias(
-                    aliasId: example.argument("aliasId"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            aliasId: example.argument("aliasId"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -34,14 +34,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAlias")
         let actual = try await client.aliases.getAlias(
-                    idOrAlias: "example.vercel.app",
-                    from: 1540095775951,
-                    projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    since: 1540095775941,
-                    until: 1540095775951,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrAlias: "example.vercel.app",
+            from: 1_540_095_775_951,
+            projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+            since: 1_540_095_775_941,
+            until: 1_540_095_775_951,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -49,18 +49,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAliases")
         let actual = try await client.aliases.list(
-                    options: AliasesMethods.ListAliasesOptions(
-                        domain: example.argument("domain"),
-                        from: 1540095775951,
-                        limit: 10,
-                        projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                        since: 1540095775941,
-                        until: 1540095775951,
-                        rollbackDeploymentId: "dpl_XXX",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: AliasesMethods.ListAliasesOptions(
+                domain: example.argument("domain"),
+                from: 1_540_095_775_951,
+                limit: 10,
+                projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+                since: 1_540_095_775_941,
+                until: 1_540_095_775_951,
+                rollbackDeploymentId: "dpl_XXX",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -68,10 +68,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAliasesForDeployment")
         let actual = try await client.aliases.listForDeployment(
-                    id: "dpl_FjvFJncQHQcZMznrUm9EoB8sFuPa",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "dpl_FjvFJncQHQcZMznrUm9EoB8sFuPa",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -79,11 +79,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("patchUrlProtectionBypass")
         let actual = try await client.aliases.patchUrlProtectionBypass(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    body: example.argument("body")
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 }

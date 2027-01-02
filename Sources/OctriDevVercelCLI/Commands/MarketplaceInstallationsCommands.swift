@@ -46,7 +46,7 @@ enum MarketplaceInstallationsCommands: CommandGroup {
                 "--notification",
                 "--extras",
                 "--secrets",
-                "--custom-claims"
+                "--custom-claims",
             ],
             run: runImportResource
         ),
@@ -61,7 +61,7 @@ enum MarketplaceInstallationsCommands: CommandGroup {
                 "--notification",
                 "--extras",
                 "--secrets",
-                "--custom-claims"
+                "--custom-claims",
             ],
             run: runUpdateResource
         ),
@@ -92,7 +92,7 @@ enum MarketplaceInstallationsCommands: CommandGroup {
                 "--integration-configuration-id",
                 "--integration-product-id-or-slug",
                 "--resource-id",
-                "--secrets"
+                "--secrets",
             ],
             optional: ["--partial"],
             run: runUpdateResourceSecrets
@@ -368,63 +368,70 @@ enum MarketplaceInstallationsCommands: CommandGroup {
         _ arguments: CLIArguments,
         config: ClientConfig
     ) async throws {
-        _ = try await MarketplaceMethods.createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
-            config: config,
-            integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
-            resourceId: arguments.requiredString("--resource-id"),
-            items: arguments.requiredDecoded(
-                "--items",
-                as: CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsList.self
+        _ = try await MarketplaceMethods
+            .createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
+                config: config,
+                integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
+                resourceId: arguments.requiredString("--resource-id"),
+                items: arguments.requiredDecoded(
+                    "--items",
+                    as: CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsItemsList
+                        .self
+                )
             )
-        )
     }
 
     private static func runUpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
         _ arguments: CLIArguments,
         config: ClientConfig
     ) async throws {
-        _ = try await MarketplaceMethods.updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            config: config,
-            options: MarketplaceMethods.UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions(
-                integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
-                resourceId: arguments.requiredString("--resource-id"),
-                itemId: arguments.requiredString("--item-id"),
-                slug: arguments.requiredString("--slug"),
-                origin: arguments.requiredString("--origin"),
-                name: arguments.optionalString("--name"),
-                category: arguments.optionalDecoded(
-                    "--category",
-                    as: UpdateInstallationsByIntegrationConfigurationIdResourcesByIdExperimentationItemsByIdRequestBodyCategory.self
-                ),
-                description: arguments.optionalString("--description"),
-                isArchived: arguments.optionalBool("--is-archived"),
-                createdAt: arguments.optionalDouble("--created-at"),
-                updatedAt: arguments.optionalDouble("--updated-at")
+        _ = try await MarketplaceMethods
+            .updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                config: config,
+                options: MarketplaceMethods
+                    .UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions(
+                        integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
+                        resourceId: arguments.requiredString("--resource-id"),
+                        itemId: arguments.requiredString("--item-id"),
+                        slug: arguments.requiredString("--slug"),
+                        origin: arguments.requiredString("--origin"),
+                        name: arguments.optionalString("--name"),
+                        category: arguments.optionalDecoded(
+                            "--category",
+                            as: UpdateInstallationsByIntegrationConfigurationIdResourcesByIdExperimentationItemsByIdRequestBodyCategory
+                                .self
+                        ),
+                        description: arguments.optionalString("--description"),
+                        isArchived: arguments.optionalBool("--is-archived"),
+                        createdAt: arguments.optionalDouble("--created-at"),
+                        updatedAt: arguments.optionalDouble("--updated-at")
+                    )
             )
-        )
     }
 
     private static func runDeleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
         _ arguments: CLIArguments,
         config: ClientConfig
     ) async throws {
-        _ = try await MarketplaceMethods.deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-            config: config,
-            integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
-            resourceId: arguments.requiredString("--resource-id"),
-            itemId: arguments.requiredString("--item-id")
-        )
+        _ = try await MarketplaceMethods
+            .deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                config: config,
+                integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
+                resourceId: arguments.requiredString("--resource-id"),
+                itemId: arguments.requiredString("--item-id")
+            )
     }
 
     private static func runHeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         _ arguments: CLIArguments,
         config: ClientConfig
     ) async throws {
-        _ = try await MarketplaceMethods.headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            config: config,
-            integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
-            resourceId: arguments.requiredString("--resource-id")
-        )
+        _ = try await MarketplaceMethods
+            .headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                config: config,
+                integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
+                resourceId: arguments.requiredString("--resource-id")
+            )
     }
 
     private static func runGetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
@@ -432,11 +439,12 @@ enum MarketplaceInstallationsCommands: CommandGroup {
         config: ClientConfig
     ) async throws {
         try await printAnswer(
-            MarketplaceMethods.getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-                config: config,
-                integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
-                resourceId: arguments.requiredString("--resource-id")
-            )
+            MarketplaceMethods
+                .getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                    config: config,
+                    integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
+                    resourceId: arguments.requiredString("--resource-id")
+                )
         )
     }
 }

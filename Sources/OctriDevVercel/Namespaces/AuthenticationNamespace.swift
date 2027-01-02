@@ -27,7 +27,7 @@ public final class AuthenticationNamespace: Sendable {
         body: ExchangeSsoTokenRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExchangeSsoTokenResponse {
-        return try await AuthenticationMethods.exchangeSsoToken(
+        try await AuthenticationMethods.exchangeSsoToken(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -39,7 +39,7 @@ public final class AuthenticationNamespace: Sendable {
     ///
     /// Retrieve a list of the current User's authentication tokens.
     public func listAuthTokens(requestOptions: RequestOptions? = nil) async throws -> ListAuthTokensResponse {
-        return try await AuthenticationMethods.listAuthTokens(config: config, requestOptions: requestOptions)
+        try await AuthenticationMethods.listAuthTokens(config: config, requestOptions: requestOptions)
     }
 
     /// Creates an authentication token for the authenticated user, optionally scoped to a team or project and with an
@@ -56,7 +56,7 @@ public final class AuthenticationNamespace: Sendable {
         projectId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAuthTokenResponse {
-        return try await AuthenticationMethods.createAuthToken(
+        try await AuthenticationMethods.createAuthToken(
             config: config,
             name: name,
             teamId: teamId,
@@ -75,7 +75,7 @@ public final class AuthenticationNamespace: Sendable {
         tokenId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetAuthTokenResponse {
-        return try await AuthenticationMethods.getAuthToken(
+        try await AuthenticationMethods.getAuthToken(
             config: config,
             tokenId: tokenId,
             requestOptions: requestOptions
@@ -93,7 +93,7 @@ public final class AuthenticationNamespace: Sendable {
         logoutSource: DeleteAuthTokenLogoutSource? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteAuthTokenResponse {
-        return try await AuthenticationMethods.deleteAuthToken(
+        try await AuthenticationMethods.deleteAuthToken(
             config: config,
             tokenId: tokenId,
             reason: reason,

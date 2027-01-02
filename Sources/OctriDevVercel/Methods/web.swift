@@ -24,7 +24,8 @@ public enum WebMethods {
             config: config,
             query: [
                 SdkQueryParameter("projectId", value: projectId),
-            ], body: requestBody, decoder: .json, operationId: "createWebInsightsToggle", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createWebInsightsToggle", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -34,6 +35,6 @@ struct CreateWebInsightsToggleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encode(value, forKey: SdkCodingKey("value"))
     }
 }

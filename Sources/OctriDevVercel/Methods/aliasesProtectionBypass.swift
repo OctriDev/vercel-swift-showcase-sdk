@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AliasesMethods {
+public extension AliasesMethods {
     /// Updates protection-bypass settings for an alias or deployment URL. Use the request body to configure a shareable
     /// link, user-scoped access, or an override for access behavior. The `ttl` value for a shareable link cannot exceed
     /// 63,072,000 seconds.
@@ -20,7 +20,7 @@ extension AliasesMethods {
     ///   - id: The alias or deployment ID
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func patchUrlProtectionBypass(
+    static func patchUrlProtectionBypass(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -36,10 +36,11 @@ extension AliasesMethods {
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "patchUrlProtectionBypass",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

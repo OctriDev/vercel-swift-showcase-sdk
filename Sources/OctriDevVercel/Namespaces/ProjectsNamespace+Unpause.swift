@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Unpauses a project identified by its project ID. Use `teamId` or `slug` to select the team context when needed.
     /// When the project enables automatic assignment of custom production domains, unpausing also unblocks its active
     /// production deployment.
@@ -16,13 +16,13 @@ extension ProjectsNamespace {
     /// request will fail with 400 status code. If the project enables auto assigning custom production domains and
     /// unblocks the active Production Deployment then the request will return with 200 status code.
     @discardableResult
-    public func unpause(
+    func unpause(
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.unpauseProject(
+        try await ProjectsMethods.unpauseProject(
             config: config,
             projectId: projectId,
             teamId: teamId,

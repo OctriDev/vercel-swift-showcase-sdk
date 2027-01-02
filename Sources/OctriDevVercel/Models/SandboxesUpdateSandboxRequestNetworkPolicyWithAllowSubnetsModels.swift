@@ -18,11 +18,11 @@ public struct UpdateSandboxRequestNetworkPolicyWithAllowSubnets: Codable, Sendab
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithAllowSubnets {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithAllowSubnets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allow = try container.sdkDecodeIfPresent(.allow)
-        self.deny = try container.sdkDecodeIfPresent(.deny)
+        allow = try container.sdkDecodeIfPresent(.allow)
+        deny = try container.sdkDecodeIfPresent(.deny)
     }
 }
 
@@ -45,11 +45,11 @@ public struct UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchPa
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchPath {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchPath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exact = try container.sdkDecodeIfPresent(.exact)
-        self.startsWith = try container.sdkDecodeIfPresent(.startsWith)
+        exact = try container.sdkDecodeIfPresent(.exact)
+        startsWith = try container.sdkDecodeIfPresent(.startsWith)
     }
 }
 
@@ -73,11 +73,11 @@ public struct UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchHe
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -97,11 +97,11 @@ public struct UpdateSandboxResponseWithOnlyRoutesAndSandbox: Codable, Sendable {
     }
 }
 
-extension UpdateSandboxResponseWithOnlyRoutesAndSandbox {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxResponseWithOnlyRoutesAndSandbox {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.routes = try container.sdkDecodeRequired(.routes)
-        self.sandbox = try container.sdkDecodeRequired(.sandbox)
+        routes = try container.sdkDecodeRequired(.routes)
+        sandbox = try container.sdkDecodeRequired(.sandbox)
     }
 }
 
@@ -141,13 +141,13 @@ public struct UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueI
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.transform = try container.sdkDecodeIfPresent(.transform)
-        self.forwardUrl = try container.sdkDecodeIfPresent(.forwardUrl)
-        self.response = try container.sdkDecodeIfPresent(.response)
+        match = try container.sdkDecodeIfPresent(.match)
+        transform = try container.sdkDecodeIfPresent(.transform)
+        forwardUrl = try container.sdkDecodeIfPresent(.forwardUrl)
+        response = try container.sdkDecodeIfPresent(.response)
     }
 }
 
@@ -196,13 +196,13 @@ public struct UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueI
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItemMatch {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItemMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.method = try container.sdkDecodeIfPresent(.method)
-        self.queryString = try container.sdkDecodeIfPresent(.queryString)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
+        path = try container.sdkDecodeIfPresent(.path)
+        method = try container.sdkDecodeIfPresent(.method)
+        queryString = try container.sdkDecodeIfPresent(.queryString)
+        headers = try container.sdkDecodeIfPresent(.headers)
     }
 }
 
@@ -226,11 +226,11 @@ public struct UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueI
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItemMatchHeadersItemValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItemMatchHeadersItemValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exact = try container.sdkDecodeIfPresent(.exact)
-        self.startsWith = try container.sdkDecodeIfPresent(.startsWith)
+        exact = try container.sdkDecodeIfPresent(.exact)
+        startsWith = try container.sdkDecodeIfPresent(.startsWith)
     }
 }
 
@@ -240,7 +240,6 @@ public indirect enum UpdateSandboxRequestKeepLastSnapshotsObjectExpiration: Send
 }
 
 extension UpdateSandboxRequestKeepLastSnapshotsObjectExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -307,38 +306,38 @@ public struct UpdateSandboxRequestKeepLastSnapshotsObject: Codable, Sendable {
         self.expiration = expiration
         self.deleteEvicted = deleteEvicted
         self.clear = clear
-            try validateRange(
-                "count",
-                Double(self.count),
-                min: 1,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "count",
+            Double(self.count),
+            min: 1,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension UpdateSandboxRequestKeepLastSnapshotsObject {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestKeepLastSnapshotsObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.deleteEvicted = try container.sdkDecodeIfPresent(.deleteEvicted)
-            try validateRange(
-                "count",
-                Double(self.count),
-                min: 1,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        count = try container.sdkDecodeRequired(.count)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        deleteEvicted = try container.sdkDecodeIfPresent(.deleteEvicted)
+        try validateRange(
+            "count",
+            Double(count),
+            min: 1,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension UpdateSandboxRequestKeepLastSnapshotsObject {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateSandboxRequestKeepLastSnapshotsObject {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(count, forKey: .count)
         try container.encodeIfPresent(expiration, forKey: .expiration)
@@ -366,11 +365,11 @@ public struct UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchHe
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchHeadersItemValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exact = try container.sdkDecodeIfPresent(.exact)
-        self.startsWith = try container.sdkDecodeIfPresent(.startsWith)
+        exact = try container.sdkDecodeIfPresent(.exact)
+        startsWith = try container.sdkDecodeIfPresent(.startsWith)
     }
 }
 
@@ -380,7 +379,6 @@ public indirect enum UpdateSandboxRequestNetworkPolicyWithAllowAllow: Sendable {
 }
 
 extension UpdateSandboxRequestNetworkPolicyWithAllowAllow: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -454,13 +452,13 @@ public struct UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatch: 
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatch {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.method = try container.sdkDecodeIfPresent(.method)
-        self.queryString = try container.sdkDecodeIfPresent(.queryString)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
+        path = try container.sdkDecodeIfPresent(.path)
+        method = try container.sdkDecodeIfPresent(.method)
+        queryString = try container.sdkDecodeIfPresent(.queryString)
+        headers = try container.sdkDecodeIfPresent(.headers)
     }
 }
 
@@ -484,11 +482,11 @@ public struct UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueI
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItemMatchQueryStringItemValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithAllowAllowObjectListMapValueItemMatchQueryStringItemValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exact = try container.sdkDecodeIfPresent(.exact)
-        self.startsWith = try container.sdkDecodeIfPresent(.startsWith)
+        exact = try container.sdkDecodeIfPresent(.exact)
+        startsWith = try container.sdkDecodeIfPresent(.startsWith)
     }
 }
 
@@ -512,11 +510,11 @@ public struct UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchQu
     }
 }
 
-extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSandboxRequestNetworkPolicyWithModeInjectionRulesItemMatchQueryStringItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 

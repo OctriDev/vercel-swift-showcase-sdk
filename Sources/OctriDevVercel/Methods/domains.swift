@@ -9,7 +9,7 @@ import Foundation
 
 public enum DomainsMethods {}
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Retrieves information about a domain registered to an account or team. Use `teamId` or `slug` to make the
     /// request on behalf of a team.
     ///
@@ -19,7 +19,7 @@ extension DomainsMethods {
     ///   - domain: The name of the domain.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDomains(
+    static func getDomains(
         config: ClientConfig,
         domain: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension DomainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDomains", options: requestOptions)
+            ], decoder: .json, operationId: "getDomains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

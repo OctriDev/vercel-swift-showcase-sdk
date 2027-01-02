@@ -9,7 +9,6 @@ public indirect enum CreateDeploymentRequestFilesItem: Sendable {
 }
 
 extension CreateDeploymentRequestFilesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension CreateDeploymentRequestFilesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateDeploymentRequestFilesItemInlinedFile.self,
-            as: Self.createDeploymentRequestFilesItemInlinedFile
+            as: createDeploymentRequestFilesItemInlinedFile
         )
         closest.offer(
             CreateDeploymentRequestFilesItemUploadedFile.self,
-            as: Self.createDeploymentRequestFilesItemUploadedFile
+            as: createDeploymentRequestFilesItemUploadedFile
         )
     }
 }
@@ -53,12 +52,12 @@ extension CreateDeploymentRequestFilesItem {
         if let value = try? container.decode(
             CreateDeploymentRequestFilesItemInlinedFile.self
         ) {
-            return             .createDeploymentRequestFilesItemInlinedFile(value)
+            return .createDeploymentRequestFilesItemInlinedFile(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestFilesItemUploadedFile.self
         ) {
-            return             .createDeploymentRequestFilesItemUploadedFile(value)
+            return .createDeploymentRequestFilesItemUploadedFile(value)
         }
         return nil
     }
@@ -77,7 +76,6 @@ public indirect enum CreateDeploymentRequestGitSource: Sendable {
 }
 
 extension CreateDeploymentRequestGitSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -113,28 +111,28 @@ extension CreateDeploymentRequestGitSource: Codable {
 
 extension CreateDeploymentRequestGitSource {
     static func offerMembersFromCreateDeploymentRequestGitSourceVercel(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CreateDeploymentRequestGitSourceVercel.self, as: Self.createDeploymentRequestGitSourceVercel)
-        closest.offer(CreateDeploymentRequestGitSourceGithub.self, as: Self.createDeploymentRequestGitSourceGithub)
+        closest.offer(CreateDeploymentRequestGitSourceVercel.self, as: createDeploymentRequestGitSourceVercel)
+        closest.offer(CreateDeploymentRequestGitSourceGithub.self, as: createDeploymentRequestGitSourceGithub)
         closest.offer(
             CreateDeploymentRequestGitSourceGithubWithOrg.self,
-            as: Self.createDeploymentRequestGitSourceGithubWithOrg
+            as: createDeploymentRequestGitSourceGithubWithOrg
         )
         closest.offer(
             CreateDeploymentRequestGitSourceGithubLimited.self,
-            as: Self.createDeploymentRequestGitSourceGithubLimited
+            as: createDeploymentRequestGitSourceGithubLimited
         )
         closest.offer(
             CreateDeploymentRequestGitSourceGithubLimitedWithOrg.self,
-            as: Self.createDeploymentRequestGitSourceGithubLimitedWithOrg
+            as: createDeploymentRequestGitSourceGithubLimitedWithOrg
         )
-        closest.offer(CreateDeploymentRequestGitSourceGitlab.self, as: Self.createDeploymentRequestGitSourceGitlab)
+        closest.offer(CreateDeploymentRequestGitSourceGitlab.self, as: createDeploymentRequestGitSourceGitlab)
         closest.offer(
             CreateDeploymentRequestGitSourceBitbucket.self,
-            as: Self.createDeploymentRequestGitSourceBitbucket
+            as: createDeploymentRequestGitSourceBitbucket
         )
         closest.offer(
             CreateDeploymentRequestGitSourceBitbucketWithOwner.self,
-            as: Self.createDeploymentRequestGitSourceBitbucketWithOwner
+            as: createDeploymentRequestGitSourceBitbucketWithOwner
         )
     }
 }
@@ -143,7 +141,7 @@ extension CreateDeploymentRequestGitSource {
     static func offerMembersFromCreateDeploymentRequestGitSourceCursorOrigin(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateDeploymentRequestGitSourceCursorOrigin.self,
-            as: Self.createDeploymentRequestGitSourceCursorOrigin
+            as: createDeploymentRequestGitSourceCursorOrigin
         )
     }
 }
@@ -153,47 +151,47 @@ extension CreateDeploymentRequestGitSource {
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceVercel.self
         ) {
-            return             .createDeploymentRequestGitSourceVercel(value)
+            return .createDeploymentRequestGitSourceVercel(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceGithub.self
         ) {
-            return             .createDeploymentRequestGitSourceGithub(value)
+            return .createDeploymentRequestGitSourceGithub(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceGithubWithOrg.self
         ) {
-            return             .createDeploymentRequestGitSourceGithubWithOrg(value)
+            return .createDeploymentRequestGitSourceGithubWithOrg(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceGithubLimited.self
         ) {
-            return             .createDeploymentRequestGitSourceGithubLimited(value)
+            return .createDeploymentRequestGitSourceGithubLimited(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceGithubLimitedWithOrg.self
         ) {
-            return             .createDeploymentRequestGitSourceGithubLimitedWithOrg(value)
+            return .createDeploymentRequestGitSourceGithubLimitedWithOrg(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceGitlab.self
         ) {
-            return             .createDeploymentRequestGitSourceGitlab(value)
+            return .createDeploymentRequestGitSourceGitlab(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceBitbucket.self
         ) {
-            return             .createDeploymentRequestGitSourceBitbucket(value)
+            return .createDeploymentRequestGitSourceBitbucket(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceBitbucketWithOwner.self
         ) {
-            return             .createDeploymentRequestGitSourceBitbucketWithOwner(value)
+            return .createDeploymentRequestGitSourceBitbucketWithOwner(value)
         }
         if let value = try? container.decode(
             CreateDeploymentRequestGitSourceCursorOrigin.self
         ) {
-            return             .createDeploymentRequestGitSourceCursorOrigin(value)
+            return .createDeploymentRequestGitSourceCursorOrigin(value)
         }
         return nil
     }
@@ -205,7 +203,6 @@ public indirect enum CreateDeploymentResponse: Sendable {
 }
 
 extension CreateDeploymentResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -233,8 +230,8 @@ extension CreateDeploymentResponse: Codable {
 
 extension CreateDeploymentResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CreateDeploymentResponseWithoutBootedAt.self, as: Self.createDeploymentResponseWithoutBootedAt)
-        closest.offer(CreateDeploymentResponseLambdas.self, as: Self.createDeploymentResponseLambdas)
+        closest.offer(CreateDeploymentResponseWithoutBootedAt.self, as: createDeploymentResponseWithoutBootedAt)
+        closest.offer(CreateDeploymentResponseLambdas.self, as: createDeploymentResponseLambdas)
     }
 }
 
@@ -243,7 +240,7 @@ extension CreateDeploymentResponse {
         if let value = try? container.decode(
             CreateDeploymentResponseWithoutBootedAt.self
         ) {
-            return             .createDeploymentResponseWithoutBootedAt(value)
+            return .createDeploymentResponseWithoutBootedAt(value)
         }
         if let value = try? container.decode(CreateDeploymentResponseLambdas.self) {
             return .createDeploymentResponseLambdas(value)
@@ -306,20 +303,20 @@ public struct CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemH
     }
 }
 
-extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemHostValueObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemHostValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -329,7 +326,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesItemExperimentalServ
 }
 
 extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigIncludeFiles: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -391,13 +387,13 @@ public struct CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2B
     }
 }
 
-extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BindingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.env = try container.sdkDecodeRequired(.env)
-        self.format = try container.sdkDecodeRequired(.format)
-        self.service = try container.sdkDecodeRequired(.service)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        env = try container.sdkDecodeRequired(.env)
+        format = try container.sdkDecodeRequired(.format)
+        service = try container.sdkDecodeRequired(.service)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -407,7 +403,6 @@ public indirect enum CreateDeploymentResponseLambdasGitSourceGitlabProjectId: Se
 }
 
 extension CreateDeploymentResponseLambdasGitSourceGitlabProjectId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -453,7 +448,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesItemExperimentalServ
 }
 
 extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -485,11 +479,11 @@ extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2Rewri
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHost.self,
-            as: Self.createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHost
+            as: createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHost
         )
         closest.offer(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKey.self,
-            as: Self.createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKey
+            as: createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKey
         )
     }
 }
@@ -499,12 +493,14 @@ extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2Rewri
         if let value = try? container.decode(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHost.self
         ) {
-            return             .createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHost(value)
+            return .createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemHost(value)
         }
         if let value = try? container.decode(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKey.self
         ) {
-            return             .createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKey(value)
+            return .createDeploymentResponseLambdasServicesItemExperimentalServicesV2RewritesItemMissingItemWithKey(
+                value
+            )
         }
         return nil
     }
@@ -516,7 +512,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesItemExperimentalServ
 }
 
 extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemMissingItemHostValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Rejects attempts to delete a blob from a Docker Registry repository because blob deletion is intentionally
     /// unsupported. Use the team, project, repository, and digest path components to identify the blob involved in the
     /// request. The operation follows the behavior of most public registries.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - digest: Content-addressable digest (algorithm:hex).
-    public static func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+    static func deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -50,7 +50,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/blobs/",
-                sdkPathParameter("digest", digest)
+                sdkPathParameter("digest", digest),
             ].joined(),
             config: config,
             decoder: .empty,

@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GetMicrofrontendsInGroupResponseProjectsItemPermissions {
+public extension GetMicrofrontendsInGroupResponseProjectsItemPermissions {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         accessGroup: [ACLAction]? = nil,
         agent: [ACLAction]? = nil,
         aiGatewayApiKey: [ACLAction]? = nil,
@@ -611,11 +611,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBui
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBuildsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentBuildsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.use = try container.sdkDecodeRequired(.use)
-        self.dest = try container.sdkDecodeIfPresent(.dest)
-        self.src = try container.sdkDecodeIfPresent(.src)
+        use = try container.sdkDecodeRequired(.use)
+        dest = try container.sdkDecodeIfPresent(.dest)
+        src = try container.sdkDecodeIfPresent(.src)
     }
 }

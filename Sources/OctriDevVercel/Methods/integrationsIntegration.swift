@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IntegrationsMethods {
+public extension IntegrationsMethods {
     /// Lists billing plans for an integration and product. Use `integrationIdOrSlug` and `productIdOrSlug` to identify
     /// them, and use `source` to filter by the source of the request. You can also provide `integrationConfigurationId`
     /// or `metadata` to scope the plan lookup.
@@ -17,7 +17,7 @@ extension IntegrationsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getBillingPlans(
+    static func getBillingPlans(
         config: ClientConfig,
         integrationIdOrSlug: String,
         productIdOrSlug: String,
@@ -35,7 +35,7 @@ extension IntegrationsMethods {
                 sdkPathParameter("integrationIdOrSlug", integrationIdOrSlug),
                 "/products/",
                 sdkPathParameter("productIdOrSlug", productIdOrSlug),
-                "/plans"
+                "/plans",
             ].joined(),
             config: config,
             query: [
@@ -44,7 +44,8 @@ extension IntegrationsMethods {
                 SdkQueryParameter("source", value: source),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getBillingPlans", options: requestOptions)
+            ], decoder: .json, operationId: "getBillingPlans", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

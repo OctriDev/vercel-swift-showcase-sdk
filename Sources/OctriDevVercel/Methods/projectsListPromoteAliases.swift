@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Lists aliases associated with the latest promotion request for a project and their mapping status. Use `since`
     /// and `until` to filter by creation time, and `failedOnly` to limit results to aliases that failed to map to the
     /// requested deployment. Use `limit` to cap the number of aliases returned.
@@ -22,7 +22,7 @@ extension ProjectsMethods {
     ///     requested deployment
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listPromoteAliases(
+    static func listPromoteAliases(
         config: ClientConfig,
         projectId: String,
         limit: Double? = nil,
@@ -33,7 +33,7 @@ extension ProjectsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListPromoteAliasesResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), max: 100)
         }
 
@@ -48,7 +48,8 @@ extension ProjectsMethods {
                 SdkQueryParameter("failedOnly", value: failedOnly),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listPromoteAliases", options: requestOptions)
+            ], decoder: .json, operationId: "listPromoteAliases", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

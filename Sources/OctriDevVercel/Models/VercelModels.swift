@@ -15,8 +15,8 @@ public struct VercelForbiddenError: Codable, Sendable {
     }
 }
 
-extension VercelForbiddenError {
-    public init(from decoder: Decoder) throws {
+public extension VercelForbiddenError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -37,11 +37,11 @@ public struct VercelForbiddenErrorError: Codable, Sendable {
     }
 }
 
-extension VercelForbiddenErrorError {
-    public init(from decoder: Decoder) throws {
+public extension VercelForbiddenErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -60,11 +60,11 @@ public struct VercelBadRequestErrorError: Codable, Sendable {
     }
 }
 
-extension VercelBadRequestErrorError {
-    public init(from decoder: Decoder) throws {
+public extension VercelBadRequestErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -80,8 +80,8 @@ public struct VercelNotFoundError: Codable, Sendable {
     }
 }
 
-extension VercelNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension VercelNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -102,11 +102,11 @@ public struct VercelNotFoundErrorError: Codable, Sendable {
     }
 }
 
-extension VercelNotFoundErrorError {
-    public init(from decoder: Decoder) throws {
+public extension VercelNotFoundErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -122,8 +122,8 @@ public struct VercelRateLimitError: Codable, Sendable {
     }
 }
 
-extension VercelRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension VercelRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -144,11 +144,11 @@ public struct VercelBaseError: Codable, Sendable {
     }
 }
 
-extension VercelBaseError {
-    public init(from decoder: Decoder) throws {
+public extension VercelBaseError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -164,8 +164,8 @@ public struct VercelBadRequestError: Codable, Sendable {
     }
 }
 
-extension VercelBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension VercelBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -189,11 +189,11 @@ public struct VercelRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension VercelRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension VercelRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeIfPresent(.limit)
     }
 }

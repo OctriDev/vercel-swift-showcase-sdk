@@ -16,7 +16,6 @@ public indirect enum DeleteProjectAvatarResponseMicrofrontends: Sendable {
 }
 
 extension DeleteProjectAvatarResponseMicrofrontends: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,7 +36,8 @@ extension DeleteProjectAvatarResponseMicrofrontends: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .deleteProjectAvatarResponseMicrofrontendsWithIsDefaultApp(value): try container.encode(value)
-        case let .deleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value): try container.encode(value)
+        case let .deleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value): try container
+            .encode(value)
         case let .deleteProjectAvatarResponseMicrofrontendsWithEnabledFalse(value): try container.encode(value)
         }
     }
@@ -47,15 +47,15 @@ extension DeleteProjectAvatarResponseMicrofrontends {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DeleteProjectAvatarResponseMicrofrontendsWithIsDefaultApp.self,
-            as: Self.deleteProjectAvatarResponseMicrofrontendsWithIsDefaultApp
+            as: deleteProjectAvatarResponseMicrofrontendsWithIsDefaultApp
         )
         closest.offer(
             DeleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self,
-            as: Self.deleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
+            as: deleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
         )
         closest.offer(
             DeleteProjectAvatarResponseMicrofrontendsWithEnabledFalse.self,
-            as: Self.deleteProjectAvatarResponseMicrofrontendsWithEnabledFalse
+            as: deleteProjectAvatarResponseMicrofrontendsWithEnabledFalse
         )
     }
 }
@@ -65,17 +65,17 @@ extension DeleteProjectAvatarResponseMicrofrontends {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseMicrofrontendsWithIsDefaultApp.self
         ) {
-            return             .deleteProjectAvatarResponseMicrofrontendsWithIsDefaultApp(value)
+            return .deleteProjectAvatarResponseMicrofrontendsWithIsDefaultApp(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self
         ) {
-            return             .deleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value)
+            return .deleteProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseMicrofrontendsWithEnabledFalse.self
         ) {
-            return             .deleteProjectAvatarResponseMicrofrontendsWithEnabledFalse(value)
+            return .deleteProjectAvatarResponseMicrofrontendsWithEnabledFalse(value)
         }
         return nil
     }
@@ -89,7 +89,6 @@ public indirect enum DeleteProjectAvatarResponseTrustedIps: Sendable {
 }
 
 extension DeleteProjectAvatarResponseTrustedIps: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -119,11 +118,11 @@ extension DeleteProjectAvatarResponseTrustedIps {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DeleteProjectAvatarResponseTrustedIpsWithAddresses.self,
-            as: Self.deleteProjectAvatarResponseTrustedIpsWithAddresses
+            as: deleteProjectAvatarResponseTrustedIpsWithAddresses
         )
         closest.offer(
             DeleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType.self,
-            as: Self.deleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType
+            as: deleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType
         )
     }
 }
@@ -133,12 +132,12 @@ extension DeleteProjectAvatarResponseTrustedIps {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseTrustedIpsWithAddresses.self
         ) {
-            return             .deleteProjectAvatarResponseTrustedIpsWithAddresses(value)
+            return .deleteProjectAvatarResponseTrustedIpsWithAddresses(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType.self
         ) {
-            return             .deleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType(value)
+            return .deleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType(value)
         }
         return nil
     }
@@ -205,34 +204,34 @@ public struct DeleteProjectAvatarResponseLinkGithubCustomHost: Codable, Sendable
         self.repoOwnerId = repoOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            DeleteProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseLinkGithubCustomHost {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseLinkGithubCustomHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        host = try container.sdkDecodeRequired(.host)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            DeleteProjectAvatarResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -245,23 +244,23 @@ public struct DeleteProjectAvatarResponseCreatorSystem: Codable, Sendable {
 
     public init(type: DeleteProjectAvatarResponseCreatorSystemType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            DeleteProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseCreatorSystem {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseCreatorSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            DeleteProjectAvatarResponseCreatorSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -280,24 +279,24 @@ public struct DeleteProjectAvatarResponseCreatorIntegration: Codable, Sendable {
     ) throws {
         self.integration = integration
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            DeleteProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseCreatorIntegration {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseCreatorIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integration = try container.sdkDecodeRequired(.integration)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        integration = try container.sdkDecodeRequired(.integration)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            DeleteProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -319,11 +318,11 @@ public struct DeleteProjectAvatarResponseCreatorAppApp: Codable, Sendable {
     }
 }
 
-extension DeleteProjectAvatarResponseCreatorAppApp {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseCreatorAppApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
     }
 }
 
@@ -343,24 +342,26 @@ public struct DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEn
     ) throws {
         self.target = target
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystemType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -376,10 +377,10 @@ public struct DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHostVal
     }
 }
 
-extension DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHostValue {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHostValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeRequired(.eq)
+        eq = try container.sdkDecodeRequired(.eq)
     }
 }
 
@@ -400,11 +401,11 @@ public struct DeleteProjectAvatarResponseExpirationWithLockedAt: Codable, Sendab
     }
 }
 
-extension DeleteProjectAvatarResponseExpirationWithLockedAt {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseExpirationWithLockedAt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.lockedAt = try container.sdkDecodeRequired(.lockedAt)
-        self.lockedBy = try container.sdkDecodeRequired(.lockedBy)
+        lockedAt = try container.sdkDecodeRequired(.lockedAt)
+        lockedBy = try container.sdkDecodeRequired(.lockedBy)
     }
 }
 
@@ -420,24 +421,24 @@ public struct DeleteProjectAvatarResponseEnvItemContentHintPostgresUser: Codable
     public init(storeId: String, type: DeleteProjectAvatarResponseEnvItemContentHintPostgresUserType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            DeleteProjectAvatarResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseEnvItemContentHintPostgresUser {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseEnvItemContentHintPostgresUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            DeleteProjectAvatarResponseEnvItemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -456,11 +457,11 @@ public struct DeleteProjectAvatarResponseTrustedIpsWithAddressesAddressesItem: C
     }
 }
 
-extension DeleteProjectAvatarResponseTrustedIpsWithAddressesAddressesItem {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseTrustedIpsWithAddressesAddressesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -476,10 +477,10 @@ public struct DeleteProjectAvatarResponseCreatorUserUser: Codable, Sendable {
     }
 }
 
-extension DeleteProjectAvatarResponseCreatorUserUser {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseCreatorUserUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -498,24 +499,24 @@ public struct DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHost: C
     ) throws {
         self.type = type
         self.value = value
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHost {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            DeleteProjectAvatarResponseInternalRoutesItemWithHasHasItemHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -534,11 +535,11 @@ public struct DeleteProjectAvatarResponseCreatorIntegrationIntegration: Codable,
     }
 }
 
-extension DeleteProjectAvatarResponseCreatorIntegrationIntegration {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseCreatorIntegrationIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configurationId = try container.sdkDecodeRequired(.configurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
+        configurationId = try container.sdkDecodeRequired(.configurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
     }
 }
 
@@ -560,24 +561,24 @@ public struct DeleteProjectAvatarResponseCreatorUserViaApp: Codable, Sendable {
     ) throws {
         self.app = app
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseCreatorUserViaAppType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            DeleteProjectAvatarResponseCreatorUserViaAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension DeleteProjectAvatarResponseCreatorUserViaApp {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseCreatorUserViaApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.app = try container.sdkDecodeRequired(.app)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                DeleteProjectAvatarResponseCreatorUserViaAppType.allCases.map(\.rawValue)
-            )
+        app = try container.sdkDecodeRequired(.app)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            DeleteProjectAvatarResponseCreatorUserViaAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -593,9 +594,9 @@ public struct DeleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType: Codab
     }
 }
 
-extension DeleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseTrustedIpsWithOnlyDeploymentType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }

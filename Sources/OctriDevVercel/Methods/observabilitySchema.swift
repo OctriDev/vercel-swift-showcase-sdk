@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ObservabilityMethods {
+public extension ObservabilityMethods {
     /// Retrieves the available Observability metrics schema. Use the metric IDs and descriptions in the returned list
     /// to identify metrics for querying.
-    public static func getObservabilitySchema(
+    static func getObservabilitySchema(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetObservabilitySchemaResponse {
@@ -27,7 +27,7 @@ extension ObservabilityMethods {
 
     /// Retrieves the Observability schema for a specific metric. Supply `metricId` to get the metric's supported
     /// aggregations, dimensions, unit, and default aggregation.
-    public static func getObservabilitySchemaByMetricId(
+    static func getObservabilitySchemaByMetricId(
         config: ClientConfig,
         metricId: String,
         requestOptions: RequestOptions? = nil

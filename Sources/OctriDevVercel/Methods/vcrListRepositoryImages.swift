@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Lists images and their tags for a container registry repository. Supply `projectId` and `idOrName` to identify
     /// the repository, and use `untagged` to filter for images without tags. Use `cursor` to continue through paginated
     /// results.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - cursor: Opaque pagination cursor returned by a previous list response.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositoryImages(
+    static func listRepositoryImages(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -33,11 +33,11 @@ extension VcrMethods {
     ) async throws -> VcrImageList {
         try validateLength("idOrName", idOrName, max: 255)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let cursor = cursor {
+        if let cursor {
             try validateLength("cursor", cursor, max: 1024)
         }
 
@@ -52,7 +52,8 @@ extension VcrMethods {
                 SdkQueryParameter("untagged", value: untagged),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listRepositoryImages", options: requestOptions)
+            ], decoder: .json, operationId: "listRepositoryImages", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -68,7 +69,7 @@ extension VcrMethods {
     ///   - cursor: Opaque pagination cursor returned by a previous list response.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositoryImagesPaginated(
+    static func listRepositoryImagesPaginated(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -94,13 +95,13 @@ extension VcrMethods {
         ) { $0.items }
     }
 
-    public struct ListRepositoryImagesPage: Sendable {
+    struct ListRepositoryImagesPage: Sendable {
         public let data: VcrImageList
         public let items: [VcrImageListItem]
         public let hasMore: Bool
     }
 
-    public static func listRepositoryImagesPages(
+    static func listRepositoryImagesPages(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -111,7 +112,7 @@ extension VcrMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRepositoryImagesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listRepositoryImages(
@@ -126,11 +127,17 @@ extension VcrMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.images
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(ListRepositoryImagesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Updates the name of a Secure Compute network. Supply the new `name` in the request body; the network's other
     /// configuration is not changed by this operation. A 200 response returns the updated network object.
     ///
@@ -18,7 +18,7 @@ extension NetworkingMethods {
     ///   - name: The name of the Secure Compute network
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateNetwork(
+    static func updateNetwork(
         config: ClientConfig,
         networkId: String,
         name: String,
@@ -37,7 +37,8 @@ extension NetworkingMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateNetwork", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateNetwork", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension NetworkingMethods {
     ///   - networkId: The unique identifier of the Secure Compute network
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func readNetwork(
+    static func readNetwork(
         config: ClientConfig,
         networkId: String,
         teamId: String? = nil,
@@ -65,7 +66,8 @@ extension NetworkingMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "readNetwork", options: requestOptions)
+            ], decoder: .json, operationId: "readNetwork", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -75,6 +77,6 @@ struct UpdateNetworkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

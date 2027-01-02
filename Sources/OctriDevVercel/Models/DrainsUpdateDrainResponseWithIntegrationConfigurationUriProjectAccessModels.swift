@@ -13,7 +13,6 @@ public indirect enum UpdateDrainResponseWithIntegrationConfigurationUriProjectAc
 }
 
 extension UpdateDrainResponseWithIntegrationConfigurationUriProjectAccess: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -34,7 +33,8 @@ extension UpdateDrainResponseWithIntegrationConfigurationUriProjectAccess: Codab
         var container = encoder.singleValueContainer()
         switch self {
         case let .updateDrainResponseWithIntegrationConfigurationUriProjectAccessAll(value): try container.encode(value)
-        case let .updateDrainResponseWithIntegrationConfigurationUriProjectAccessSome(value): try container.encode(value)
+        case let .updateDrainResponseWithIntegrationConfigurationUriProjectAccessSome(value): try container
+            .encode(value)
         }
     }
 }
@@ -43,11 +43,11 @@ extension UpdateDrainResponseWithIntegrationConfigurationUriProjectAccess {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateDrainResponseWithIntegrationConfigurationUriProjectAccessAll.self,
-            as: Self.updateDrainResponseWithIntegrationConfigurationUriProjectAccessAll
+            as: updateDrainResponseWithIntegrationConfigurationUriProjectAccessAll
         )
         closest.offer(
             UpdateDrainResponseWithIntegrationConfigurationUriProjectAccessSome.self,
-            as: Self.updateDrainResponseWithIntegrationConfigurationUriProjectAccessSome
+            as: updateDrainResponseWithIntegrationConfigurationUriProjectAccessSome
         )
     }
 }
@@ -57,12 +57,12 @@ extension UpdateDrainResponseWithIntegrationConfigurationUriProjectAccess {
         if let value = try? container.decode(
             UpdateDrainResponseWithIntegrationConfigurationUriProjectAccessAll.self
         ) {
-            return             .updateDrainResponseWithIntegrationConfigurationUriProjectAccessAll(value)
+            return .updateDrainResponseWithIntegrationConfigurationUriProjectAccessAll(value)
         }
         if let value = try? container.decode(
             UpdateDrainResponseWithIntegrationConfigurationUriProjectAccessSome.self
         ) {
-            return             .updateDrainResponseWithIntegrationConfigurationUriProjectAccessSome(value)
+            return .updateDrainResponseWithIntegrationConfigurationUriProjectAccessSome(value)
         }
         return nil
     }
@@ -78,7 +78,6 @@ public indirect enum UpdateDrainResponseWithoutIntegrationConfigurationUriSource
 }
 
 extension UpdateDrainResponseWithoutIntegrationConfigurationUriSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -98,8 +97,10 @@ extension UpdateDrainResponseWithoutIntegrationConfigurationUriSource: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(value): try container.encode(value)
-        case let .updateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value): try container.encode(value)
+        case let .updateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(value): try container
+            .encode(value)
+        case let .updateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value): try container
+            .encode(value)
         }
     }
 }
@@ -108,11 +109,11 @@ extension UpdateDrainResponseWithoutIntegrationConfigurationUriSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed.self,
-            as: Self.updateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed
+            as: updateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed
         )
         closest.offer(
             UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration.self,
-            as: Self.updateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration
+            as: updateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration
         )
     }
 }
@@ -122,12 +123,12 @@ extension UpdateDrainResponseWithoutIntegrationConfigurationUriSource {
         if let value = try? container.decode(
             UpdateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed.self
         ) {
-            return             .updateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(value)
+            return .updateDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(value)
         }
         if let value = try? container.decode(
             UpdateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration.self
         ) {
-            return             .updateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value)
+            return .updateDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value)
         }
         return nil
     }
@@ -148,11 +149,11 @@ public struct UpdateDrainRequestSourceWithResourceId: Codable, Sendable {
     }
 }
 
-extension UpdateDrainRequestSourceWithResourceId {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDrainRequestSourceWithResourceId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resourceId = try container.sdkDecodeRequired(.resourceId)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
+        resourceId = try container.sdkDecodeRequired(.resourceId)
+        kind = try container.sdkDecodeIfPresent(.kind)
     }
 }
 
@@ -162,7 +163,6 @@ public indirect enum UpdateDrainRequestFilterObjectFilter: Sendable {
 }
 
 extension UpdateDrainRequestFilterObjectFilter: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -192,11 +192,11 @@ extension UpdateDrainRequestFilterObjectFilter {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateDrainRequestFilterObjectFilterWithProject.self,
-            as: Self.updateDrainRequestFilterObjectFilterWithProject
+            as: updateDrainRequestFilterObjectFilterWithProject
         )
         closest.offer(
             UpdateDrainRequestFilterObjectFilterWithText.self,
-            as: Self.updateDrainRequestFilterObjectFilterWithText
+            as: updateDrainRequestFilterObjectFilterWithText
         )
     }
 }
@@ -206,12 +206,12 @@ extension UpdateDrainRequestFilterObjectFilter {
         if let value = try? container.decode(
             UpdateDrainRequestFilterObjectFilterWithProject.self
         ) {
-            return             .updateDrainRequestFilterObjectFilterWithProject(value)
+            return .updateDrainRequestFilterObjectFilterWithProject(value)
         }
         if let value = try? container.decode(
             UpdateDrainRequestFilterObjectFilterWithText.self
         ) {
-            return             .updateDrainRequestFilterObjectFilterWithText(value)
+            return .updateDrainRequestFilterObjectFilterWithText(value)
         }
         return nil
     }
@@ -334,7 +334,7 @@ public enum UpdateDrainResponseWithIntegrationConfigurationUriDeliveryInternalTy
     CaseIterable,
     Codable,
     Sendable {
-    case `internal` = "internal"
+    case `internal`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectMembersMethods {}
 
-extension ProjectMembersMethods {
+public extension ProjectMembersMethods {
     /// Lists members of a project, with pagination and optional filtering by addition time or member details. Use
     /// `limit` to control the number of members returned and `search` to match names, usernames, or email addresses.
     ///
@@ -23,7 +23,7 @@ extension ProjectMembersMethods {
     ///   - search: Search project members by their name, username, and email.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getProjectMembers(
+    static func getProjectMembers(
         config: ClientConfig,
         idOrName: String,
         limit: Int? = nil,
@@ -34,7 +34,7 @@ extension ProjectMembersMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectMembersResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -49,7 +49,8 @@ extension ProjectMembersMethods {
                 SdkQueryParameter("search", value: search),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getProjectMembers", options: requestOptions)
+            ], decoder: .json, operationId: "getProjectMembers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

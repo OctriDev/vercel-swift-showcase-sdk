@@ -10,40 +10,40 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDrain")
         let actual = try await client.drains.create(
-                    options: DrainsMethods.CreateDrainOptions(
-                        name: "Example Name",
-                        projects: example.argument("projects"),
-                        schemas: example.argument("schemas"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        projectIds: ["projectIds"],
-                        filter: example.argument("filter"),
-                        delivery: example.argument("delivery"),
-                        sampling: example.argument("sampling"),
-                        transforms: example.argument("transforms"),
-                        source: example.argument("source")
-                    )
-                )
+            options: DrainsMethods.CreateDrainOptions(
+                name: "Example Name",
+                projects: example.argument("projects"),
+                schemas: example.argument("schemas"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                projectIds: ["projectIds"],
+                filter: example.argument("filter"),
+                delivery: example.argument("delivery"),
+                sampling: example.argument("sampling"),
+                transforms: example.argument("transforms"),
+                source: example.argument("source")
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteDrain() async throws {
         let client = try mockClient()
         _ = try await client.drains.delete(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testGetDrain() async throws {
         let client = try mockClient()
         let example = try MethodExample("getDrain")
         let actual = try await client.drains.getDrain(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -51,11 +51,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDrains")
         let actual = try await client.drains.get(
-                    projectId: "project-1",
-                    includeMetadata: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            includeMetadata: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -63,11 +63,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("testDrain")
         let actual = try await client.drains.test(
-                    schemas: example.argument("schemas"),
-                    delivery: example.argument("delivery"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            schemas: example.argument("schemas"),
+            delivery: example.argument("delivery"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -75,22 +75,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDrain")
         let actual = try await client.drains.update(
-                    options: DrainsMethods.UpdateDrainOptions(
-                        id: "id-1",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        name: "Example Name",
-                        projects: example.argument("projects"),
-                        projectIds: ["projectIds"],
-                        filter: example.argument("filter"),
-                        schemas: example.argument("schemas"),
-                        delivery: example.argument("delivery"),
-                        sampling: example.argument("sampling"),
-                        transforms: example.argument("transforms"),
-                        status: example.argument("status"),
-                        source: example.argument("source")
-                    )
-                )
+            options: DrainsMethods.UpdateDrainOptions(
+                id: "id-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                name: "Example Name",
+                projects: example.argument("projects"),
+                projectIds: ["projectIds"],
+                filter: example.argument("filter"),
+                schemas: example.argument("schemas"),
+                delivery: example.argument("delivery"),
+                sampling: example.argument("sampling"),
+                transforms: example.argument("transforms"),
+                status: example.argument("status"),
+                source: example.argument("source")
+            )
+        )
         try example.expect(actual)
     }
 }

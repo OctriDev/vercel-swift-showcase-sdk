@@ -9,7 +9,7 @@ import Foundation
 
 public enum BillingMethods {}
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Lists billing charges for a Vercel team in FOCUS v1.3 JSONL format. Set `from` and `to` to define the UTC
     /// date-time range; results use one-day granularity and the range can span at most one year. The response is
     /// streamed as newline-delimited JSON, and you can request gzip compression with the `Accept-Encoding: gzip`
@@ -29,7 +29,7 @@ extension BillingMethods {
     ///     UTC.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listBillingCharges(
+    static func listBillingCharges(
         config: ClientConfig,
         from: String,
         to: String,

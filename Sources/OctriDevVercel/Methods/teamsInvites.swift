@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Deletes an active team invite code. Use `teamId` and `inviteId` to identify the team and invite code to remove.
     ///
     /// Delete an active Team invite code.
@@ -15,7 +15,7 @@ extension TeamsMethods {
     /// - Parameters:
     ///   - inviteId: The Team invite code ID.
     ///   - teamId: The Team identifier to perform the request on behalf of.
-    public static func deleteTeamInviteCode(
+    static func deleteTeamInviteCode(
         config: ClientConfig,
         inviteId: String,
         teamId: String,
@@ -27,7 +27,7 @@ extension TeamsMethods {
                 "/v1/teams/",
                 sdkPathParameter("teamId", teamId),
                 "/invites/",
-                sdkPathParameter("inviteId", inviteId)
+                sdkPathParameter("inviteId", inviteId),
             ].joined(),
             config: config,
             decoder: .json,

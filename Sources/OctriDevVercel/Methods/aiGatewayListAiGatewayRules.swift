@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Lists the authenticated team's AI Gateway routing rules, ordered from oldest to newest. Use `includeDisabled` to
     /// control whether disabled rules are included, and use `limit` and `cursor` to retrieve a page of results. Paged
     /// responses include `nextCursor` for the next request; it is null on the last page.
@@ -22,7 +22,7 @@ extension AiGatewayMethods {
     ///   - cursor: Opaque cursor returned by a prior call as nextCursor.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayRules(
+    static func listAiGatewayRules(
         config: ClientConfig,
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = nil,
         limit: Int? = nil,
@@ -31,7 +31,7 @@ extension AiGatewayMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayRuleList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1)
         }
 
@@ -45,7 +45,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("cursor", value: cursor),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAiGatewayRules", options: requestOptions)
+            ], decoder: .json, operationId: "listAiGatewayRules", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension AiGatewayMethods {
     ///   - cursor: Opaque cursor returned by a prior call as nextCursor.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayRulesPaginated(
+    static func listAiGatewayRulesPaginated(
         config: ClientConfig,
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = nil,
         limit: Int? = nil,
@@ -85,13 +86,13 @@ extension AiGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ListAiGatewayRulesPage: Sendable {
+    struct ListAiGatewayRulesPage: Sendable {
         public let data: AiGatewayRuleList
         public let items: [AiGatewayRule]
         public let hasMore: Bool
     }
 
-    public static func listAiGatewayRulesPages(
+    static func listAiGatewayRulesPages(
         config: ClientConfig,
         includeDisabled: ListAiGatewayRulesIncludeDisabled? = nil,
         limit: Int? = nil,
@@ -100,7 +101,7 @@ extension AiGatewayMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAiGatewayRulesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listAiGatewayRules(
@@ -113,11 +114,17 @@ extension AiGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.rules
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(ListAiGatewayRulesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

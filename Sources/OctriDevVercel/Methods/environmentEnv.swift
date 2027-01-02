@@ -9,7 +9,7 @@ import Foundation
 
 public enum EnvironmentMethods {}
 
-extension EnvironmentMethods {
+public extension EnvironmentMethods {
     /// Creates one or more shared environment variables for a team. Provide between 1 and 50 entries in `evs`, each
     /// with a `key` and `value`, and specify at least one target or custom-environment scope. A 201 response reports
     /// which entries were created and which failed.
@@ -22,7 +22,7 @@ extension EnvironmentMethods {
     ///   - type: The type of environment variable
     ///   - target: The target environment of the Shared Environment Variable
     ///   - projectId: Associate a Shared Environment Variable to projects.
-    public static func createSharedEnvVariable(
+    static func createSharedEnvVariable(
         config: ClientConfig,
         evs: [CreateSharedEnvVariableRequestBodyEvsItem],
         teamId: String? = nil,
@@ -41,7 +41,8 @@ extension EnvironmentMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createSharedEnvVariable", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createSharedEnvVariable", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -74,9 +75,9 @@ struct CreateSharedEnvVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.evs, forKey: SdkCodingKey("evs"))
-        try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(evs, forKey: SdkCodingKey("evs"))
+        try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("projectId"))
     }
 }

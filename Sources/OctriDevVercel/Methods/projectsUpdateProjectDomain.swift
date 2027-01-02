@@ -32,7 +32,7 @@ extension ProjectsMethods {
         redirectStatusCode: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateProjectDomainResponse {
-        if let gitBranch = gitBranch {
+        if let gitBranch {
             try validateLength("gitBranch", gitBranch, max: 250)
         }
 
@@ -48,13 +48,14 @@ extension ProjectsMethods {
                 "/v9/projects/",
                 sdkPathParameter("idOrName", idOrName),
                 "/domains/",
-                sdkPathParameter("domain", domain)
+                sdkPathParameter("domain", domain),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateProjectDomain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateProjectDomain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -71,9 +72,9 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.gitBranch, forKey: SdkCodingKey("gitBranch"))
-            try keyedContainer.encodeIfPresent(self.redirect, forKey: SdkCodingKey("redirect"))
-            try keyedContainer.encodeIfPresent(self.redirectStatusCode, forKey: SdkCodingKey("redirectStatusCode"))
+            try keyedContainer.encodeIfPresent(gitBranch, forKey: SdkCodingKey("gitBranch"))
+            try keyedContainer.encodeIfPresent(redirect, forKey: SdkCodingKey("redirect"))
+            try keyedContainer.encodeIfPresent(redirectStatusCode, forKey: SdkCodingKey("redirectStatusCode"))
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Retrieves the status of an in-progress blob upload in a Docker repository. Use this operation to check an upload
     /// session before resuming a partial upload after an interruption. Supply the repository components and the
     /// session's `uuid`.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - uuid: Blob upload session identifier.
-    public static func getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
+    static func getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -50,7 +50,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/blobs/uploads/",
-                sdkPathParameter("uuid", uuid)
+                sdkPathParameter("uuid", uuid),
             ].joined(),
             config: config,
             decoder: .empty,

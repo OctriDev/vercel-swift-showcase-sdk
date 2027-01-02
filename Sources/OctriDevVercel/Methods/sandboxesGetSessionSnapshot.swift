@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Retrieves details for a specific sandbox snapshot, including its creation time, size, expiration, and source
     /// session. Use `snapshotId` to identify the snapshot whose details you need. The response contains the snapshot
     /// object.
@@ -19,7 +19,7 @@ extension SandboxesMethods {
     ///   - snapshotId: The unique identifier of the snapshot to retrieve.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSessionSnapshot(
+    static func getSessionSnapshot(
         config: ClientConfig,
         snapshotId: String,
         teamId: String? = nil,
@@ -36,7 +36,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getSessionSnapshot", options: requestOptions)
+            ], decoder: .json, operationId: "getSessionSnapshot", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -51,7 +52,7 @@ extension SandboxesMethods {
     ///   - snapshotId: The unique identifier of the snapshot to delete.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteSessionSnapshot(
+    static func deleteSessionSnapshot(
         config: ClientConfig,
         snapshotId: String,
         teamId: String? = nil,
@@ -68,7 +69,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteSessionSnapshot", options: requestOptions)
+            ], decoder: .json, operationId: "deleteSessionSnapshot", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

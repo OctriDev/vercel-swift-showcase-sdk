@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebhooksMethods {
+public extension WebhooksMethods {
     /// Retrieves a webhook by its identifier. Use `teamId` or `slug` to specify the team context for the request. The
     /// response includes the webhook URL, subscribed events, associated project IDs, and timestamps.
     ///
@@ -16,7 +16,7 @@ extension WebhooksMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getWebhook(
+    static func getWebhook(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension WebhooksMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getWebhook", options: requestOptions)
+            ], decoder: .json, operationId: "getWebhook", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -42,7 +43,7 @@ extension WebhooksMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteWebhook(
+    static func deleteWebhook(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -56,7 +57,8 @@ extension WebhooksMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteWebhook", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteWebhook", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

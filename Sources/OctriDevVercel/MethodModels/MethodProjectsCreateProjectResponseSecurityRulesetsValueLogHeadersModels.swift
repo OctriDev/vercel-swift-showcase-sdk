@@ -13,7 +13,6 @@ public indirect enum CreateProjectResponseSecurityRulesetsValueLogHeaders: Senda
 }
 
 extension CreateProjectResponseSecurityRulesetsValueLogHeaders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -70,13 +69,13 @@ public struct GetProjectsResponseDismissedToastsItem: Codable, Sendable {
     }
 }
 
-extension GetProjectsResponseDismissedToastsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseDismissedToastsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.dismissedAt = try container.sdkDecodeRequired(.dismissedAt)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        action = try container.sdkDecodeRequired(.action)
+        dismissedAt = try container.sdkDecodeRequired(.dismissedAt)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -114,14 +113,14 @@ public struct UpdateProjectResponseTargetsValueCreator: Codable, Sendable {
     }
 }
 
-extension UpdateProjectResponseTargetsValueCreator {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseTargetsValueCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
-        self.gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
+        email = try container.sdkDecodeRequired(.email)
+        uid = try container.sdkDecodeRequired(.uid)
+        username = try container.sdkDecodeRequired(.username)
+        githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
+        gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
     }
 }
 
@@ -192,7 +191,9 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
             nil,
         pageIntegrityEnabled: Bool? = nil,
         requestLogsKey: [String]? = nil,
-        rulesets: SdkMap<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValue>? =
+        rulesets: SdkMap<
+            ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityRulesetsValue
+        >? =
             nil
     ) {
         self.attackModeActiveUntil = attackModeActiveUntil
@@ -215,26 +216,26 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurity {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attackModeActiveUntil = try container.sdkDecodeIfPresent(.attackModeActiveUntil)
-        self.attackModeEnabled = try container.sdkDecodeIfPresent(.attackModeEnabled)
-        self.attackModeUpdatedAt = try container.sdkDecodeIfPresent(.attackModeUpdatedAt)
-        self.botIdEnabled = try container.sdkDecodeIfPresent(.botIdEnabled)
-        self.firewallBypassIps = try container.sdkDecodeIfPresent(.firewallBypassIps)
-        self.firewallConfigVersion = try container.sdkDecodeIfPresent(.firewallConfigVersion)
-        self.firewallEnabled = try container.sdkDecodeIfPresent(.firewallEnabled)
-        self.firewallRoutes = try container.sdkDecodeIfPresent(.firewallRoutes)
-        self.firewallSeawallEnabled = try container.sdkDecodeIfPresent(.firewallSeawallEnabled)
-        self.firewallUpdatedAt = try container.sdkDecodeIfPresent(.firewallUpdatedAt)
-        self.ja3Enabled = try container.sdkDecodeIfPresent(.ja3Enabled)
-        self.ja4Enabled = try container.sdkDecodeIfPresent(.ja4Enabled)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.managedRules = try container.sdkDecodeIfPresent(.managedRules)
-        self.pageIntegrityEnabled = try container.sdkDecodeIfPresent(.pageIntegrityEnabled)
-        self.requestLogsKey = try container.sdkDecodeIfPresent(.requestLogsKey)
-        self.rulesets = try container.sdkDecodeIfPresent(.rulesets)
+        attackModeActiveUntil = try container.sdkDecodeIfPresent(.attackModeActiveUntil)
+        attackModeEnabled = try container.sdkDecodeIfPresent(.attackModeEnabled)
+        attackModeUpdatedAt = try container.sdkDecodeIfPresent(.attackModeUpdatedAt)
+        botIdEnabled = try container.sdkDecodeIfPresent(.botIdEnabled)
+        firewallBypassIps = try container.sdkDecodeIfPresent(.firewallBypassIps)
+        firewallConfigVersion = try container.sdkDecodeIfPresent(.firewallConfigVersion)
+        firewallEnabled = try container.sdkDecodeIfPresent(.firewallEnabled)
+        firewallRoutes = try container.sdkDecodeIfPresent(.firewallRoutes)
+        firewallSeawallEnabled = try container.sdkDecodeIfPresent(.firewallSeawallEnabled)
+        firewallUpdatedAt = try container.sdkDecodeIfPresent(.firewallUpdatedAt)
+        ja3Enabled = try container.sdkDecodeIfPresent(.ja3Enabled)
+        ja4Enabled = try container.sdkDecodeIfPresent(.ja4Enabled)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        managedRules = try container.sdkDecodeIfPresent(.managedRules)
+        pageIntegrityEnabled = try container.sdkDecodeIfPresent(.pageIntegrityEnabled)
+        requestLogsKey = try container.sdkDecodeIfPresent(.requestLogsKey)
+        rulesets = try container.sdkDecodeIfPresent(.rulesets)
     }
 }
 
@@ -253,11 +254,11 @@ public struct GetProjectsResponseLatestDeploymentsItemAliasError: Codable, Senda
     }
 }
 
-extension GetProjectsResponseLatestDeploymentsItemAliasError {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseLatestDeploymentsItemAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -294,19 +295,19 @@ public struct UpdateProjectRequestBodyPasswordProtection: Codable, Sendable {
     }
 }
 
-extension UpdateProjectRequestBodyPasswordProtection {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectRequestBodyPasswordProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        if let value = self.password {
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        password = try container.sdkDecodeIfPresent(.password)
+        if let value = password {
             try validateLength("password", value, min: nil, max: 72)
         }
     }
 }
 
-extension UpdateProjectRequestBodyPasswordProtection {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateProjectRequestBodyPasswordProtection {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(deploymentType, forKey: .deploymentType)
         try container.encodeIfPresent(password, forKey: .password)
@@ -355,13 +356,13 @@ public struct UpdateProjectResponseTracingSamplingRulesItem: Codable, Sendable {
     }
 }
 
-extension UpdateProjectResponseTracingSamplingRulesItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseTracingSamplingRulesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rate = try container.sdkDecodeRequired(.rate)
-        self.destination = try container.sdkDecodeIfPresent(.destination)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.requestPath = try container.sdkDecodeIfPresent(.requestPath)
+        rate = try container.sdkDecodeRequired(.rate)
+        destination = try container.sdkDecodeIfPresent(.destination)
+        env = try container.sdkDecodeIfPresent(.env)
+        requestPath = try container.sdkDecodeIfPresent(.requestPath)
     }
 }
 
@@ -409,11 +410,11 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
     }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemOidcTokenConfig {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemOidcTokenConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.issuerMode = try container.sdkDecodeIfPresent(.issuerMode)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        issuerMode = try container.sdkDecodeIfPresent(.issuerMode)
     }
 }
 
@@ -460,28 +461,28 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
 
     public init(
         createDeployments: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptionsCreateDeployments,
-        consolidatedGitCommitStatus:
-                ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemGitProviderOptionsConsolidatedGitCommitStatus? =
-                    nil,
-                disableRepositoryDispatchEvents: Bool? = nil,
-                gitCommitStatus: Bool? = nil,
-                requireVerifiedCommits: Bool? = nil) {
-            self.createDeployments = createDeployments
-            self.consolidatedGitCommitStatus = consolidatedGitCommitStatus
-            self.disableRepositoryDispatchEvents = disableRepositoryDispatchEvents
-            self.gitCommitStatus = gitCommitStatus
-            self.requireVerifiedCommits = requireVerifiedCommits
-        }
+        consolidatedGitCommitStatus: ListProjectsResponseWithProjectsDefaultResourceConfigProjectsItemGitProviderOptionsConsolidatedGitCommitStatus? =
+            nil,
+        disableRepositoryDispatchEvents: Bool? = nil,
+        gitCommitStatus: Bool? = nil,
+        requireVerifiedCommits: Bool? = nil
+    ) {
+        self.createDeployments = createDeployments
+        self.consolidatedGitCommitStatus = consolidatedGitCommitStatus
+        self.disableRepositoryDispatchEvents = disableRepositoryDispatchEvents
+        self.gitCommitStatus = gitCommitStatus
+        self.requireVerifiedCommits = requireVerifiedCommits
+    }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptions {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemGitProviderOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createDeployments = try container.sdkDecodeRequired(.createDeployments)
-        self.consolidatedGitCommitStatus = try container.sdkDecodeIfPresent(.consolidatedGitCommitStatus)
-        self.disableRepositoryDispatchEvents = try container.sdkDecodeIfPresent(.disableRepositoryDispatchEvents)
-        self.gitCommitStatus = try container.sdkDecodeIfPresent(.gitCommitStatus)
-        self.requireVerifiedCommits = try container.sdkDecodeIfPresent(.requireVerifiedCommits)
+        createDeployments = try container.sdkDecodeRequired(.createDeployments)
+        consolidatedGitCommitStatus = try container.sdkDecodeIfPresent(.consolidatedGitCommitStatus)
+        disableRepositoryDispatchEvents = try container.sdkDecodeIfPresent(.disableRepositoryDispatchEvents)
+        gitCommitStatus = try container.sdkDecodeIfPresent(.gitCommitStatus)
+        requireVerifiedCommits = try container.sdkDecodeIfPresent(.requireVerifiedCommits)
     }
 }
 
@@ -508,24 +509,24 @@ public struct RemoveProjectEnvResponseWithSystemContentHintPostgresHost: Codable
     public init(storeId: String, type: RemoveProjectEnvResponseWithSystemContentHintPostgresHostType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithSystemContentHintPostgresHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RemoveProjectEnvResponseWithSystemContentHintPostgresHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RemoveProjectEnvResponseWithSystemContentHintPostgresHost {
-    public init(from decoder: Decoder) throws {
+public extension RemoveProjectEnvResponseWithSystemContentHintPostgresHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithSystemContentHintPostgresHostType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RemoveProjectEnvResponseWithSystemContentHintPostgresHostType.allCases.map(\.rawValue)
+        )
     }
 }
 

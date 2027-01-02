@@ -12,7 +12,6 @@ public indirect enum GetDrainsResponseDrainsItemDelivery: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemDelivery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -43,19 +42,19 @@ extension GetDrainsResponseDrainsItemDelivery: Codable {
 
 extension GetDrainsResponseDrainsItemDelivery {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(GetDrainsResponseDrainsItemDeliveryHttp.self, as: Self.getDrainsResponseDrainsItemDeliveryHttp)
+        closest.offer(GetDrainsResponseDrainsItemDeliveryHttp.self, as: getDrainsResponseDrainsItemDeliveryHttp)
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryOtlphttp.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryOtlphttp
+            as: getDrainsResponseDrainsItemDeliveryOtlphttp
         )
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryClickhouse.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryClickhouse
+            as: getDrainsResponseDrainsItemDeliveryClickhouse
         )
-        closest.offer(GetDrainsResponseDrainsItemDeliveryS3.self, as: Self.getDrainsResponseDrainsItemDeliveryS3)
+        closest.offer(GetDrainsResponseDrainsItemDeliveryS3.self, as: getDrainsResponseDrainsItemDeliveryS3)
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryInternal.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryInternal
+            as: getDrainsResponseDrainsItemDeliveryInternal
         )
     }
 }
@@ -65,27 +64,27 @@ extension GetDrainsResponseDrainsItemDelivery {
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryHttp.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryHttp(value)
+            return .getDrainsResponseDrainsItemDeliveryHttp(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryOtlphttp.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryOtlphttp(value)
+            return .getDrainsResponseDrainsItemDeliveryOtlphttp(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryClickhouse.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryClickhouse(value)
+            return .getDrainsResponseDrainsItemDeliveryClickhouse(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryS3.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryS3(value)
+            return .getDrainsResponseDrainsItemDeliveryS3(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryInternal.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryInternal(value)
+            return .getDrainsResponseDrainsItemDeliveryInternal(value)
         }
         return nil
     }
@@ -100,7 +99,6 @@ public indirect enum GetDrainsResponseDrainsItemDeliveryValue: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemDeliveryValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -133,23 +131,23 @@ extension GetDrainsResponseDrainsItemDeliveryValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryValueHttp.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryValueHttp
+            as: getDrainsResponseDrainsItemDeliveryValueHttp
         )
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryValueOtlphttp.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryValueOtlphttp
+            as: getDrainsResponseDrainsItemDeliveryValueOtlphttp
         )
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryValueClickhouse.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryValueClickhouse
+            as: getDrainsResponseDrainsItemDeliveryValueClickhouse
         )
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryValueS3.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryValueS3
+            as: getDrainsResponseDrainsItemDeliveryValueS3
         )
         closest.offer(
             GetDrainsResponseDrainsItemDeliveryValueInternal.self,
-            as: Self.getDrainsResponseDrainsItemDeliveryValueInternal
+            as: getDrainsResponseDrainsItemDeliveryValueInternal
         )
     }
 }
@@ -159,27 +157,27 @@ extension GetDrainsResponseDrainsItemDeliveryValue {
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryValueHttp.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryValueHttp(value)
+            return .getDrainsResponseDrainsItemDeliveryValueHttp(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryValueOtlphttp.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryValueOtlphttp(value)
+            return .getDrainsResponseDrainsItemDeliveryValueOtlphttp(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryValueClickhouse.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryValueClickhouse(value)
+            return .getDrainsResponseDrainsItemDeliveryValueClickhouse(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryValueS3.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryValueS3(value)
+            return .getDrainsResponseDrainsItemDeliveryValueS3(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemDeliveryValueInternal.self
         ) {
-            return             .getDrainsResponseDrainsItemDeliveryValueInternal(value)
+            return .getDrainsResponseDrainsItemDeliveryValueInternal(value)
         }
         return nil
     }
@@ -191,7 +189,6 @@ public indirect enum GetDrainsResponseDrainsItemFilterV2Filter: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemFilterV2Filter: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -221,11 +218,11 @@ extension GetDrainsResponseDrainsItemFilterV2Filter {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainsResponseDrainsItemFilterV2FilterBasic.self,
-            as: Self.getDrainsResponseDrainsItemFilterV2FilterBasic
+            as: getDrainsResponseDrainsItemFilterV2FilterBasic
         )
         closest.offer(
             GetDrainsResponseDrainsItemFilterV2FilterOdata.self,
-            as: Self.getDrainsResponseDrainsItemFilterV2FilterOdata
+            as: getDrainsResponseDrainsItemFilterV2FilterOdata
         )
     }
 }
@@ -235,12 +232,12 @@ extension GetDrainsResponseDrainsItemFilterV2Filter {
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemFilterV2FilterBasic.self
         ) {
-            return             .getDrainsResponseDrainsItemFilterV2FilterBasic(value)
+            return .getDrainsResponseDrainsItemFilterV2FilterBasic(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemFilterV2FilterOdata.self
         ) {
-            return             .getDrainsResponseDrainsItemFilterV2FilterOdata(value)
+            return .getDrainsResponseDrainsItemFilterV2FilterOdata(value)
         }
         return nil
     }
@@ -252,7 +249,6 @@ public indirect enum GetDrainsResponseDrainsItemFilterV2FilterValue: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemFilterV2FilterValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -282,11 +278,11 @@ extension GetDrainsResponseDrainsItemFilterV2FilterValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainsResponseDrainsItemFilterV2FilterValueBasic.self,
-            as: Self.getDrainsResponseDrainsItemFilterV2FilterValueBasic
+            as: getDrainsResponseDrainsItemFilterV2FilterValueBasic
         )
         closest.offer(
             GetDrainsResponseDrainsItemFilterV2FilterValueOdata.self,
-            as: Self.getDrainsResponseDrainsItemFilterV2FilterValueOdata
+            as: getDrainsResponseDrainsItemFilterV2FilterValueOdata
         )
     }
 }
@@ -296,12 +292,12 @@ extension GetDrainsResponseDrainsItemFilterV2FilterValue {
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemFilterV2FilterValueBasic.self
         ) {
-            return             .getDrainsResponseDrainsItemFilterV2FilterValueBasic(value)
+            return .getDrainsResponseDrainsItemFilterV2FilterValueBasic(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemFilterV2FilterValueOdata.self
         ) {
-            return             .getDrainsResponseDrainsItemFilterV2FilterValueOdata(value)
+            return .getDrainsResponseDrainsItemFilterV2FilterValueOdata(value)
         }
         return nil
     }
@@ -313,7 +309,6 @@ public indirect enum GetDrainsResponseDrainsItemProjectAccess: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemProjectAccess: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -343,11 +338,11 @@ extension GetDrainsResponseDrainsItemProjectAccess {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainsResponseDrainsItemProjectAccessAll.self,
-            as: Self.getDrainsResponseDrainsItemProjectAccessAll
+            as: getDrainsResponseDrainsItemProjectAccessAll
         )
         closest.offer(
             GetDrainsResponseDrainsItemProjectAccessSome.self,
-            as: Self.getDrainsResponseDrainsItemProjectAccessSome
+            as: getDrainsResponseDrainsItemProjectAccessSome
         )
     }
 }
@@ -357,12 +352,12 @@ extension GetDrainsResponseDrainsItemProjectAccess {
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemProjectAccessAll.self
         ) {
-            return             .getDrainsResponseDrainsItemProjectAccessAll(value)
+            return .getDrainsResponseDrainsItemProjectAccessAll(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemProjectAccessSome.self
         ) {
-            return             .getDrainsResponseDrainsItemProjectAccessSome(value)
+            return .getDrainsResponseDrainsItemProjectAccessSome(value)
         }
         return nil
     }
@@ -374,7 +369,6 @@ public indirect enum GetDrainsResponseDrainsItemSource: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -404,11 +398,11 @@ extension GetDrainsResponseDrainsItemSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainsResponseDrainsItemSourceSelfServed.self,
-            as: Self.getDrainsResponseDrainsItemSourceSelfServed
+            as: getDrainsResponseDrainsItemSourceSelfServed
         )
         closest.offer(
             GetDrainsResponseDrainsItemSourceIntegration.self,
-            as: Self.getDrainsResponseDrainsItemSourceIntegration
+            as: getDrainsResponseDrainsItemSourceIntegration
         )
     }
 }
@@ -418,12 +412,12 @@ extension GetDrainsResponseDrainsItemSource {
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemSourceSelfServed.self
         ) {
-            return             .getDrainsResponseDrainsItemSourceSelfServed(value)
+            return .getDrainsResponseDrainsItemSourceSelfServed(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemSourceIntegration.self
         ) {
-            return             .getDrainsResponseDrainsItemSourceIntegration(value)
+            return .getDrainsResponseDrainsItemSourceIntegration(value)
         }
         return nil
     }
@@ -435,7 +429,6 @@ public indirect enum GetDrainsResponseDrainsItemSourceValue: Sendable {
 }
 
 extension GetDrainsResponseDrainsItemSourceValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -465,11 +458,11 @@ extension GetDrainsResponseDrainsItemSourceValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainsResponseDrainsItemSourceValueSelfServed.self,
-            as: Self.getDrainsResponseDrainsItemSourceValueSelfServed
+            as: getDrainsResponseDrainsItemSourceValueSelfServed
         )
         closest.offer(
             GetDrainsResponseDrainsItemSourceValueIntegration.self,
-            as: Self.getDrainsResponseDrainsItemSourceValueIntegration
+            as: getDrainsResponseDrainsItemSourceValueIntegration
         )
     }
 }
@@ -479,12 +472,12 @@ extension GetDrainsResponseDrainsItemSourceValue {
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemSourceValueSelfServed.self
         ) {
-            return             .getDrainsResponseDrainsItemSourceValueSelfServed(value)
+            return .getDrainsResponseDrainsItemSourceValueSelfServed(value)
         }
         if let value = try? container.decode(
             GetDrainsResponseDrainsItemSourceValueIntegration.self
         ) {
-            return             .getDrainsResponseDrainsItemSourceValueIntegration(value)
+            return .getDrainsResponseDrainsItemSourceValueIntegration(value)
         }
         return nil
     }
@@ -506,10 +499,10 @@ public struct GetDrainsResponseDrainsItemFilterV2FilterValueBasicDeployment: Cod
     }
 }
 
-extension GetDrainsResponseDrainsItemFilterV2FilterValueBasicDeployment {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemFilterV2FilterValueBasicDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
+        environments = try container.sdkDecodeIfPresent(.environments)
     }
 }
 
@@ -531,11 +524,11 @@ public struct GetDrainsResponseDrainsItemFilterV2FilterBasicLog: Codable, Sendab
     }
 }
 
-extension GetDrainsResponseDrainsItemFilterV2FilterBasicLog {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemFilterV2FilterBasicLog {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.legacyExcludeCachedStaticAssetLogs = try container.sdkDecodeIfPresent(.legacyExcludeCachedStaticAssetLogs)
-        self.sources = try container.sdkDecodeIfPresent(.sources)
+        legacyExcludeCachedStaticAssetLogs = try container.sdkDecodeIfPresent(.legacyExcludeCachedStaticAssetLogs)
+        sources = try container.sdkDecodeIfPresent(.sources)
     }
 }
 
@@ -561,11 +554,11 @@ public struct GetDrainsResponseDrainsItemFilterV2FilterValueBasicLog: Codable, S
     }
 }
 
-extension GetDrainsResponseDrainsItemFilterV2FilterValueBasicLog {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemFilterV2FilterValueBasicLog {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.legacyExcludeCachedStaticAssetLogs = try container.sdkDecodeIfPresent(.legacyExcludeCachedStaticAssetLogs)
-        self.sources = try container.sdkDecodeIfPresent(.sources)
+        legacyExcludeCachedStaticAssetLogs = try container.sdkDecodeIfPresent(.legacyExcludeCachedStaticAssetLogs)
+        sources = try container.sdkDecodeIfPresent(.sources)
     }
 }
 
@@ -581,9 +574,9 @@ public struct GetDrainsResponseDrainsItemDeliveryValueOtlphttpEndpoint: Codable,
     }
 }
 
-extension GetDrainsResponseDrainsItemDeliveryValueOtlphttpEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsItemDeliveryValueOtlphttpEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.traces = try container.sdkDecodeRequired(.traces)
+        traces = try container.sdkDecodeRequired(.traces)
     }
 }

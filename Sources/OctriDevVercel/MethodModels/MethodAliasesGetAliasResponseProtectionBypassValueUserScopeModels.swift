@@ -52,27 +52,27 @@ public struct ListAliasesResponseAliasesItemProtectionBypassValueUser: Codable, 
         self.lastUpdatedAt = lastUpdatedAt
         self.lastUpdatedBy = lastUpdatedBy
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            ListAliasesResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListAliasesResponseAliasesItemProtectionBypassValueUser {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemProtectionBypassValueUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.access = try container.sdkDecodeRequired(.access)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
-        self.lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
-            )
+        access = try container.sdkDecodeRequired(.access)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
+        lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            ListAliasesResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -126,26 +126,26 @@ public struct GetAliasResponseProtectionBypassValueShareableLink: Codable, Senda
         self.createdBy = createdBy
         self.scope = scope
         self.expires = expires
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetAliasResponseProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            GetAliasResponseProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetAliasResponseProtectionBypassValueShareableLink {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponseProtectionBypassValueShareableLink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.expires = try container.sdkDecodeIfPresent(.expires)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetAliasResponseProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        expires = try container.sdkDecodeIfPresent(.expires)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            GetAliasResponseProtectionBypassValueShareableLinkScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -183,11 +183,11 @@ public struct ListAliasesResponse: Codable, Sendable {
     }
 }
 
-extension ListAliasesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aliases = try container.sdkDecodeRequired(.aliases)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
+        aliases = try container.sdkDecodeRequired(.aliases)
+        pagination = try container.sdkDecodeRequired(.pagination)
     }
 }
 
@@ -211,25 +211,25 @@ public struct ListAliasesResponseAliasesItemProtectionBypassValueAliasProtection
         self.createdAt = createdAt
         self.createdBy = createdBy
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverride {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverride {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            ListAliasesResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -273,11 +273,11 @@ public struct ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectList
     }
 }
 
-extension ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItem {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
+        fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
+        projectId = try container.sdkDecodeRequired(.projectId)
     }
 }
 
@@ -306,12 +306,12 @@ public struct ListAliasesResponseAliasesItemCreator: Codable, Sendable {
     }
 }
 
-extension ListAliasesResponseAliasesItemCreator {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        uid = try container.sdkDecodeRequired(.uid)
+        email = try container.sdkDecodeIfPresent(.email)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -334,11 +334,11 @@ public struct GetAliasResponseMicrofrontendsApplicationsObjectListWithoutItemBra
     }
 }
 
-extension GetAliasResponseMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItem {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponseMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
+        fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
+        projectId = try container.sdkDecodeRequired(.projectId)
     }
 }
 
@@ -367,12 +367,12 @@ public struct ListAliasesResponseAliasesItemDeployment: Codable, Sendable {
     }
 }
 
-extension ListAliasesResponseAliasesItemDeployment {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesResponseAliasesItemDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        id = try container.sdkDecodeRequired(.id)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -404,27 +404,27 @@ public struct ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUs
         self.lastUpdatedAt = lastUpdatedAt
         self.lastUpdatedBy = lastUpdatedBy
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.access = try container.sdkDecodeRequired(.access)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
-        self.lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
-            )
+        access = try container.sdkDecodeRequired(.access)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lastUpdatedAt = try container.sdkDecodeRequired(.lastUpdatedAt)
+        lastUpdatedBy = try container.sdkDecodeRequired(.lastUpdatedBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUserScope.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -475,11 +475,11 @@ public struct PatchUrlProtectionBypassRequestBodyWithTtlRevoke: Codable, Sendabl
     }
 }
 
-extension PatchUrlProtectionBypassRequestBodyWithTtlRevoke {
-    public init(from decoder: Decoder) throws {
+public extension PatchUrlProtectionBypassRequestBodyWithTtlRevoke {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secret = try container.sdkDecodeRequired(.secret)
-        self.regenerate = try container.sdkDecodeRequired(.regenerate)
+        secret = try container.sdkDecodeRequired(.secret)
+        regenerate = try container.sdkDecodeRequired(.regenerate)
     }
 }
 
@@ -506,12 +506,12 @@ public struct GetAliasResponseMicrofrontendsApplicationsObjectListWithItemBranch
     }
 }
 
-extension GetAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchAliasItem {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchAliasItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branchAlias = try container.sdkDecodeRequired(.branchAlias)
-        self.fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
+        branchAlias = try container.sdkDecodeRequired(.branchAlias)
+        fallbackHost = try container.sdkDecodeRequired(.fallbackHost)
+        projectId = try container.sdkDecodeRequired(.projectId)
     }
 }
 
@@ -540,12 +540,12 @@ public struct GetAliasResponseCreator: Codable, Sendable {
     }
 }
 
-extension GetAliasResponseCreator {
-    public init(from decoder: Decoder) throws {
+public extension GetAliasResponseCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        uid = try container.sdkDecodeRequired(.uid)
+        email = try container.sdkDecodeIfPresent(.email)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -561,10 +561,10 @@ public struct PatchUrlProtectionBypassRequestBodyWithOverride: Codable, Sendable
     }
 }
 
-extension PatchUrlProtectionBypassRequestBodyWithOverride {
-    public init(from decoder: Decoder) throws {
+public extension PatchUrlProtectionBypassRequestBodyWithOverride {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.override = try container.sdkDecodeRequired(.override)
+        override = try container.sdkDecodeRequired(.override)
     }
 }
 
@@ -589,24 +589,26 @@ public struct ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAl
         self.createdAt = createdAt
         self.createdBy = createdBy
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride {
-    public init(from decoder: Decoder) throws {
+public extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverrideScope.allCases
+                .map(\.rawValue)
+        )
     }
 }

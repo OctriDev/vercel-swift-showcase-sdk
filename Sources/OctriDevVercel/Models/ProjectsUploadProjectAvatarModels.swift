@@ -11,7 +11,6 @@ public indirect enum UploadProjectAvatarResponseCreator: Sendable {
 }
 
 extension UploadProjectAvatarResponseCreator: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,13 +40,13 @@ extension UploadProjectAvatarResponseCreator: Codable {
 
 extension UploadProjectAvatarResponseCreator {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UploadProjectAvatarResponseCreatorUser.self, as: Self.uploadProjectAvatarResponseCreatorUser)
-        closest.offer(UploadProjectAvatarResponseCreatorApp.self, as: Self.uploadProjectAvatarResponseCreatorApp)
+        closest.offer(UploadProjectAvatarResponseCreatorUser.self, as: uploadProjectAvatarResponseCreatorUser)
+        closest.offer(UploadProjectAvatarResponseCreatorApp.self, as: uploadProjectAvatarResponseCreatorApp)
         closest.offer(
             UploadProjectAvatarResponseCreatorIntegration.self,
-            as: Self.uploadProjectAvatarResponseCreatorIntegration
+            as: uploadProjectAvatarResponseCreatorIntegration
         )
-        closest.offer(UploadProjectAvatarResponseCreatorSystem.self, as: Self.uploadProjectAvatarResponseCreatorSystem)
+        closest.offer(UploadProjectAvatarResponseCreatorSystem.self, as: uploadProjectAvatarResponseCreatorSystem)
     }
 }
 
@@ -56,22 +55,22 @@ extension UploadProjectAvatarResponseCreator {
         if let value = try? container.decode(
             UploadProjectAvatarResponseCreatorUser.self
         ) {
-            return             .uploadProjectAvatarResponseCreatorUser(value)
+            return .uploadProjectAvatarResponseCreatorUser(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseCreatorApp.self
         ) {
-            return             .uploadProjectAvatarResponseCreatorApp(value)
+            return .uploadProjectAvatarResponseCreatorApp(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseCreatorIntegration.self
         ) {
-            return             .uploadProjectAvatarResponseCreatorIntegration(value)
+            return .uploadProjectAvatarResponseCreatorIntegration(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseCreatorSystem.self
         ) {
-            return             .uploadProjectAvatarResponseCreatorSystem(value)
+            return .uploadProjectAvatarResponseCreatorSystem(value)
         }
         return nil
     }
@@ -87,7 +86,6 @@ public indirect enum UploadProjectAvatarResponseDeploymentPolicyDeploymentSource
 }
 
 extension UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -107,8 +105,10 @@ extension UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnviro
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -117,11 +117,11 @@ extension UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnviro
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self,
-            as: Self.uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
+            as: uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self,
-            as: Self.uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
+            as: uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -131,12 +131,12 @@ extension UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnviro
         if let value = try? container.decode(
             UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
+            return .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
+            return .uploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -152,7 +152,6 @@ public indirect enum UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEn
 }
 
 extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -172,8 +171,10 @@ extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsI
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -182,11 +183,11 @@ extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsI
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self,
-            as: Self.uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
+            as: uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self,
-            as: Self.uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
+            as: uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -196,12 +197,12 @@ extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsI
         if let value = try? container.decode(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
+            return .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
+            return .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -217,7 +218,6 @@ public indirect enum UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSo
 }
 
 extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -237,8 +237,10 @@ extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem: 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container.encode(value)
-        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container.encode(value)
+        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container
+            .encode(value)
+        case let .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container
+            .encode(value)
         }
     }
 }
@@ -247,11 +249,11 @@ extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self,
-            as: Self.uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
+            as: uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
         )
         closest.offer(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self,
-            as: Self.uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
+            as: uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
         )
     }
 }
@@ -261,12 +263,12 @@ extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem {
         if let value = try? container.decode(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self
         ) {
-            return             .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
+            return .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self
         ) {
-            return             .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
+            return .uploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
         }
         return nil
     }
@@ -282,7 +284,6 @@ public indirect enum UploadProjectAvatarResponseDismissedToastsItemValue: Sendab
 }
 
 extension UploadProjectAvatarResponseDismissedToastsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("approveRollingReleaseStage")
         let actual = try await client.rollingRelease.approveStage(
-                    idOrName: "Example Name",
-                    nextStageIndex: 30,
-                    canaryDeploymentId: "canaryDeployment-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            nextStageIndex: 30,
+            canaryDeploymentId: "canaryDeployment-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -23,11 +23,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("completeRollingRelease")
         let actual = try await client.rollingRelease.complete(
-                    idOrName: "Example Name",
-                    canaryDeploymentId: "canaryDeployment-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            canaryDeploymentId: "canaryDeployment-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -35,10 +35,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteRollingReleaseConfig")
         let actual = try await client.rollingRelease.deleteConfig(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -46,11 +46,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRollingRelease")
         let actual = try await client.rollingRelease.get(
-                    idOrName: "Example Name",
-                    state: example.argument("state"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            state: example.argument("state"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -58,10 +58,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRollingReleaseBillingStatus")
         let actual = try await client.rollingRelease.getBillingStatus(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -69,10 +69,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRollingReleaseConfig")
         let actual = try await client.rollingRelease.getConfig(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -80,11 +80,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("startRollingRelease")
         let actual = try await client.rollingRelease.start(
-                    idOrName: "Example Name",
-                    canaryDeploymentId: "canaryDeployment-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            canaryDeploymentId: "canaryDeployment-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -92,10 +92,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateRollingReleaseConfig")
         let actual = try await client.rollingRelease.updateConfig(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

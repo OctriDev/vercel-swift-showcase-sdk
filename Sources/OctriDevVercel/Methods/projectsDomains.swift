@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct ListProjectsDomainsOptions: Codable, Sendable {
+public extension ProjectsMethods {
+    struct ListProjectsDomainsOptions: Codable, Sendable {
         public var idOrName: ListProjectsDomainsParameter
         public var production: ListProjectsDomainsProduction?
         public var target: ListProjectsDomainsTarget?
@@ -80,7 +80,7 @@ extension ProjectsMethods {
     ///   - order: Domains sort order by createdAt
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listProjectsDomains(
+    static func listProjectsDomains(
         config: ClientConfig,
         options: ListProjectsDomainsOptions,
         requestOptions: RequestOptions? = nil
@@ -103,7 +103,8 @@ extension ProjectsMethods {
                 SdkQueryParameter("order", value: options.order),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listProjectsDomains", options: requestOptions)
+            ], decoder: .json, operationId: "listProjectsDomains", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Lists the task runs for a job run. Use `invocationId`, `attempt`, `jobDefinitionId`, and `runAttempt` to select
     /// the job run, and use `taskRunAttempt` to filter the results by task run attempt. Each result includes task
     /// identifiers, the attempt number, creation time, and available start, completion, and deployment binding details.
@@ -17,7 +17,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listVercelCiTaskRuns(
+    static func listVercelCiTaskRuns(
         config: ClientConfig,
         invocationId: String,
         attempt: String,
@@ -39,7 +39,7 @@ extension VercelCiMethods {
                 sdkPathParameter("jobDefinitionId", jobDefinitionId),
                 "/runs/",
                 sdkPathParameter("runAttempt", runAttempt),
-                "/task-runs"
+                "/task-runs",
             ].joined(),
             config: config,
             query: [
@@ -54,8 +54,9 @@ extension VercelCiMethods {
                 "401": ListVercelCiTaskRunsUnauthorizedError.self,
                 "403": ListVercelCiTaskRunsPermissionDeniedError.self,
                 "429": ListVercelCiTaskRunsRateLimitError.self,
-                "500": ListVercelCiTaskRunsInternalServerError.self
-            ])
+                "500": ListVercelCiTaskRunsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

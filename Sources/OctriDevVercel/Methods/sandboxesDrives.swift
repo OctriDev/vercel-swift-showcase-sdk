@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
-    public struct ListDrivesOptions: Codable, Sendable {
+public extension SandboxesMethods {
+    struct ListDrivesOptions: Codable, Sendable {
         public var projectId: String?
         public var limit: Double?
         public var cursor: String?
@@ -57,7 +57,7 @@ extension SandboxesMethods {
     ///   - sortOrder: Sort direction for results.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listDrives(
+    static func listDrives(
         config: ClientConfig,
         options: ListDrivesOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("sortOrder", value: options.sortOrder),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listDrives", options: requestOptions)
+            ], decoder: .json, operationId: "listDrives", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -101,7 +102,7 @@ extension SandboxesMethods {
     ///   - sortOrder: Sort direction for results.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listDrivesPaginated(
+    static func listDrivesPaginated(
         config: ClientConfig,
         options: ListDrivesOptions,
         requestOptions: RequestOptions? = nil
@@ -109,13 +110,13 @@ extension SandboxesMethods {
         sdkItems(listDrivesPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListDrivesPage: Sendable {
+    struct ListDrivesPage: Sendable {
         public let data: ListDrivesResponse
         public let items: [Drive]
         public let hasMore: Bool
     }
 
-    public static func listDrivesPages(
+    static func listDrivesPages(
         config: ClientConfig,
         options: ListDrivesOptions,
         requestOptions: RequestOptions? = nil
@@ -132,11 +133,17 @@ extension SandboxesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.drives
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.pagination.next ?? "").isEmpty
                 pageContinuation.yield(ListDrivesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

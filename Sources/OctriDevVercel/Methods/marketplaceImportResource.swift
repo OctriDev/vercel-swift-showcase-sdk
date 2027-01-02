@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
-    public struct ImportResourceOptions: Codable, Sendable {
+public extension MarketplaceMethods {
+    struct ImportResourceOptions: Codable, Sendable {
         public var integrationConfigurationId: String
         public var resourceId: String
         public var productId: String
@@ -63,7 +63,7 @@ extension MarketplaceMethods {
     /// - Parameters:
     ///   - customClaims: Custom claims embedded in the resource tokens Vercel mints
     ///     for this resource.
-    public static func importResource(
+    static func importResource(
         config: ClientConfig,
         options: ImportResourceOptions,
         requestOptions: RequestOptions? = nil
@@ -76,7 +76,7 @@ extension MarketplaceMethods {
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", options.integrationConfigurationId),
                 "/resources/",
-                sdkPathParameter("resourceId", options.resourceId)
+                sdkPathParameter("resourceId", options.resourceId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -126,28 +126,28 @@ struct ImportResourceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.productId, forKey: SdkCodingKey("productId"))
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.ownership, forKey: SdkCodingKey("ownership"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-        try keyedContainer.encodeIfPresent(self.billingPlan, forKey: SdkCodingKey("billingPlan"))
-        try keyedContainer.encodeIfPresent(self.notification, forKey: SdkCodingKey("notification"))
-        try keyedContainer.encodeIfPresent(self.extras, forKey: SdkCodingKey("extras"))
-        try keyedContainer.encodeIfPresent(self.secrets, forKey: SdkCodingKey("secrets"))
-        try keyedContainer.encodeIfPresent(self.customClaims, forKey: SdkCodingKey("customClaims"))
+        try keyedContainer.encode(productId, forKey: SdkCodingKey("productId"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(ownership, forKey: SdkCodingKey("ownership"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(billingPlan, forKey: SdkCodingKey("billingPlan"))
+        try keyedContainer.encodeIfPresent(notification, forKey: SdkCodingKey("notification"))
+        try keyedContainer.encodeIfPresent(extras, forKey: SdkCodingKey("extras"))
+        try keyedContainer.encodeIfPresent(secrets, forKey: SdkCodingKey("secrets"))
+        try keyedContainer.encodeIfPresent(customClaims, forKey: SdkCodingKey("customClaims"))
     }
 
     init(options: MarketplaceMethods.ImportResourceOptions) {
-        self.productId = options.productId
-        self.name = options.name
-        self.status = options.status
-        self.ownership = options.ownership
-        self.metadata = options.metadata
-        self.billingPlan = options.billingPlan
-        self.notification = options.notification
-        self.extras = options.extras
-        self.secrets = options.secrets
-        self.customClaims = options.customClaims
+        productId = options.productId
+        name = options.name
+        status = options.status
+        ownership = options.ownership
+        metadata = options.metadata
+        billingPlan = options.billingPlan
+        notification = options.notification
+        extras = options.extras
+        secrets = options.secrets
+        customClaims = options.customClaims
     }
 }

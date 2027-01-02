@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Deletes a virtual model configuration identified by its path slug using a soft delete. Specify `vmcSlug` to
     /// select the configuration, and optionally use `ownerId`, `teamId`, or `slug` to scope the operation.
     ///
@@ -16,7 +16,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteAiGatewayVirtualModelConfigBySlug(
+    static func deleteAiGatewayVirtualModelConfigBySlug(
         config: ClientConfig,
         vmcSlug: String,
         ownerId: String? = nil,
@@ -38,7 +38,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("actingUserAgent", value: actingUserAgent),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteAiGatewayVirtualModelConfigBySlug", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteAiGatewayVirtualModelConfigBySlug", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

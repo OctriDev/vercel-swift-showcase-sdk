@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Replaces the secrets for a resource connected to an installation. Existing connected projects may continue using
     /// old secrets because they are not redeployed automatically, while new project connections use the updated
     /// secrets. Set `partial` to `true` to overwrite only the supplied secrets rather than replacing all secrets.
@@ -22,7 +22,7 @@ extension MarketplaceMethods {
     /// - Parameters:
     ///   - partial: If true, will only overwrite the provided secrets instead of
     ///     replacing all secrets.
-    public static func updateResourceSecretsById(
+    static func updateResourceSecretsById(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
@@ -39,7 +39,7 @@ extension MarketplaceMethods {
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/resources/",
                 sdkPathParameter("resourceId", resourceId),
-                "/secrets"
+                "/secrets",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,7 +55,7 @@ extension MarketplaceMethods {
     /// metadata.
     ///
     /// Create one or multiple experimentation items
-    public static func createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
+    static func createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
         config: ClientConfig,
         integrationConfigurationId: String,
         resourceId: String,
@@ -64,7 +64,10 @@ extension MarketplaceMethods {
     ) async throws -> SdkEmptyResponse {
         try validateItems("items", items, max: 50)
 
-        let requestBody = CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequestBody(items: items)
+        let requestBody =
+            CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequestBody(
+                items: items
+            )
 
         let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
             "POST",
@@ -73,15 +76,16 @@ extension MarketplaceMethods {
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/resources/",
                 sdkPathParameter("resourceId", resourceId),
-                "/experimentation/items"
+                "/experimentation/items",
             ].joined(),
             config: config,
             body: requestBody,
             decoder: .empty,
             operationId: """
-    createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentat\
-    ionItems
-    """, options: requestOptions)
+            createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentat\
+            ionItems
+            """, options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -92,8 +96,8 @@ struct UpdateResourceSecretsByIdRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.secrets, forKey: SdkCodingKey("secrets"))
-        try keyedContainer.encodeIfPresent(self.partial, forKey: SdkCodingKey("partial"))
+        try keyedContainer.encode(secrets, forKey: SdkCodingKey("secrets"))
+        try keyedContainer.encodeIfPresent(partial, forKey: SdkCodingKey("partial"))
     }
 }
 
@@ -106,6 +110,6 @@ struct CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExper
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.items, forKey: SdkCodingKey("items"))
+        try keyedContainer.encode(items, forKey: SdkCodingKey("items"))
     }
 }

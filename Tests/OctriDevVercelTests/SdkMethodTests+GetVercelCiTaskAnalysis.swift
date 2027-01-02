@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVercelCiTaskAnalysis")
         let actual = try await client.vercelCi.getTaskAnalysis(
-                    analysisId: "analysis-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            analysisId: "analysis-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getVercelCiTaskAnalysis", "401")
         await example.expectError(401) {
-        try await client.vercelCi.getTaskAnalysis(
-                    analysisId: "analysis-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.vercelCi.getTaskAnalysis(
+                analysisId: "analysis-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 }

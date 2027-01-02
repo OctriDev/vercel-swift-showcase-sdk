@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Deletes a drive identified by its name and project. Use this operation to remove a drive that is no longer
     /// needed; a drive attached to a session cannot be deleted, so stop or replace the session using it before
     /// retrying. A successful response includes the deleted drive object.
@@ -22,7 +22,7 @@ extension SandboxesMethods {
     ///     unless using a Vercel OIDC token scoped to a project.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteDrive(
+    static func deleteDrive(
         config: ClientConfig,
         name: String,
         projectId: String? = nil,
@@ -41,7 +41,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteDrive", options: requestOptions)
+            ], decoder: .json, operationId: "deleteDrive", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

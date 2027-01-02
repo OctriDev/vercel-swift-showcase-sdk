@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesNamespace {
+public extension SandboxesNamespace {
     /// Lists sessions for a sandbox, with results paginated by an opaque cursor and sorted by creation time. Filter by
     /// project and sandbox name, and use `limit`, `cursor`, and `sortOrder` to shape the results. The response includes
     /// session records and pagination metadata.
     ///
     /// Retrieves a paginated list of sessions belonging to a specific sandbox. Results are sorted by creation time and
     /// paginated using an opaque cursor.
-    public func listSessions(
+    func listSessions(
         project: String? = nil,
         name: String? = nil,
         limit: Double? = nil,
@@ -24,7 +24,7 @@ extension SandboxesNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionsResponse {
-        return try await SandboxesMethods.listSessions(
+        try await SandboxesMethods.listSessions(
             config: config,
             project: project,
             name: name,
@@ -43,13 +43,13 @@ extension SandboxesNamespace {
     ///
     /// Retrieves detailed information about a specific session, including its current status, resource configuration,
     /// and exposed routes.
-    public func getSession(
+    func getSession(
         sessionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSessionResponse {
-        return try await SandboxesMethods.getSession(
+        try await SandboxesMethods.getSession(
             config: config,
             sessionId: sessionId,
             teamId: teamId,
@@ -63,13 +63,13 @@ extension SandboxesNamespace {
     ///
     /// Retrieves a list of all commands that have been executed in a session, including their current status, exit
     /// codes, and execution times, ordered from the most recent to the oldest.
-    public func listSessionCommands(
+    func listSessionCommands(
         sessionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionCommandsResponse {
-        return try await SandboxesMethods.listSessionCommands(
+        try await SandboxesMethods.listSessionCommands(
             config: config,
             sessionId: sessionId,
             teamId: teamId,
@@ -85,11 +85,11 @@ extension SandboxesNamespace {
     /// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with
     /// a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait`
     /// parameter to stream the command status until completion.
-    public func runSessionCommand(
+    func runSessionCommand(
         options: SandboxesMethods.RunSessionCommandOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunSessionCommandResponseValue {
-        return try await SandboxesMethods.runSessionCommand(
+        try await SandboxesMethods.runSessionCommand(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -103,11 +103,11 @@ extension SandboxesNamespace {
     /// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with
     /// a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait`
     /// parameter to stream the command status until completion.
-    public func runSessionCommandStream(
+    func runSessionCommandStream(
         options: SandboxesMethods.RunSessionCommandStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<RunSessionCommandResponse, Swift.Error> {
-        return try await SandboxesMethods.runSessionCommandStream(
+        try await SandboxesMethods.runSessionCommandStream(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -119,7 +119,7 @@ extension SandboxesNamespace {
     ///
     /// Retrieves the current status and details of a command executed in a session. Use the `wait` parameter to block
     /// until the command finishes execution.
-    public func getSessionCommand(
+    func getSessionCommand(
         sessionId: String,
         cmdId: String,
         wait: GetSessionCommandWait? = nil,
@@ -127,7 +127,7 @@ extension SandboxesNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSessionCommandResponse {
-        return try await SandboxesMethods.getSessionCommand(
+        try await SandboxesMethods.getSessionCommand(
             config: config,
             sessionId: sessionId,
             cmdId: cmdId,
@@ -143,7 +143,7 @@ extension SandboxesNamespace {
     ///
     /// Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM)
     /// or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
-    public func killSessionCommand(
+    func killSessionCommand(
         cmdId: String,
         sessionId: String,
         signal: Double,
@@ -151,7 +151,7 @@ extension SandboxesNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> KillSessionCommandResponse {
-        return try await SandboxesMethods.killSessionCommand(
+        try await SandboxesMethods.killSessionCommand(
             config: config,
             cmdId: cmdId,
             sessionId: sessionId,
@@ -176,7 +176,7 @@ extension SandboxesNamespace {
     /// the error when the sandbox reports it. A request with no `data` and no `close` writes nothing and returns it. If
     /// a request with an `offset` gets a response without `bytesWritten`, the sandbox predates offsets and ignored it,
     /// so resending that request is not safe.
-    public func writeSessionCommandStdin(
+    func writeSessionCommandStdin(
         cmdId: String,
         sessionId: String,
         teamId: String? = nil,
@@ -186,7 +186,7 @@ extension SandboxesNamespace {
         close: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WriteSessionCommandStdinResponse {
-        return try await SandboxesMethods.writeSessionCommandStdin(
+        try await SandboxesMethods.writeSessionCommandStdin(
             config: config,
             cmdId: cmdId,
             sessionId: sessionId,
@@ -200,20 +200,20 @@ extension SandboxesNamespace {
     }
 }
 
-extension SandboxesNamespace {
+public extension SandboxesNamespace {
     /// Streams command output in real time as newline-delimited JSON (ND-JSON). Each stream entry includes output data
     /// and a stream type such as `stdout`, `stderr`, or `error`.
     ///
     /// Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each entry includes the
     /// output data and stream type. Stream types include `stdout`, `stderr`, and `error` (for stream failures).
-    public func getSessionCommandLogs(
+    func getSessionCommandLogs(
         sessionId: String,
         cmdId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<GetSessionCommandLogsResponse, Swift.Error> {
-        return try await SandboxesMethods.getSessionCommandLogs(
+        try await SandboxesMethods.getSessionCommandLogs(
             config: config,
             sessionId: sessionId,
             cmdId: cmdId,
@@ -228,13 +228,13 @@ extension SandboxesNamespace {
     ///
     /// Stops a running session and releases its allocated resources. All running processes within the session will be
     /// terminated. This action cannot be undone. A stopped session cannot be restarted.
-    public func stopSession(
+    func stopSession(
         sessionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StopSessionResponse {
-        return try await SandboxesMethods.stopSession(
+        try await SandboxesMethods.stopSession(
             config: config,
             sessionId: sessionId,
             teamId: teamId,
@@ -248,14 +248,14 @@ extension SandboxesNamespace {
     ///
     /// Extends the maximum execution time of a running session. The session must be active and able to accept commands.
     /// The total timeout cannot exceed the maximum allowed limit for your account.
-    public func extendSessionTimeout(
+    func extendSessionTimeout(
         sessionId: String,
         duration: Double,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExtendSessionTimeoutResponse {
-        return try await SandboxesMethods.extendSessionTimeout(
+        try await SandboxesMethods.extendSessionTimeout(
             config: config,
             sessionId: sessionId,
             duration: duration,
@@ -271,14 +271,14 @@ extension SandboxesNamespace {
     ///
     /// Replaces the network access policy of a running session. Use this to control which external hosts the session
     /// can communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
-    public func updateSessionNetworkPolicy(
+    func updateSessionNetworkPolicy(
         sessionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         body: UpdateSessionNetworkPolicyRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateSessionNetworkPolicyResponse {
-        return try await SandboxesMethods.updateSessionNetworkPolicy(
+        try await SandboxesMethods.updateSessionNetworkPolicy(
             config: config,
             sessionId: sessionId,
             teamId: teamId,
@@ -293,7 +293,7 @@ extension SandboxesNamespace {
     ///
     /// Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream
     /// with appropriate Content-Disposition headers for file download.
-    public func readSessionFile(
+    func readSessionFile(
         sessionId: String,
         path: String,
         teamId: String? = nil,
@@ -301,7 +301,7 @@ extension SandboxesNamespace {
         cwd: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await SandboxesMethods.readSessionFile(
+        try await SandboxesMethods.readSessionFile(
             config: config,
             sessionId: sessionId,
             path: path,
@@ -318,7 +318,7 @@ extension SandboxesNamespace {
     ///
     /// Creates a new directory in a session's filesystem. By default, parent directories are created recursively if
     /// they don't exist (similar to `mkdir -p`).
-    public func createSessionDirectory(
+    func createSessionDirectory(
         sessionId: String,
         path: String,
         teamId: String? = nil,
@@ -327,7 +327,7 @@ extension SandboxesNamespace {
         recursive: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await SandboxesMethods.createSessionDirectory(
+        try await SandboxesMethods.createSessionDirectory(
             config: config,
             sessionId: sessionId,
             path: path,
@@ -346,14 +346,14 @@ extension SandboxesNamespace {
     /// Uploads and extracts files to a session's filesystem. Files must be uploaded as a gzipped tarball (`.tar.gz`)
     /// with the `Content-Type` header set to `application/gzip`. The tarball contents are extracted to the session's
     /// working directory, or to a custom directory specified via the `x-cwd` header.
-    public func writeSessionFiles(
+    func writeSessionFiles(
         sessionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         xCwd: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await SandboxesMethods.writeSessionFiles(
+        try await SandboxesMethods.writeSessionFiles(
             config: config,
             sessionId: sessionId,
             teamId: teamId,
@@ -371,14 +371,14 @@ extension SandboxesNamespace {
     /// session to a previous state or to create new sessions with pre-configured environments. The session must be
     /// running and able to accept commands for a snapshot to be created. The session will be terminated after the
     /// snapshot is created.
-    public func createSessionsBySessionIdSnapshotV2(
+    func createSessionsBySessionIdSnapshotV2(
         sessionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV2RequestBodyExpiration? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSandboxesSessionsBySessionIdSnapshotV2Response {
-        return try await SandboxesMethods.createSandboxesSessionsBySessionIdSnapshotV2(
+        try await SandboxesMethods.createSandboxesSessionsBySessionIdSnapshotV2(
             config: config,
             sessionId: sessionId,
             teamId: teamId,
@@ -389,7 +389,7 @@ extension SandboxesNamespace {
     }
 }
 
-extension SandboxesNamespace {
+public extension SandboxesNamespace {
     /// Creates a point-in-time snapshot of a running session's filesystem. Use a snapshot to restore the filesystem
     /// later or initialize another session with the same environment; the session must be running and able to accept
     /// commands. The source session is terminated after the snapshot is created, and snapshots default to a seven-day
@@ -400,14 +400,14 @@ extension SandboxesNamespace {
     /// running and able to accept commands for a snapshot to be created. The session will be terminated after the
     /// snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox
     /// configuration specifies an expiration.
-    public func createSessionsBySessionIdSnapshotV3(
+    func createSessionsBySessionIdSnapshotV3(
         sessionId: String,
         teamId: String? = nil,
         slug: String? = nil,
         expiration: CreateSandboxesSessionsBySessionIdSnapshotV3RequestBodyExpiration? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSandboxesSessionsBySessionIdSnapshotV3Response {
-        return try await SandboxesMethods.createSandboxesSessionsBySessionIdSnapshotV3(
+        try await SandboxesMethods.createSandboxesSessionsBySessionIdSnapshotV3(
             config: config,
             sessionId: sessionId,
             teamId: teamId,

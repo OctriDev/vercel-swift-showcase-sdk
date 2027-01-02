@@ -27,7 +27,7 @@ public final class NetworkingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Network] {
-        return try await NetworkingMethods.listNetworks(
+        try await NetworkingMethods.listNetworks(
             config: config,
             includeHostedZones: includeHostedZones,
             includePeeringConnections: includePeeringConnections,
@@ -52,7 +52,7 @@ public final class NetworkingNamespace: Sendable {
         awsAvailabilityZoneIds: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Network {
-        return try await NetworkingMethods.createNetwork(
+        try await NetworkingMethods.createNetwork(
             config: config,
             cidr: cidr,
             name: name,
@@ -76,7 +76,7 @@ public final class NetworkingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await NetworkingMethods.deleteNetwork(
+        try await NetworkingMethods.deleteNetwork(
             config: config,
             networkId: networkId,
             teamId: teamId,
@@ -96,7 +96,7 @@ public final class NetworkingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Network {
-        return try await NetworkingMethods.updateNetwork(
+        try await NetworkingMethods.updateNetwork(
             config: config,
             networkId: networkId,
             name: name,
@@ -117,7 +117,7 @@ public final class NetworkingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Network {
-        return try await NetworkingMethods.readNetwork(
+        try await NetworkingMethods.readNetwork(
             config: config,
             networkId: networkId,
             teamId: teamId,
@@ -141,7 +141,7 @@ public final class NetworkingNamespace: Sendable {
         enablePrivateDns: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrivateLinkEndpoint {
-        return try await NetworkingMethods.createPrivateLinkEndpoint(
+        try await NetworkingMethods.createPrivateLinkEndpoint(
             config: config,
             projectId: projectId,
             name: name,
@@ -165,7 +165,7 @@ public final class NetworkingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [PrivateLinkEndpoint] {
-        return try await NetworkingMethods.listPrivateLinkEndpoints(
+        try await NetworkingMethods.listPrivateLinkEndpoints(
             config: config,
             projectId: projectId,
             teamId: teamId,
@@ -186,7 +186,7 @@ public final class NetworkingNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrivateLinkEndpoint {
-        return try await NetworkingMethods.readPrivateLinkEndpoint(
+        try await NetworkingMethods.readPrivateLinkEndpoint(
             config: config,
             endpointId: endpointId,
             projectId: projectId,
@@ -197,20 +197,20 @@ public final class NetworkingNamespace: Sendable {
     }
 }
 
-extension NetworkingNamespace {
+public extension NetworkingNamespace {
     /// Deletes a PrivateLink endpoint, including its project connections and installation records. Use this operation
     /// when you no longer need the endpoint or its associated records.
     ///
     /// Deletes a PrivateLink endpoint.
     @discardableResult
-    public func deletePrivateLinkEndpoint(
+    func deletePrivateLinkEndpoint(
         endpointId: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await NetworkingMethods.deletePrivateLinkEndpoint(
+        try await NetworkingMethods.deletePrivateLinkEndpoint(
             config: config,
             endpointId: endpointId,
             projectId: projectId,
@@ -225,7 +225,7 @@ extension NetworkingNamespace {
     /// service's private DNS names.
     ///
     /// Updates a PrivateLink endpoint (name, privateDns).
-    public func updatePrivateLinkEndpoint(
+    func updatePrivateLinkEndpoint(
         endpointId: String,
         projectId: String,
         teamId: String? = nil,
@@ -234,7 +234,7 @@ extension NetworkingNamespace {
         enablePrivateDns: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrivateLinkEndpoint {
-        return try await NetworkingMethods.updatePrivateLinkEndpoint(
+        try await NetworkingMethods.updatePrivateLinkEndpoint(
             config: config,
             endpointId: endpointId,
             projectId: projectId,
@@ -251,7 +251,7 @@ extension NetworkingNamespace {
     /// submit a configuration update.
     ///
     /// Allows configuring Static IPs for a project
-    public func updateStaticIps(
+    func updateStaticIps(
         idOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -259,7 +259,7 @@ extension NetworkingNamespace {
         regions: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [UpdateStaticIpsResponseItem] {
-        return try await NetworkingMethods.updateStaticIps(
+        try await NetworkingMethods.updateStaticIps(
             config: config,
             idOrName: idOrName,
             teamId: teamId,

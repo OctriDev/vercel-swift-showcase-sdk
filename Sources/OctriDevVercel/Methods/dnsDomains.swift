@@ -9,7 +9,7 @@ import Foundation
 
 public enum DnsMethods {}
 
-extension DnsMethods {
+public extension DnsMethods {
     /// Lists DNS records created for a domain. Use `limit` to control the number of records returned and `since` or
     /// `until` to filter by JavaScript timestamps. The default limit is 20 records.
     ///
@@ -22,7 +22,7 @@ extension DnsMethods {
     ///   - until: Get records created before this JavaScript timestamp.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRecords(
+    static func getRecords(
         config: ClientConfig,
         domain: String,
         limit: String? = nil,
@@ -42,7 +42,8 @@ extension DnsMethods {
                 SdkQueryParameter("until", value: until),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRecords", options: requestOptions)
+            ], decoder: .json, operationId: "getRecords", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -56,7 +57,7 @@ extension DnsMethods {
     ///   - type: The type of record, it could be one of the valid DNS records.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createRecord(
+    static func createRecord(
         config: ClientConfig,
         domain: String,
         type: CreateRecordRequestBodyType,
@@ -73,7 +74,8 @@ extension DnsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createRecord", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createRecord", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -101,6 +103,6 @@ struct CreateRecordRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
     }
 }

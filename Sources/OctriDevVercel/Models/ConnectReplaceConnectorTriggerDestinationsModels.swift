@@ -10,7 +10,6 @@ public indirect enum ConnectTriggerDestinationInput: Sendable {
 }
 
 extension ConnectTriggerDestinationInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,12 +40,12 @@ extension ConnectTriggerDestinationInput {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ConnectTriggerDestinationInputDefaultDeployment.self,
-            as: Self.connectTriggerDestinationInputDefaultDeployment
+            as: connectTriggerDestinationInputDefaultDeployment
         )
-        closest.offer(ConnectTriggerDestinationInputBranch.self, as: Self.connectTriggerDestinationInputBranch)
+        closest.offer(ConnectTriggerDestinationInputBranch.self, as: connectTriggerDestinationInputBranch)
         closest.offer(
             ConnectTriggerDestinationInputCustomEnvironment.self,
-            as: Self.connectTriggerDestinationInputCustomEnvironment
+            as: connectTriggerDestinationInputCustomEnvironment
         )
     }
 }
@@ -56,17 +55,17 @@ extension ConnectTriggerDestinationInput {
         if let value = try? container.decode(
             ConnectTriggerDestinationInputDefaultDeployment.self
         ) {
-            return             .connectTriggerDestinationInputDefaultDeployment(value)
+            return .connectTriggerDestinationInputDefaultDeployment(value)
         }
         if let value = try? container.decode(
             ConnectTriggerDestinationInputBranch.self
         ) {
-            return             .connectTriggerDestinationInputBranch(value)
+            return .connectTriggerDestinationInputBranch(value)
         }
         if let value = try? container.decode(
             ConnectTriggerDestinationInputCustomEnvironment.self
         ) {
-            return             .connectTriggerDestinationInputCustomEnvironment(value)
+            return .connectTriggerDestinationInputCustomEnvironment(value)
         }
         return nil
     }
@@ -84,15 +83,15 @@ public struct ConnectReplaceTriggerDestinationsRequest: Codable, Sendable {
 
     public init(destinations: [ConnectTriggerDestinationInput]) throws {
         self.destinations = destinations
-            try validateItems("destinations", self.destinations, min: nil, max: 3)
+        try validateItems("destinations", self.destinations, min: nil, max: 3)
     }
 }
 
-extension ConnectReplaceTriggerDestinationsRequest {
-    public init(from decoder: Decoder) throws {
+public extension ConnectReplaceTriggerDestinationsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.destinations = try container.sdkDecodeRequired(.destinations)
-            try validateItems("destinations", self.destinations, min: nil, max: 3)
+        destinations = try container.sdkDecodeRequired(.destinations)
+        try validateItems("destinations", destinations, min: nil, max: 3)
     }
 }
 
@@ -114,23 +113,23 @@ public struct ConnectTriggerDestinationInputCustomEnvironment: Codable, Sendable
         self.projectId = projectId
         self.customEnvironmentId = customEnvironmentId
         self.path = path
-            try validateLength("projectId", self.projectId, min: 1, max: nil)
-            try sdkValidatePattern("customEnvironmentId", self.customEnvironmentId, #"^env_"#)
+        try validateLength("projectId", self.projectId, min: 1, max: nil)
+        try sdkValidatePattern("customEnvironmentId", self.customEnvironmentId, #"^env_"#)
         if let value = self.path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }
 }
 
-extension ConnectTriggerDestinationInputCustomEnvironment {
-    public init(from decoder: Decoder) throws {
+public extension ConnectTriggerDestinationInputCustomEnvironment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.customEnvironmentId = try container.sdkDecodeRequired(.customEnvironmentId)
-        self.path = try container.sdkDecodeIfPresent(.path)
-            try validateLength("projectId", self.projectId, min: 1, max: nil)
-            try sdkValidatePattern("customEnvironmentId", self.customEnvironmentId, #"^env_"#)
-        if let value = self.path {
+        projectId = try container.sdkDecodeRequired(.projectId)
+        customEnvironmentId = try container.sdkDecodeRequired(.customEnvironmentId)
+        path = try container.sdkDecodeIfPresent(.path)
+        try validateLength("projectId", projectId, min: 1, max: nil)
+        try sdkValidatePattern("customEnvironmentId", customEnvironmentId, #"^env_"#)
+        if let value = path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }
@@ -150,20 +149,20 @@ public struct ConnectTriggerDestinationInputDefaultDeployment: Codable, Sendable
     public init(projectId: String, path: String? = nil) throws {
         self.projectId = projectId
         self.path = path
-            try validateLength("projectId", self.projectId, min: 1, max: nil)
+        try validateLength("projectId", self.projectId, min: 1, max: nil)
         if let value = self.path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }
 }
 
-extension ConnectTriggerDestinationInputDefaultDeployment {
-    public init(from decoder: Decoder) throws {
+public extension ConnectTriggerDestinationInputDefaultDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.path = try container.sdkDecodeIfPresent(.path)
-            try validateLength("projectId", self.projectId, min: 1, max: nil)
-        if let value = self.path {
+        projectId = try container.sdkDecodeRequired(.projectId)
+        path = try container.sdkDecodeIfPresent(.path)
+        try validateLength("projectId", projectId, min: 1, max: nil)
+        if let value = path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }
@@ -187,23 +186,23 @@ public struct ConnectTriggerDestinationInputBranch: Codable, Sendable {
         self.projectId = projectId
         self.branch = branch
         self.path = path
-            try validateLength("projectId", self.projectId, min: 1, max: nil)
-            try validateLength("branch", self.branch, min: 1, max: 250)
+        try validateLength("projectId", self.projectId, min: 1, max: nil)
+        try validateLength("branch", self.branch, min: 1, max: 250)
         if let value = self.path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }
 }
 
-extension ConnectTriggerDestinationInputBranch {
-    public init(from decoder: Decoder) throws {
+public extension ConnectTriggerDestinationInputBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.path = try container.sdkDecodeIfPresent(.path)
-            try validateLength("projectId", self.projectId, min: 1, max: nil)
-            try validateLength("branch", self.branch, min: 1, max: 250)
-        if let value = self.path {
+        projectId = try container.sdkDecodeRequired(.projectId)
+        branch = try container.sdkDecodeRequired(.branch)
+        path = try container.sdkDecodeIfPresent(.path)
+        try validateLength("projectId", projectId, min: 1, max: nil)
+        try validateLength("branch", branch, min: 1, max: 250)
+        if let value = path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }

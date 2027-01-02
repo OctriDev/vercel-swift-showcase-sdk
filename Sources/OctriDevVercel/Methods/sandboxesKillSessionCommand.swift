@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Triggers termination of a running command in a session by sending it a signal. Use signal 15 (SIGTERM) for
     /// graceful termination or signal 9 (SIGKILL) to forcefully stop the process; the command must still be running.
     ///
@@ -21,7 +21,7 @@ extension SandboxesMethods {
     ///     (SIGTERM) for graceful termination, 9 (SIGKILL) for forced termination.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func killSessionCommand(
+    static func killSessionCommand(
         config: ClientConfig,
         cmdId: String,
         sessionId: String,
@@ -39,13 +39,14 @@ extension SandboxesMethods {
                 sdkPathParameter("sessionId", sessionId),
                 "/cmd/",
                 sdkPathParameter("cmdId", cmdId),
-                "/kill"
+                "/kill",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "killSessionCommand", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "killSessionCommand", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -55,6 +56,6 @@ struct KillSessionCommandRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.signal, forKey: SdkCodingKey("signal"))
+        try keyedContainer.encode(signal, forKey: SdkCodingKey("signal"))
     }
 }

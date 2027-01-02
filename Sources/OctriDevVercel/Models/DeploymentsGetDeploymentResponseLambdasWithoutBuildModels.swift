@@ -135,7 +135,7 @@ public struct GetDeploymentResponseLambdasWithoutBuild: Codable, Sendable {
         id: String,
         meta: [String: String],
         name: String,
-        `public`: Bool,
+        public: Bool,
         readyState: GetDeploymentResponseLambdasWithoutBuildReadyState,
         regions: [String],
         status: GetDeploymentResponseLambdasWithoutBuildStatus,
@@ -153,7 +153,7 @@ public struct GetDeploymentResponseLambdasWithoutBuild: Codable, Sendable {
         self.id = id
         self.meta = meta
         self.name = name
-        self.`public` = `public`
+        self.public = `public`
         self.readyState = readyState
         self.regions = regions
         self.status = status
@@ -227,77 +227,77 @@ extension GetDeploymentResponseLambdasWithoutBuild {
     }
 }
 
-extension GetDeploymentResponseLambdasWithoutBuild {
+public extension GetDeploymentResponseLambdasWithoutBuild {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.aliasAssigned),
-            bootedAt: try container.sdkDecodeRequired(.bootedAt),
-            buildingAt: try container.sdkDecodeRequired(.buildingAt),
-            buildSkipped: try container.sdkDecodeRequired(.buildSkipped),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            creator: try container.sdkDecodeRequired(.creator),
-            duration: try container.sdkDecodeRequired(.duration),
-            id: try container.sdkDecodeRequired(.id),
-            meta: try container.sdkDecodeRequired(.meta),
-            name: try container.sdkDecodeRequired(.name),
-            `public`: try container.sdkDecodeRequired(.`public`),
-            readyState: try container.sdkDecodeRequired(.readyState),
-            regions: try container.sdkDecodeRequired(.regions),
-            status: try container.sdkDecodeRequired(.status),
-            type: try container.sdkDecodeRequired(.type),
-            url: try container.sdkDecodeRequired(.url),
-            version: try container.sdkDecodeRequired(.version)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.aliasAssigned),
+            bootedAt: container.sdkDecodeRequired(.bootedAt),
+            buildingAt: container.sdkDecodeRequired(.buildingAt),
+            buildSkipped: container.sdkDecodeRequired(.buildSkipped),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            creator: container.sdkDecodeRequired(.creator),
+            duration: container.sdkDecodeRequired(.duration),
+            id: container.sdkDecodeRequired(.id),
+            meta: container.sdkDecodeRequired(.meta),
+            name: container.sdkDecodeRequired(.name),
+            public: container.sdkDecodeRequired(.public),
+            readyState: container.sdkDecodeRequired(.readyState),
+            regions: container.sdkDecodeRequired(.regions),
+            status: container.sdkDecodeRequired(.status),
+            type: container.sdkDecodeRequired(.type),
+            url: container.sdkDecodeRequired(.url),
+            version: container.sdkDecodeRequired(.version)
         )
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.aliasError = try container.sdkDecodeIfPresent(.aliasError)
-        self.aliasFinal = try container.sdkDecodeIfPresent(.aliasFinal)
-        self.aliasWarning = try container.sdkDecodeIfPresent(.aliasWarning)
-        self.autoAssignCustomDomains = try container.sdkDecodeIfPresent(.autoAssignCustomDomains)
-        self.automaticAliases = try container.sdkDecodeIfPresent(.automaticAliases)
-        self.buildContainerFinishedAt = try container.sdkDecodeIfPresent(.buildContainerFinishedAt)
-        self.buildErrorAt = try container.sdkDecodeIfPresent(.buildErrorAt)
-        self.canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
-        self.checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
-        self.checksState = try container.sdkDecodeIfPresent(.checksState)
-        self.customEnvironment = try container.sdkDecodeIfPresent(.customEnvironment)
-        self.defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.errorCode = try container.sdkDecodeIfPresent(.errorCode)
-        self.errorLink = try container.sdkDecodeIfPresent(.errorLink)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.errorStep = try container.sdkDecodeIfPresent(.errorStep)
-        self.gitSource = try container.sdkDecodeIfPresent(.gitSource)
-        self.initReadyAt = try container.sdkDecodeIfPresent(.initReadyAt)
-        self.isFirstBranchDeployment = try container.sdkDecodeIfPresent(.isFirstBranchDeployment)
-        self.lambdas = try container.sdkDecodeIfPresent(.lambdas)
-        self.manualProvisioning = try container.sdkDecodeIfPresent(.manualProvisioning)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.oidcTokenClaims = try container.sdkDecodeIfPresent(.oidcTokenClaims)
-        self.oomReport = try container.sdkDecodeIfPresent(.oomReport)
-        self.originCacheRegion = try container.sdkDecodeIfPresent(.originCacheRegion)
-        self.passiveRegions = try container.sdkDecodeIfPresent(.passiveRegions)
-        self.prebuilt = try container.sdkDecodeIfPresent(.prebuilt)
-        self.previewCommentsEnabled = try container.sdkDecodeIfPresent(.previewCommentsEnabled)
-        self.project = try container.sdkDecodeIfPresent(.project)
-        self.ready = try container.sdkDecodeIfPresent(.ready)
-        self.readyStateReason = try container.sdkDecodeIfPresent(.readyStateReason)
-        self.readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
-        self.softDeletedByRetention = try container.sdkDecodeIfPresent(.softDeletedByRetention)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.team = try container.sdkDecodeIfPresent(.team)
-        self.ttyBuildLogs = try container.sdkDecodeIfPresent(.ttyBuildLogs)
-        self.undeletedAt = try container.sdkDecodeIfPresent(.undeletedAt)
-        self.userAliases = try container.sdkDecodeIfPresent(.userAliases)
-        self.userConfiguredDeploymentId = try container.sdkDecodeIfPresent(.userConfiguredDeploymentId)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        aliasError = try container.sdkDecodeIfPresent(.aliasError)
+        aliasFinal = try container.sdkDecodeIfPresent(.aliasFinal)
+        aliasWarning = try container.sdkDecodeIfPresent(.aliasWarning)
+        autoAssignCustomDomains = try container.sdkDecodeIfPresent(.autoAssignCustomDomains)
+        automaticAliases = try container.sdkDecodeIfPresent(.automaticAliases)
+        buildContainerFinishedAt = try container.sdkDecodeIfPresent(.buildContainerFinishedAt)
+        buildErrorAt = try container.sdkDecodeIfPresent(.buildErrorAt)
+        canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
+        checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
+        checksState = try container.sdkDecodeIfPresent(.checksState)
+        customEnvironment = try container.sdkDecodeIfPresent(.customEnvironment)
+        defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        errorCode = try container.sdkDecodeIfPresent(.errorCode)
+        errorLink = try container.sdkDecodeIfPresent(.errorLink)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        errorStep = try container.sdkDecodeIfPresent(.errorStep)
+        gitSource = try container.sdkDecodeIfPresent(.gitSource)
+        initReadyAt = try container.sdkDecodeIfPresent(.initReadyAt)
+        isFirstBranchDeployment = try container.sdkDecodeIfPresent(.isFirstBranchDeployment)
+        lambdas = try container.sdkDecodeIfPresent(.lambdas)
+        manualProvisioning = try container.sdkDecodeIfPresent(.manualProvisioning)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        oidcTokenClaims = try container.sdkDecodeIfPresent(.oidcTokenClaims)
+        oomReport = try container.sdkDecodeIfPresent(.oomReport)
+        originCacheRegion = try container.sdkDecodeIfPresent(.originCacheRegion)
+        passiveRegions = try container.sdkDecodeIfPresent(.passiveRegions)
+        prebuilt = try container.sdkDecodeIfPresent(.prebuilt)
+        previewCommentsEnabled = try container.sdkDecodeIfPresent(.previewCommentsEnabled)
+        project = try container.sdkDecodeIfPresent(.project)
+        ready = try container.sdkDecodeIfPresent(.ready)
+        readyStateReason = try container.sdkDecodeIfPresent(.readyStateReason)
+        readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
+        softDeletedByRetention = try container.sdkDecodeIfPresent(.softDeletedByRetention)
+        source = try container.sdkDecodeIfPresent(.source)
+        target = try container.sdkDecodeIfPresent(.target)
+        team = try container.sdkDecodeIfPresent(.team)
+        ttyBuildLogs = try container.sdkDecodeIfPresent(.ttyBuildLogs)
+        undeletedAt = try container.sdkDecodeIfPresent(.undeletedAt)
+        userAliases = try container.sdkDecodeIfPresent(.userAliases)
+        userConfiguredDeploymentId = try container.sdkDecodeIfPresent(.userConfiguredDeploymentId)
     }
 }
 
-extension GetDeploymentResponseLambdasWithoutBuild {
+public extension GetDeploymentResponseLambdasWithoutBuild {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         aliasAssigned: Bool,
         bootedAt: Double,
         buildingAt: Double,
@@ -308,7 +308,7 @@ extension GetDeploymentResponseLambdasWithoutBuild {
         id: String,
         meta: [String: String],
         name: String,
-        `public`: Bool,
+        public: Bool,
         readyState: GetDeploymentResponseLambdasWithoutBuildReadyState,
         regions: [String],
         status: GetDeploymentResponseLambdasWithoutBuildStatus,
@@ -369,7 +369,7 @@ extension GetDeploymentResponseLambdasWithoutBuild {
             id: id,
             meta: meta,
             name: name,
-            `public`: `public`,
+            public: `public`,
             readyState: readyState,
             regions: regions,
             status: status,
@@ -451,7 +451,7 @@ public struct GetDeploymentResponseLambdasGitRepoGitlab: Codable, Sendable {
         namespace: String,
         ownerType: GetDeploymentResponseLambdasGitRepoGitlabOwnerType,
         path: String,
-        `private`: Bool,
+        private: Bool,
         projectId: Double,
         type: GetDeploymentResponseLambdasGitRepoGitlabType,
         url: String
@@ -461,35 +461,35 @@ public struct GetDeploymentResponseLambdasGitRepoGitlab: Codable, Sendable {
         self.namespace = namespace
         self.ownerType = ownerType
         self.path = path
-        self.`private` = `private`
+        self.private = `private`
         self.projectId = projectId
         self.type = type
         self.url = url
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDeploymentResponseLambdasGitRepoGitlabType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDeploymentResponseLambdasGitRepoGitlabType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDeploymentResponseLambdasGitRepoGitlab {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasGitRepoGitlab {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultBranch = try container.sdkDecodeRequired(.defaultBranch)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.namespace = try container.sdkDecodeRequired(.namespace)
-        self.ownerType = try container.sdkDecodeRequired(.ownerType)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDeploymentResponseLambdasGitRepoGitlabType.allCases.map(\.rawValue)
-            )
+        defaultBranch = try container.sdkDecodeRequired(.defaultBranch)
+        name = try container.sdkDecodeRequired(.name)
+        namespace = try container.sdkDecodeRequired(.namespace)
+        ownerType = try container.sdkDecodeRequired(.ownerType)
+        path = try container.sdkDecodeRequired(.path)
+        self.private = try container.sdkDecodeRequired(.private)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDeploymentResponseLambdasGitRepoGitlabType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -504,19 +504,19 @@ public struct GetDeploymentResponseLambdasRoutesItemWithContinue: Codable, Senda
         case src
     }
 
-    public init(`continue`: Bool, middleware: Int, src: String) {
-        self.`continue` = `continue`
+    public init(continue: Bool, middleware: Int, src: String) {
+        self.continue = `continue`
         self.middleware = middleware
         self.src = src
     }
 }
 
-extension GetDeploymentResponseLambdasRoutesItemWithContinue {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasRoutesItemWithContinue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`continue` = try container.sdkDecodeRequired(.`continue`)
-        self.middleware = try container.sdkDecodeRequired(.middleware)
-        self.src = try container.sdkDecodeRequired(.src)
+        self.continue = try container.sdkDecodeRequired(.continue)
+        middleware = try container.sdkDecodeRequired(.middleware)
+        src = try container.sdkDecodeRequired(.src)
     }
 }
 
@@ -528,7 +528,6 @@ public indirect enum GetDeploymentResponseLambdasServicesItemExperimentalService
 }
 
 extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -536,9 +535,13 @@ extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesIt
             return
         }
         if let value = try? container.decode(
-            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject.self
+            GetDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject
+                .self
         ) {
-            self = .getDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject(value)
+            self =
+                .getDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -548,7 +551,9 @@ extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RoutesIt
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .getDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject(value):
+        case let .getDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveMissingItemHostValueObject(
+            value
+        ):
             try container.encode(value)
         }
     }

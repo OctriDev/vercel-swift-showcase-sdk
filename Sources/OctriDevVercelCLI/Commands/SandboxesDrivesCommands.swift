@@ -15,7 +15,7 @@ enum SandboxesDrivesCommands: CommandGroup {
                 "--name-prefix",
                 "--sort-order",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListDrives
         ),

@@ -21,12 +21,12 @@ public struct UpdateMicrofrontendsResponseInternalRoutesItemWithStatus: Codable,
     }
 }
 
-extension UpdateMicrofrontendsResponseInternalRoutesItemWithStatus {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseInternalRoutesItemWithStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.src = try container.sdkDecodeRequired(.src)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.expiry = try container.sdkDecodeIfPresent(.expiry)
+        src = try container.sdkDecodeRequired(.src)
+        status = try container.sdkDecodeRequired(.status)
+        expiry = try container.sdkDecodeIfPresent(.expiry)
     }
 }
 
@@ -37,7 +37,6 @@ public indirect enum UpdateMicrofrontendsResponseDismissedToastsItemValueObjectC
 }
 
 extension UpdateMicrofrontendsResponseDismissedToastsItemValueObjectCurrentValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -104,12 +103,12 @@ public struct UpdateMicrofrontendsResponseTrustedIpsWithAddresses: Codable, Send
     }
 }
 
-extension UpdateMicrofrontendsResponseTrustedIpsWithAddresses {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseTrustedIpsWithAddresses {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addresses = try container.sdkDecodeRequired(.addresses)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
-        self.protectionMode = try container.sdkDecodeRequired(.protectionMode)
+        addresses = try container.sdkDecodeRequired(.addresses)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        protectionMode = try container.sdkDecodeRequired(.protectionMode)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Creates a directory in a session's filesystem. Supply `path` for the directory location and use `cwd` to resolve
     /// a relative path from a different base directory. Parent directories are created recursively by default; set
     /// `recursive` to false to require them to exist.
@@ -26,7 +26,7 @@ extension SandboxesMethods {
     ///     paths are resolved from the sandbox home directory.
     ///   - recursive: If true, creates parent directories as needed (like `mkdir
     ///     -p`). If false, fails if parent directories do not exist.
-    public static func createSessionDirectory(
+    static func createSessionDirectory(
         config: ClientConfig,
         sessionId: String,
         path: String,
@@ -45,7 +45,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createSessionDirectory", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createSessionDirectory", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -57,8 +58,8 @@ struct CreateSessionDirectoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.cwd, forKey: SdkCodingKey("cwd"))
-        try keyedContainer.encodeIfPresent(self.recursive, forKey: SdkCodingKey("recursive"))
+        try keyedContainer.encode(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(cwd, forKey: SdkCodingKey("cwd"))
+        try keyedContainer.encodeIfPresent(recursive, forKey: SdkCodingKey("recursive"))
     }
 }

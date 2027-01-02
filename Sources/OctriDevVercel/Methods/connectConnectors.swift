@@ -9,8 +9,8 @@ import Foundation
 
 public enum ConnectMethods {}
 
-extension ConnectMethods {
-    public struct ListConnectorsOptions: Codable, Sendable {
+public extension ConnectMethods {
+    struct ListConnectorsOptions: Codable, Sendable {
         public var limit: Int?
         public var cursor: String?
         public var projectId: String?
@@ -69,7 +69,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func listConnectors(
+    static func listConnectors(
         config: ClientConfig,
         options: ListConnectorsOptions,
         requestOptions: RequestOptions? = nil
@@ -107,8 +107,9 @@ extension ConnectMethods {
                 "404": ConnectError.self,
                 "409": ConnectError.self,
                 "410": ConnectError.self,
-                "422": ConnectError.self
-            ])
+                "422": ConnectError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -137,7 +138,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func listConnectorsPaginated(
+    static func listConnectorsPaginated(
         config: ClientConfig,
         options: ListConnectorsOptions,
         requestOptions: RequestOptions? = nil
@@ -145,13 +146,13 @@ extension ConnectMethods {
         sdkItems(listConnectorsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListConnectorsPage: Sendable {
+    struct ListConnectorsPage: Sendable {
         public let data: ConnectConnectorList
         public let items: [ConnectConnector]
         public let hasMore: Bool
     }
 
-    public static func listConnectorsPages(
+    static func listConnectorsPages(
         config: ClientConfig,
         options: ListConnectorsOptions,
         requestOptions: RequestOptions? = nil
@@ -168,11 +169,17 @@ extension ConnectMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.connectors
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.pagination.next ?? "").isEmpty
                 pageContinuation.yield(ListConnectorsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

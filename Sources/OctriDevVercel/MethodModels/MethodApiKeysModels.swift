@@ -35,34 +35,34 @@ public struct CreateApiKeysRequestBodyAiGatewayQuota: Codable, Sendable {
         self.includeByokInQuota = includeByokInQuota
         self.refreshPeriod = refreshPeriod
         self.alertThresholds = alertThresholds
-            try validateRange(
-                "limitAmount",
-                Double(self.limitAmount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "limitAmount",
+            Double(self.limitAmount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension CreateApiKeysRequestBodyAiGatewayQuota {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysRequestBodyAiGatewayQuota {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limitAmount = try container.sdkDecodeRequired(.limitAmount)
-        self.includeByokInQuota = try container.sdkDecodeIfPresent(.includeByokInQuota)
-        self.refreshPeriod = try container.sdkDecodeIfPresent(.refreshPeriod)
-        self.alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
-            try validateRange(
-                "limitAmount",
-                Double(self.limitAmount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        limitAmount = try container.sdkDecodeRequired(.limitAmount)
+        includeByokInQuota = try container.sdkDecodeIfPresent(.includeByokInQuota)
+        refreshPeriod = try container.sdkDecodeIfPresent(.refreshPeriod)
+        alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
+        try validateRange(
+            "limitAmount",
+            Double(limitAmount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -97,10 +97,10 @@ public struct CreateApiKeysResponse: Codable, Sendable {
     }
 }
 
-extension CreateApiKeysResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateApiKeysResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyString = try container.sdkDecodeRequired(.apiKeyString)
-        self.apiKey = try container.sdkDecodeRequired(.apiKey)
+        apiKeyString = try container.sdkDecodeRequired(.apiKeyString)
+        apiKey = try container.sdkDecodeRequired(.apiKey)
     }
 }

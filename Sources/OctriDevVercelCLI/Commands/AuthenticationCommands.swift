@@ -30,7 +30,7 @@ enum AuthenticationCommands: CommandGroup {
         )
     }
 
-    private static func runListAuthTokens(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runListAuthTokens(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(AuthenticationMethods.listAuthTokens(config: config))
     }
 

@@ -19,11 +19,11 @@ public struct NetworkProjects: Codable, Sendable {
     }
 }
 
-extension NetworkProjects {
-    public init(from decoder: Decoder) throws {
+public extension NetworkProjects {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.ids = try container.sdkDecodeRequired(.ids)
+        count = try container.sdkDecodeRequired(.count)
+        ids = try container.sdkDecodeRequired(.ids)
     }
 }
 
@@ -41,10 +41,10 @@ public struct NetworkPeeringConnections: Codable, Sendable {
     }
 }
 
-extension NetworkPeeringConnections {
-    public init(from decoder: Decoder) throws {
+public extension NetworkPeeringConnections {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
+        count = try container.sdkDecodeRequired(.count)
     }
 }
 
@@ -147,22 +147,22 @@ public struct PrivateLinkEndpoint: Codable, Sendable, SdkResource {
     }
 }
 
-extension PrivateLinkEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension PrivateLinkEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.awsServiceName = try container.sdkDecodeRequired(.awsServiceName)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.endpointId = try container.sdkDecodeRequired(.endpointId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.vercelRegion = try container.sdkDecodeRequired(.vercelRegion)
-        self.awsDnsEntries = try container.sdkDecodeIfPresent(.awsDnsEntries)
-        self.privateDnsNames = try container.sdkDecodeIfPresent(.privateDnsNames)
-        self.statusMessage = try container.sdkDecodeIfPresent(.statusMessage)
-        self.vpcEndpointId = try container.sdkDecodeIfPresent(.vpcEndpointId)
+        awsServiceName = try container.sdkDecodeRequired(.awsServiceName)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        endpointId = try container.sdkDecodeRequired(.endpointId)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        status = try container.sdkDecodeRequired(.status)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        vercelRegion = try container.sdkDecodeRequired(.vercelRegion)
+        awsDnsEntries = try container.sdkDecodeIfPresent(.awsDnsEntries)
+        privateDnsNames = try container.sdkDecodeIfPresent(.privateDnsNames)
+        statusMessage = try container.sdkDecodeIfPresent(.statusMessage)
+        vpcEndpointId = try container.sdkDecodeIfPresent(.vpcEndpointId)
     }
 }
 
@@ -180,10 +180,10 @@ public struct NetworkHostedZones: Codable, Sendable {
     }
 }
 
-extension NetworkHostedZones {
-    public init(from decoder: Decoder) throws {
+public extension NetworkHostedZones {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
+        count = try container.sdkDecodeRequired(.count)
     }
 }
 
@@ -272,24 +272,24 @@ public struct Network: Codable, Sendable, SdkResource {
     }
 }
 
-extension Network {
-    public init(from decoder: Decoder) throws {
+public extension Network {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.awsAccountId = try container.sdkDecodeRequired(.awsAccountId)
-        self.awsRegion = try container.sdkDecodeRequired(.awsRegion)
-        self.cidr = try container.sdkDecodeRequired(.cidr)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.awsAvailabilityZoneIds = try container.sdkDecodeIfPresent(.awsAvailabilityZoneIds)
-        self.egressIpAddresses = try container.sdkDecodeIfPresent(.egressIpAddresses)
-        self.hostedZones = try container.sdkDecodeIfPresent(.hostedZones)
-        self.peeringConnections = try container.sdkDecodeIfPresent(.peeringConnections)
-        self.projects = try container.sdkDecodeIfPresent(.projects)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.vpcId = try container.sdkDecodeIfPresent(.vpcId)
+        awsAccountId = try container.sdkDecodeRequired(.awsAccountId)
+        awsRegion = try container.sdkDecodeRequired(.awsRegion)
+        cidr = try container.sdkDecodeRequired(.cidr)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        status = try container.sdkDecodeRequired(.status)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        awsAvailabilityZoneIds = try container.sdkDecodeIfPresent(.awsAvailabilityZoneIds)
+        egressIpAddresses = try container.sdkDecodeIfPresent(.egressIpAddresses)
+        hostedZones = try container.sdkDecodeIfPresent(.hostedZones)
+        peeringConnections = try container.sdkDecodeIfPresent(.peeringConnections)
+        projects = try container.sdkDecodeIfPresent(.projects)
+        region = try container.sdkDecodeIfPresent(.region)
+        vpcId = try container.sdkDecodeIfPresent(.vpcId)
     }
 }
 

@@ -14,15 +14,15 @@ enum CLIError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case let .unknownCommand(command):
-            return "unknown command: \(command)"
+            "unknown command: \(command)"
         case let .missingValue(flag):
-            return "missing value for \(flag)"
+            "missing value for \(flag)"
         case let .invalidValue(flag, reason):
-            return "invalid value for \(flag): \(reason)"
+            "invalid value for \(flag): \(reason)"
         case let .unknownArgument(flag):
-            return "unknown argument: \(flag)"
+            "unknown argument: \(flag)"
         case let .invalidCredentials(reason):
-            return reason
+            reason
         }
     }
 }
@@ -67,7 +67,9 @@ struct CLIArguments {
     }
 
     private func optional(_ flag: String) throws -> String? {
-        guard let given = values[flag] else { return nil }
+        guard let given = values[flag] else {
+            return nil
+        }
         guard given.count == 1 else {
             throw CLIError.invalidValue(flag, "given more than once")
         }
@@ -90,23 +92,27 @@ struct CLIArguments {
     }
 
     func requiredBool(_ flag: String) throws -> Bool {
-        try parseBool(try required(flag), flag: flag)
+        try parseBool(required(flag), flag: flag)
     }
 
     func optionalBool(_ flag: String) throws -> Bool? {
-        guard let value = try optional(flag) else { return nil }
+        guard let value = try optional(flag) else {
+            return nil
+        }
         return try parseBool(value, flag: flag)
     }
 
     func requiredInt(_ flag: String) throws -> Int {
-        guard let value = Int(try required(flag)) else {
+        guard let value = try Int(required(flag)) else {
             throw CLIError.invalidValue(flag, "expected an integer")
         }
         return value
     }
 
     func optionalInt(_ flag: String) throws -> Int? {
-        guard let value = try optional(flag) else { return nil }
+        guard let value = try optional(flag) else {
+            return nil
+        }
         guard let parsed = Int(value) else {
             throw CLIError.invalidValue(flag, "expected an integer")
         }
@@ -114,14 +120,16 @@ struct CLIArguments {
     }
 
     func requiredDouble(_ flag: String) throws -> Double {
-        guard let value = Double(try required(flag)) else {
+        guard let value = try Double(required(flag)) else {
             throw CLIError.invalidValue(flag, "expected a number")
         }
         return value
     }
 
     func optionalDouble(_ flag: String) throws -> Double? {
-        guard let value = try optional(flag) else { return nil }
+        guard let value = try optional(flag) else {
+            return nil
+        }
         guard let parsed = Double(value) else {
             throw CLIError.invalidValue(flag, "expected a number")
         }
@@ -129,30 +137,32 @@ struct CLIArguments {
     }
 
     func requiredFloat(_ flag: String) throws -> Float {
-        guard let value = Float(try required(flag)) else {
+        guard let value = try Float(required(flag)) else {
             throw CLIError.invalidValue(flag, "expected a number")
         }
         return value
     }
 
     func optionalFloat(_ flag: String) throws -> Float? {
-        guard let value = try optional(flag) else { return nil }
+        guard let value = try optional(flag) else {
+            return nil
+        }
         guard let parsed = Float(value) else {
             throw CLIError.invalidValue(flag, "expected a number")
         }
         return parsed
     }
 
-    func requiredDecoded<T: Decodable>(_ flag: String, as type: T.Type) throws -> T {
-        try decode(try required(flag), flag: flag)
+    func requiredDecoded<T: Decodable>(_ flag: String, as _: T.Type) throws -> T {
+        try decode(required(flag), flag: flag)
     }
 
-    func optionalDecoded<T: Decodable>(_ flag: String, as type: T.Type) throws -> T? {
+    func optionalDecoded<T: Decodable>(_ flag: String, as _: T.Type) throws -> T? {
         try optional(flag).map { try decode($0, flag: flag) }
     }
 
     /// The values of a flag that was repeated, or of the JSON array it was given.
-    func requiredList<T: Decodable>(_ flag: String, of type: T.Type) throws -> [T] {
+    func requiredList<T: Decodable>(_ flag: String, of _: T.Type) throws -> [T] {
         guard let given = values[flag] else {
             throw CLIError.missingValue(flag)
         }
@@ -168,7 +178,7 @@ struct CLIArguments {
 
     /// The content of the file a flag names.
     func requiredContent(_ flag: String) throws -> Data {
-        try read(try required(flag), flag: flag)
+        try read(required(flag), flag: flag)
     }
 
     func optionalContent(_ flag: String) throws -> Data? {
@@ -198,9 +208,9 @@ struct CLIArguments {
     private func parseBool(_ value: String, flag: String) throws -> Bool {
         switch value.lowercased() {
         case "true", "1", "yes":
-            return true
+            true
         case "false", "0", "no":
-            return false
+            false
         default:
             throw CLIError.invalidValue(flag, "expected true or false")
         }

@@ -10,7 +10,6 @@ public indirect enum GetDeploymentEventsResponse: Sendable {
 }
 
 extension GetDeploymentEventsResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension GetDeploymentEventsResponse: Codable {
 
 extension GetDeploymentEventsResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(GetDeploymentEventsResponseWithPayload.self, as: Self.getDeploymentEventsResponseWithPayload)
-        closest.offer(GetDeploymentEventsResponseWithId.self, as: Self.getDeploymentEventsResponseWithId)
-        closest.offer(GetDeploymentEventsResponseAliasAssigned.self, as: Self.getDeploymentEventsResponseAliasAssigned)
+        closest.offer(GetDeploymentEventsResponseWithPayload.self, as: getDeploymentEventsResponseWithPayload)
+        closest.offer(GetDeploymentEventsResponseWithId.self, as: getDeploymentEventsResponseWithId)
+        closest.offer(GetDeploymentEventsResponseAliasAssigned.self, as: getDeploymentEventsResponseAliasAssigned)
     }
 }
 
@@ -50,7 +49,7 @@ extension GetDeploymentEventsResponse {
         if let value = try? container.decode(
             GetDeploymentEventsResponseWithPayload.self
         ) {
-            return             .getDeploymentEventsResponseWithPayload(value)
+            return .getDeploymentEventsResponseWithPayload(value)
         }
         if let value = try? container.decode(GetDeploymentEventsResponseWithId.self) {
             return .getDeploymentEventsResponseWithId(value)
@@ -58,7 +57,7 @@ extension GetDeploymentEventsResponse {
         if let value = try? container.decode(
             GetDeploymentEventsResponseAliasAssigned.self
         ) {
-            return             .getDeploymentEventsResponseAliasAssigned(value)
+            return .getDeploymentEventsResponseAliasAssigned(value)
         }
         return nil
     }
@@ -71,7 +70,6 @@ public indirect enum GetDeploymentEventsResponseItem: Sendable {
 }
 
 extension GetDeploymentEventsResponseItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -102,12 +100,12 @@ extension GetDeploymentEventsResponseItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDeploymentEventsResponseItemWithPayload.self,
-            as: Self.getDeploymentEventsResponseItemWithPayload
+            as: getDeploymentEventsResponseItemWithPayload
         )
-        closest.offer(GetDeploymentEventsResponseItemWithId.self, as: Self.getDeploymentEventsResponseItemWithId)
+        closest.offer(GetDeploymentEventsResponseItemWithId.self, as: getDeploymentEventsResponseItemWithId)
         closest.offer(
             GetDeploymentEventsResponseItemAliasAssigned.self,
-            as: Self.getDeploymentEventsResponseItemAliasAssigned
+            as: getDeploymentEventsResponseItemAliasAssigned
         )
     }
 }
@@ -117,17 +115,17 @@ extension GetDeploymentEventsResponseItem {
         if let value = try? container.decode(
             GetDeploymentEventsResponseItemWithPayload.self
         ) {
-            return             .getDeploymentEventsResponseItemWithPayload(value)
+            return .getDeploymentEventsResponseItemWithPayload(value)
         }
         if let value = try? container.decode(
             GetDeploymentEventsResponseItemWithId.self
         ) {
-            return             .getDeploymentEventsResponseItemWithId(value)
+            return .getDeploymentEventsResponseItemWithId(value)
         }
         if let value = try? container.decode(
             GetDeploymentEventsResponseItemAliasAssigned.self
         ) {
-            return             .getDeploymentEventsResponseItemAliasAssigned(value)
+            return .getDeploymentEventsResponseItemAliasAssigned(value)
         }
         return nil
     }
@@ -139,7 +137,6 @@ public indirect enum GetDeploymentEventsStatusCode: Sendable {
 }
 
 extension GetDeploymentEventsStatusCode: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -213,16 +210,16 @@ public struct GetDeploymentEventsResponseWithIdInfo: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseWithIdInfo {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseWithIdInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.readyState = try container.sdkDecodeIfPresent(.readyState)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.step = try container.sdkDecodeIfPresent(.step)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
+        path = try container.sdkDecodeIfPresent(.path)
+        readyState = try container.sdkDecodeIfPresent(.readyState)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        step = try container.sdkDecodeIfPresent(.step)
     }
 }
 
@@ -264,16 +261,16 @@ public struct GetDeploymentEventsResponseItemWithPayloadPayloadInfo: Codable, Se
     }
 }
 
-extension GetDeploymentEventsResponseItemWithPayloadPayloadInfo {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemWithPayloadPayloadInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.readyState = try container.sdkDecodeIfPresent(.readyState)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.step = try container.sdkDecodeIfPresent(.step)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
+        path = try container.sdkDecodeIfPresent(.path)
+        readyState = try container.sdkDecodeIfPresent(.readyState)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        step = try container.sdkDecodeIfPresent(.step)
     }
 }
 
@@ -327,19 +324,19 @@ public struct GetDeploymentEventsResponseWithPayloadPayload: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseWithPayloadPayload {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseWithPayloadPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serial = try container.sdkDecodeRequired(.serial)
-        self.created = try container.sdkDecodeIfPresent(.created)
+        date = try container.sdkDecodeRequired(.date)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
+        serial = try container.sdkDecodeRequired(.serial)
+        created = try container.sdkDecodeIfPresent(.created)
         self.info = try container.sdkDecodeIfPresent(.info)
-        self.proxy = try container.sdkDecodeIfPresent(.proxy)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        proxy = try container.sdkDecodeIfPresent(.proxy)
+        requestId = try container.sdkDecodeIfPresent(.requestId)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -381,16 +378,16 @@ public struct GetDeploymentEventsResponseWithPayloadPayloadInfo: Codable, Sendab
     }
 }
 
-extension GetDeploymentEventsResponseWithPayloadPayloadInfo {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseWithPayloadPayloadInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.readyState = try container.sdkDecodeIfPresent(.readyState)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.step = try container.sdkDecodeIfPresent(.step)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
+        path = try container.sdkDecodeIfPresent(.path)
+        readyState = try container.sdkDecodeIfPresent(.readyState)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        step = try container.sdkDecodeIfPresent(.step)
     }
 }
 
@@ -444,19 +441,19 @@ public struct GetDeploymentEventsResponseItemWithPayloadPayload: Codable, Sendab
     }
 }
 
-extension GetDeploymentEventsResponseItemWithPayloadPayload {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemWithPayloadPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.serial = try container.sdkDecodeRequired(.serial)
-        self.created = try container.sdkDecodeIfPresent(.created)
+        date = try container.sdkDecodeRequired(.date)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
+        serial = try container.sdkDecodeRequired(.serial)
+        created = try container.sdkDecodeIfPresent(.created)
         self.info = try container.sdkDecodeIfPresent(.info)
-        self.proxy = try container.sdkDecodeIfPresent(.proxy)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        proxy = try container.sdkDecodeIfPresent(.proxy)
+        requestId = try container.sdkDecodeIfPresent(.requestId)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -481,13 +478,13 @@ public struct GetDeploymentEventsResponseItemAliasAssignedAliasWarning: Codable,
     }
 }
 
-extension GetDeploymentEventsResponseItemAliasAssignedAliasWarning {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemAliasAssignedAliasWarning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.link = try container.sdkDecodeIfPresent(.link)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        action = try container.sdkDecodeIfPresent(.action)
+        link = try container.sdkDecodeIfPresent(.link)
     }
 }
 
@@ -513,12 +510,12 @@ public struct GetDeploymentEventsResponseWithPayload: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseWithPayload {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseWithPayload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.payload = try container.sdkDecodeRequired(.payload)
-        self.type = try container.sdkDecodeRequired(.type)
+        created = try container.sdkDecodeRequired(.created)
+        payload = try container.sdkDecodeRequired(.payload)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -560,15 +557,15 @@ public struct GetDeploymentEventsResponseItemWithIdInfo: Codable, Sendable {
     }
 }
 
-extension GetDeploymentEventsResponseItemWithIdInfo {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentEventsResponseItemWithIdInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.readyState = try container.sdkDecodeIfPresent(.readyState)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.step = try container.sdkDecodeIfPresent(.step)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
+        path = try container.sdkDecodeIfPresent(.path)
+        readyState = try container.sdkDecodeIfPresent(.readyState)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        step = try container.sdkDecodeIfPresent(.step)
     }
 }

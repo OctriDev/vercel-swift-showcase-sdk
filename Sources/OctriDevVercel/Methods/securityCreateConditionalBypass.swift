@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// Creates a conditional firewall bypass rule for a project domain. Provide the domain and a `conditionGroup`
     /// containing the conditions that determine when the bypass applies. You can add an optional note to describe the
     /// rule.
@@ -16,7 +16,7 @@ extension SecurityMethods {
     ///
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
-    public static func createConditionalBypass(
+    static func createConditionalBypass(
         config: ClientConfig,
         projectId: String,
         domain: String,
@@ -28,7 +28,7 @@ extension SecurityMethods {
     ) async throws -> CreateConditionalBypassResponse {
         try validateItems("conditionGroup", conditionGroup, min: 1, max: 25)
 
-        if let note = note {
+        if let note {
             try validateLength("note", note, max: 500)
         }
 
@@ -42,7 +42,8 @@ extension SecurityMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("slug", value: slug),
                 SdkQueryParameter("teamId", value: teamId),
-            ], body: requestBody, decoder: .json, operationId: "createConditionalBypass", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createConditionalBypass", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -53,7 +54,7 @@ extension SecurityMethods {
     ///
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
-    public static func deleteConditionalBypass(
+    static func deleteConditionalBypass(
         config: ClientConfig,
         projectId: String,
         domain: String,
@@ -70,7 +71,8 @@ extension SecurityMethods {
                 SdkQueryParameter("domain", value: domain),
                 SdkQueryParameter("slug", value: slug),
                 SdkQueryParameter("teamId", value: teamId),
-            ], decoder: .json, operationId: "deleteConditionalBypass", options: requestOptions)
+            ], decoder: .json, operationId: "deleteConditionalBypass", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -82,8 +84,8 @@ struct CreateConditionalBypassRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.domain, forKey: SdkCodingKey("domain"))
-        try keyedContainer.encode(self.conditionGroup, forKey: SdkCodingKey("conditionGroup"))
-        try keyedContainer.encodeIfPresent(self.note, forKey: SdkCodingKey("note"))
+        try keyedContainer.encode(domain, forKey: SdkCodingKey("domain"))
+        try keyedContainer.encode(conditionGroup, forKey: SdkCodingKey("conditionGroup"))
+        try keyedContainer.encodeIfPresent(note, forKey: SdkCodingKey("note"))
     }
 }

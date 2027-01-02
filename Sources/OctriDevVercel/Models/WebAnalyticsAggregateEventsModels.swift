@@ -9,7 +9,6 @@ public indirect enum AggregateEventsBy: Sendable {
 }
 
 extension AggregateEventsBy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -42,7 +41,6 @@ public indirect enum AggregateEventsSince: Sendable {
 }
 
 extension AggregateEventsSince: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -84,7 +82,6 @@ public indirect enum AggregateEventsUntil: Sendable {
 }
 
 extension AggregateEventsUntil: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {

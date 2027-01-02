@@ -9,7 +9,7 @@ import Foundation
 
 public enum LogDrainsMethods {}
 
-extension LogDrainsMethods {
+public extension LogDrainsMethods {
     /// Retrieves a configurable log drain owned by the authenticated team. Call this deprecated operation with a team
     /// AccessToken; integration OAuth2 clients are not allowed.
     ///
@@ -19,7 +19,7 @@ extension LogDrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getConfigurableLogDrain(
+    static func getConfigurableLogDrain(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension LogDrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getConfigurableLogDrain", options: requestOptions)
+            ], decoder: .json, operationId: "getConfigurableLogDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension LogDrainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteConfigurableLogDrain(
+    static func deleteConfigurableLogDrain(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -60,7 +61,8 @@ extension LogDrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteConfigurableLogDrain", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteConfigurableLogDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

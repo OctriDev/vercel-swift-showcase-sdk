@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Lists Vercel CI branch suggestions for a team. Use `query` to filter the suggestions and `limit` to control how
     /// many results are returned. The response contains branch names and their counts.
     ///
@@ -16,7 +16,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listVercelCiBranches(
+    static func listVercelCiBranches(
         config: ClientConfig,
         query: String? = nil,
         limit: Double? = nil,
@@ -24,11 +24,11 @@ extension VercelCiMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiBranchesResponse {
-        if let query = query {
+        if let query {
             try validateLength("query", query, max: 100)
         }
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 50)
         }
 
@@ -49,8 +49,9 @@ extension VercelCiMethods {
                 "401": ListVercelCiBranchesUnauthorizedError.self,
                 "403": ListVercelCiBranchesPermissionDeniedError.self,
                 "429": ListVercelCiBranchesRateLimitError.self,
-                "500": ListVercelCiBranchesInternalServerError.self
-            ])
+                "500": ListVercelCiBranchesInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addProjectMember")
         let actual = try await client.projectMembers.add(
-                    idOrName: "prj_pavWOn1iLObbXLRiwVvzmPrTWyTf",
-                    role: example.argument("role"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    uid: "ndlgr43fadlPyCtREAqxxdyFK",
-                    username: "example",
-                    email: "entity@example.com"
-                )
+            idOrName: "prj_pavWOn1iLObbXLRiwVvzmPrTWyTf",
+            role: example.argument("role"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            uid: "ndlgr43fadlPyCtREAqxxdyFK",
+            username: "example",
+            email: "entity@example.com"
+        )
         try example.expect(actual)
     }
 
@@ -25,14 +25,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectMembers")
         let actual = try await client.projectMembers.get(
-                    idOrName: "prj_pavWOn1iLObbXLRiwVvzmPrTWyTf",
-                    limit: 20,
-                    since: 1540095775951,
-                    until: 1540095775951,
-                    search: "search",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_pavWOn1iLObbXLRiwVvzmPrTWyTf",
+            limit: 20,
+            since: 1_540_095_775_951,
+            until: 1_540_095_775_951,
+            search: "search",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -40,11 +40,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeProjectMember")
         let actual = try await client.projectMembers.remove(
-                    idOrName: "prj_pavWOn1iLObbXLRiwVvzmPrTWyTf",
-                    uid: "ndlgr43fadlPyCtREAqxxdyFK",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_pavWOn1iLObbXLRiwVvzmPrTWyTf",
+            uid: "ndlgr43fadlPyCtREAqxxdyFK",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthenticationMethods {
+public extension AuthenticationMethods {
     /// Lists authentication tokens for the authenticated user. The response includes token records and pagination
     /// metadata for reviewing the user's tokens.
     ///
     /// Retrieve a list of the current User's authentication tokens.
-    public static func listAuthTokens(
+    static func listAuthTokens(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAuthTokensResponse {
@@ -38,7 +38,7 @@ extension AuthenticationMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - projectId: The ID of the project to scope this token to
-    public static func createAuthToken(
+    static func createAuthToken(
         config: ClientConfig,
         name: String,
         teamId: String? = nil,
@@ -56,7 +56,8 @@ extension AuthenticationMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createAuthToken", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createAuthToken", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -68,8 +69,8 @@ struct CreateAuthTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.expiresAt, forKey: SdkCodingKey("expiresAt"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(expiresAt, forKey: SdkCodingKey("expiresAt"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("projectId"))
     }
 }

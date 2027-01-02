@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BulkRedirectsMethods {
+public extension BulkRedirectsMethods {
     /// Deletes specified redirects from the latest staged version for a project and stages the resulting changes.
     /// Provide the redirect source paths in `redirects`; the response includes the alias for the new version.
     ///
@@ -19,7 +19,7 @@ extension BulkRedirectsMethods {
     ///     match the redirect to delete.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteRedirects(
+    static func deleteRedirects(
         config: ClientConfig,
         projectId: String,
         redirects: [String],
@@ -30,7 +30,7 @@ extension BulkRedirectsMethods {
     ) async throws -> DeleteRedirectsResponse {
         try validateItems("redirects", redirects, min: 1)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 256)
         }
 
@@ -44,7 +44,8 @@ extension BulkRedirectsMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "deleteRedirects", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "deleteRedirects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -55,7 +56,7 @@ struct DeleteRedirectsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.redirects, forKey: SdkCodingKey("redirects"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(redirects, forKey: SdkCodingKey("redirects"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTeam")
         let actual = try await client.teams.create(
-                    slug: "a-random-team",
-                    name: "A Random Team",
-                    attribution: example.argument("attribution")
-                )
+            slug: "a-random-team",
+            name: "A Random Team",
+            attribution: example.argument("attribution")
+        )
         try example.expect(actual)
     }
 
@@ -21,10 +21,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteMicrofrontendsGroup")
         let actual = try await client.teams.deleteMicrofrontendsGroup(
-                    groupId: "mfe_",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            groupId: "mfe_",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -32,11 +32,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteTeam")
         let actual = try await client.teams.delete(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    newDefaultTeamId: "team_LLHUOMOoDlqOp8wPE4kFo9pE",
-                    slug: "my-team-url-slug",
-                    reasons: example.argument("reasons")
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            newDefaultTeamId: "team_LLHUOMOoDlqOp8wPE4kFo9pE",
+            slug: "my-team-url-slug",
+            reasons: example.argument("reasons")
+        )
         try example.expect(actual)
     }
 
@@ -44,9 +44,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteTeamInviteCode")
         let actual = try await client.teams.deleteInviteCode(
-                    inviteId: "2wn2hudbr4chb1ecywo9dvzo7g9sscs6mzcz8htdde0txyom4l",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            inviteId: "2wn2hudbr4chb1ecywo9dvzo7g9sscs6mzcz8htdde0txyom4l",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -54,9 +54,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTeamAccessRequest")
         let actual = try await client.teams.getAccessRequest(
-                    userId: "user-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            userId: "user-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -64,18 +64,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTeamMembers")
         let actual = try await client.teams.getMembers(
-                    options: TeamsMethods.GetTeamMembersOptions(
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        limit: 20,
-                        since: 1540095775951,
-                        until: 1540095775951,
-                        search: "search",
-                        role: example.argument("role"),
-                        excludeProject: "excludeProject",
-                        eligibleMembersForProjectId: "eligibleMembersForProject-1",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: TeamsMethods.GetTeamMembersOptions(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                limit: 20,
+                since: 1_540_095_775_951,
+                until: 1_540_095_775_951,
+                search: "search",
+                role: example.argument("role"),
+                excludeProject: "excludeProject",
+                eligibleMembersForProjectId: "eligibleMembersForProject-1",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -83,9 +83,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTeams")
         let actual = try await client.teams.get(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -93,10 +93,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inviteUserToTeam")
         let actual = try await client.teams.inviteUserTo(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    body: example.argument("body")
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -104,9 +104,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("joinTeam")
         let actual = try await client.teams.join(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    inviteCode: "fisdh38aejkeivn34nslfore9vjtn4ls"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            inviteCode: "fisdh38aejkeivn34nslfore9vjtn4ls"
+        )
         try example.expect(actual)
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTeams")
         let actual = try await client.teams.list(
-                    limit: 20,
-                    since: 1540095775951,
-                    until: 1540095775951
-                )
+            limit: 20,
+            since: 1_540_095_775_951,
+            until: 1_540_095_775_951
+        )
         try example.expect(actual)
     }
 
@@ -125,10 +125,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("postTeamDsyncRoles")
         let actual = try await client.teams.postDsyncRoles(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    roles: example.argument("roles"),
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            roles: example.argument("roles"),
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -136,10 +136,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeTeamMember")
         let actual = try await client.teams.removeMember(
-                    uid: "ndlgr43fadlPyCtREAqxxdyFK",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    newDefaultTeamId: "team_nllPyCtREAqxxdyFKbbMDlxd"
-                )
+            uid: "ndlgr43fadlPyCtREAqxxdyFK",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            newDefaultTeamId: "team_nllPyCtREAqxxdyFKbbMDlxd"
+        )
         try example.expect(actual)
     }
 
@@ -147,9 +147,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("requestAccessToTeam")
         let actual = try await client.teams.requestAccessTo(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    joinedFrom: example.argument("joinedFrom")
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            joinedFrom: example.argument("joinedFrom")
+        )
         try example.expect(actual)
     }
 
@@ -157,13 +157,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateMicrofrontendsGroup")
         let actual = try await client.teams.updateMicrofrontendsGroup(
-                    groupId: "group-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "MFE Group 1",
-                    fallbackEnvironment: "fallbackEnvironment",
-                    enablePolyrepoBranchRouting: false
-                )
+            groupId: "group-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "MFE Group 1",
+            fallbackEnvironment: "fallbackEnvironment",
+            enablePolyrepoBranchRouting: false
+        )
         try example.expect(actual)
     }
 
@@ -171,40 +171,40 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateTeam")
         let actual = try await client.teams.update(
-                    options: TeamsMethods.UpdateTeamOptions(
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        avatar: "a",
-                        description: "Our mission is to make cloud computing accessible to everyone",
-                        emailDomain: "example.com",
-                        name: "My Team",
-                        previewDeploymentSuffix: "example.dev",
-                        regenerateInviteCode: true,
-                        saml: example.argument("saml"),
-                        slug2: "my-team",
-                        enablePreviewFeedback: "on",
-                        enableProductionFeedback: "on",
-                        sensitiveEnvironmentVariablePolicy: "on",
-                        disjunctiveProductionSecretPolicy: "on",
-                        remoteCaching: example.argument("remoteCaching"),
-                        hideIpAddresses: false,
-                        hideIpAddressesInLogDrains: false,
-                        dpAccessRequestsMode: example.argument("dpAccessRequestsMode"),
-                        requireVerifiedCommits: true,
-                        disableRepositoryDispatchEvents: false,
-                        defaultDeploymentProtection: example.argument("defaultDeploymentProtection"),
-                        defaultPassport: example.argument("defaultPassport"),
-                        defaultExpirationSettings: example.argument("defaultExpirationSettings"),
-                        deploymentPolicy: example.argument("deploymentPolicy"),
-                        strictDeploymentProtectionSettings: example.argument("strictDeploymentProtectionSettings"),
-                        strictShareableLinks: example.argument("strictShareableLinks"),
-                        strictPasswordProtectionSettings: example.argument("strictPasswordProtectionSettings"),
-                        strictConnectors: example.argument("strictConnectors"),
-                        nsnbConfig: example.argument("nsnbConfig"),
-                        defaultProjectJobs: example.argument("defaultProjectJobs"),
-                        resourceConfig: example.argument("resourceConfig")
-                    )
-                )
+            options: TeamsMethods.UpdateTeamOptions(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                avatar: "a",
+                description: "Our mission is to make cloud computing accessible to everyone",
+                emailDomain: "example.com",
+                name: "My Team",
+                previewDeploymentSuffix: "example.dev",
+                regenerateInviteCode: true,
+                saml: example.argument("saml"),
+                slug2: "my-team",
+                enablePreviewFeedback: "on",
+                enableProductionFeedback: "on",
+                sensitiveEnvironmentVariablePolicy: "on",
+                disjunctiveProductionSecretPolicy: "on",
+                remoteCaching: example.argument("remoteCaching"),
+                hideIpAddresses: false,
+                hideIpAddressesInLogDrains: false,
+                dpAccessRequestsMode: example.argument("dpAccessRequestsMode"),
+                requireVerifiedCommits: true,
+                disableRepositoryDispatchEvents: false,
+                defaultDeploymentProtection: example.argument("defaultDeploymentProtection"),
+                defaultPassport: example.argument("defaultPassport"),
+                defaultExpirationSettings: example.argument("defaultExpirationSettings"),
+                deploymentPolicy: example.argument("deploymentPolicy"),
+                strictDeploymentProtectionSettings: example.argument("strictDeploymentProtectionSettings"),
+                strictShareableLinks: example.argument("strictShareableLinks"),
+                strictPasswordProtectionSettings: example.argument("strictPasswordProtectionSettings"),
+                strictConnectors: example.argument("strictConnectors"),
+                nsnbConfig: example.argument("nsnbConfig"),
+                defaultProjectJobs: example.argument("defaultProjectJobs"),
+                resourceConfig: example.argument("resourceConfig")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -212,14 +212,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateTeamMember")
         let actual = try await client.teams.updateMember(
-                    uid: "ndfasllgPyCtREAqxxdyFKb",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    confirmed: true,
-                    role: "VIEWER",
-                    teamPermissions: example.argument("teamPermissions"),
-                    projects: example.argument("projects"),
-                    joinedFrom: example.argument("joinedFrom")
-                )
+            uid: "ndfasllgPyCtREAqxxdyFKb",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            confirmed: true,
+            role: "VIEWER",
+            teamPermissions: example.argument("teamPermissions"),
+            projects: example.argument("projects"),
+            joinedFrom: example.argument("joinedFrom")
+        )
         try example.expect(actual)
     }
 }

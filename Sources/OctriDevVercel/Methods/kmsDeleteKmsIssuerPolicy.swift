@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
+public extension KmsMethods {
     /// Deletes a policy from a KMS issuer. Use `issuerId`, `kind`, and `policyKey` to identify the issuer policy, and
     /// use `teamId` or `slug` to specify the team context when needed.
     ///
@@ -19,7 +19,7 @@ extension KmsMethods {
     ///   - policyKey: The policy identifier.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteKmsIssuerPolicy(
+    static func deleteKmsIssuerPolicy(
         config: ClientConfig,
         issuerId: String,
         kind: DeleteKmsIssuerPolicyKind,
@@ -36,13 +36,14 @@ extension KmsMethods {
                 "/policies/",
                 sdkPathParameter("kind", kind),
                 "/",
-                sdkPathParameter("policyKey", policyKey)
+                sdkPathParameter("policyKey", policyKey),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteKmsIssuerPolicy", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteKmsIssuerPolicy", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

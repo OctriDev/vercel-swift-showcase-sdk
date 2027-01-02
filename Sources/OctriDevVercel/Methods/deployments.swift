@@ -9,7 +9,7 @@ import Foundation
 
 public enum DeploymentsMethods {}
 
-extension DeploymentsMethods {
+public extension DeploymentsMethods {
     /// Retrieves deployment information by deployment ID or hostname. Use `withGitRepoInfo` to include Git commit,
     /// branch, and repository metadata; the response includes additional private details when the authenticated user or
     /// team owns the deployment. Otherwise, you receive a reduced view with public information.
@@ -24,7 +24,7 @@ extension DeploymentsMethods {
     ///     Defaults to `false`.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDeployment(
+    static func getDeployment(
         config: ClientConfig,
         idOrUrl: String,
         withGitRepoInfo: String? = nil,
@@ -40,7 +40,8 @@ extension DeploymentsMethods {
                 SdkQueryParameter("withGitRepoInfo", value: withGitRepoInfo),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDeployment", options: requestOptions)
+            ], decoder: .json, operationId: "getDeployment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

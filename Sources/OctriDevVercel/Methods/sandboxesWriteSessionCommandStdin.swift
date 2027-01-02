@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Writes data to a running command's stdin and can close stdin after the write. The command must have started with
     /// `attachStdin` enabled; send writes one at a time to preserve order, and use `offset` to make retries safe when
     /// the response includes `bytesWritten`.
@@ -36,7 +36,7 @@ extension SandboxesMethods {
     ///     Without it, `data` is appended.
     ///   - close: If true, closes the command stdin after writing `data`. Use this
     ///     for commands that wait for end of input.
-    public static func writeSessionCommandStdin(
+    static func writeSessionCommandStdin(
         config: ClientConfig,
         cmdId: String,
         sessionId: String,
@@ -47,11 +47,11 @@ extension SandboxesMethods {
         close: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WriteSessionCommandStdinResponse {
-        if let data = data {
-            try validateLength("data", data, max: 1000000)
+        if let data {
+            try validateLength("data", data, max: 1_000_000)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -64,13 +64,14 @@ extension SandboxesMethods {
                 sdkPathParameter("sessionId", sessionId),
                 "/cmd/",
                 sdkPathParameter("cmdId", cmdId),
-                "/stdin"
+                "/stdin",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "writeSessionCommandStdin", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "writeSessionCommandStdin", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -82,8 +83,8 @@ struct WriteSessionCommandStdinRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.data, forKey: SdkCodingKey("data"))
-        try keyedContainer.encodeIfPresent(self.offset, forKey: SdkCodingKey("offset"))
-        try keyedContainer.encodeIfPresent(self.close, forKey: SdkCodingKey("close"))
+        try keyedContainer.encodeIfPresent(data, forKey: SdkCodingKey("data"))
+        try keyedContainer.encodeIfPresent(offset, forKey: SdkCodingKey("offset"))
+        try keyedContainer.encodeIfPresent(close, forKey: SdkCodingKey("close"))
     }
 }

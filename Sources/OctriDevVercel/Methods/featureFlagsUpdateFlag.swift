@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
-    public struct UpdateFlagOptions: Codable, Sendable {
+public extension FeatureFlagsMethods {
+    struct UpdateFlagOptions: Codable, Sendable {
         public var projectIdOrName: String
         public var flagIdOrSlug: String
         public var ifMatch: String?
@@ -89,13 +89,13 @@ extension FeatureFlagsMethods {
     ///   - permanent: Whether this flag is marked as permanent, indicating it should
     ///     not be removed
     ///   - tags: Tags for categorizing the flag
-    public static func updateFlag(
+    static func updateFlag(
         config: ClientConfig,
         options: UpdateFlagOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateFlagResponse {
         if let seed = options.seed {
-            try validateRange("seed", Double(seed), min: 0, max: 100000)
+            try validateRange("seed", Double(seed), min: 0, max: 100_000)
         }
 
         if let maintainerIds = options.maintainerIds {
@@ -114,7 +114,7 @@ extension FeatureFlagsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", options.projectIdOrName),
                 "/feature-flags/flags/",
-                sdkPathParameter("flagIdOrSlug", options.flagIdOrSlug)
+                sdkPathParameter("flagIdOrSlug", options.flagIdOrSlug),
             ].joined(),
             config: config,
             query: [
@@ -122,7 +122,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("withMetadata", value: options.withMetadata),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateFlag", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateFlag", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -150,28 +151,28 @@ struct UpdateFlagRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.createdBy, forKey: SdkCodingKey("createdBy"))
-        try keyedContainer.encodeIfPresent(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encodeIfPresent(self.variants, forKey: SdkCodingKey("variants"))
-        try keyedContainer.encodeIfPresent(self.environments, forKey: SdkCodingKey("environments"))
-        try keyedContainer.encodeIfPresent(self.seed, forKey: SdkCodingKey("seed"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.maintainerIds, forKey: SdkCodingKey("maintainerIds"))
-        try keyedContainer.encodeIfPresent(self.permanent, forKey: SdkCodingKey("permanent"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(createdBy, forKey: SdkCodingKey("createdBy"))
+        try keyedContainer.encodeIfPresent(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encodeIfPresent(variants, forKey: SdkCodingKey("variants"))
+        try keyedContainer.encodeIfPresent(environments, forKey: SdkCodingKey("environments"))
+        try keyedContainer.encodeIfPresent(seed, forKey: SdkCodingKey("seed"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(maintainerIds, forKey: SdkCodingKey("maintainerIds"))
+        try keyedContainer.encodeIfPresent(permanent, forKey: SdkCodingKey("permanent"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
     }
 
     init(options: FeatureFlagsMethods.UpdateFlagOptions) {
-        self.createdBy = options.createdBy
-        self.message = options.message
-        self.variants = options.variants
-        self.environments = options.environments
-        self.seed = options.seed
-        self.description = options.description
-        self.state = options.state
-        self.maintainerIds = options.maintainerIds
-        self.permanent = options.permanent
-        self.tags = options.tags
+        createdBy = options.createdBy
+        message = options.message
+        variants = options.variants
+        environments = options.environments
+        seed = options.seed
+        description = options.description
+        state = options.state
+        maintainerIds = options.maintainerIds
+        permanent = options.permanent
+        tags = options.tags
     }
 }

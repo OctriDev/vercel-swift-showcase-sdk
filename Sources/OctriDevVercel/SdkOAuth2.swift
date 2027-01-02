@@ -13,13 +13,13 @@ import Foundation
     import Crypto
 #endif
 
-internal struct OAuth2CacheEntry {
+struct OAuth2CacheEntry {
     let accessToken: String
     let expiresAt: Date
 }
 
-internal actor OAuth2Cache {
-    internal var entries: [String: OAuth2CacheEntry] = [:]
+actor OAuth2Cache {
+    var entries: [String: OAuth2CacheEntry] = [:]
     func get(_ key: String) -> OAuth2CacheEntry? {
         entries[key]
     }
@@ -29,22 +29,24 @@ internal actor OAuth2Cache {
     }
 }
 
-internal let oauth2Cache = OAuth2Cache()
-internal let oauth2ExpirySkew: TimeInterval = 30
+let oauth2Cache = OAuth2Cache()
+let oauth2ExpirySkew: TimeInterval = 30
 
 /// Names one token by the object that owns it and its key there.
-internal struct OAuth2FlightKey: Hashable {
+struct OAuth2FlightKey: Hashable {
     let owner: ObjectIdentifier
     let key: String
 }
 
 /// Token requests in flight, so concurrent requests that find the same token
 /// missing or expired share one request to the endpoint.
-internal actor OAuth2Flights<Value: Sendable> {
-    internal var calls: [OAuth2FlightKey: Task<Value, Swift.Error>] = [:]
+actor OAuth2Flights<Value: Sendable> {
+    var calls: [OAuth2FlightKey: Task<Value, Swift.Error>] = [:]
 
     func run(_ id: OAuth2FlightKey, _ fetch: @escaping @Sendable () async throws -> Value) async throws -> Value {
-        if let pending = calls[id] { return try await pending.value }
+        if let pending = calls[id] {
+            return try await pending.value
+        }
         let call = Task { try await fetch() }
         calls[id] = call
         defer { calls[id] = nil }
@@ -52,11 +54,13 @@ internal actor OAuth2Flights<Value: Sendable> {
     }
 }
 
-internal let oauth2TokenFlights = OAuth2Flights<OAuth2Token>()
-internal let oauth2ExchangeFlights = OAuth2Flights<String>()
+let oauth2TokenFlights = OAuth2Flights<OAuth2Token>()
+let oauth2ExchangeFlights = OAuth2Flights<String>()
 
 func resolveOAuth2Token(_ auth: OAuth2Auth, defaultTokenUrl: String) async throws -> String {
-    if let access = auth.accessToken { return access }
+    if let access = auth.accessToken {
+        return access
+    }
     let tokenUrl = auth.tokenUrl ?? defaultTokenUrl
     guard !tokenUrl.isEmpty else {
         throw SdkNetworkError(cause: NSError(
@@ -67,8 +71,7 @@ func resolveOAuth2Token(_ auth: OAuth2Auth, defaultTokenUrl: String) async throw
     let sortedScopes = (auth.scopes ?? []).sorted()
     let cacheKey = "\(auth.clientId ?? "")|\(tokenUrl)|\(sortedScopes.joined(separator: ","))"
     if let cached = await oauth2Cache.get(cacheKey),
-       cached.expiresAt > Date().addingTimeInterval(oauth2ExpirySkew)
-    {
+       cached.expiresAt > Date().addingTimeInterval(oauth2ExpirySkew) {
         return cached.accessToken
     }
     let id = OAuth2FlightKey(owner: ObjectIdentifier(oauth2Cache), key: cacheKey)
@@ -78,7 +81,7 @@ func resolveOAuth2Token(_ auth: OAuth2Auth, defaultTokenUrl: String) async throw
 }
 
 /// Runs the client-credentials grant and caches the issued token.
-internal func exchangeClientCredentials(_ auth: OAuth2Auth, tokenUrl: String, cacheKey: String) async throws -> String {
+func exchangeClientCredentials(_ auth: OAuth2Auth, tokenUrl: String, cacheKey: String) async throws -> String {
     var formItems = [
         URLQueryItem(name: "grant_type", value: "client_credentials"),
         URLQueryItem(name: "client_id", value: auth.clientId ?? ""),
@@ -131,12 +134,12 @@ func postOAuth2Form(_ tokenUrl: String, _ formItems: [URLQueryItem]) async throw
 /// token before it expires and adopts each refresh token the server rotates in,
 /// passing it to `onRefreshTokenRotated` so it can be persisted.
 public actor OAuth2RefreshTokenProvider: OAuth2TokenProvider {
-    internal let clientId: String?
-    internal let clientSecret: String?
-    internal let refreshUrl: String?
-    internal let onRefreshTokenRotated: (@Sendable (String) -> Void)?
-    internal var refreshToken: String
-    internal var token = OAuth2Token(accessToken: "")
+    let clientId: String?
+    let clientSecret: String?
+    let refreshUrl: String?
+    let onRefreshTokenRotated: (@Sendable (String) -> Void)?
+    var refreshToken: String
+    var token = OAuth2Token(accessToken: "")
 
     /// `refreshUrl` overrides the request's `refreshUrl`.
     public init(
@@ -198,7 +201,7 @@ public struct OAuth2PkcePair: Sendable {
     }
 }
 
-internal func base64Url(_ data: Data) -> String {
+func base64Url(_ data: Data) -> String {
     data.base64EncodedString()
         .replacingOccurrences(of: "+", with: "-")
         .replacingOccurrences(of: "/", with: "_")
@@ -296,7 +299,7 @@ public struct SdkAuthProviderError: SdkError, LocalizedError {
 
 /// Obtains the access token `provider` supplies for `operationId`, refreshing
 /// it once when it is empty or about to expire.
-internal func providerAccessToken(
+func providerAccessToken(
     _ provider: any OAuth2TokenProvider,
     operationId: String,
     scheme: String,
@@ -312,17 +315,21 @@ internal func providerAccessToken(
     let token = try await fetchProviderToken(operationId, request, "could not obtain an access token") {
         try await provider.getAccessToken($0)
     }
-    if isUsableToken(token) { return token.accessToken }
+    if isUsableToken(token) {
+        return token.accessToken
+    }
     let refreshed = try await fetchProviderToken(operationId, request, "could not refresh the expired access token") {
         try await refreshOnce(provider, $0)
     }
-    if isUsableToken(refreshed) { return refreshed.accessToken }
+    if isUsableToken(refreshed) {
+        return refreshed.accessToken
+    }
     throw providerError(operationId, request, "obtained no usable access token")
 }
 
 /// Refreshes through `provider`, sharing one refresh among concurrent requests.
 /// Only a class or actor provider has an identity to share it by.
-internal func refreshOnce(
+func refreshOnce(
     _ provider: any OAuth2TokenProvider,
     _ request: OAuth2TokenRequest
 ) async throws -> OAuth2Token {
@@ -334,7 +341,7 @@ internal func refreshOnce(
     return try await oauth2TokenFlights.run(id) { try await provider.refreshAccessToken(request) }
 }
 
-internal func fetchProviderToken(
+func fetchProviderToken(
     _ operationId: String,
     _ request: OAuth2TokenRequest,
     _ summary: String,
@@ -349,13 +356,17 @@ internal func fetchProviderToken(
     }
 }
 
-internal func isUsableToken(_ token: OAuth2Token) -> Bool {
-    guard !token.accessToken.isEmpty else { return false }
-    guard let expiresAt = token.expiresAt else { return true }
+func isUsableToken(_ token: OAuth2Token) -> Bool {
+    guard !token.accessToken.isEmpty else {
+        return false
+    }
+    guard let expiresAt = token.expiresAt else {
+        return true
+    }
     return expiresAt > Date().addingTimeInterval(oauth2ExpirySkew)
 }
 
-internal func providerError(
+func providerError(
     _ operationId: String,
     _ request: OAuth2TokenRequest,
     _ summary: String,

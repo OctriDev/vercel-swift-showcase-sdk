@@ -24,13 +24,13 @@ public struct GetVercelCiTaskRunLogsRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskRunLogsRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -49,11 +49,11 @@ public struct GetVercelCiTaskRunLogsInternalServerErrorError: Codable, Sendable 
     }
 }
 
-extension GetVercelCiTaskRunLogsInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -72,11 +72,11 @@ public struct GetVercelCiTaskRunLogsPermissionDeniedErrorError: Codable, Sendabl
     }
 }
 
-extension GetVercelCiTaskRunLogsPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -92,8 +92,8 @@ public struct GetVercelCiTaskRunLogsUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskRunLogsUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -114,11 +114,11 @@ public struct GetVercelCiTaskRunLogsUnauthorizedErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskRunLogsUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -134,8 +134,8 @@ public struct GetVercelCiTaskRunLogsInternalServerError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskRunLogsInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -153,8 +153,8 @@ public struct GetVercelCiTaskRunLogsPermissionDeniedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskRunLogsPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -172,8 +172,8 @@ public struct GetVercelCiTaskRunLogsRateLimitError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskRunLogsRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskRunLogsRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }

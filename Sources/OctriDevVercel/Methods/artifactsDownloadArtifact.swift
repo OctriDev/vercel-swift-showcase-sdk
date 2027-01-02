@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArtifactsMethods {
+public extension ArtifactsMethods {
     /// Retrieves an artifact from the cache by its hash. Use `hash` to identify the artifact and check the response
     /// content length and body when downloading the octet-stream data. You can use the client headers to identify the
     /// CI environment and whether the client is interactive.
@@ -23,7 +23,7 @@ extension ArtifactsMethods {
     ///     where this artifact is downloaded.
     ///   - xArtifactClientInteractive: 1 if the client is an interactive shell.
     ///     Otherwise 0
-    public static func downloadArtifact(
+    static func downloadArtifact(
         config: ClientConfig,
         hash: String,
         teamId: String? = nil,
@@ -32,11 +32,11 @@ extension ArtifactsMethods {
         xArtifactClientInteractive: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        if let xArtifactClientCi = xArtifactClientCi {
+        if let xArtifactClientCi {
             try validateLength("x-artifact-client-ci", xArtifactClientCi, max: 50)
         }
 
-        if let xArtifactClientInteractive = xArtifactClientInteractive {
+        if let xArtifactClientInteractive {
             try validateRange("x-artifact-client-interactive", Double(xArtifactClientInteractive), min: 0, max: 1)
         }
 
@@ -50,7 +50,8 @@ extension ArtifactsMethods {
             ], decoder: .bytes, operationId: "downloadArtifact", extraHeaders: sdkHeaders([
                 ("x-artifact-client-ci", sdkHeaderValue(xArtifactClientCi)),
                 ("x-artifact-client-interactive", sdkHeaderValue(xArtifactClientInteractive)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

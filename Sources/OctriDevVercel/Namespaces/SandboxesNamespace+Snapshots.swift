@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesNamespace {
+public extension SandboxesNamespace {
     /// Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project and sandbox name,
     /// and use `limit` and `cursor` to control pagination. Results are sorted by creation time in the selected
     /// direction.
     ///
     /// Retrieves a paginated list of snapshots for a specific project.
-    public func listSessionSnapshots(
+    func listSessionSnapshots(
         project: String? = nil,
         name: String? = nil,
         limit: Double? = nil,
@@ -23,7 +23,7 @@ extension SandboxesNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionSnapshotsResponse {
-        return try await SandboxesMethods.listSessionSnapshots(
+        try await SandboxesMethods.listSessionSnapshots(
             config: config,
             project: project,
             name: name,
@@ -42,13 +42,13 @@ extension SandboxesNamespace {
     ///
     /// Retrieves detailed information about a specific snapshot, including its creation time, size, expiration date,
     /// and the source session it was created from.
-    public func getSessionSnapshot(
+    func getSessionSnapshot(
         snapshotId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSessionSnapshotResponse {
-        return try await SandboxesMethods.getSessionSnapshot(
+        try await SandboxesMethods.getSessionSnapshot(
             config: config,
             snapshotId: snapshotId,
             teamId: teamId,
@@ -63,13 +63,13 @@ extension SandboxesNamespace {
     ///
     /// Permanently deletes a snapshot and frees its associated storage. This action cannot be undone. After deletion,
     /// the snapshot can no longer be used to create new sessions.
-    public func deleteSessionSnapshot(
+    func deleteSessionSnapshot(
         snapshotId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteSessionSnapshotResponse {
-        return try await SandboxesMethods.deleteSessionSnapshot(
+        try await SandboxesMethods.deleteSessionSnapshot(
             config: config,
             snapshotId: snapshotId,
             teamId: teamId,

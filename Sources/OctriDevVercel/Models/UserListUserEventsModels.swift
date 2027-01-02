@@ -571,7 +571,6 @@ public indirect enum UserEventPayload: Sendable {
 }
 
 extension UserEventPayload: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {

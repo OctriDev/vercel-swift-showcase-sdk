@@ -18,17 +18,17 @@ public struct NotAuthorizedForScope: Codable, Sendable {
         self.status = status
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("code", self.code, NotAuthorizedForScopeCode.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("code", self.code, NotAuthorizedForScopeCode.allCases.map(\.rawValue))
     }
 }
 
-extension NotAuthorizedForScope {
-    public init(from decoder: Decoder) throws {
+public extension NotAuthorizedForScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("code", self.code, NotAuthorizedForScopeCode.allCases.map(\.rawValue))
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("code", code, NotAuthorizedForScopeCode.allCases.map(\.rawValue))
     }
 }
 
@@ -50,12 +50,12 @@ public struct NotFound: Codable, Sendable {
     }
 }
 
-extension NotFound {
-    public init(from decoder: Decoder) throws {
+public extension NotFound {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 

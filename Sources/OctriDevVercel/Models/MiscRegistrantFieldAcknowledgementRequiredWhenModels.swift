@@ -9,7 +9,6 @@ public indirect enum RegistrantFieldAcknowledgementRequiredWhen: Sendable {
 }
 
 extension RegistrantFieldAcknowledgementRequiredWhen: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -88,7 +87,7 @@ public enum RegistrantFieldNoticeType: String, CaseIterable, Codable, Sendable {
 }
 
 public enum RegistrantFieldEnumType: String, CaseIterable, Codable, Sendable {
-    case `enum` = "enum"
+    case `enum`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

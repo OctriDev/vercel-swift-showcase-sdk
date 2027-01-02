@@ -57,7 +57,7 @@ enum DomainsRegistrarCommands: CommandGroup {
                 "--auto-renew",
                 "--years",
                 "--expected-price",
-                "--contact-information"
+                "--contact-information",
             ],
             optional: ["--team-id"],
             run: runTransferInDomain

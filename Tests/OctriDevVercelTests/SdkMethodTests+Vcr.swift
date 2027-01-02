@@ -10,36 +10,36 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addRepositoryPermission")
         let actual = try await client.vcr.addRepositoryPermission(
-                    idOrName: "Example Name",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    teamId2: "team_LLHUOMOoDlqOp8wPE4kFo9pE",
-                    teamSlug: "my-team"
-                )
+            idOrName: "Example Name",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            teamId2: "team_LLHUOMOoDlqOp8wPE4kFo9pE",
+            teamSlug: "my-team"
+        )
         try example.expect(actual)
     }
 
     func testClearRepositoryPermissions() async throws {
         let client = try mockClient()
         _ = try await client.vcr.clearRepositoryPermissions(
-                    idOrName: "Example Name",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads() async throws {
         let client = try mockClient()
         let example = try MethodExample("createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads")
         let actual = try await client.vcr.createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    mount: "a:a",
-                    from: "a\\/a\\/a\\aa"
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            mount: "a:a",
+            from: "a\\/a\\/a\\aa"
+        )
         try example.expect(actual)
     }
 
@@ -47,33 +47,33 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createRepository")
         let actual = try await client.vcr.createRepository(
-                    projectId: "project-1",
-                    name: "nginx",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            name: "nginx",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid() async throws {
         let client = try mockClient()
         _ = try await client.vcr.deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    uuid: "0123456789abcdef0123456789abcdef01234567"
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            uuid: "0123456789abcdef0123456789abcdef01234567"
+        )
     }
 
     func testDeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference() async throws {
         let client = try mockClient()
         let example = try MethodExample("deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference")
         let actual = try await client.vcr.deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    reference: example.argument("reference")
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            reference: example.argument("reference")
+        )
         try example.expect(actual)
     }
 
@@ -81,11 +81,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteRepository")
         let actual = try await client.vcr.deleteRepository(
-                    idOrName: "Example Name",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -93,35 +93,35 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteRepositoryImage")
         let actual = try await client.vcr.deleteRepositoryImage(
-                    idOrName: "Example Name",
-                    imageId: "image-1",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            imageId: "image-1",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid() async throws {
         let client = try mockClient()
         _ = try await client.vcr.getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    uuid: "0123456789abcdef0123456789abcdef01234567"
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            uuid: "0123456789abcdef0123456789abcdef01234567"
+        )
     }
 
     func testGetByTeamSlugByProjectSlugByRepositoryNameTagsList() async throws {
         let client = try mockClient()
         let example = try MethodExample("getByTeamSlugByProjectSlugByRepositoryNameTagsList")
         let actual = try await client.vcr.getByTeamSlugByProjectSlugByRepositoryNameTagsList(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    n: 1,
-                    last: "last"
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            n: 1,
+            last: "last"
+        )
         try example.expect(actual)
     }
 
@@ -129,11 +129,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRepository")
         let actual = try await client.vcr.getRepository(
-                    idOrName: "Example Name",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -141,12 +141,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRepositoryImage")
         let actual = try await client.vcr.getRepositoryImage(
-                    idOrName: "Example Name",
-                    imageIdOrDigest: "imageIdOrDigest",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            imageIdOrDigest: "imageIdOrDigest",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -154,12 +154,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRepositoryTag")
         let actual = try await client.vcr.getRepositoryTag(
-                    idOrName: "Example Name",
-                    tag: "tag",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            tag: "tag",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -174,33 +174,33 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest")
         _ = try await client.vcr.headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    digest: example.argument("digest")
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            digest: example.argument("digest")
+        )
     }
 
     func testHeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference() async throws {
         let client = try mockClient()
         _ = try await client.vcr.headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    reference: "latest"
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            reference: "latest"
+        )
     }
 
     func testListRepositories() async throws {
         let client = try mockClient()
         let example = try MethodExample("listRepositories")
         let actual = try await client.vcr.listRepositories(
-                    projectId: "project-1",
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            limit: 1,
+            cursor: "cursor",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -208,14 +208,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRepositoryImages")
         let actual = try await client.vcr.listRepositoryImages(
-                    idOrName: "Example Name",
-                    projectId: "project-1",
-                    limit: 1,
-                    cursor: "cursor",
-                    untagged: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            projectId: "project-1",
+            limit: 1,
+            cursor: "cursor",
+            untagged: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -223,13 +223,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRepositoryPermissions")
         let actual = try await client.vcr.listRepositoryPermissions(
-                    idOrName: "Example Name",
-                    projectId: "project-1",
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            projectId: "project-1",
+            limit: 1,
+            cursor: "cursor",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -237,42 +237,42 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listRepositoryTags")
         let actual = try await client.vcr.listRepositoryTags(
-                    options: VcrMethods.ListRepositoryTagsOptions(
-                        idOrName: "Example Name",
-                        projectId: "project-1",
-                        limit: 1,
-                        cursor: "cursor",
-                        sortBy: example.argument("sortBy"),
-                        sortOrder: example.argument("sortOrder"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: VcrMethods.ListRepositoryTagsOptions(
+                idOrName: "Example Name",
+                projectId: "project-1",
+                limit: 1,
+                cursor: "cursor",
+                sortBy: example.argument("sortBy"),
+                sortOrder: example.argument("sortOrder"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
     func testRemoveRepositoryPermission() async throws {
         let client = try mockClient()
         _ = try await client.vcr.removeRepositoryPermission(
-                    idOrName: "Example Name",
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    teamId2: "team_LLHUOMOoDlqOp8wPE4kFo9pE",
-                    teamSlug: "my-team"
-                )
+            idOrName: "Example Name",
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            teamId2: "team_LLHUOMOoDlqOp8wPE4kFo9pE",
+            teamSlug: "my-team"
+        )
     }
 
     func testReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid() async throws {
         let client = try mockClient()
         let example = try MethodExample("replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid")
         let actual = try await client.vcr.replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    uuid: "0123456789abcdef0123456789abcdef01234567",
-                    digest: example.argument("digest")
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            uuid: "0123456789abcdef0123456789abcdef01234567",
+            digest: example.argument("digest")
+        )
         try example.expect(actual)
     }
 
@@ -280,11 +280,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference")
         let actual = try await client.vcr.replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    reference: "latest"
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            reference: "latest"
+        )
         try example.expect(actual)
     }
 
@@ -292,11 +292,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid")
         let actual = try await client.vcr.updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(
-                    teamSlug: "team-slug",
-                    projectSlug: "project-slug",
-                    repositoryName: "nginx",
-                    uuid: "0123456789abcdef0123456789abcdef01234567"
-                )
+            teamSlug: "team-slug",
+            projectSlug: "project-slug",
+            repositoryName: "nginx",
+            uuid: "0123456789abcdef0123456789abcdef01234567"
+        )
         try example.expect(actual)
     }
 }

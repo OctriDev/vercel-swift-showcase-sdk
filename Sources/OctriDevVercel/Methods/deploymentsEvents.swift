@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
-    public struct GetDeploymentEventsOptions: Codable, Sendable {
+public extension DeploymentsMethods {
+    struct GetDeploymentEventsOptions: Codable, Sendable {
         public var idOrUrl: String
         public var direction: GetDeploymentEventsDirection?
         public var follow: Int?
@@ -71,7 +71,7 @@ extension DeploymentsMethods {
     ///   - statusCode: HTTP status code range to filter events by.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDeploymentEvents(
+    static func getDeploymentEvents(
         config: ClientConfig,
         options: GetDeploymentEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -92,7 +92,8 @@ extension DeploymentsMethods {
                 SdkQueryParameter("builds", value: options.builds),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "getDeploymentEvents", options: requestOptions)
+            ], decoder: .json, operationId: "getDeploymentEvents", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

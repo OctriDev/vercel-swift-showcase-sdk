@@ -69,21 +69,21 @@ public struct FlagsSdkKeyWithSecrets: Codable, Sendable, SdkResource {
     }
 }
 
-extension FlagsSdkKeyWithSecrets {
-    public init(from decoder: Decoder) throws {
+public extension FlagsSdkKeyWithSecrets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.hashKey = try container.sdkDecodeRequired(.hashKey)
-        self.partialKeyValue = try container.sdkDecodeRequired(.partialKeyValue)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.keyValue = try container.sdkDecodeRequired(.keyValue)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.tokenValue = try container.sdkDecodeIfPresent(.tokenValue)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        environment = try container.sdkDecodeRequired(.environment)
+        hashKey = try container.sdkDecodeRequired(.hashKey)
+        partialKeyValue = try container.sdkDecodeRequired(.partialKeyValue)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        keyValue = try container.sdkDecodeRequired(.keyValue)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        label = try container.sdkDecodeIfPresent(.label)
+        tokenValue = try container.sdkDecodeIfPresent(.tokenValue)
     }
 }
 

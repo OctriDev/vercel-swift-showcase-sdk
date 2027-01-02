@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
-    public struct UpsertAiGatewayBudgetOptions: Codable, Sendable {
+public extension AiGatewayMethods {
+    struct UpsertAiGatewayBudgetOptions: Codable, Sendable {
         public var scopeType: UpsertAiGatewayBudgetRequestBodyScopeType
         public var limitAmount: Double
         public var teamId: String?
@@ -55,7 +55,7 @@ extension AiGatewayMethods {
     ///   - projectId: Required when scopeType is "project".
     ///   - userId: Required when scopeType is "user".
     ///   - includeByokInQuota: Whether BYOK usage counts toward this budget.
-    public static func upsertAiGatewayBudget(
+    static func upsertAiGatewayBudget(
         config: ClientConfig,
         options: UpsertAiGatewayBudgetOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,8 @@ extension AiGatewayMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "upsertAiGatewayBudget", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "upsertAiGatewayBudget", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -108,22 +109,22 @@ struct UpsertAiGatewayBudgetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.scopeType, forKey: SdkCodingKey("scopeType"))
-        try keyedContainer.encode(self.limitAmount, forKey: SdkCodingKey("limitAmount"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encodeIfPresent(self.userId, forKey: SdkCodingKey("userId"))
-        try keyedContainer.encodeIfPresent(self.refreshPeriod, forKey: SdkCodingKey("refreshPeriod"))
-        try keyedContainer.encodeIfPresent(self.includeByokInQuota, forKey: SdkCodingKey("includeByokInQuota"))
-        try keyedContainer.encodeIfPresent(self.alertThresholds, forKey: SdkCodingKey("alertThresholds"))
+        try keyedContainer.encode(scopeType, forKey: SdkCodingKey("scopeType"))
+        try keyedContainer.encode(limitAmount, forKey: SdkCodingKey("limitAmount"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encodeIfPresent(userId, forKey: SdkCodingKey("userId"))
+        try keyedContainer.encodeIfPresent(refreshPeriod, forKey: SdkCodingKey("refreshPeriod"))
+        try keyedContainer.encodeIfPresent(includeByokInQuota, forKey: SdkCodingKey("includeByokInQuota"))
+        try keyedContainer.encodeIfPresent(alertThresholds, forKey: SdkCodingKey("alertThresholds"))
     }
 
     init(options: AiGatewayMethods.UpsertAiGatewayBudgetOptions) {
-        self.scopeType = options.scopeType
-        self.limitAmount = options.limitAmount
-        self.projectId = options.projectId
-        self.userId = options.userId
-        self.refreshPeriod = options.refreshPeriod
-        self.includeByokInQuota = options.includeByokInQuota
-        self.alertThresholds = options.alertThresholds
+        scopeType = options.scopeType
+        limitAmount = options.limitAmount
+        projectId = options.projectId
+        userId = options.userId
+        refreshPeriod = options.refreshPeriod
+        includeByokInQuota = options.includeByokInQuota
+        alertThresholds = options.alertThresholds
     }
 }

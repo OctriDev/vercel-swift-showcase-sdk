@@ -9,7 +9,6 @@ public indirect enum SegmentDataRulesItemConditionsItemLhs: Sendable {
 }
 
 extension SegmentDataRulesItemConditionsItemLhs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension SegmentDataRulesItemConditionsItemLhs {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             SegmentDataRulesItemConditionsItemLhsSegment.self,
-            as: Self.segmentDataRulesItemConditionsItemLhsSegment
+            as: segmentDataRulesItemConditionsItemLhsSegment
         )
         closest.offer(
             SegmentDataRulesItemConditionsItemLhsEntity.self,
-            as: Self.segmentDataRulesItemConditionsItemLhsEntity
+            as: segmentDataRulesItemConditionsItemLhsEntity
         )
     }
 }
@@ -53,12 +52,12 @@ extension SegmentDataRulesItemConditionsItemLhs {
         if let value = try? container.decode(
             SegmentDataRulesItemConditionsItemLhsSegment.self
         ) {
-            return             .segmentDataRulesItemConditionsItemLhsSegment(value)
+            return .segmentDataRulesItemConditionsItemLhsSegment(value)
         }
         if let value = try? container.decode(
             SegmentDataRulesItemConditionsItemLhsEntity.self
         ) {
-            return             .segmentDataRulesItemConditionsItemLhsEntity(value)
+            return .segmentDataRulesItemConditionsItemLhsEntity(value)
         }
         return nil
     }
@@ -73,7 +72,6 @@ public indirect enum SegmentDataRulesItemConditionsItemRhs: Sendable {
 }
 
 extension SegmentDataRulesItemConditionsItemRhs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -106,30 +104,36 @@ extension SegmentDataRulesItemConditionsItemRhs {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             SegmentDataRulesItemConditionsItemRhsWithItems.self,
-            as: Self.segmentDataRulesItemConditionsItemRhsWithItems
+            as: segmentDataRulesItemConditionsItemRhsWithItems
         )
         closest.offer(
             SegmentDataRulesItemConditionsItemRhsRegex.self,
-            as: Self.segmentDataRulesItemConditionsItemRhsRegex
+            as: segmentDataRulesItemConditionsItemRhsRegex
         )
     }
 }
 
 extension SegmentDataRulesItemConditionsItemRhs {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Double.self) { return .doubleValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Double.self) {
+            return .doubleValue(value)
+        }
         if let value = try? container.decode(
             SegmentDataRulesItemConditionsItemRhsWithItems.self
         ) {
-            return             .segmentDataRulesItemConditionsItemRhsWithItems(value)
+            return .segmentDataRulesItemConditionsItemRhsWithItems(value)
         }
         if let value = try? container.decode(
             SegmentDataRulesItemConditionsItemRhsRegex.self
         ) {
-            return             .segmentDataRulesItemConditionsItemRhsRegex(value)
+            return .segmentDataRulesItemConditionsItemRhsRegex(value)
         }
-        if let value = try? container.decode(Bool.self) { return .boolValue(value) }
+        if let value = try? container.decode(Bool.self) {
+            return .boolValue(value)
+        }
         return nil
     }
 }
@@ -153,7 +157,6 @@ public indirect enum SegmentDataRulesItemOutcome: Sendable {
 }
 
 extension SegmentDataRulesItemOutcome: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -181,8 +184,8 @@ extension SegmentDataRulesItemOutcome: Codable {
 
 extension SegmentDataRulesItemOutcome {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SegmentDataRulesItemOutcomeAll.self, as: Self.segmentDataRulesItemOutcomeAll)
-        closest.offer(SegmentDataRulesItemOutcomeSplit.self, as: Self.segmentDataRulesItemOutcomeSplit)
+        closest.offer(SegmentDataRulesItemOutcomeAll.self, as: segmentDataRulesItemOutcomeAll)
+        closest.offer(SegmentDataRulesItemOutcomeSplit.self, as: segmentDataRulesItemOutcomeSplit)
     }
 }
 
@@ -265,23 +268,23 @@ public struct Segment: Codable, Sendable, SdkResource {
     }
 }
 
-extension Segment {
-    public init(from decoder: Decoder) throws {
+public extension Segment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hint = try container.sdkDecodeRequired(.hint)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.typeName = try container.sdkDecodeRequired(.typeName)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.usedByFlags = try container.sdkDecodeIfPresent(.usedByFlags)
-        self.usedBySegments = try container.sdkDecodeIfPresent(.usedBySegments)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        hint = try container.sdkDecodeRequired(.hint)
+        id = try container.sdkDecodeRequired(.id)
+        label = try container.sdkDecodeRequired(.label)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        slug = try container.sdkDecodeRequired(.slug)
+        typeName = try container.sdkDecodeRequired(.typeName)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        description = try container.sdkDecodeIfPresent(.description)
+        usedByFlags = try container.sdkDecodeIfPresent(.usedByFlags)
+        usedBySegments = try container.sdkDecodeIfPresent(.usedBySegments)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -295,7 +298,6 @@ public indirect enum FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsIte
 }
 
 extension FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -315,8 +317,10 @@ extension FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem: Cod
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value): try container.encode(value)
-        case let .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value): try container.encode(value)
+        case let .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value): try container
+            .encode(value)
+        case let .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value): try container
+            .encode(value)
         }
     }
 }
@@ -325,11 +329,11 @@ extension FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue.self,
-            as: Self.flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue
+            as: flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue
         )
         closest.offer(
             FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue.self,
-            as: Self.flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue
+            as: flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue
         )
     }
 }
@@ -339,12 +343,12 @@ extension FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItem {
         if let value = try? container.decode(
             FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue.self
         ) {
-            return             .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value)
+            return .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithNumberValue(value)
         }
         if let value = try? container.decode(
             FlagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue.self
         ) {
-            return             .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value)
+            return .flagEnvironmentsValueRulesItemConditionsItemRhsWithItemsItemsItemWithStringValue(value)
         }
         return nil
     }
@@ -369,17 +373,17 @@ public struct SegmentDataRulesItemOutcomeSplit: Codable, Sendable {
         self.base = base
         self.passPromille = passPromille
         self.type = type
-            try sdkValidateRawEnum("type", self.type, SegmentDataRulesItemOutcomeSplitType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, SegmentDataRulesItemOutcomeSplitType.allCases.map(\.rawValue))
     }
 }
 
-extension SegmentDataRulesItemOutcomeSplit {
-    public init(from decoder: Decoder) throws {
+public extension SegmentDataRulesItemOutcomeSplit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.passPromille = try container.sdkDecodeRequired(.passPromille)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, SegmentDataRulesItemOutcomeSplitType.allCases.map(\.rawValue))
+        base = try container.sdkDecodeRequired(.base)
+        passPromille = try container.sdkDecodeRequired(.passPromille)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, SegmentDataRulesItemOutcomeSplitType.allCases.map(\.rawValue))
     }
 }
 
@@ -395,10 +399,10 @@ public struct FlagMetadata: Codable, Sendable {
     }
 }
 
-extension FlagMetadata {
-    public init(from decoder: Decoder) throws {
+public extension FlagMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
+        creator = try container.sdkDecodeIfPresent(.creator)
     }
 }
 
@@ -414,24 +418,24 @@ public struct FlagEnvironmentsValueRulesItemOutcomeVariant: Codable, Sendable {
     public init(type: FlagEnvironmentsValueRulesItemOutcomeVariantType, variantId: String) throws {
         self.type = type
         self.variantId = variantId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FlagEnvironmentsValueRulesItemOutcomeVariantType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FlagEnvironmentsValueRulesItemOutcomeVariantType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FlagEnvironmentsValueRulesItemOutcomeVariant {
-    public init(from decoder: Decoder) throws {
+public extension FlagEnvironmentsValueRulesItemOutcomeVariant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.variantId = try container.sdkDecodeRequired(.variantId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FlagEnvironmentsValueRulesItemOutcomeVariantType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        variantId = try container.sdkDecodeRequired(.variantId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FlagEnvironmentsValueRulesItemOutcomeVariantType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -446,7 +450,6 @@ public indirect enum FlagEnvironmentsValueRulesItemConditionsItemRhs: Sendable {
 }
 
 extension FlagEnvironmentsValueRulesItemConditionsItemRhs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -479,30 +482,36 @@ extension FlagEnvironmentsValueRulesItemConditionsItemRhs {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             FlagEnvironmentsValueRulesItemConditionsItemRhsWithItems.self,
-            as: Self.flagEnvironmentsValueRulesItemConditionsItemRhsWithItems
+            as: flagEnvironmentsValueRulesItemConditionsItemRhsWithItems
         )
         closest.offer(
             FlagEnvironmentsValueRulesItemConditionsItemRhsRegex.self,
-            as: Self.flagEnvironmentsValueRulesItemConditionsItemRhsRegex
+            as: flagEnvironmentsValueRulesItemConditionsItemRhsRegex
         )
     }
 }
 
 extension FlagEnvironmentsValueRulesItemConditionsItemRhs {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Double.self) { return .doubleValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Double.self) {
+            return .doubleValue(value)
+        }
         if let value = try? container.decode(
             FlagEnvironmentsValueRulesItemConditionsItemRhsWithItems.self
         ) {
-            return             .flagEnvironmentsValueRulesItemConditionsItemRhsWithItems(value)
+            return .flagEnvironmentsValueRulesItemConditionsItemRhsWithItems(value)
         }
         if let value = try? container.decode(
             FlagEnvironmentsValueRulesItemConditionsItemRhsRegex.self
         ) {
-            return             .flagEnvironmentsValueRulesItemConditionsItemRhsRegex(value)
+            return .flagEnvironmentsValueRulesItemConditionsItemRhsRegex(value)
         }
-        if let value = try? container.decode(Bool.self) { return .boolValue(value) }
+        if let value = try? container.decode(Bool.self) {
+            return .boolValue(value)
+        }
         return nil
     }
 }

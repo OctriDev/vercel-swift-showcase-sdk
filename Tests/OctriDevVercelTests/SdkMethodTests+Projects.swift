@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("acceptProjectTransferRequest")
         let actual = try await client.projects.acceptTransferRequest(
-                    code: "code",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    newProjectName: "a-project-name",
-                    paidFeatures: example.argument("paidFeatures"),
-                    acceptedPolicies: example.argument("acceptedPolicies")
-                )
+            code: "code",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            newProjectName: "a-project-name",
+            paidFeatures: example.argument("paidFeatures"),
+            acceptedPolicies: example.argument("acceptedPolicies")
+        )
         try example.expect(actual)
     }
 
@@ -24,17 +24,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addProjectDomain")
         let actual = try await client.projects.addDomain(
-                    options: ProjectsMethods.AddProjectDomainOptions(
-                        idOrName: "Example Name",
-                        name: "www.example.com",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        gitBranch: example.argument("gitBranch"),
-                        customEnvironmentId: "customEnvironment-1",
-                        redirect: "foobar.com",
-                        redirectStatusCode: 307
-                    )
-                )
+            options: ProjectsMethods.AddProjectDomainOptions(
+                idOrName: "Example Name",
+                name: "www.example.com",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                gitBranch: example.argument("gitBranch"),
+                customEnvironmentId: "customEnvironment-1",
+                redirect: "foobar.com",
+                redirectStatusCode: 307
+            )
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("batchRemoveProjectEnv")
         let actual = try await client.projects.batchRemoveEnv(
-                    idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                    ids: ["ids"],
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+            ids: ["ids"],
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -54,34 +54,34 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createProject")
         let actual = try await client.projects.create(
-                    options: ProjectsMethods.CreateProjectOptions(
-                        name: "a-project-name",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        enablePreviewFeedback: false,
-                        enableProductionFeedback: false,
-                        previewDeploymentsDisabled: false,
-                        previewDeploymentSuffix: "previewDeploymentSuffix",
-                        buildCommand: "buildCommand",
-                        commandForIgnoringBuildStep: "commandForIgnoringBuildStep",
-                        devCommand: "devCommand",
-                        environmentVariables: example.argument("environmentVariables"),
-                        framework: example.argument("framework"),
-                        gitRepository: example.argument("gitRepository"),
-                        installCommand: "installCommand",
-                        skipGitConnectDuringLink: false,
-                        ssoProtection: example.argument("ssoProtection"),
-                        sandbox: example.argument("sandbox"),
-                        outputDirectory: "outputDirectory",
-                        publicSource: false,
-                        rootDirectory: "rootDirectory",
-                        serverlessFunctionRegion: "serv",
-                        serverlessFunctionZeroConfigFailover: example.argument("enablePreviewFeedback"),
-                        oidcTokenConfig: example.argument("oidcTokenConfig"),
-                        enableAffectedProjectsDeployments: false,
-                        resourceConfig: example.argument("resourceConfig")
-                    )
-                )
+            options: ProjectsMethods.CreateProjectOptions(
+                name: "a-project-name",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                enablePreviewFeedback: false,
+                enableProductionFeedback: false,
+                previewDeploymentsDisabled: false,
+                previewDeploymentSuffix: "previewDeploymentSuffix",
+                buildCommand: "buildCommand",
+                commandForIgnoringBuildStep: "commandForIgnoringBuildStep",
+                devCommand: "devCommand",
+                environmentVariables: example.argument("environmentVariables"),
+                framework: example.argument("framework"),
+                gitRepository: example.argument("gitRepository"),
+                installCommand: "installCommand",
+                skipGitConnectDuringLink: false,
+                ssoProtection: example.argument("ssoProtection"),
+                sandbox: example.argument("sandbox"),
+                outputDirectory: "outputDirectory",
+                publicSource: false,
+                rootDirectory: "rootDirectory",
+                serverlessFunctionRegion: "serv",
+                serverlessFunctionZeroConfigFailover: example.argument("enablePreviewFeedback"),
+                oidcTokenConfig: example.argument("oidcTokenConfig"),
+                enableAffectedProjectsDeployments: false,
+                resourceConfig: example.argument("resourceConfig")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -89,12 +89,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createProjectEnv")
         let actual = try await client.projects.createEnv(
-                    idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                    body: example.argument("body"),
-                    upsert: "true",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+            body: example.argument("body"),
+            upsert: "true",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -102,12 +102,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createProjectTransferRequest")
         let actual = try await client.projects.createTransferRequest(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    callbackUrl: "https://example.com",
-                    callbackSecret: "callbackSecret"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            callbackUrl: "https://example.com",
+            callbackSecret: "callbackSecret"
+        )
         try example.expect(actual)
     }
 
@@ -115,31 +115,31 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTraceSession")
         let actual = try await client.projects.createTraceSession(
-                    projectId: "project-1",
-                    hostname: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            hostname: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testDeleteProject() async throws {
         let client = try mockClient()
         _ = try await client.projects.delete(
-                    idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteProjectAvatar() async throws {
         let client = try mockClient()
         let example = try MethodExample("deleteProjectAvatar")
         let actual = try await client.projects.deleteAvatar(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -147,20 +147,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("editProjectEnv")
         let actual = try await client.projects.editEnv(
-                    options: ProjectsMethods.EditProjectEnvOptions(
-                        idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                        id: "XMbOEya1gUUO1ir4",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        key: "GITHUB_APP_ID",
-                        target: example.argument("target"),
-                        gitBranch: "feature-1",
-                        type: example.argument("type"),
-                        value: "bkWIjbnxcvo78",
-                        customEnvironmentIds: ["env_1234567890"],
-                        comment: "database connection string for production"
-                    )
-                )
+            options: ProjectsMethods.EditProjectEnvOptions(
+                idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+                id: "XMbOEya1gUUO1ir4",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                key: "GITHUB_APP_ID",
+                target: example.argument("target"),
+                gitBranch: "feature-1",
+                type: example.argument("type"),
+                value: "bkWIjbnxcvo78",
+                customEnvironmentIds: ["env_1234567890"],
+                comment: "database connection string for production"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -168,17 +168,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("filterProjectEnvs")
         let actual = try await client.projects.filterEnvs(
-                    options: ProjectsMethods.FilterProjectEnvsOptions(
-                        idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                        gitBranch: "feature-1",
-                        decrypt: example.argument("decrypt"),
-                        source: "vercel-cli:pull",
-                        customEnvironmentId: "env_123abc4567",
-                        customEnvironmentSlug: "my-custom-env",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: ProjectsMethods.FilterProjectEnvsOptions(
+                idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+                gitBranch: "feature-1",
+                decrypt: example.argument("decrypt"),
+                source: "vercel-cli:pull",
+                customEnvironmentId: "env_123abc4567",
+                customEnvironmentSlug: "my-custom-env",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -186,11 +186,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectDomain")
         let actual = try await client.projects.getDomain(
-                    idOrName: "Example Name",
-                    domain: "www.example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            domain: "www.example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -198,11 +198,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectEnv")
         let actual = try await client.projects.getEnv(
-                    idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -210,10 +210,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjects")
         let actual = try await client.projects.get(
-                    idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -221,11 +221,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectToken")
         let actual = try await client.projects.getToken(
-                    idOrName: "my-project, <prj_id>",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    source: "vercel-cli:pull"
-                )
+            idOrName: "my-project, <prj_id>",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            source: "vercel-cli:pull"
+        )
         try example.expect(actual)
     }
 
@@ -233,11 +233,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectTrace")
         let actual = try await client.projects.getTrace(
-                    projectId: "prj_123",
-                    requestId: "cli-req-abc",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "prj_123",
+            requestId: "cli-req-abc",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -245,28 +245,28 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjects")
         let actual = try await client.projects.list(
-                    options: ProjectsMethods.ListProjectsOptions(
-                        from: "from",
-                        since: 1540095775941,
-                        until: 1540095775951,
-                        gitForkProtection: example.argument("gitForkProtection"),
-                        limit: "limit",
-                        search: "search",
-                        repo: "repo",
-                        repoId: "repo-1",
-                        repoUrl: "https://github.com/vercel/next.js",
-                        excludeRepos: "excludeRepos",
-                        edgeConfigId: "edgeConfig-1",
-                        edgeConfigTokenId: "edgeConfigToken-1",
-                        deprecated: false,
-                        elasticConcurrencyEnabled: example.argument("gitForkProtection"),
-                        staticIpsEnabled: example.argument("gitForkProtection"),
-                        buildMachineTypes: "default,enhanced",
-                        buildQueueConfiguration: example.argument("buildQueueConfiguration"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: ProjectsMethods.ListProjectsOptions(
+                from: "from",
+                since: 1_540_095_775_941,
+                until: 1_540_095_775_951,
+                gitForkProtection: example.argument("gitForkProtection"),
+                limit: "limit",
+                search: "search",
+                repo: "repo",
+                repoId: "repo-1",
+                repoUrl: "https://github.com/vercel/next.js",
+                excludeRepos: "excludeRepos",
+                edgeConfigId: "edgeConfig-1",
+                edgeConfigTokenId: "edgeConfigToken-1",
+                deprecated: false,
+                elasticConcurrencyEnabled: example.argument("gitForkProtection"),
+                staticIpsEnabled: example.argument("gitForkProtection"),
+                buildMachineTypes: "default,enhanced",
+                buildQueueConfiguration: example.argument("buildQueueConfiguration"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -274,23 +274,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectsDomains")
         let actual = try await client.projects.listDomains(
-                    options: ProjectsMethods.ListProjectsDomainsOptions(
-                        idOrName: example.argument("idOrName"),
-                        production: example.argument("production"),
-                        target: example.argument("target"),
-                        customEnvironmentId: "env_123abc4567",
-                        gitBranch: "gitBranch",
-                        redirects: example.argument("redirects"),
-                        redirect: "example.com",
-                        verified: example.argument("redirects"),
-                        limit: 20,
-                        since: 1609499532000,
-                        until: 1612264332000,
-                        order: example.argument("order"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: ProjectsMethods.ListProjectsDomainsOptions(
+                idOrName: example.argument("idOrName"),
+                production: example.argument("production"),
+                target: example.argument("target"),
+                customEnvironmentId: "env_123abc4567",
+                gitBranch: "gitBranch",
+                redirects: example.argument("redirects"),
+                redirect: "example.com",
+                verified: example.argument("redirects"),
+                limit: 20,
+                since: 1_609_499_532_000,
+                until: 1_612_264_332_000,
+                order: example.argument("order"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -298,14 +298,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listPromoteAliases")
         let actual = try await client.projects.listPromoteAliases(
-                    projectId: "project-1",
-                    limit: 20,
-                    since: 1609499532000,
-                    until: 1612264332000,
-                    failedOnly: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            limit: 20,
+            since: 1_609_499_532_000,
+            until: 1_612_264_332_000,
+            failedOnly: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -313,39 +313,39 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("moveProjectDomain")
         let actual = try await client.projects.moveDomain(
-                    options: ProjectsMethods.MoveProjectDomainOptions(
-                        idOrName: "Example Name",
-                        domain: "www.example.com",
-                        projectId: example.argument("projectId"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        gitBranch: example.argument("gitBranch"),
-                        redirect: "foobar.com",
-                        redirectStatusCode: 307
-                    )
-                )
+            options: ProjectsMethods.MoveProjectDomainOptions(
+                idOrName: "Example Name",
+                domain: "www.example.com",
+                projectId: example.argument("projectId"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                gitBranch: example.argument("gitBranch"),
+                redirect: "foobar.com",
+                redirectStatusCode: 307
+            )
+        )
         try example.expect(actual)
     }
 
     func testPauseProject() async throws {
         let client = try mockClient()
         _ = try await client.projects.pause(
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testRemoveProjectDomain() async throws {
         let client = try mockClient()
         let example = try MethodExample("removeProjectDomain")
         let actual = try await client.projects.removeDomain(
-                    idOrName: "Example Name",
-                    domain: "www.example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    removeRedirects: false
-                )
+            idOrName: "Example Name",
+            domain: "www.example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            removeRedirects: false
+        )
         try example.expect(actual)
     }
 
@@ -353,61 +353,61 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeProjectEnv")
         let actual = try await client.projects.removeEnv(
-                    idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
-                    id: "XMbOEya1gUUO1ir4",
-                    customEnvironmentId: "env_123abc4567",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_XLKmu1DyR1eY7zq8UgeRKbA7yVLA",
+            id: "XMbOEya1gUUO1ir4",
+            customEnvironmentId: "env_123abc4567",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testRequestPromote() async throws {
         let client = try mockClient()
         _ = try await client.projects.requestPromote(
-                    projectId: "project-1",
-                    deploymentId: "deployment-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            deploymentId: "deployment-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testRequestRollback() async throws {
         let client = try mockClient()
         _ = try await client.projects.requestRollback(
-                    projectId: "project-1",
-                    deploymentId: "deployment-1",
-                    description: "example text",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            deploymentId: "deployment-1",
+            description: "example text",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testUnpauseProject() async throws {
         let client = try mockClient()
         _ = try await client.projects.unpause(
-                    projectId: "project-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "project-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testUpdateMicrofrontends() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateMicrofrontends")
         let actual = try await client.projects.updateMicrofrontends(
-                    options: ProjectsMethods.UpdateMicrofrontendsOptions(
-                        projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        microfrontendsGroupId: "mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                        enabled: true,
-                        isDefaultApp: true,
-                        defaultRoute: "/home",
-                        routeObservabilityToThisProject: false,
-                        doNotRouteWithMicrofrontendsRouting: false
-                    )
-                )
+            options: ProjectsMethods.UpdateMicrofrontendsOptions(
+                projectId: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                microfrontendsGroupId: "mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+                enabled: true,
+                isDefaultApp: true,
+                defaultRoute: "/home",
+                routeObservabilityToThisProject: false,
+                doNotRouteWithMicrofrontendsRouting: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -415,57 +415,57 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProject")
         let actual = try await client.projects.update(
-                    options: ProjectsMethods.UpdateProjectOptions(
-                        idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        autoExposeSystemEnvs: false,
-                        autoAssignCustomDomains: false,
-                        autoAssignCustomDomainsUpdatedBy: "2024-01-01T00:00:00Z",
-                        buildCommand: "buildCommand",
-                        commandForIgnoringBuildStep: "commandForIgnoringBuildStep",
-                        customerSupportCodeVisibility: false,
-                        devCommand: "devCommand",
-                        directoryListing: false,
-                        framework: example.argument("framework"),
-                        gitForkProtection: false,
-                        gitLfs: false,
-                        protectedSourcemaps: false,
-                        installCommand: "installCommand",
-                        name: "a-project-name",
-                        nodeVersion: example.argument("nodeVersion"),
-                        outputDirectory: "outputDirectory",
-                        previewDeploymentsDisabled: false,
-                        previewDeploymentSuffix: "previewDeploymentSuffix",
-                        resourceConfig: example.argument("resourceConfig"),
-                        publicSource: false,
-                        rootDirectory: "rootDirectory",
-                        serverlessFunctionRegion: "serv",
-                        serverlessFunctionZeroConfigFailover: example.argument("autoExposeSystemEnvs"),
-                        skewProtectionBoundaryAt: 0,
-                        skewProtectionMaxAge: 0,
-                        skewProtectionAllowedDomains: ["skewProtectionAllowedDomains"],
-                        skipGitConnectDuringLink: false,
-                        sourceFilesOutsideRootDirectory: false,
-                        enablePreviewFeedback: false,
-                        enableProductionFeedback: false,
-                        enableAffectedProjectsDeployments: false,
-                        enableExternalRewriteCaching: false,
-                        staticIps: example.argument("staticIps"),
-                        tracing: example.argument("tracing"),
-                        oidcTokenConfig: example.argument("oidcTokenConfig"),
-                        passwordProtection: example.argument("passwordProtection"),
-                        passport: example.argument("passport"),
-                        sandbox: example.argument("sandbox"),
-                        ssoProtection: example.argument("ssoProtection"),
-                        trustedIps: example.argument("trustedIps"),
-                        trustedSources: example.argument("trustedSources"),
-                        deploymentPolicy: example.argument("deploymentPolicy"),
-                        optionsAllowlist: example.argument("optionsAllowlist"),
-                        connectConfigurations: example.argument("connectConfigurations"),
-                        dismissedToasts: example.argument("dismissedToasts")
-                    )
-                )
+            options: ProjectsMethods.UpdateProjectOptions(
+                idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                autoExposeSystemEnvs: false,
+                autoAssignCustomDomains: false,
+                autoAssignCustomDomainsUpdatedBy: "2024-01-01T00:00:00Z",
+                buildCommand: "buildCommand",
+                commandForIgnoringBuildStep: "commandForIgnoringBuildStep",
+                customerSupportCodeVisibility: false,
+                devCommand: "devCommand",
+                directoryListing: false,
+                framework: example.argument("framework"),
+                gitForkProtection: false,
+                gitLfs: false,
+                protectedSourcemaps: false,
+                installCommand: "installCommand",
+                name: "a-project-name",
+                nodeVersion: example.argument("nodeVersion"),
+                outputDirectory: "outputDirectory",
+                previewDeploymentsDisabled: false,
+                previewDeploymentSuffix: "previewDeploymentSuffix",
+                resourceConfig: example.argument("resourceConfig"),
+                publicSource: false,
+                rootDirectory: "rootDirectory",
+                serverlessFunctionRegion: "serv",
+                serverlessFunctionZeroConfigFailover: example.argument("autoExposeSystemEnvs"),
+                skewProtectionBoundaryAt: 0,
+                skewProtectionMaxAge: 0,
+                skewProtectionAllowedDomains: ["skewProtectionAllowedDomains"],
+                skipGitConnectDuringLink: false,
+                sourceFilesOutsideRootDirectory: false,
+                enablePreviewFeedback: false,
+                enableProductionFeedback: false,
+                enableAffectedProjectsDeployments: false,
+                enableExternalRewriteCaching: false,
+                staticIps: example.argument("staticIps"),
+                tracing: example.argument("tracing"),
+                oidcTokenConfig: example.argument("oidcTokenConfig"),
+                passwordProtection: example.argument("passwordProtection"),
+                passport: example.argument("passport"),
+                sandbox: example.argument("sandbox"),
+                ssoProtection: example.argument("ssoProtection"),
+                trustedIps: example.argument("trustedIps"),
+                trustedSources: example.argument("trustedSources"),
+                deploymentPolicy: example.argument("deploymentPolicy"),
+                optionsAllowlist: example.argument("optionsAllowlist"),
+                connectConfigurations: example.argument("connectConfigurations"),
+                dismissedToasts: example.argument("dismissedToasts")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -473,14 +473,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProjectDomain")
         let actual = try await client.projects.updateDomain(
-                    idOrName: "Example Name",
-                    domain: "www.example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    gitBranch: example.argument("gitBranch"),
-                    redirect: "foobar.com",
-                    redirectStatusCode: 307
-                )
+            idOrName: "Example Name",
+            domain: "www.example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            gitBranch: example.argument("gitBranch"),
+            redirect: "foobar.com",
+            redirectStatusCode: 307
+        )
         try example.expect(actual)
     }
 
@@ -488,34 +488,34 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProjectProtectionBypass")
         let actual = try await client.projects.updateProtectionBypass(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    revoke: example.argument("revoke"),
-                    generate: example.argument("generate"),
-                    update: example.argument("update")
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            revoke: example.argument("revoke"),
+            generate: example.argument("generate"),
+            update: example.argument("update")
+        )
         try example.expect(actual)
     }
 
     func testUpdateProjectsRollbackDescription() async throws {
         let client = try mockClient()
         _ = try await client.projects.updateRollbackDescription(
-                    projectId: "project-1",
-                    deploymentId: "deployment-1",
-                    description: "example text"
-                )
+            projectId: "project-1",
+            deploymentId: "deployment-1",
+            description: "example text"
+        )
     }
 
     func testUploadProjectAvatar() async throws {
         let client = try mockClient()
         let example = try MethodExample("uploadProjectAvatar")
         let actual = try await client.projects.uploadAvatar(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    body: Data(base64Encoded: "ZXhhbXBsZQ==")!
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            body: XCTUnwrap(Data(base64Encoded: "ZXhhbXBsZQ=="))
+        )
         try example.expect(actual)
     }
 
@@ -523,11 +523,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("verifyProjectDomain")
         let actual = try await client.projects.verifyDomain(
-                    idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
-                    domain: "example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+            domain: "example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

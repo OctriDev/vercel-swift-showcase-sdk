@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("claimDomainOwnership")
         let actual = try await client.domains.claimOwnership(
-                    domain: "example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -21,10 +21,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createOrTransferDomain")
         let actual = try await client.domains.createOrTransfer(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    method: "add"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            method: "add"
+        )
         try example.expect(actual)
     }
 
@@ -32,10 +32,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteDomain")
         let actual = try await client.domains.delete(
-                    domain: "example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainConfig")
         let actual = try await client.domains.getConfig(
-                    domain: "example.com",
-                    projectIdOrName: "Example Name",
-                    strict: example.argument("strict"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            projectIdOrName: "Example Name",
+            strict: example.argument("strict"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -56,13 +56,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainProjectDomains")
         let actual = try await client.domains.getProjectDomains(
-                    domain: "example.com",
-                    limit: 20,
-                    since: 1609499532000,
-                    until: 1612264332000,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            limit: 20,
+            since: 1_609_499_532_000,
+            until: 1_612_264_332_000,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -70,10 +70,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomains")
         let actual = try await client.domains.get(
-                    domain: "example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -81,8 +81,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainsRecordsByRecordId")
         let actual = try await client.domains.getRecordsByRecordId(
-                    recordId: "record-1"
-                )
+            recordId: "record-1"
+        )
         try example.expect(actual)
     }
 
@@ -90,10 +90,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainVerificationRecord")
         let actual = try await client.domains.getVerificationRecord(
-                    domain: "example.com",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "example.com",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -101,12 +101,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDomains")
         let actual = try await client.domains.list(
-                    limit: 20,
-                    since: 1609499532000,
-                    until: 1612264332000,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            limit: 20,
+            since: 1_609_499_532_000,
+            until: 1_612_264_332_000,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -114,8 +114,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("replaceDomainsByDomainRecords")
         let actual = try await client.domains.replaceByDomainRecords(
-                    domain: "example.com"
-                )
+            domain: "example.com"
+        )
         try example.expect(actual)
     }
 
@@ -123,11 +123,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDomains")
         let actual = try await client.domains.update(
-                    domain: "domain",
-                    body: example.argument("body"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            domain: "domain",
+            body: example.argument("body"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

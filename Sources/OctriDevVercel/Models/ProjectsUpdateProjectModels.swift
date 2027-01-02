@@ -9,7 +9,6 @@ public indirect enum UpdateProjectRequestDeploymentPolicy: Sendable {
 }
 
 extension UpdateProjectRequestDeploymentPolicy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(UpdateProjectRequestDeploymentPolicyObject.self) {
@@ -44,7 +43,6 @@ public indirect enum UpdateProjectRequestDismissedToastsItemValue: Sendable {
 }
 
 extension UpdateProjectRequestDismissedToastsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -98,7 +96,6 @@ public indirect enum UpdateProjectResponseCreator: Sendable {
 }
 
 extension UpdateProjectResponseCreator: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -128,10 +125,10 @@ extension UpdateProjectResponseCreator: Codable {
 
 extension UpdateProjectResponseCreator {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UpdateProjectResponseCreatorUser.self, as: Self.updateProjectResponseCreatorUser)
-        closest.offer(UpdateProjectResponseCreatorApp.self, as: Self.updateProjectResponseCreatorApp)
-        closest.offer(UpdateProjectResponseCreatorIntegration.self, as: Self.updateProjectResponseCreatorIntegration)
-        closest.offer(UpdateProjectResponseCreatorSystem.self, as: Self.updateProjectResponseCreatorSystem)
+        closest.offer(UpdateProjectResponseCreatorUser.self, as: updateProjectResponseCreatorUser)
+        closest.offer(UpdateProjectResponseCreatorApp.self, as: updateProjectResponseCreatorApp)
+        closest.offer(UpdateProjectResponseCreatorIntegration.self, as: updateProjectResponseCreatorIntegration)
+        closest.offer(UpdateProjectResponseCreatorSystem.self, as: updateProjectResponseCreatorSystem)
     }
 }
 
@@ -146,7 +143,7 @@ extension UpdateProjectResponseCreator {
         if let value = try? container.decode(
             UpdateProjectResponseCreatorIntegration.self
         ) {
-            return             .updateProjectResponseCreatorIntegration(value)
+            return .updateProjectResponseCreatorIntegration(value)
         }
         if let value = try? container.decode(UpdateProjectResponseCreatorSystem.self) {
             return .updateProjectResponseCreatorSystem(value)
@@ -165,7 +162,6 @@ public indirect enum UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemE
 }
 
 extension UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -185,8 +181,10 @@ extension UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironments
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -195,11 +193,11 @@ extension UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironments
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self,
-            as: Self.updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
+            as: updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self,
-            as: Self.updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
+            as: updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -209,12 +207,12 @@ extension UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironments
         if let value = try? container.decode(
             UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
+            return .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
+            return .updateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -230,7 +228,6 @@ public indirect enum UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironm
 }
 
 extension UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -250,8 +247,10 @@ extension UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem: C
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container.encode(value)
-        case let .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container.encode(value)
+        case let .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value): try container
+            .encode(value)
+        case let .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value): try container
+            .encode(value)
         }
     }
 }
@@ -260,11 +259,11 @@ extension UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self,
-            as: Self.updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
+            as: updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self,
-            as: Self.updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
+            as: updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -274,12 +273,12 @@ extension UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem {
         if let value = try? container.decode(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
+            return .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
+            return .updateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -295,7 +294,6 @@ public indirect enum UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesI
 }
 
 extension UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -315,8 +313,10 @@ extension UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem: Codabl
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container.encode(value)
-        case let .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container.encode(value)
+        case let .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value): try container
+            .encode(value)
+        case let .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value): try container
+            .encode(value)
         }
     }
 }
@@ -325,11 +325,11 @@ extension UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self,
-            as: Self.updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
+            as: updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg
         )
         closest.offer(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self,
-            as: Self.updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
+            as: updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab
         )
     }
 }
@@ -339,12 +339,12 @@ extension UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem {
         if let value = try? container.decode(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self
         ) {
-            return             .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
+            return .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
         }
         if let value = try? container.decode(
             UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab.self
         ) {
-            return             .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
+            return .updateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
         }
         return nil
     }
@@ -358,7 +358,6 @@ public indirect enum UpdateProjectResponseDismissedToastsItemValue: Sendable {
 }
 
 extension UpdateProjectResponseDismissedToastsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

@@ -16,7 +16,6 @@ public indirect enum UploadProjectAvatarResponseMicrofrontends: Sendable {
 }
 
 extension UploadProjectAvatarResponseMicrofrontends: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,7 +36,8 @@ extension UploadProjectAvatarResponseMicrofrontends: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .uploadProjectAvatarResponseMicrofrontendsWithIsDefaultApp(value): try container.encode(value)
-        case let .uploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value): try container.encode(value)
+        case let .uploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value): try container
+            .encode(value)
         case let .uploadProjectAvatarResponseMicrofrontendsWithEnabledFalse(value): try container.encode(value)
         }
     }
@@ -47,15 +47,15 @@ extension UploadProjectAvatarResponseMicrofrontends {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseMicrofrontendsWithIsDefaultApp.self,
-            as: Self.uploadProjectAvatarResponseMicrofrontendsWithIsDefaultApp
+            as: uploadProjectAvatarResponseMicrofrontendsWithIsDefaultApp
         )
         closest.offer(
             UploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self,
-            as: Self.uploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
+            as: uploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
         )
         closest.offer(
             UploadProjectAvatarResponseMicrofrontendsWithEnabledFalse.self,
-            as: Self.uploadProjectAvatarResponseMicrofrontendsWithEnabledFalse
+            as: uploadProjectAvatarResponseMicrofrontendsWithEnabledFalse
         )
     }
 }
@@ -65,17 +65,17 @@ extension UploadProjectAvatarResponseMicrofrontends {
         if let value = try? container.decode(
             UploadProjectAvatarResponseMicrofrontendsWithIsDefaultApp.self
         ) {
-            return             .uploadProjectAvatarResponseMicrofrontendsWithIsDefaultApp(value)
+            return .uploadProjectAvatarResponseMicrofrontendsWithIsDefaultApp(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self
         ) {
-            return             .uploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value)
+            return .uploadProjectAvatarResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseMicrofrontendsWithEnabledFalse.self
         ) {
-            return             .uploadProjectAvatarResponseMicrofrontendsWithEnabledFalse(value)
+            return .uploadProjectAvatarResponseMicrofrontendsWithEnabledFalse(value)
         }
         return nil
     }
@@ -89,7 +89,6 @@ public indirect enum UploadProjectAvatarResponseTrustedIps: Sendable {
 }
 
 extension UploadProjectAvatarResponseTrustedIps: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -119,11 +118,11 @@ extension UploadProjectAvatarResponseTrustedIps {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseTrustedIpsWithAddresses.self,
-            as: Self.uploadProjectAvatarResponseTrustedIpsWithAddresses
+            as: uploadProjectAvatarResponseTrustedIpsWithAddresses
         )
         closest.offer(
             UploadProjectAvatarResponseTrustedIpsWithOnlyDeploymentType.self,
-            as: Self.uploadProjectAvatarResponseTrustedIpsWithOnlyDeploymentType
+            as: uploadProjectAvatarResponseTrustedIpsWithOnlyDeploymentType
         )
     }
 }
@@ -133,12 +132,12 @@ extension UploadProjectAvatarResponseTrustedIps {
         if let value = try? container.decode(
             UploadProjectAvatarResponseTrustedIpsWithAddresses.self
         ) {
-            return             .uploadProjectAvatarResponseTrustedIpsWithAddresses(value)
+            return .uploadProjectAvatarResponseTrustedIpsWithAddresses(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseTrustedIpsWithOnlyDeploymentType.self
         ) {
-            return             .uploadProjectAvatarResponseTrustedIpsWithOnlyDeploymentType(value)
+            return .uploadProjectAvatarResponseTrustedIpsWithOnlyDeploymentType(value)
         }
         return nil
     }
@@ -156,10 +155,10 @@ public struct UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHeaderV
     }
 }
 
-extension UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHeaderValue {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseInternalRoutesItemWithHasHasItemHeaderValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeRequired(.eq)
+        eq = try container.sdkDecodeRequired(.eq)
     }
 }
 
@@ -210,32 +209,32 @@ public struct UploadProjectAvatarResponseLinkVercel: Codable, Sendable {
         self.createdAt = createdAt
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseLinkVercelType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseLinkVercelType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseLinkVercel {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseLinkVercel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseLinkVercelType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        repo = try container.sdkDecodeRequired(.repo)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseLinkVercelType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -254,11 +253,11 @@ public struct UploadProjectAvatarResponseTrustedIpsWithAddressesAddressesItem: C
     }
 }
 
-extension UploadProjectAvatarResponseTrustedIpsWithAddressesAddressesItem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseTrustedIpsWithAddressesAddressesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        value = try container.sdkDecodeRequired(.value)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -279,11 +278,11 @@ public struct UploadProjectAvatarResponseExpirationWithLockedAt: Codable, Sendab
     }
 }
 
-extension UploadProjectAvatarResponseExpirationWithLockedAt {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseExpirationWithLockedAt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.lockedAt = try container.sdkDecodeRequired(.lockedAt)
-        self.lockedBy = try container.sdkDecodeRequired(.lockedBy)
+        lockedAt = try container.sdkDecodeRequired(.lockedAt)
+        lockedBy = try container.sdkDecodeRequired(.lockedBy)
     }
 }
 
@@ -300,10 +299,10 @@ public struct UploadProjectAvatarResponseExpirationWithExpiresAt: Codable, Senda
     }
 }
 
-extension UploadProjectAvatarResponseExpirationWithExpiresAt {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseExpirationWithExpiresAt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
     }
 }
 
@@ -319,24 +318,24 @@ public struct UploadProjectAvatarResponseEnvItemContentHintPostgresHost: Codable
     public init(storeId: String, type: UploadProjectAvatarResponseEnvItemContentHintPostgresHostType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseEnvItemContentHintPostgresHost {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseEnvItemContentHintPostgresHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseEnvItemContentHintPostgresHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -352,10 +351,10 @@ public struct UploadProjectAvatarResponseInternalRoutesItemWithHasMitigate: Coda
     }
 }
 
-extension UploadProjectAvatarResponseInternalRoutesItemWithHasMitigate {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseInternalRoutesItemWithHasMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
+        action = try container.sdkDecodeRequired(.action)
     }
 }
 
@@ -377,24 +376,24 @@ public struct UploadProjectAvatarResponseCreatorUserViaIntegration: Codable, Sen
     ) throws {
         self.integration = integration
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseCreatorUserViaIntegrationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseCreatorUserViaIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseCreatorUserViaIntegration {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseCreatorUserViaIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integration = try container.sdkDecodeRequired(.integration)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseCreatorUserViaIntegrationType.allCases.map(\.rawValue)
-            )
+        integration = try container.sdkDecodeRequired(.integration)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseCreatorUserViaIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -413,24 +412,24 @@ public struct UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironme
     ) throws {
         self.target = target
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -449,24 +448,24 @@ public struct UploadProjectAvatarResponseCreatorIntegration: Codable, Sendable {
     ) throws {
         self.integration = integration
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseCreatorIntegration {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseCreatorIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integration = try container.sdkDecodeRequired(.integration)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
-            )
+        integration = try container.sdkDecodeRequired(.integration)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseCreatorIntegrationType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -494,14 +493,14 @@ public struct UploadProjectAvatarResponseLinkGithubCustomHostDeployHooksItem: Co
     }
 }
 
-extension UploadProjectAvatarResponseLinkGithubCustomHostDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseLinkGithubCustomHostDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -517,24 +516,24 @@ public struct UploadProjectAvatarResponseEnvItemContentHintPostgresUrl: Codable,
     public init(storeId: String, type: UploadProjectAvatarResponseEnvItemContentHintPostgresUrlType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UploadProjectAvatarResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UploadProjectAvatarResponseEnvItemContentHintPostgresUrl {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseEnvItemContentHintPostgresUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UploadProjectAvatarResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UploadProjectAvatarResponseEnvItemContentHintPostgresUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -585,23 +584,23 @@ public struct UploadProjectAvatarResponseLinkV0: Codable, Sendable {
         self.createdAt = createdAt
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum("type", self.type, UploadProjectAvatarResponseLinkV0Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, UploadProjectAvatarResponseLinkV0Type.allCases.map(\.rawValue))
     }
 }
 
-extension UploadProjectAvatarResponseLinkV0 {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseLinkV0 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.repo = try container.sdkDecodeRequired(.repo)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum("type", self.type, UploadProjectAvatarResponseLinkV0Type.allCases.map(\.rawValue))
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        repo = try container.sdkDecodeRequired(.repo)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum("type", type, UploadProjectAvatarResponseLinkV0Type.allCases.map(\.rawValue))
     }
 }

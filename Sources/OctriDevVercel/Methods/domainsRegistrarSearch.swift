@@ -9,7 +9,7 @@ import Foundation
 
 public enum DomainsRegistrarMethods {}
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Searches for domain registration availability and pricing for a batch of exact domain names. Provide between 1
     /// and 200 valid domain names in `domains`; results are returned in input order and include registration and
     /// renewal prices in USD for available domains. This operation does not require authentication.
@@ -20,7 +20,7 @@ extension DomainsRegistrarMethods {
     ///
     /// - Parameters:
     ///   - domains: an array of at most 200 item(s)
-    public static func searchDomains(
+    static func searchDomains(
         config: ClientConfig,
         domains: [DomainName],
         teamId: String? = nil,
@@ -46,8 +46,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -57,6 +58,6 @@ struct SearchDomainsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.domains, forKey: SdkCodingKey("domains"))
+        try keyedContainer.encode(domains, forKey: SdkCodingKey("domains"))
     }
 }

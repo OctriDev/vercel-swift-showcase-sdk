@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RollingReleaseMethods {
+public extension RollingReleaseMethods {
     /// Completes a project's rolling release and sends 100% of traffic to the canary deployment. Supply
     /// `canaryDeploymentId` to identify the deployment to promote. The response includes the updated rolling release
     /// information.
@@ -19,7 +19,7 @@ extension RollingReleaseMethods {
     ///   - canaryDeploymentId: The ID of the canary deployment to complete
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func completeRollingRelease(
+    static func completeRollingRelease(
         config: ClientConfig,
         idOrName: String,
         canaryDeploymentId: String,
@@ -36,7 +36,8 @@ extension RollingReleaseMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "completeRollingRelease", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "completeRollingRelease", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -46,6 +47,6 @@ struct CompleteRollingReleaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.canaryDeploymentId, forKey: SdkCodingKey("canaryDeploymentId"))
+        try keyedContainer.encode(canaryDeploymentId, forKey: SdkCodingKey("canaryDeploymentId"))
     }
 }

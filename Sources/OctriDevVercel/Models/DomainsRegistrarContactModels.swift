@@ -16,10 +16,10 @@ public struct ContactVerified: Codable, Sendable {
     }
 }
 
-extension ContactVerified {
-    public init(from decoder: Decoder) throws {
+public extension ContactVerified {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeRequired(.verified)
+        verified = try container.sdkDecodeRequired(.verified)
     }
 }
 
@@ -44,11 +44,11 @@ public struct ContactPendingVerification: Codable, Sendable {
     }
 }
 
-extension ContactPendingVerification {
-    public init(from decoder: Decoder) throws {
+public extension ContactPendingVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.verifyBy = try container.sdkDecodeRequired(.verifyBy)
-        self.email = try container.sdkDecodeRequired(.email)
+        verified = try container.sdkDecodeRequired(.verified)
+        verifyBy = try container.sdkDecodeRequired(.verifyBy)
+        email = try container.sdkDecodeRequired(.email)
     }
 }

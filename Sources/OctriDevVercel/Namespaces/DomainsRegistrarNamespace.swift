@@ -25,7 +25,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchDomainsResponse {
-        return try await DomainsRegistrarMethods.searchDomains(
+        try await DomainsRegistrarMethods.searchDomains(
             config: config,
             domains: domains,
             teamId: teamId,
@@ -41,7 +41,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [TldName] {
-        return try await DomainsRegistrarMethods.getSupportedTlds(
+        try await DomainsRegistrarMethods.getSupportedTlds(
             config: config,
             teamId: teamId,
             requestOptions: requestOptions
@@ -57,7 +57,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTldResponse {
-        return try await DomainsRegistrarMethods.getTld(
+        try await DomainsRegistrarMethods.getTld(
             config: config,
             tld: tld,
             teamId: teamId,
@@ -77,7 +77,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTldPriceResponse {
-        return try await DomainsRegistrarMethods.getTldPrice(
+        try await DomainsRegistrarMethods.getTldPrice(
             config: config,
             tld: tld,
             years: years,
@@ -97,7 +97,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainAvailabilityResponse {
-        return try await DomainsRegistrarMethods.getDomainAvailability(
+        try await DomainsRegistrarMethods.getDomainAvailability(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -115,7 +115,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainPriceResponse {
-        return try await DomainsRegistrarMethods.getDomainPrice(
+        try await DomainsRegistrarMethods.getDomainPrice(
             config: config,
             domain: domain,
             years: years,
@@ -135,7 +135,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         years: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetBulkPriceResponse {
-        return try await DomainsRegistrarMethods.getBulkPrice(
+        try await DomainsRegistrarMethods.getBulkPrice(
             config: config,
             domains: domains,
             teamId: teamId,
@@ -155,7 +155,7 @@ public final class DomainsRegistrarNamespace: Sendable {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetBulkAvailabilityResponse {
-        return try await DomainsRegistrarMethods.getBulkAvailability(
+        try await DomainsRegistrarMethods.getBulkAvailability(
             config: config,
             domains: domains,
             teamId: teamId,
@@ -164,18 +164,18 @@ public final class DomainsRegistrarNamespace: Sendable {
     }
 }
 
-extension DomainsRegistrarNamespace {
+public extension DomainsRegistrarNamespace {
     /// Retrieves the contact information schema for a domain's TLD. Use the schema to identify any TLD-specific contact
     /// fields you need to supply when registering a domain. The required fields can differ between TLDs.
     ///
     /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific
     /// contact information for a domain.
-    public func getContactInfoSchema(
+    func getContactInfoSchema(
         domain: DomainName,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await DomainsRegistrarMethods.getContactInfoSchema(
+        try await DomainsRegistrarMethods.getContactInfoSchema(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -188,12 +188,12 @@ extension DomainsRegistrarNamespace {
     /// before its code can be retrieved.
     ///
     /// Get the auth code for a domain. This is required to transfer a domain from Vercel to another registrar.
-    public func getDomainAuthCode(
+    func getDomainAuthCode(
         domain: DomainName,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainAuthCodeResponse {
-        return try await DomainsRegistrarMethods.getDomainAuthCode(
+        try await DomainsRegistrarMethods.getDomainAuthCode(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -206,7 +206,7 @@ extension DomainsRegistrarNamespace {
     /// determine whether additional fields are needed. For a punycode domain, include `languageCode`.
     ///
     /// Buy a domain
-    public func buySingleDomain(
+    func buySingleDomain(
         domain: DomainName,
         autoRenew: Bool,
         years: Double,
@@ -216,7 +216,7 @@ extension DomainsRegistrarNamespace {
         languageCode: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BuySingleDomainResponse {
-        return try await DomainsRegistrarMethods.buySingleDomain(
+        try await DomainsRegistrarMethods.buySingleDomain(
             config: config,
             domain: domain,
             autoRenew: autoRenew,
@@ -234,13 +234,13 @@ extension DomainsRegistrarNamespace {
     /// Include `languageCode` for any punycode domain.
     ///
     /// Buy multiple domains at once
-    public func buyDomains(
+    func buyDomains(
         domains: [BuyDomainsRequestBodyDomainsItem],
         contactInformation: BuyDomainsRequestBodyContactInformation,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BuyDomainsResponse {
-        return try await DomainsRegistrarMethods.buyDomains(
+        try await DomainsRegistrarMethods.buyDomains(
             config: config,
             domains: domains,
             contactInformation: contactInformation,
@@ -254,7 +254,7 @@ extension DomainsRegistrarNamespace {
     /// future renewals. A 200 response includes the transfer order's `orderId` and links for related actions.
     ///
     /// Transfer a domain in from another registrar
-    public func transferInDomain(
+    func transferInDomain(
         domain: DomainName,
         authCode: String,
         autoRenew: Bool,
@@ -264,7 +264,7 @@ extension DomainsRegistrarNamespace {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TransferInDomainResponse {
-        return try await DomainsRegistrarMethods.transferInDomain(
+        try await DomainsRegistrarMethods.transferInDomain(
             config: config,
             domain: domain,
             authCode: authCode,
@@ -281,12 +281,12 @@ extension DomainsRegistrarNamespace {
     /// domain transfer. The response reports the transfer's current state.
     ///
     /// Get the transfer status for a domain
-    public func getDomainTransferIn(
+    func getDomainTransferIn(
         domain: DomainName,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainTransferInResponse {
-        return try await DomainsRegistrarMethods.getDomainTransferIn(
+        try await DomainsRegistrarMethods.getDomainTransferIn(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -299,7 +299,7 @@ extension DomainsRegistrarNamespace {
     /// includes the renewal order's `orderId` and links for related actions.
     ///
     /// Renew a domain
-    public func renewDomain(
+    func renewDomain(
         domain: DomainName,
         years: Double,
         expectedPrice: Double,
@@ -307,7 +307,7 @@ extension DomainsRegistrarNamespace {
         contactInformation: RenewDomainRequestBodyContactInformation? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RenewDomainResponse {
-        return try await DomainsRegistrarMethods.renewDomain(
+        try await DomainsRegistrarMethods.renewDomain(
             config: config,
             domain: domain,
             years: years,
@@ -324,13 +324,13 @@ extension DomainsRegistrarNamespace {
     ///
     /// Update the auto-renew setting for a domain
     @discardableResult
-    public func updateDomainAutoRenew(
+    func updateDomainAutoRenew(
         domain: DomainName,
         autoRenew: Bool,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DomainsRegistrarMethods.updateDomainAutoRenew(
+        try await DomainsRegistrarMethods.updateDomainAutoRenew(
             config: config,
             domain: domain,
             autoRenew: autoRenew,
@@ -340,20 +340,20 @@ extension DomainsRegistrarNamespace {
     }
 }
 
-extension DomainsRegistrarNamespace {
+public extension DomainsRegistrarNamespace {
     /// Updates the nameservers assigned to a domain. Provide `nameservers` as an array of valid nameserver values, or
     /// pass an empty array to use Vercel's default nameservers. A 204 response confirms the change and contains no
     /// response body.
     ///
     /// Update the nameservers for a domain. Pass an empty array to use Vercel's default nameservers.
     @discardableResult
-    public func updateDomainNameservers(
+    func updateDomainNameservers(
         domain: DomainName,
         nameservers: [Nameserver],
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DomainsRegistrarMethods.updateDomainNameservers(
+        try await DomainsRegistrarMethods.updateDomainNameservers(
             config: config,
             domain: domain,
             nameservers: nameservers,
@@ -369,12 +369,12 @@ extension DomainsRegistrarNamespace {
     /// Get the registrant contact verification status for a domain. Use this after purchasing a domain to determine
     /// whether the contact has been verified. Note that a bought_too_recently error will be returned if the domain was
     /// bought less than 30 minutes before the request.
-    public func getDomainContactVerification(
+    func getDomainContactVerification(
         domain: DomainName,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDomainContactVerificationResponse {
-        return try await DomainsRegistrarMethods.getDomainContactVerification(
+        try await DomainsRegistrarMethods.getDomainContactVerification(
             config: config,
             domain: domain,
             teamId: teamId,
@@ -386,12 +386,12 @@ extension DomainsRegistrarNamespace {
     /// in the order and its current status. The status is one of `draft`, `purchasing`, `completed`, or `failed`.
     ///
     /// Get information about a domain order by its ID
-    public func getOrder(
+    func getOrder(
         orderId: OrderId,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetOrderResponse {
-        return try await DomainsRegistrarMethods.getOrder(
+        try await DomainsRegistrarMethods.getOrder(
             config: config,
             orderId: orderId,
             teamId: teamId,

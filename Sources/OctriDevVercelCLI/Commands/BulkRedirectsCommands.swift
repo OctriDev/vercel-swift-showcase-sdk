@@ -22,7 +22,7 @@ enum BulkRedirectsCommands: CommandGroup {
                 "--sort-by",
                 "--sort-order",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runGetRedirects
         ),

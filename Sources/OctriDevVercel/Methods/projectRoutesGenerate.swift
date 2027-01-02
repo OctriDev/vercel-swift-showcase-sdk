@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectRoutesMethods {
+public extension ProjectRoutesMethods {
     /// Generates a suggested routing-rule configuration from a natural-language description. Provide the request in
     /// `prompt`, which can be up to 2000 characters, and optionally include `currentRoute` as context. Review the
     /// suggested route before saving it with a routing-rule operation.
@@ -18,7 +18,7 @@ extension ProjectRoutesMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func generateRoute(
+    static func generateRoute(
         config: ClientConfig,
         projectId: String,
         prompt: String,
@@ -38,7 +38,8 @@ extension ProjectRoutesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "generateRoute", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "generateRoute", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -49,7 +50,7 @@ struct GenerateRouteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
-        try keyedContainer.encodeIfPresent(self.currentRoute, forKey: SdkCodingKey("currentRoute"))
+        try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
+        try keyedContainer.encodeIfPresent(currentRoute, forKey: SdkCodingKey("currentRoute"))
     }
 }

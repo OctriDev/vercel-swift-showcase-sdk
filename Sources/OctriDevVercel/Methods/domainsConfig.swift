@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Retrieves configuration information for a domain, including its detected configuration and recommended DNS
     /// values. Use `projectIdOrName` to associate a domain that is not yet linked to a project, and `strict` to control
     /// whether the response includes only nameservers assigned directly to the domain. The response also indicates
@@ -25,7 +25,7 @@ extension DomainsMethods {
     ///     nameservers of the domain's parent zone.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDomainConfig(
+    static func getDomainConfig(
         config: ClientConfig,
         domain: String,
         projectIdOrName: String? = nil,
@@ -43,7 +43,8 @@ extension DomainsMethods {
                 SdkQueryParameter("strict", value: strict),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDomainConfig", options: requestOptions)
+            ], decoder: .json, operationId: "getDomainConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

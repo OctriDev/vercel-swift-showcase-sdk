@@ -23,7 +23,7 @@ public final class AccessGroupsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReadAccessGroupResponse {
-        return try await AccessGroupsMethods.readAccessGroup(
+        try await AccessGroupsMethods.readAccessGroup(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -46,7 +46,7 @@ public final class AccessGroupsNamespace: Sendable {
         membersToRemove: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateAccessGroupResponse {
-        return try await AccessGroupsMethods.updateAccessGroup(
+        try await AccessGroupsMethods.updateAccessGroup(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -70,7 +70,7 @@ public final class AccessGroupsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AccessGroupsMethods.deleteAccessGroup(
+        try await AccessGroupsMethods.deleteAccessGroup(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -92,7 +92,7 @@ public final class AccessGroupsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAccessGroupMembersResponse {
-        return try await AccessGroupsMethods.listAccessGroupMembers(
+        try await AccessGroupsMethods.listAccessGroupMembers(
             config: config,
             idOrName: idOrName,
             limit: limit,
@@ -112,7 +112,7 @@ public final class AccessGroupsNamespace: Sendable {
         options: AccessGroupsMethods.ListAccessGroupsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAccessGroupsResponse {
-        return try await AccessGroupsMethods.listAccessGroups(
+        try await AccessGroupsMethods.listAccessGroups(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -131,7 +131,7 @@ public final class AccessGroupsNamespace: Sendable {
         membersToAdd: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAccessGroupResponse {
-        return try await AccessGroupsMethods.createAccessGroup(
+        try await AccessGroupsMethods.createAccessGroup(
             config: config,
             name: name,
             teamId: teamId,
@@ -154,7 +154,7 @@ public final class AccessGroupsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAccessGroupProjectsResponse {
-        return try await AccessGroupsMethods.listAccessGroupProjects(
+        try await AccessGroupsMethods.listAccessGroupProjects(
             config: config,
             idOrName: idOrName,
             limit: limit,
@@ -177,7 +177,7 @@ public final class AccessGroupsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAccessGroupProjectResponse {
-        return try await AccessGroupsMethods.createAccessGroupProject(
+        try await AccessGroupsMethods.createAccessGroupProject(
             config: config,
             accessGroupIdOrName: accessGroupIdOrName,
             projectId: projectId,
@@ -189,19 +189,19 @@ public final class AccessGroupsNamespace: Sendable {
     }
 }
 
-extension AccessGroupsNamespace {
+public extension AccessGroupsNamespace {
     /// Retrieves a project's assignment in an access group. Use both `accessGroupIdOrName` and `projectId` to identify
     /// the association you want to read.
     ///
     /// Allows reading an access group project
-    public func readProject(
+    func readProject(
         accessGroupIdOrName: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReadAccessGroupProjectResponse {
-        return try await AccessGroupsMethods.readAccessGroupProject(
+        try await AccessGroupsMethods.readAccessGroupProject(
             config: config,
             accessGroupIdOrName: accessGroupIdOrName,
             projectId: projectId,
@@ -215,7 +215,7 @@ extension AccessGroupsNamespace {
     /// to remove the project-level role.
     ///
     /// Allows update of an access group project
-    public func updateProject(
+    func updateProject(
         accessGroupIdOrName: String,
         projectId: String,
         role: UpdateAccessGroupProjectRequestBodyRole,
@@ -223,7 +223,7 @@ extension AccessGroupsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateAccessGroupProjectResponse {
-        return try await AccessGroupsMethods.updateAccessGroupProject(
+        try await AccessGroupsMethods.updateAccessGroupProject(
             config: config,
             accessGroupIdOrName: accessGroupIdOrName,
             projectId: projectId,
@@ -239,14 +239,14 @@ extension AccessGroupsNamespace {
     ///
     /// Allows deletion of an access group project
     @discardableResult
-    public func deleteProject(
+    func deleteProject(
         accessGroupIdOrName: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AccessGroupsMethods.deleteAccessGroupProject(
+        try await AccessGroupsMethods.deleteAccessGroupProject(
             config: config,
             accessGroupIdOrName: accessGroupIdOrName,
             projectId: projectId,

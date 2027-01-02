@@ -193,18 +193,18 @@ public struct GetWebhooksResponseObjectListWithItemProjectsMetadataItem: Codable
     }
 }
 
-extension GetWebhooksResponseObjectListWithItemProjectsMetadataItem {
-    public init(from decoder: Decoder) throws {
+public extension GetWebhooksResponseObjectListWithItemProjectsMetadataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.projectsMetadata = try container.sdkDecodeIfPresent(.projectsMetadata)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
-        self.projectIds = try container.sdkDecodeIfPresent(.projectIds)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        events = try container.sdkDecodeRequired(.events)
+        id = try container.sdkDecodeRequired(.id)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        projectsMetadata = try container.sdkDecodeIfPresent(.projectsMetadata)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
+        alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
+        projectIds = try container.sdkDecodeIfPresent(.projectIds)
     }
 }
 
@@ -218,7 +218,6 @@ public indirect enum GetWebhooksResponse: Sendable {
 }
 
 extension GetWebhooksResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([GetWebhooksResponseObjectListWithItemProjectsMetadataItem].self) {
@@ -423,16 +422,16 @@ public struct GetWebhooksResponseObjectListWithoutItemProjectsMetadataItem: Coda
     }
 }
 
-extension GetWebhooksResponseObjectListWithoutItemProjectsMetadataItem {
-    public init(from decoder: Decoder) throws {
+public extension GetWebhooksResponseObjectListWithoutItemProjectsMetadataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
-        self.projectIds = try container.sdkDecodeIfPresent(.projectIds)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        events = try container.sdkDecodeRequired(.events)
+        id = try container.sdkDecodeRequired(.id)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
+        alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
+        projectIds = try container.sdkDecodeIfPresent(.projectIds)
     }
 }

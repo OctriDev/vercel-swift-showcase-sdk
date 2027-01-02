@@ -9,7 +9,6 @@ public indirect enum CreateLogDrainResponseSource: Sendable {
 }
 
 extension CreateLogDrainResponseSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension CreateLogDrainResponseSource: Codable {
 
 extension CreateLogDrainResponseSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CreateLogDrainResponseSourceSelfServed.self, as: Self.createLogDrainResponseSourceSelfServed)
-        closest.offer(CreateLogDrainResponseSourceIntegration.self, as: Self.createLogDrainResponseSourceIntegration)
+        closest.offer(CreateLogDrainResponseSourceSelfServed.self, as: createLogDrainResponseSourceSelfServed)
+        closest.offer(CreateLogDrainResponseSourceIntegration.self, as: createLogDrainResponseSourceIntegration)
     }
 }
 
@@ -47,12 +46,12 @@ extension CreateLogDrainResponseSource {
         if let value = try? container.decode(
             CreateLogDrainResponseSourceSelfServed.self
         ) {
-            return             .createLogDrainResponseSourceSelfServed(value)
+            return .createLogDrainResponseSourceSelfServed(value)
         }
         if let value = try? container.decode(
             CreateLogDrainResponseSourceIntegration.self
         ) {
-            return             .createLogDrainResponseSourceIntegration(value)
+            return .createLogDrainResponseSourceIntegration(value)
         }
         return nil
     }
@@ -64,7 +63,6 @@ public indirect enum GetIntegrationLogDrainsResponseItemSource: Sendable {
 }
 
 extension GetIntegrationLogDrainsResponseItemSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -94,11 +92,11 @@ extension GetIntegrationLogDrainsResponseItemSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetIntegrationLogDrainsResponseItemSourceSelfServed.self,
-            as: Self.getIntegrationLogDrainsResponseItemSourceSelfServed
+            as: getIntegrationLogDrainsResponseItemSourceSelfServed
         )
         closest.offer(
             GetIntegrationLogDrainsResponseItemSourceIntegration.self,
-            as: Self.getIntegrationLogDrainsResponseItemSourceIntegration
+            as: getIntegrationLogDrainsResponseItemSourceIntegration
         )
     }
 }
@@ -108,12 +106,12 @@ extension GetIntegrationLogDrainsResponseItemSource {
         if let value = try? container.decode(
             GetIntegrationLogDrainsResponseItemSourceSelfServed.self
         ) {
-            return             .getIntegrationLogDrainsResponseItemSourceSelfServed(value)
+            return .getIntegrationLogDrainsResponseItemSourceSelfServed(value)
         }
         if let value = try? container.decode(
             GetIntegrationLogDrainsResponseItemSourceIntegration.self
         ) {
-            return             .getIntegrationLogDrainsResponseItemSourceIntegration(value)
+            return .getIntegrationLogDrainsResponseItemSourceIntegration(value)
         }
         return nil
     }
@@ -146,27 +144,27 @@ public struct CreateLogDrainResponseSourceIntegration: Codable, Sendable {
         self.kind = kind
         self.externalResourceId = externalResourceId
         self.resourceId = resourceId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateLogDrainResponseSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            CreateLogDrainResponseSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateLogDrainResponseSourceIntegration {
-    public init(from decoder: Decoder) throws {
+public extension CreateLogDrainResponseSourceIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateLogDrainResponseSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        kind = try container.sdkDecodeRequired(.kind)
+        externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            CreateLogDrainResponseSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -186,24 +184,24 @@ public struct CreateLogDrainResponseSourceSelfServed: Codable, Sendable {
     ) throws {
         self.kind = kind
         self.defaultFor = defaultFor
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateLogDrainResponseSourceSelfServedKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            CreateLogDrainResponseSourceSelfServedKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateLogDrainResponseSourceSelfServed {
-    public init(from decoder: Decoder) throws {
+public extension CreateLogDrainResponseSourceSelfServed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.defaultFor = try container.sdkDecodeIfPresent(.defaultFor)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                CreateLogDrainResponseSourceSelfServedKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        defaultFor = try container.sdkDecodeIfPresent(.defaultFor)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            CreateLogDrainResponseSourceSelfServedKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -223,24 +221,24 @@ public struct GetIntegrationLogDrainsResponseItemSourceSelfServed: Codable, Send
     ) throws {
         self.kind = kind
         self.defaultFor = defaultFor
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetIntegrationLogDrainsResponseItemSourceSelfServedKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            GetIntegrationLogDrainsResponseItemSourceSelfServedKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetIntegrationLogDrainsResponseItemSourceSelfServed {
-    public init(from decoder: Decoder) throws {
+public extension GetIntegrationLogDrainsResponseItemSourceSelfServed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.defaultFor = try container.sdkDecodeIfPresent(.defaultFor)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetIntegrationLogDrainsResponseItemSourceSelfServedKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        defaultFor = try container.sdkDecodeIfPresent(.defaultFor)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            GetIntegrationLogDrainsResponseItemSourceSelfServedKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -271,27 +269,27 @@ public struct GetIntegrationLogDrainsResponseItemSourceIntegration: Codable, Sen
         self.kind = kind
         self.externalResourceId = externalResourceId
         self.resourceId = resourceId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetIntegrationLogDrainsResponseItemSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            GetIntegrationLogDrainsResponseItemSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetIntegrationLogDrainsResponseItemSourceIntegration {
-    public init(from decoder: Decoder) throws {
+public extension GetIntegrationLogDrainsResponseItemSourceIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetIntegrationLogDrainsResponseItemSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        kind = try container.sdkDecodeRequired(.kind)
+        externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            GetIntegrationLogDrainsResponseItemSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 

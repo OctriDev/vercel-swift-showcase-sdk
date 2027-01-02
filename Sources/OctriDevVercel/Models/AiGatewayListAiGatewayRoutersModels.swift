@@ -17,9 +17,9 @@ public struct AiGatewayRouterList: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayRouterList {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayRouterList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.routers = try container.sdkDecodeRequired(.routers)
+        routers = try container.sdkDecodeRequired(.routers)
     }
 }

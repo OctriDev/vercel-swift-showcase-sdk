@@ -22,7 +22,9 @@ func printEach(_ events: AsyncThrowingStream<some Encodable, Swift.Error>) async
 
 /// Saves a file, or prints it as it is.
 func save(_ content: Data, to path: String?) throws {
-    guard let path else { return write(content) }
+    guard let path else {
+        return write(content)
+    }
     try content.write(to: URL(fileURLWithPath: path), options: .atomic)
 }
 

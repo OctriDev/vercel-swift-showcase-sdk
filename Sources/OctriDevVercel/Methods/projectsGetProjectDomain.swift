@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Retrieves a domain associated with a project. Use the project identifier or name and the domain name to identify
     /// the domain and inspect its configuration and verification status.
     ///
@@ -18,7 +18,7 @@ extension ProjectsMethods {
     ///   - domain: The project domain name
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getProjectDomain(
+    static func getProjectDomain(
         config: ClientConfig,
         idOrName: String,
         domain: String,
@@ -32,13 +32,14 @@ extension ProjectsMethods {
                 "/v9/projects/",
                 sdkPathParameter("idOrName", idOrName),
                 "/domains/",
-                sdkPathParameter("domain", domain)
+                sdkPathParameter("domain", domain),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getProjectDomain", options: requestOptions)
+            ], decoder: .json, operationId: "getProjectDomain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

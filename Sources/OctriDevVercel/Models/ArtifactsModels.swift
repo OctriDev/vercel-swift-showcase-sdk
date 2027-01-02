@@ -10,7 +10,6 @@ public indirect enum StatusResponse: Sendable {
 }
 
 extension StatusResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,12 +38,12 @@ extension StatusResponse: Codable {
 
 extension StatusResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(StatusResponseWithStringStatus.self, as: Self.statusResponseWithStringStatus)
+        closest.offer(StatusResponseWithStringStatus.self, as: statusResponseWithStringStatus)
         closest.offer(
             StatusResponseWithStatusDisabledAndOnlyStatus.self,
-            as: Self.statusResponseWithStatusDisabledAndOnlyStatus
+            as: statusResponseWithStatusDisabledAndOnlyStatus
         )
-        closest.offer(StatusResponseWithReadOnly.self, as: Self.statusResponseWithReadOnly)
+        closest.offer(StatusResponseWithReadOnly.self, as: statusResponseWithReadOnly)
     }
 }
 
@@ -56,7 +55,7 @@ extension StatusResponse {
         if let value = try? container.decode(
             StatusResponseWithStatusDisabledAndOnlyStatus.self
         ) {
-            return             .statusResponseWithStatusDisabledAndOnlyStatus(value)
+            return .statusResponseWithStatusDisabledAndOnlyStatus(value)
         }
         if let value = try? container.decode(StatusResponseWithReadOnly.self) {
             return .statusResponseWithReadOnly(value)
@@ -77,10 +76,10 @@ public struct StatusResponseWithStatusDisabledAndOnlyStatus: Codable, Sendable {
     }
 }
 
-extension StatusResponseWithStatusDisabledAndOnlyStatus {
-    public init(from decoder: Decoder) throws {
+public extension StatusResponseWithStatusDisabledAndOnlyStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 
@@ -100,11 +99,11 @@ public struct StatusResponseWithReadOnly: Codable, Sendable {
     }
 }
 
-extension StatusResponseWithReadOnly {
-    public init(from decoder: Decoder) throws {
+public extension StatusResponseWithReadOnly {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.readOnly = try container.sdkDecodeIfPresent(.readOnly)
+        status = try container.sdkDecodeRequired(.status)
+        readOnly = try container.sdkDecodeIfPresent(.readOnly)
     }
 }
 
@@ -120,10 +119,10 @@ public struct StatusResponseWithStringStatus: Codable, Sendable {
     }
 }
 
-extension StatusResponseWithStringStatus {
-    public init(from decoder: Decoder) throws {
+public extension StatusResponseWithStringStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 

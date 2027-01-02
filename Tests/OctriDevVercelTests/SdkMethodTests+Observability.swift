@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createObservabilityQuery")
         let actual = try await client.observability.createQuery(
-                    options: ObservabilityMethods.CreateObservabilityQueryOptions(
-                        metric: "metric",
-                        scope: example.argument("scope"),
-                        aggregation: "aggregation",
-                        groupBy: ["groupBy"],
-                        filter: "filter",
-                        limit: 1,
-                        orderBy: "orderBy",
-                        orderDirection: example.argument("orderDirection"),
-                        granularity: example.argument("granularity"),
-                        startTime: "2024-01-01T00:00:00Z",
-                        endTime: "2024-01-01T00:00:00Z",
-                        bucketTimezone: "2024-01-01T00:00:00Z"
-                    )
-                )
+            options: ObservabilityMethods.CreateObservabilityQueryOptions(
+                metric: "metric",
+                scope: example.argument("scope"),
+                aggregation: "aggregation",
+                groupBy: ["groupBy"],
+                filter: "filter",
+                limit: 1,
+                orderBy: "orderBy",
+                orderDirection: example.argument("orderDirection"),
+                granularity: example.argument("granularity"),
+                startTime: "2024-01-01T00:00:00Z",
+                endTime: "2024-01-01T00:00:00Z",
+                bucketTimezone: "2024-01-01T00:00:00Z"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -32,9 +32,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getObservabilityConfigurationProjects")
         let actual = try await client.observability.getConfigurationProjects(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -49,8 +49,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getObservabilitySchemaByMetricId")
         let actual = try await client.observability.getSchemaByMetricId(
-                    metricId: "metric-1"
-                )
+            metricId: "metric-1"
+        )
         try example.expect(actual)
     }
 
@@ -58,11 +58,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateObservabilityConfigurationProject")
         let actual = try await client.observability.updateConfigurationProject(
-                    projectIdOrName: "Example Name",
-                    disabled: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectIdOrName: "Example Name",
+            disabled: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Updates a PrivateLink endpoint's name or private DNS setting. Supply `name`, `enablePrivateDns`, or both;
     /// omitted values keep their current settings. When `enablePrivateDns` is true, the response includes the endpoint
     /// service's private DNS names.
@@ -25,7 +25,7 @@ extension NetworkingMethods {
     ///     private DNS names, which are then returned in `privateDnsNames`. When
     ///     `false`, clears them. When omitted, the current setting is kept. At least
     ///     one of `name` or `enablePrivateDns` must be provided.
-    public static func updatePrivateLinkEndpoint(
+    static func updatePrivateLinkEndpoint(
         config: ClientConfig,
         endpointId: String,
         projectId: String,
@@ -35,7 +35,7 @@ extension NetworkingMethods {
         enablePrivateDns: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrivateLinkEndpoint {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 255)
         }
 
@@ -49,7 +49,8 @@ extension NetworkingMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updatePrivateLinkEndpoint", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updatePrivateLinkEndpoint", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -60,7 +61,7 @@ struct UpdatePrivateLinkEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.enablePrivateDns, forKey: SdkCodingKey("enablePrivateDns"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(enablePrivateDns, forKey: SdkCodingKey("enablePrivateDns"))
     }
 }

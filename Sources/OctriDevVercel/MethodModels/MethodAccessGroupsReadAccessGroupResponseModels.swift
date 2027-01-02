@@ -77,20 +77,20 @@ public struct ReadAccessGroupResponse: Codable, Sendable {
     }
 }
 
-extension ReadAccessGroupResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReadAccessGroupResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.isDsyncManaged = try container.sdkDecodeRequired(.isDsyncManaged)
-        self.membersCount = try container.sdkDecodeRequired(.membersCount)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectsCount = try container.sdkDecodeRequired(.projectsCount)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.entitlements = try container.sdkDecodeIfPresent(.entitlements)
-        self.teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
-        self.teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
+        accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        isDsyncManaged = try container.sdkDecodeRequired(.isDsyncManaged)
+        membersCount = try container.sdkDecodeRequired(.membersCount)
+        name = try container.sdkDecodeRequired(.name)
+        projectsCount = try container.sdkDecodeRequired(.projectsCount)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        entitlements = try container.sdkDecodeIfPresent(.entitlements)
+        teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
+        teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
     }
 }
 
@@ -134,7 +134,6 @@ public indirect enum ListAccessGroupsResponse: Sendable {
 }
 
 extension ListAccessGroupsResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -175,11 +174,11 @@ public struct ListAccessGroupProjectsResponse: Codable, Sendable {
     }
 }
 
-extension ListAccessGroupProjectsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListAccessGroupProjectsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.projects = try container.sdkDecodeRequired(.projects)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        projects = try container.sdkDecodeRequired(.projects)
     }
 }
 
@@ -198,11 +197,11 @@ public struct ListAccessGroupMembersResponsePagination: Codable, Sendable {
     }
 }
 
-extension ListAccessGroupMembersResponsePagination {
-    public init(from decoder: Decoder) throws {
+public extension ListAccessGroupMembersResponsePagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        count = try container.sdkDecodeRequired(.count)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -222,21 +221,21 @@ public struct UpdateAccessGroupRequestBodyProjectsItem: Codable, Sendable {
     public init(projectId: String, role: UpdateAccessGroupRequestBodyProjectsItemRole?) throws {
         self.projectId = projectId
         self.role = role
-            try validateLength("projectId", self.projectId, min: nil, max: 256)
+        try validateLength("projectId", self.projectId, min: nil, max: 256)
     }
 }
 
-extension UpdateAccessGroupRequestBodyProjectsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateAccessGroupRequestBodyProjectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.role = try container.sdkDecodeIfPresent(.role)
-            try validateLength("projectId", self.projectId, min: nil, max: 256)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        role = try container.sdkDecodeIfPresent(.role)
+        try validateLength("projectId", projectId, min: nil, max: 256)
     }
 }
 
-extension UpdateAccessGroupRequestBodyProjectsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateAccessGroupRequestBodyProjectsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(projectId, forKey: .projectId)
         try container.encode(role, forKey: .role)
@@ -272,12 +271,12 @@ public struct ListAccessGroupProjectsResponseProjectsItemProject: Codable, Senda
     }
 }
 
-extension ListAccessGroupProjectsResponseProjectsItemProject {
-    public init(from decoder: Decoder) throws {
+public extension ListAccessGroupProjectsResponseProjectsItemProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.latestDeploymentId = try container.sdkDecodeIfPresent(.latestDeploymentId)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        latestDeploymentId = try container.sdkDecodeIfPresent(.latestDeploymentId)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -296,11 +295,11 @@ public struct ListAccessGroupProjectsResponsePagination: Codable, Sendable {
     }
 }
 
-extension ListAccessGroupProjectsResponsePagination {
-    public init(from decoder: Decoder) throws {
+public extension ListAccessGroupProjectsResponsePagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        count = try container.sdkDecodeRequired(.count)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -320,21 +319,21 @@ public struct CreateAccessGroupRequestBodyProjectsItem: Codable, Sendable {
     public init(projectId: String, role: CreateAccessGroupRequestBodyProjectsItemRole?) throws {
         self.projectId = projectId
         self.role = role
-            try validateLength("projectId", self.projectId, min: nil, max: 256)
+        try validateLength("projectId", self.projectId, min: nil, max: 256)
     }
 }
 
-extension CreateAccessGroupRequestBodyProjectsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateAccessGroupRequestBodyProjectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.role = try container.sdkDecodeIfPresent(.role)
-            try validateLength("projectId", self.projectId, min: nil, max: 256)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        role = try container.sdkDecodeIfPresent(.role)
+        try validateLength("projectId", projectId, min: nil, max: 256)
     }
 }
 
-extension CreateAccessGroupRequestBodyProjectsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateAccessGroupRequestBodyProjectsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(projectId, forKey: .projectId)
         try container.encode(role, forKey: .role)
@@ -416,19 +415,19 @@ public struct CreateAccessGroupResponse: Codable, Sendable {
     }
 }
 
-extension CreateAccessGroupResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateAccessGroupResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.entitlements = try container.sdkDecodeRequired(.entitlements)
-        self.membersCount = try container.sdkDecodeRequired(.membersCount)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectsCount = try container.sdkDecodeRequired(.projectsCount)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
-        self.teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
+        accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        entitlements = try container.sdkDecodeRequired(.entitlements)
+        membersCount = try container.sdkDecodeRequired(.membersCount)
+        name = try container.sdkDecodeRequired(.name)
+        projectsCount = try container.sdkDecodeRequired(.projectsCount)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
+        teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Lists the tokens associated with a Global Config. Use `edgeConfigId` to select the Global Config and optionally
     /// `teamId` or `slug` to make the request on behalf of a team. The response includes token metadata and a masked
     /// token representation.
@@ -17,7 +17,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfigTokens(
+    static func getEdgeConfigTokens(
         config: ClientConfig,
         edgeConfigId: String,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfigTokens", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfigTokens", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -43,7 +44,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteEdgeConfigTokens(
+    static func deleteEdgeConfigTokens(
         config: ClientConfig,
         edgeConfigId: String,
         teamId: String? = nil,
@@ -54,11 +55,11 @@ extension GlobalConfigMethods {
     ) async throws -> SdkEmptyResponse {
         try sdkValidatePattern("edgeConfigId", edgeConfigId, #"^ecfg_"#)
 
-        if let tokens = tokens {
+        if let tokens {
             try validateItems("tokens", tokens, min: 1)
         }
 
-        if let ids = ids {
+        if let ids {
             try validateItems("ids", ids, min: 1)
         }
 
@@ -71,7 +72,8 @@ extension GlobalConfigMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .empty, operationId: "deleteEdgeConfigTokens", options: requestOptions)
+            ], body: requestBody, decoder: .empty, operationId: "deleteEdgeConfigTokens", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -82,7 +84,7 @@ struct DeleteEdgeConfigTokensRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.tokens, forKey: SdkCodingKey("tokens"))
-        try keyedContainer.encodeIfPresent(self.ids, forKey: SdkCodingKey("ids"))
+        try keyedContainer.encodeIfPresent(tokens, forKey: SdkCodingKey("tokens"))
+        try keyedContainer.encodeIfPresent(ids, forKey: SdkCodingKey("ids"))
     }
 }

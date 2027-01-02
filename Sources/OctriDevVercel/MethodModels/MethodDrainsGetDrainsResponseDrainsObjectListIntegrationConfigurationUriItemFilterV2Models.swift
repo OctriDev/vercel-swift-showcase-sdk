@@ -25,11 +25,11 @@ public struct GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurati
     }
 }
 
-extension GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2 {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filter = try container.sdkDecodeRequired(.filter)
-        self.version = try container.sdkDecodeRequired(.version)
+        filter = try container.sdkDecodeRequired(.filter)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -67,34 +67,34 @@ public struct CreateDrainRequestBodySamplingItem: Codable, Sendable {
         self.rate = rate
         self.env = env
         self.requestPath = requestPath
-            try validateRange(
-                "rate",
-                Double(self.rate),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "rate",
+            Double(self.rate),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension CreateDrainRequestBodySamplingItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateDrainRequestBodySamplingItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.rate = try container.sdkDecodeRequired(.rate)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.requestPath = try container.sdkDecodeIfPresent(.requestPath)
-            try validateRange(
-                "rate",
-                Double(self.rate),
-                min: 0,
-                max: 1,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        rate = try container.sdkDecodeRequired(.rate)
+        env = try container.sdkDecodeIfPresent(.env)
+        requestPath = try container.sdkDecodeIfPresent(.requestPath)
+        try validateRange(
+            "rate",
+            Double(rate),
+            min: 0,
+            max: 1,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -123,11 +123,11 @@ public struct CreateDrainRequestBodyFilter: Codable, Sendable {
     }
 }
 
-extension CreateDrainRequestBodyFilter {
-    public init(from decoder: Decoder) throws {
+public extension CreateDrainRequestBodyFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.filter = try container.sdkDecodeRequired(.filter)
+        version = try container.sdkDecodeRequired(.version)
+        filter = try container.sdkDecodeRequired(.filter)
     }
 }
 
@@ -141,7 +141,6 @@ public indirect enum GetDrainsResponseDrains: Sendable {
 }
 
 extension GetDrainsResponseDrains: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
@@ -162,8 +161,10 @@ extension GetDrainsResponseDrains: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemList(value): try container.encode(value)
-        case let .getDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItemList(value): try container.encode(value)
+        case let .getDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemList(value): try container
+            .encode(value)
+        case let .getDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItemList(value): try container
+            .encode(value)
         }
     }
 }
@@ -266,30 +267,30 @@ public struct GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationU
     }
 }
 
-extension GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItem {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.delivery = try container.sdkDecodeRequired(.delivery)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.schemas = try container.sdkDecodeRequired(.schemas)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.disabledBy = try container.sdkDecodeIfPresent(.disabledBy)
-        self.disabledReason = try container.sdkDecodeIfPresent(.disabledReason)
-        self.firstErrorTimestamp = try container.sdkDecodeIfPresent(.firstErrorTimestamp)
-        self.projectIds = try container.sdkDecodeIfPresent(.projectIds)
-        self.sampling = try container.sdkDecodeIfPresent(.sampling)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.filterV2 = try container.sdkDecodeIfPresent(.filterV2)
-        self.integrationConfigurationUri = try container.sdkDecodeIfPresent(.integrationConfigurationUri)
-        self.integrationIcon = try container.sdkDecodeIfPresent(.integrationIcon)
-        self.integrationWebsite = try container.sdkDecodeIfPresent(.integrationWebsite)
-        self.projectAccess = try container.sdkDecodeIfPresent(.projectAccess)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        delivery = try container.sdkDecodeRequired(.delivery)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        schemas = try container.sdkDecodeRequired(.schemas)
+        source = try container.sdkDecodeRequired(.source)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        disabledBy = try container.sdkDecodeIfPresent(.disabledBy)
+        disabledReason = try container.sdkDecodeIfPresent(.disabledReason)
+        firstErrorTimestamp = try container.sdkDecodeIfPresent(.firstErrorTimestamp)
+        projectIds = try container.sdkDecodeIfPresent(.projectIds)
+        sampling = try container.sdkDecodeIfPresent(.sampling)
+        status = try container.sdkDecodeIfPresent(.status)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        filterV2 = try container.sdkDecodeIfPresent(.filterV2)
+        integrationConfigurationUri = try container.sdkDecodeIfPresent(.integrationConfigurationUri)
+        integrationIcon = try container.sdkDecodeIfPresent(.integrationIcon)
+        integrationWebsite = try container.sdkDecodeIfPresent(.integrationWebsite)
+        projectAccess = try container.sdkDecodeIfPresent(.projectAccess)
     }
 }
 
@@ -333,11 +334,11 @@ public struct TestDrainResponseObject: Codable, Sendable {
     }
 }
 
-extension TestDrainResponseObject {
-    public init(from decoder: Decoder) throws {
+public extension TestDrainResponseObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
         self.error = try container.sdkDecodeRequired(.error)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
     }
 }

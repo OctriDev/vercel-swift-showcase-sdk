@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listVercelCiJobDefinitions")
         let actual = try await client.vercelCi.listJobDefinitions(
-                    invocationId: "invocation-1",
-                    attempt: "attempt",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            invocationId: "invocation-1",
+            attempt: "attempt",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listVercelCiJobDefinitions", "401")
         await example.expectError(401) {
-        try await client.vercelCi.listJobDefinitions(
-                    invocationId: "invocation-1",
-                    attempt: "attempt",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.vercelCi.listJobDefinitions(
+                invocationId: "invocation-1",
+                attempt: "attempt",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 }

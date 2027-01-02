@@ -8,6 +8,6 @@ import Foundation
 #endif
 
 /// The scopes an operation asks an OAuth 2 token provider for.
-internal func oauth2OperationScopes(_ operationId: String, _ scheme: String) -> [String] {
+func oauth2OperationScopes(_: String, _: String) -> [String] {
     []
 }

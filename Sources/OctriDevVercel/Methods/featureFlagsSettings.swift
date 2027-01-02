@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Retrieves feature flag settings for a project. Use these settings to inspect whether flags are enabled, which
     /// environments are configured, and the project's flag-related metadata.
     ///
@@ -17,7 +17,7 @@ extension FeatureFlagsMethods {
     ///   - projectIdOrName: The project id or name
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getFlagSettings(
+    static func getFlagSettings(
         config: ClientConfig,
         projectIdOrName: String,
         teamId: String? = nil,
@@ -31,7 +31,8 @@ extension FeatureFlagsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getFlagSettings", options: requestOptions)
+            ], decoder: .json, operationId: "getFlagSettings", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension FeatureFlagsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - environments: The environments to sync
-    public static func updateFlagSettings(
+    static func updateFlagSettings(
         config: ClientConfig,
         projectIdOrName: String,
         teamId: String? = nil,
@@ -56,7 +57,7 @@ extension FeatureFlagsMethods {
         environments: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateFlagSettingsResponse {
-        if let entities = entities {
+        if let entities {
             try validateItems("entities", entities, max: 32)
         }
 
@@ -73,7 +74,8 @@ extension FeatureFlagsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateFlagSettings", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateFlagSettings", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -85,8 +87,8 @@ struct UpdateFlagSettingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.entities, forKey: SdkCodingKey("entities"))
-        try keyedContainer.encodeIfPresent(self.environments, forKey: SdkCodingKey("environments"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(entities, forKey: SdkCodingKey("entities"))
+        try keyedContainer.encodeIfPresent(environments, forKey: SdkCodingKey("environments"))
     }
 }

@@ -7,26 +7,28 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceNamespace {
+public extension MarketplaceNamespace {
     /// Replaces the data in a user-provided Global Config associated with an integration resource. Use this operation
     /// when the user has enabled Global Config syncing and send the configuration in the `data` field. A 200 response
     /// returns the updated Global Config.
     ///
     /// When the user enabled Global Config syncing, then this endpoint can be used by the partner to push their
     /// configuration data into the relevant Global Config.
-    public func replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+    func replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
         integrationConfigurationId: String,
         resourceId: String,
         data: [String: JSONValue],
         requestOptions: RequestOptions? = nil
     ) async
-        throws -> ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
-        return try await MarketplaceMethods.replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-            config: config,
-            integrationConfigurationId: integrationConfigurationId,
-            resourceId: resourceId,
-            data: data,
-            requestOptions: requestOptions
-        )
+        throws
+        -> ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
+        try await MarketplaceMethods
+            .replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                config: config,
+                integrationConfigurationId: integrationConfigurationId,
+                resourceId: resourceId,
+                data: data,
+                requestOptions: requestOptions
+            )
     }
 }

@@ -33,7 +33,7 @@ enum ChecksCommands: CommandGroup {
                 "--conclusion",
                 "--details-url",
                 "--output",
-                "--external-id"
+                "--external-id",
             ],
             run: runUpdateCheck
         ),

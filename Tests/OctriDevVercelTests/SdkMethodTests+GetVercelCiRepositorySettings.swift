@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVercelCiRepositorySettings")
         let actual = try await client.vercelCi.getRepositorySettings(
-                    provider: example.argument("provider"),
-                    organizationId: "organization-1",
-                    repository: "repository",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            provider: example.argument("provider"),
+            organizationId: "organization-1",
+            repository: "repository",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getVercelCiRepositorySettings", "401")
         await example.expectError(401) {
-        try await client.vercelCi.getRepositorySettings(
-                    provider: example.argument("provider"),
-                    organizationId: "organization-1",
-                    repository: "repository",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            try await client.vercelCi.getRepositorySettings(
+                provider: example.argument("provider"),
+                organizationId: "organization-1",
+                repository: "repository",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
         }
     }
 }

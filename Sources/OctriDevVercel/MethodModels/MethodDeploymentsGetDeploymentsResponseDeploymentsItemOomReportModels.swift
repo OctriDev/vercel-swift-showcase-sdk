@@ -91,11 +91,11 @@ public struct CancelDeploymentResponseImagesLocalPatternsItem: Codable, Sendable
     }
 }
 
-extension CancelDeploymentResponseImagesLocalPatternsItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseImagesLocalPatternsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pathname = try container.sdkDecodeIfPresent(.pathname)
-        self.search = try container.sdkDecodeIfPresent(.search)
+        pathname = try container.sdkDecodeIfPresent(.pathname)
+        search = try container.sdkDecodeIfPresent(.search)
     }
 }
 
@@ -121,12 +121,12 @@ public struct GetDeploymentsResponseDeploymentsItemAttributionVercelUser: Codabl
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemAttributionVercelUser {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemAttributionVercelUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
+        id = try container.sdkDecodeRequired(.id)
+        username = try container.sdkDecodeRequired(.username)
+        teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
     }
 }
 
@@ -148,11 +148,11 @@ public struct GetDeploymentsResponseDeploymentsItemProjectSettingsGitComments: C
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemProjectSettingsGitComments {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemProjectSettingsGitComments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.onCommit = try container.sdkDecodeRequired(.onCommit)
-        self.onPullRequest = try container.sdkDecodeRequired(.onPullRequest)
+        onCommit = try container.sdkDecodeRequired(.onCommit)
+        onPullRequest = try container.sdkDecodeRequired(.onPullRequest)
     }
 }
 
@@ -188,13 +188,13 @@ public struct CancelDeploymentResponsePlatform: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponsePlatform {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponsePlatform {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.creator = try container.sdkDecodeRequired(.creator)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        creator = try container.sdkDecodeRequired(.creator)
+        origin = try container.sdkDecodeRequired(.origin)
+        source = try container.sdkDecodeRequired(.source)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }
 
@@ -228,14 +228,14 @@ public struct CancelDeploymentResponseProjectSettingsWebAnalytics: Codable, Send
     }
 }
 
-extension CancelDeploymentResponseProjectSettingsWebAnalytics {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseProjectSettingsWebAnalytics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
-        self.hasData = try container.sdkDecodeIfPresent(.hasData)
+        id = try container.sdkDecodeRequired(.id)
+        canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
+        hasData = try container.sdkDecodeIfPresent(.hasData)
     }
 }
 
@@ -269,13 +269,13 @@ public struct GetDeploymentsResponseDeploymentsItemAttributionGitUser: Codable, 
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemAttributionGitUser {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemAttributionGitUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -285,7 +285,6 @@ public indirect enum CancelDeploymentResponseFunctionsValueMaxDuration: Sendable
 }
 
 extension CancelDeploymentResponseFunctionsValueMaxDuration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -327,7 +326,6 @@ public indirect enum CancelDeploymentResponseSeatBlockGitUserId: Sendable {
 }
 
 extension CancelDeploymentResponseSeatBlockGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -369,7 +367,6 @@ public indirect enum CancelDeploymentResponseAttributionGitUserId: Sendable {
 }
 
 extension CancelDeploymentResponseAttributionGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

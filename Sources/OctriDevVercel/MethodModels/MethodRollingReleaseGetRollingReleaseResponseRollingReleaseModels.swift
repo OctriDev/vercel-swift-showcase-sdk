@@ -92,21 +92,21 @@ public struct GetRollingReleaseResponseRollingRelease: Codable, Sendable {
     }
 }
 
-extension GetRollingReleaseResponseRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseResponseRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeStage = try container.sdkDecodeIfPresent(.activeStage)
-        self.advancementType = try container.sdkDecodeRequired(.advancementType)
-        self.canaryDeployment = try container.sdkDecodeIfPresent(.canaryDeployment)
-        self.currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
-        self.nextStage = try container.sdkDecodeIfPresent(.nextStage)
-        self.queuedDeploymentId = try container.sdkDecodeIfPresent(.queuedDeploymentId)
-        self.stages = try container.sdkDecodeRequired(.stages)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.substate = try container.sdkDecodeIfPresent(.substate)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.currentCanaryPercentage = try container.sdkDecodeIfPresent(.currentCanaryPercentage)
+        activeStage = try container.sdkDecodeIfPresent(.activeStage)
+        advancementType = try container.sdkDecodeRequired(.advancementType)
+        canaryDeployment = try container.sdkDecodeIfPresent(.canaryDeployment)
+        currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
+        nextStage = try container.sdkDecodeIfPresent(.nextStage)
+        queuedDeploymentId = try container.sdkDecodeIfPresent(.queuedDeploymentId)
+        stages = try container.sdkDecodeRequired(.stages)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        state = try container.sdkDecodeRequired(.state)
+        substate = try container.sdkDecodeIfPresent(.substate)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        currentCanaryPercentage = try container.sdkDecodeIfPresent(.currentCanaryPercentage)
     }
 }
 
@@ -182,15 +182,15 @@ public struct CompleteRollingReleaseResponseRollingReleaseNextStage: Codable, Se
     }
 }
 
-extension CompleteRollingReleaseResponseRollingReleaseNextStage {
-    public init(from decoder: Decoder) throws {
+public extension CompleteRollingReleaseResponseRollingReleaseNextStage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
-        self.requireApproval = try container.sdkDecodeRequired(.requireApproval)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        index = try container.sdkDecodeRequired(.index)
+        isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
+        requireApproval = try container.sdkDecodeRequired(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
     }
 }
 
@@ -236,15 +236,15 @@ public struct StartRollingReleaseResponseRollingReleaseStagesItem: Codable, Send
     }
 }
 
-extension StartRollingReleaseResponseRollingReleaseStagesItem {
-    public init(from decoder: Decoder) throws {
+public extension StartRollingReleaseResponseRollingReleaseStagesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
-        self.requireApproval = try container.sdkDecodeRequired(.requireApproval)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        index = try container.sdkDecodeRequired(.index)
+        isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
+        requireApproval = try container.sdkDecodeRequired(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
     }
 }
 
@@ -333,21 +333,21 @@ public struct ApproveRollingReleaseStageResponseRollingRelease: Codable, Sendabl
     }
 }
 
-extension ApproveRollingReleaseStageResponseRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension ApproveRollingReleaseStageResponseRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeStage = try container.sdkDecodeIfPresent(.activeStage)
-        self.advancementType = try container.sdkDecodeRequired(.advancementType)
-        self.canaryDeployment = try container.sdkDecodeIfPresent(.canaryDeployment)
-        self.currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
-        self.nextStage = try container.sdkDecodeIfPresent(.nextStage)
-        self.queuedDeploymentId = try container.sdkDecodeIfPresent(.queuedDeploymentId)
-        self.stages = try container.sdkDecodeRequired(.stages)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.substate = try container.sdkDecodeIfPresent(.substate)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.currentCanaryPercentage = try container.sdkDecodeIfPresent(.currentCanaryPercentage)
+        activeStage = try container.sdkDecodeIfPresent(.activeStage)
+        advancementType = try container.sdkDecodeRequired(.advancementType)
+        canaryDeployment = try container.sdkDecodeIfPresent(.canaryDeployment)
+        currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
+        nextStage = try container.sdkDecodeIfPresent(.nextStage)
+        queuedDeploymentId = try container.sdkDecodeIfPresent(.queuedDeploymentId)
+        stages = try container.sdkDecodeRequired(.stages)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        state = try container.sdkDecodeRequired(.state)
+        substate = try container.sdkDecodeIfPresent(.substate)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        currentCanaryPercentage = try container.sdkDecodeIfPresent(.currentCanaryPercentage)
     }
 }
 
@@ -423,15 +423,15 @@ public struct GetRollingReleaseResponseRollingReleaseNextStage: Codable, Sendabl
     }
 }
 
-extension GetRollingReleaseResponseRollingReleaseNextStage {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseResponseRollingReleaseNextStage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
-        self.requireApproval = try container.sdkDecodeRequired(.requireApproval)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        index = try container.sdkDecodeRequired(.index)
+        isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
+        requireApproval = try container.sdkDecodeRequired(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
     }
 }
 
@@ -471,13 +471,13 @@ public struct GetRollingReleaseConfigResponseRollingRelease: Codable, Sendable {
     }
 }
 
-extension GetRollingReleaseConfigResponseRollingRelease {
-    public init(from decoder: Decoder) throws {
+public extension GetRollingReleaseConfigResponseRollingRelease {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.canaryResponseHeader = try container.sdkDecodeIfPresent(.canaryResponseHeader)
-        self.gate = try container.sdkDecodeIfPresent(.gate)
-        self.stages = try container.sdkDecodeIfPresent(.stages)
+        target = try container.sdkDecodeRequired(.target)
+        canaryResponseHeader = try container.sdkDecodeIfPresent(.canaryResponseHeader)
+        gate = try container.sdkDecodeIfPresent(.gate)
+        stages = try container.sdkDecodeIfPresent(.stages)
     }
 }
 
@@ -523,14 +523,14 @@ public struct StartRollingReleaseResponseRollingReleaseActiveStage: Codable, Sen
     }
 }
 
-extension StartRollingReleaseResponseRollingReleaseActiveStage {
-    public init(from decoder: Decoder) throws {
+public extension StartRollingReleaseResponseRollingReleaseActiveStage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
-        self.requireApproval = try container.sdkDecodeRequired(.requireApproval)
-        self.targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
-        self.linearShift = try container.sdkDecodeIfPresent(.linearShift)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        index = try container.sdkDecodeRequired(.index)
+        isFinalStage = try container.sdkDecodeRequired(.isFinalStage)
+        requireApproval = try container.sdkDecodeRequired(.requireApproval)
+        targetPercentage = try container.sdkDecodeRequired(.targetPercentage)
+        linearShift = try container.sdkDecodeIfPresent(.linearShift)
     }
 }

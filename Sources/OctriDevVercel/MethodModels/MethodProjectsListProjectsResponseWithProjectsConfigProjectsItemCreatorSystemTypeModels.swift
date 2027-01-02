@@ -42,11 +42,11 @@ public struct GetProjectsResponseSecurityManagedRulesTrafficSources: Codable, Se
     }
 }
 
-extension GetProjectsResponseSecurityManagedRulesTrafficSources {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectsResponseSecurityManagedRulesTrafficSources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -75,11 +75,11 @@ public struct UpdateProjectResponseSecurityRulesetsValueRedirect: Codable, Senda
     }
 }
 
-extension UpdateProjectResponseSecurityRulesetsValueRedirect {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseSecurityRulesetsValueRedirect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.location = try container.sdkDecodeRequired(.location)
-        self.permanent = try container.sdkDecodeRequired(.permanent)
+        location = try container.sdkDecodeRequired(.location)
+        permanent = try container.sdkDecodeRequired(.permanent)
     }
 }
 
@@ -93,7 +93,6 @@ public indirect enum CreateProjectResponseProtectionBypassValue: Sendable {
 }
 
 extension CreateProjectResponseProtectionBypassValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -113,7 +112,8 @@ extension CreateProjectResponseProtectionBypassValue: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createProjectResponseProtectionBypassValueIntegrationAutomationBypass(value): try container.encode(value)
+        case let .createProjectResponseProtectionBypassValueIntegrationAutomationBypass(value): try container
+            .encode(value)
         case let .createProjectResponseProtectionBypassValueAutomationBypass(value): try container.encode(value)
         }
     }
@@ -123,11 +123,11 @@ extension CreateProjectResponseProtectionBypassValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateProjectResponseProtectionBypassValueIntegrationAutomationBypass.self,
-            as: Self.createProjectResponseProtectionBypassValueIntegrationAutomationBypass
+            as: createProjectResponseProtectionBypassValueIntegrationAutomationBypass
         )
         closest.offer(
             CreateProjectResponseProtectionBypassValueAutomationBypass.self,
-            as: Self.createProjectResponseProtectionBypassValueAutomationBypass
+            as: createProjectResponseProtectionBypassValueAutomationBypass
         )
     }
 }
@@ -137,12 +137,12 @@ extension CreateProjectResponseProtectionBypassValue {
         if let value = try? container.decode(
             CreateProjectResponseProtectionBypassValueIntegrationAutomationBypass.self
         ) {
-            return             .createProjectResponseProtectionBypassValueIntegrationAutomationBypass(value)
+            return .createProjectResponseProtectionBypassValueIntegrationAutomationBypass(value)
         }
         if let value = try? container.decode(
             CreateProjectResponseProtectionBypassValueAutomationBypass.self
         ) {
-            return             .createProjectResponseProtectionBypassValueAutomationBypass(value)
+            return .createProjectResponseProtectionBypassValueAutomationBypass(value)
         }
         return nil
     }
@@ -163,24 +163,24 @@ public struct RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyT
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken {
-    public init(from decoder: Decoder) throws {
+public extension RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -231,27 +231,27 @@ public struct CreateProjectResponseProtectionBypassValueIntegrationAutomationByp
         self.createdBy = createdBy
         self.integrationId = integrationId
         self.scope = scope
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                CreateProjectResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            CreateProjectResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateProjectResponseProtectionBypassValueIntegrationAutomationBypass {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseProtectionBypassValueIntegrationAutomationBypass {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configurationId = try container.sdkDecodeRequired(.configurationId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                CreateProjectResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        configurationId = try container.sdkDecodeRequired(.configurationId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        scope = try container.sdkDecodeRequired(.scope)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            CreateProjectResponseProtectionBypassValueIntegrationAutomationBypassScope.allCases.map(\.rawValue)
+        )
     }
 }
 

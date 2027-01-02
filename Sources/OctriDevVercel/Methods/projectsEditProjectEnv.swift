@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct EditProjectEnvOptions: Codable, Sendable {
+public extension ProjectsMethods {
+    struct EditProjectEnvOptions: Codable, Sendable {
         public var idOrName: String
         public var id: String
         public var teamId: String?
@@ -68,7 +68,7 @@ extension ProjectsMethods {
     ///   - customEnvironmentIds: The custom environments that the environment
     ///     variable should be synced to
     ///   - comment: A comment to add context on what this env var is for
-    public static func editProjectEnv(
+    static func editProjectEnv(
         config: ClientConfig,
         options: EditProjectEnvOptions,
         requestOptions: RequestOptions? = nil
@@ -89,13 +89,14 @@ extension ProjectsMethods {
                 "/v9/projects/",
                 sdkPathParameter("idOrName", options.idOrName),
                 "/env/",
-                sdkPathParameter("id", options.id)
+                sdkPathParameter("id", options.id),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "editProjectEnv", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "editProjectEnv", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -114,23 +115,23 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.key, forKey: SdkCodingKey("key"))
-            try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
-            try keyedContainer.encodeIfPresent(self.gitBranch, forKey: SdkCodingKey("gitBranch"))
-            try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-            try keyedContainer.encodeIfPresent(self.value, forKey: SdkCodingKey("value"))
-            try keyedContainer.encodeIfPresent(self.customEnvironmentIds, forKey: SdkCodingKey("customEnvironmentIds"))
-            try keyedContainer.encodeIfPresent(self.comment, forKey: SdkCodingKey("comment"))
+            try keyedContainer.encodeIfPresent(key, forKey: SdkCodingKey("key"))
+            try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
+            try keyedContainer.encodeIfPresent(gitBranch, forKey: SdkCodingKey("gitBranch"))
+            try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+            try keyedContainer.encodeIfPresent(value, forKey: SdkCodingKey("value"))
+            try keyedContainer.encodeIfPresent(customEnvironmentIds, forKey: SdkCodingKey("customEnvironmentIds"))
+            try keyedContainer.encodeIfPresent(comment, forKey: SdkCodingKey("comment"))
         }
 
         init(options: EditProjectEnvOptions) {
-            self.key = options.key
-            self.target = options.target
-            self.gitBranch = options.gitBranch
-            self.type = options.type
-            self.value = options.value
-            self.customEnvironmentIds = options.customEnvironmentIds
-            self.comment = options.comment
+            key = options.key
+            target = options.target
+            gitBranch = options.gitBranch
+            type = options.type
+            value = options.value
+            customEnvironmentIds = options.customEnvironmentIds
+            comment = options.comment
         }
     }
 }

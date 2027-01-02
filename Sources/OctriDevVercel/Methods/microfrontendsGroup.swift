@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicrofrontendsMethods {
+public extension MicrofrontendsMethods {
     /// Creates a microfrontends group and attaches multiple projects in one request. Provide `groupName`, a
     /// `defaultApp` with a project ID, and `otherApplications` with the additional project IDs and optional routes.
     ///
@@ -21,7 +21,7 @@ extension MicrofrontendsMethods {
     ///     new microfrontend group
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createMicrofrontendsGroupWithApplications(
+    static func createMicrofrontendsGroupWithApplications(
         config: ClientConfig,
         groupName: String,
         defaultApp: CreateMicrofrontendsGroupWithApplicationsRequestBodyDefaultApp,
@@ -47,7 +47,8 @@ extension MicrofrontendsMethods {
             body: requestBody,
             decoder: .json,
             operationId: "createMicrofrontendsGroupWithApplications",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -63,8 +64,8 @@ struct CreateMicrofrontendsGroupWithApplicationsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.groupName, forKey: SdkCodingKey("groupName"))
-        try keyedContainer.encode(self.defaultApp, forKey: SdkCodingKey("defaultApp"))
-        try keyedContainer.encode(self.otherApplications, forKey: SdkCodingKey("otherApplications"))
+        try keyedContainer.encode(groupName, forKey: SdkCodingKey("groupName"))
+        try keyedContainer.encode(defaultApp, forKey: SdkCodingKey("defaultApp"))
+        try keyedContainer.encode(otherApplications, forKey: SdkCodingKey("otherApplications"))
     }
 }

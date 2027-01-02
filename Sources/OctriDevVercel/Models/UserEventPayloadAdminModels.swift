@@ -51,17 +51,17 @@ public struct UserEventPayloadAdmin: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadAdmin {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadAdmin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.actorId = try container.sdkDecodeRequired(.actorId)
-        self.actorType = try container.sdkDecodeRequired(.actorType)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.providerAccount = try container.sdkDecodeIfPresent(.providerAccount)
-        self.stripeAccount = try container.sdkDecodeIfPresent(.stripeAccount)
-        self.stripeOrganisation = try container.sdkDecodeIfPresent(.stripeOrganisation)
-        self.actorName = try container.sdkDecodeIfPresent(.actorName)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        actorId = try container.sdkDecodeRequired(.actorId)
+        actorType = try container.sdkDecodeRequired(.actorType)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        providerAccount = try container.sdkDecodeIfPresent(.providerAccount)
+        stripeAccount = try container.sdkDecodeIfPresent(.stripeAccount)
+        stripeOrganisation = try container.sdkDecodeIfPresent(.stripeOrganisation)
+        actorName = try container.sdkDecodeIfPresent(.actorName)
     }
 }
 
@@ -88,12 +88,12 @@ public struct UserEventPayloadWithEdgeConfig: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithEdgeConfig {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithEdgeConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.edgeConfig = try container.sdkDecodeRequired(.edgeConfig)
-        self.fromAccount = try container.sdkDecodeRequired(.fromAccount)
-        self.toAccount = try container.sdkDecodeRequired(.toAccount)
+        edgeConfig = try container.sdkDecodeRequired(.edgeConfig)
+        fromAccount = try container.sdkDecodeRequired(.fromAccount)
+        toAccount = try container.sdkDecodeRequired(.toAccount)
     }
 }
 
@@ -124,13 +124,13 @@ public struct UserEventPayloadWithNextBasic: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithNextBasic {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextBasic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isSystemInitiated = try container.sdkDecodeIfPresent(.isSystemInitiated)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.previous = try container.sdkDecodeIfPresent(.previous)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        isSystemInitiated = try container.sdkDecodeIfPresent(.isSystemInitiated)
+        next = try container.sdkDecodeIfPresent(.next)
+        previous = try container.sdkDecodeIfPresent(.previous)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
@@ -150,11 +150,11 @@ public struct UserEventPayloadWithOnlyNameAndZone: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithOnlyNameAndZone {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOnlyNameAndZone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.zone = try container.sdkDecodeIfPresent(.zone)
+        name = try container.sdkDecodeRequired(.name)
+        zone = try container.sdkDecodeIfPresent(.zone)
     }
 }
 
@@ -231,23 +231,23 @@ public struct UserEventPayloadWithElevatedScopeCount: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithElevatedScopeCount {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithElevatedScopeCount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.occurredAt = try container.sdkDecodeRequired(.occurredAt)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.sessionKind = try container.sdkDecodeRequired(.sessionKind)
-        self.surface = try container.sdkDecodeRequired(.surface)
-        self.elevatedScopeCount = try container.sdkDecodeRequired(.elevatedScopeCount)
-        self.elevatedScopes = try container.sdkDecodeRequired(.elevatedScopes)
-        self.githubScopeCount = try container.sdkDecodeRequired(.githubScopeCount)
-        self.githubScopes = try container.sdkDecodeRequired(.githubScopes)
-        self.mergedScopeCount = try container.sdkDecodeRequired(.mergedScopeCount)
-        self.mergedScopes = try container.sdkDecodeRequired(.mergedScopes)
-        self.planId = try container.sdkDecodeRequired(.planId)
-        self.requestedScopeCount = try container.sdkDecodeRequired(.requestedScopeCount)
-        self.requestedScopes = try container.sdkDecodeRequired(.requestedScopes)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        occurredAt = try container.sdkDecodeRequired(.occurredAt)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        sessionKind = try container.sdkDecodeRequired(.sessionKind)
+        surface = try container.sdkDecodeRequired(.surface)
+        elevatedScopeCount = try container.sdkDecodeRequired(.elevatedScopeCount)
+        elevatedScopes = try container.sdkDecodeRequired(.elevatedScopes)
+        githubScopeCount = try container.sdkDecodeRequired(.githubScopeCount)
+        githubScopes = try container.sdkDecodeRequired(.githubScopes)
+        mergedScopeCount = try container.sdkDecodeRequired(.mergedScopeCount)
+        mergedScopes = try container.sdkDecodeRequired(.mergedScopes)
+        planId = try container.sdkDecodeRequired(.planId)
+        requestedScopeCount = try container.sdkDecodeRequired(.requestedScopeCount)
+        requestedScopes = try container.sdkDecodeRequired(.requestedScopes)
     }
 }
 

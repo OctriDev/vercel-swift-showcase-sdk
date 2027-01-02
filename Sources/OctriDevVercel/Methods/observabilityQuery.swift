@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ObservabilityMethods {
-    public struct CreateObservabilityQueryOptions: Codable, Sendable {
+public extension ObservabilityMethods {
+    struct CreateObservabilityQueryOptions: Codable, Sendable {
         public var metric: String
         public var scope: [String: JSONValue]
         public var aggregation: String?
@@ -83,7 +83,7 @@ extension ObservabilityMethods {
     ///     calendar buckets (1d/1mo) to that zone's day/month boundaries.
     ///     startTime/endTime and all output timestamps are always UTC. No effect on
     ///     sub-day granularities.
-    public static func createObservabilityQuery(
+    static func createObservabilityQuery(
         config: ClientConfig,
         options: CreateObservabilityQueryOptions,
         requestOptions: RequestOptions? = nil
@@ -129,32 +129,32 @@ struct CreateObservabilityQueryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.metric, forKey: SdkCodingKey("metric"))
-        try keyedContainer.encode(self.scope, forKey: SdkCodingKey("scope"))
-        try keyedContainer.encodeIfPresent(self.aggregation, forKey: SdkCodingKey("aggregation"))
-        try keyedContainer.encodeIfPresent(self.groupBy, forKey: SdkCodingKey("groupBy"))
-        try keyedContainer.encodeIfPresent(self.filter, forKey: SdkCodingKey("filter"))
-        try keyedContainer.encodeIfPresent(self.limit, forKey: SdkCodingKey("limit"))
-        try keyedContainer.encodeIfPresent(self.orderBy, forKey: SdkCodingKey("orderBy"))
-        try keyedContainer.encodeIfPresent(self.orderDirection, forKey: SdkCodingKey("orderDirection"))
-        try keyedContainer.encodeIfPresent(self.granularity, forKey: SdkCodingKey("granularity"))
-        try keyedContainer.encodeIfPresent(self.startTime, forKey: SdkCodingKey("startTime"))
-        try keyedContainer.encodeIfPresent(self.endTime, forKey: SdkCodingKey("endTime"))
-        try keyedContainer.encodeIfPresent(self.bucketTimezone, forKey: SdkCodingKey("bucketTimezone"))
+        try keyedContainer.encode(metric, forKey: SdkCodingKey("metric"))
+        try keyedContainer.encode(scope, forKey: SdkCodingKey("scope"))
+        try keyedContainer.encodeIfPresent(aggregation, forKey: SdkCodingKey("aggregation"))
+        try keyedContainer.encodeIfPresent(groupBy, forKey: SdkCodingKey("groupBy"))
+        try keyedContainer.encodeIfPresent(filter, forKey: SdkCodingKey("filter"))
+        try keyedContainer.encodeIfPresent(limit, forKey: SdkCodingKey("limit"))
+        try keyedContainer.encodeIfPresent(orderBy, forKey: SdkCodingKey("orderBy"))
+        try keyedContainer.encodeIfPresent(orderDirection, forKey: SdkCodingKey("orderDirection"))
+        try keyedContainer.encodeIfPresent(granularity, forKey: SdkCodingKey("granularity"))
+        try keyedContainer.encodeIfPresent(startTime, forKey: SdkCodingKey("startTime"))
+        try keyedContainer.encodeIfPresent(endTime, forKey: SdkCodingKey("endTime"))
+        try keyedContainer.encodeIfPresent(bucketTimezone, forKey: SdkCodingKey("bucketTimezone"))
     }
 
     init(options: ObservabilityMethods.CreateObservabilityQueryOptions) {
-        self.metric = options.metric
-        self.scope = options.scope
-        self.aggregation = options.aggregation
-        self.groupBy = options.groupBy
-        self.filter = options.filter
-        self.limit = options.limit
-        self.orderBy = options.orderBy
-        self.orderDirection = options.orderDirection
-        self.granularity = options.granularity
-        self.startTime = options.startTime
-        self.endTime = options.endTime
-        self.bucketTimezone = options.bucketTimezone
+        metric = options.metric
+        scope = options.scope
+        aggregation = options.aggregation
+        groupBy = options.groupBy
+        filter = options.filter
+        limit = options.limit
+        orderBy = options.orderBy
+        orderDirection = options.orderDirection
+        granularity = options.granularity
+        startTime = options.startTime
+        endTime = options.endTime
+        bucketTimezone = options.bucketTimezone
     }
 }

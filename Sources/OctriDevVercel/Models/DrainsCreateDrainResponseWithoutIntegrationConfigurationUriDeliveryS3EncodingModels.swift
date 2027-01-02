@@ -371,7 +371,7 @@ public enum CreateDrainResponseWithoutIntegrationConfigurationUriDeliveryInterna
     CaseIterable,
     Codable,
     Sendable {
-    case `internal` = "internal"
+    case `internal`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

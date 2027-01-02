@@ -55,7 +55,7 @@ enum IntegrationsCommands: CommandGroup {
                 "--source",
                 "--billing-plan-id",
                 "--payment-method-id",
-                "--prepayment-amount-cents"
+                "--prepayment-amount-cents",
             ],
             run: runCreateIntegrationStoreDirect
         ),

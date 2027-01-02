@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Removes a member from a team, dismisses a user's access request, or lets a member leave the team. Use
     /// `newDefaultTeamId` to set a replacement default team for the user. Directory Sync members can be removed when
     /// their directory email is absent or does not match a primary or verified secondary email.
@@ -20,7 +20,7 @@ extension TeamsMethods {
     ///   - uid: The user ID of the member.
     ///   - newDefaultTeamId: The ID of the team to set as the new default team for
     ///     the Northstar user.
-    public static func removeTeamMember(
+    static func removeTeamMember(
         config: ClientConfig,
         uid: String,
         teamId: String,
@@ -33,7 +33,8 @@ extension TeamsMethods {
             config: config,
             query: [
                 SdkQueryParameter("newDefaultTeamId", value: newDefaultTeamId),
-            ], decoder: .json, operationId: "removeTeamMember", options: requestOptions)
+            ], decoder: .json, operationId: "removeTeamMember", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

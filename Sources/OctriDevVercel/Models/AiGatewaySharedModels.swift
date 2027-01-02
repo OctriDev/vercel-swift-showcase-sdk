@@ -16,7 +16,6 @@ public indirect enum AiGatewayEvaluationFallbackCondition: Sendable {
 }
 
 extension AiGatewayEvaluationFallbackCondition: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -49,23 +48,23 @@ extension AiGatewayEvaluationFallbackCondition {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             AiGatewayEvaluationFallbackConditionWithConfidenceBelow.self,
-            as: Self.aiGatewayEvaluationFallbackConditionWithConfidenceBelow
+            as: aiGatewayEvaluationFallbackConditionWithConfidenceBelow
         )
         closest.offer(
             AiGatewayEvaluationFallbackConditionWithProbabilityBetween.self,
-            as: Self.aiGatewayEvaluationFallbackConditionWithProbabilityBetween
+            as: aiGatewayEvaluationFallbackConditionWithProbabilityBetween
         )
         closest.offer(
             AiGatewayEvaluationFallbackConditionWithAny.self,
-            as: Self.aiGatewayEvaluationFallbackConditionWithAny
+            as: aiGatewayEvaluationFallbackConditionWithAny
         )
         closest.offer(
             AiGatewayEvaluationFallbackConditionWithAll.self,
-            as: Self.aiGatewayEvaluationFallbackConditionWithAll
+            as: aiGatewayEvaluationFallbackConditionWithAll
         )
         closest.offer(
             AiGatewayEvaluationFallbackConditionWithAtLeast.self,
-            as: Self.aiGatewayEvaluationFallbackConditionWithAtLeast
+            as: aiGatewayEvaluationFallbackConditionWithAtLeast
         )
     }
 }
@@ -75,27 +74,27 @@ extension AiGatewayEvaluationFallbackCondition {
         if let value = try? container.decode(
             AiGatewayEvaluationFallbackConditionWithConfidenceBelow.self
         ) {
-            return             .aiGatewayEvaluationFallbackConditionWithConfidenceBelow(value)
+            return .aiGatewayEvaluationFallbackConditionWithConfidenceBelow(value)
         }
         if let value = try? container.decode(
             AiGatewayEvaluationFallbackConditionWithProbabilityBetween.self
         ) {
-            return             .aiGatewayEvaluationFallbackConditionWithProbabilityBetween(value)
+            return .aiGatewayEvaluationFallbackConditionWithProbabilityBetween(value)
         }
         if let value = try? container.decode(
             AiGatewayEvaluationFallbackConditionWithAny.self
         ) {
-            return             .aiGatewayEvaluationFallbackConditionWithAny(value)
+            return .aiGatewayEvaluationFallbackConditionWithAny(value)
         }
         if let value = try? container.decode(
             AiGatewayEvaluationFallbackConditionWithAll.self
         ) {
-            return             .aiGatewayEvaluationFallbackConditionWithAll(value)
+            return .aiGatewayEvaluationFallbackConditionWithAll(value)
         }
         if let value = try? container.decode(
             AiGatewayEvaluationFallbackConditionWithAtLeast.self
         ) {
-            return             .aiGatewayEvaluationFallbackConditionWithAtLeast(value)
+            return .aiGatewayEvaluationFallbackConditionWithAtLeast(value)
         }
         return nil
     }
@@ -112,7 +111,6 @@ public indirect enum AiGatewayVirtualModelConfigModelsItem: Sendable {
 }
 
 extension AiGatewayVirtualModelConfigModelsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -143,27 +141,29 @@ extension AiGatewayVirtualModelConfigModelsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             AiGatewayVirtualModelConfigModelsItemWithSlug.self,
-            as: Self.aiGatewayVirtualModelConfigModelsItemWithSlug
+            as: aiGatewayVirtualModelConfigModelsItemWithSlug
         )
         closest.offer(
             AiGatewayVirtualModelConfigModelsItemWithModel.self,
-            as: Self.aiGatewayVirtualModelConfigModelsItemWithModel
+            as: aiGatewayVirtualModelConfigModelsItemWithModel
         )
     }
 }
 
 extension AiGatewayVirtualModelConfigModelsItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
         if let value = try? container.decode(
             AiGatewayVirtualModelConfigModelsItemWithSlug.self
         ) {
-            return             .aiGatewayVirtualModelConfigModelsItemWithSlug(value)
+            return .aiGatewayVirtualModelConfigModelsItemWithSlug(value)
         }
         if let value = try? container.decode(
             AiGatewayVirtualModelConfigModelsItemWithModel.self
         ) {
-            return             .aiGatewayVirtualModelConfigModelsItemWithModel(value)
+            return .aiGatewayVirtualModelConfigModelsItemWithModel(value)
         }
         return nil
     }
@@ -189,11 +189,11 @@ public struct AiGatewayEvaluationFallbackConditionWithConfidenceBelow: Codable, 
     }
 }
 
-extension AiGatewayEvaluationFallbackConditionWithConfidenceBelow {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayEvaluationFallbackConditionWithConfidenceBelow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.confidenceBelow = try container.sdkDecodeRequired(.confidenceBelow)
-        self.question = try container.sdkDecodeIfPresent(.question)
+        confidenceBelow = try container.sdkDecodeRequired(.confidenceBelow)
+        question = try container.sdkDecodeIfPresent(.question)
     }
 }
 
@@ -212,11 +212,11 @@ public struct AiGatewayEvaluationFallbackConditionWithAtLeastAtLeast: Codable, S
     }
 }
 
-extension AiGatewayEvaluationFallbackConditionWithAtLeastAtLeast {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayEvaluationFallbackConditionWithAtLeastAtLeast {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conditions = try container.sdkDecodeRequired(.conditions)
-        self.count = try container.sdkDecodeRequired(.count)
+        conditions = try container.sdkDecodeRequired(.conditions)
+        count = try container.sdkDecodeRequired(.count)
     }
 }
 
@@ -233,10 +233,10 @@ public struct AiGatewayVirtualModelConfigProviderTimeouts: Codable, Sendable {
     }
 }
 
-extension AiGatewayVirtualModelConfigProviderTimeouts {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfigProviderTimeouts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.byok = try container.sdkDecodeIfPresent(.byok)
+        byok = try container.sdkDecodeIfPresent(.byok)
     }
 }
 
@@ -258,11 +258,11 @@ public struct AiGatewayVirtualModelConfigModelsItemWithModel: Codable, Sendable 
     }
 }
 
-extension AiGatewayVirtualModelConfigModelsItemWithModel {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfigModelsItemWithModel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.when = try container.sdkDecodeRequired(.when)
+        model = try container.sdkDecodeRequired(.model)
+        when = try container.sdkDecodeRequired(.when)
     }
 }
 
@@ -284,11 +284,11 @@ public struct AiGatewayVirtualModelConfigList: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayVirtualModelConfigList {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfigList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cursor = try container.sdkDecodeIfPresent(.cursor)
-        self.virtualModelConfigs = try container.sdkDecodeRequired(.virtualModelConfigs)
+        cursor = try container.sdkDecodeIfPresent(.cursor)
+        virtualModelConfigs = try container.sdkDecodeRequired(.virtualModelConfigs)
     }
 }
 
@@ -323,13 +323,13 @@ public struct AiGatewayVirtualModelConfigInferenceRegion: Codable, Sendable {
     }
 }
 
-extension AiGatewayVirtualModelConfigInferenceRegion {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfigInferenceRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.geoRegion = try container.sdkDecodeIfPresent(.geoRegion)
-        self.providerRegion = try container.sdkDecodeIfPresent(.providerRegion)
-        self.providers = try container.sdkDecodeIfPresent(.providers)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
+        geoRegion = try container.sdkDecodeIfPresent(.geoRegion)
+        providerRegion = try container.sdkDecodeIfPresent(.providerRegion)
+        providers = try container.sdkDecodeIfPresent(.providers)
+        scope = try container.sdkDecodeIfPresent(.scope)
     }
 }
 
@@ -345,10 +345,10 @@ public struct AiGatewayEvaluationFallbackConditionWithAny: Codable, Sendable {
     }
 }
 
-extension AiGatewayEvaluationFallbackConditionWithAny {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayEvaluationFallbackConditionWithAny {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.any = try container.sdkDecodeRequired(.any)
+        any = try container.sdkDecodeRequired(.any)
     }
 }
 
@@ -364,10 +364,10 @@ public struct AiGatewayEvaluationFallbackConditionWithAll: Codable, Sendable {
     }
 }
 
-extension AiGatewayEvaluationFallbackConditionWithAll {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayEvaluationFallbackConditionWithAll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.all = try container.sdkDecodeRequired(.all)
+        all = try container.sdkDecodeRequired(.all)
     }
 }
 
@@ -397,12 +397,12 @@ public struct AiGatewayVirtualModelConfigSelectorOptions: Codable, Sendable {
     }
 }
 
-extension AiGatewayVirtualModelConfigSelectorOptions {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfigSelectorOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cost = try container.sdkDecodeIfPresent(.cost)
-        self.tps = try container.sdkDecodeIfPresent(.tps)
-        self.ttft = try container.sdkDecodeIfPresent(.ttft)
+        cost = try container.sdkDecodeIfPresent(.cost)
+        tps = try container.sdkDecodeIfPresent(.tps)
+        ttft = try container.sdkDecodeIfPresent(.ttft)
     }
 }
 
@@ -445,16 +445,16 @@ public struct AiGatewayBudgetDefault: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayBudgetDefault {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayBudgetDefault {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.limitAmount = try container.sdkDecodeRequired(.limitAmount)
-        self.refreshPeriod = try container.sdkDecodeRequired(.refreshPeriod)
-        self.scopeType = try container.sdkDecodeRequired(.scopeType)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
+        active = try container.sdkDecodeRequired(.active)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        limitAmount = try container.sdkDecodeRequired(.limitAmount)
+        refreshPeriod = try container.sdkDecodeRequired(.refreshPeriod)
+        scopeType = try container.sdkDecodeRequired(.scopeType)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
     }
 }
 
@@ -471,16 +471,16 @@ public struct AiGatewayEvaluationFallbackConditionWithProbabilityBetween: Codabl
     public init(probabilityBetween: [Double], question: String? = nil) throws {
         self.probabilityBetween = probabilityBetween
         self.question = question
-            try validateItems("probabilityBetween", self.probabilityBetween, min: 2, max: 2)
+        try validateItems("probabilityBetween", self.probabilityBetween, min: 2, max: 2)
     }
 }
 
-extension AiGatewayEvaluationFallbackConditionWithProbabilityBetween {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayEvaluationFallbackConditionWithProbabilityBetween {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.probabilityBetween = try container.sdkDecodeRequired(.probabilityBetween)
-        self.question = try container.sdkDecodeIfPresent(.question)
-            try validateItems("probabilityBetween", self.probabilityBetween, min: 2, max: 2)
+        probabilityBetween = try container.sdkDecodeRequired(.probabilityBetween)
+        question = try container.sdkDecodeIfPresent(.question)
+        try validateItems("probabilityBetween", probabilityBetween, min: 2, max: 2)
     }
 }
 
@@ -545,21 +545,21 @@ public struct AiGatewayRule: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayRule {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.ruleId = try container.sdkDecodeRequired(.ruleId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        ruleId = try container.sdkDecodeRequired(.ruleId)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        action = try container.sdkDecodeIfPresent(.action)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        description = try container.sdkDecodeIfPresent(.description)
+        match = try container.sdkDecodeIfPresent(.match)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
     }
 }
 
@@ -575,10 +575,10 @@ public struct AiGatewayEvaluationFallbackConditionWithAtLeast: Codable, Sendable
     }
 }
 
-extension AiGatewayEvaluationFallbackConditionWithAtLeast {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayEvaluationFallbackConditionWithAtLeast {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.atLeast = try container.sdkDecodeRequired(.atLeast)
+        atLeast = try container.sdkDecodeRequired(.atLeast)
     }
 }
 
@@ -594,9 +594,9 @@ public struct AiGatewayRuleMatch: Codable, Sendable {
     }
 }
 
-extension AiGatewayRuleMatch {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayRuleMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }

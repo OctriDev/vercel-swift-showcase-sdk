@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EdgeCacheMethods {
+public extension EdgeCacheMethods {
     /// Invalidates source images, marking them stale so their transformed images are revalidated in the background on
     /// the next request. Use `projectIdOrName` to scope the operation and supply the image sources in `srcImages`. The
     /// request can include between 1 and 8 source images.
@@ -18,7 +18,7 @@ extension EdgeCacheMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func invalidateBySrcImages(
+    static func invalidateBySrcImages(
         config: ClientConfig,
         projectIdOrName: String,
         srcImages: [String],
@@ -38,7 +38,8 @@ extension EdgeCacheMethods {
                 SdkQueryParameter("projectIdOrName", value: projectIdOrName),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .empty, operationId: "invalidateBySrcImages", options: requestOptions)
+            ], body: requestBody, decoder: .empty, operationId: "invalidateBySrcImages", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -48,6 +49,6 @@ struct InvalidateBySrcImagesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.srcImages, forKey: SdkCodingKey("srcImages"))
+        try keyedContainer.encode(srcImages, forKey: SdkCodingKey("srcImages"))
     }
 }

@@ -75,20 +75,20 @@ public struct VcrImageListItem: Codable, Sendable {
     }
 }
 
-extension VcrImageListItem {
-    public init(from decoder: Decoder) throws {
+public extension VcrImageListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.arch = try container.sdkDecodeIfPresent(.arch)
-        self.platform = try container.sdkDecodeIfPresent(.platform)
-        self.pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        kind = try container.sdkDecodeRequired(.kind)
+        manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
+        status = try container.sdkDecodeIfPresent(.status)
+        tags = try container.sdkDecodeRequired(.tags)
+        arch = try container.sdkDecodeIfPresent(.arch)
+        platform = try container.sdkDecodeIfPresent(.platform)
+        pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
     }
 }
 
@@ -110,11 +110,11 @@ public struct VcrImageList: Codable, Sendable, SdkResource {
     }
 }
 
-extension VcrImageList {
-    public init(from decoder: Decoder) throws {
+public extension VcrImageList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.images = try container.sdkDecodeRequired(.images)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        images = try container.sdkDecodeRequired(.images)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }
 

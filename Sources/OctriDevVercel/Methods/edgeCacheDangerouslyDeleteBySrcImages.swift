@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EdgeCacheMethods {
+public extension EdgeCacheMethods {
     /// Marks cache entries associated with source images as deleted so they are revalidated in the foreground on the
     /// next request. Provide `projectIdOrName` and between 1 and 8 entries in `srcImages`; you can optionally set
     /// `revalidationDeadlineSeconds`. Use this operation cautiously because foreground revalidation can send many
@@ -22,7 +22,7 @@ extension EdgeCacheMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func dangerouslyDeleteBySrcImages(
+    static func dangerouslyDeleteBySrcImages(
         config: ClientConfig,
         projectIdOrName: String,
         srcImages: [String],
@@ -33,8 +33,13 @@ extension EdgeCacheMethods {
     ) async throws -> SdkEmptyResponse {
         try validateItems("srcImages", srcImages, min: 1, max: 8)
 
-        if let revalidationDeadlineSeconds = revalidationDeadlineSeconds {
-            try validateRange("revalidationDeadlineSeconds", Double(revalidationDeadlineSeconds), min: 0, max: 31536000)
+        if let revalidationDeadlineSeconds {
+            try validateRange(
+                "revalidationDeadlineSeconds",
+                Double(revalidationDeadlineSeconds),
+                min: 0,
+                max: 31_536_000
+            )
         }
 
         let requestBody = DangerouslyDeleteBySrcImagesRequestBody(
@@ -50,7 +55,8 @@ extension EdgeCacheMethods {
                 SdkQueryParameter("projectIdOrName", value: projectIdOrName),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .empty, operationId: "dangerouslyDeleteBySrcImages", options: requestOptions)
+            ], body: requestBody, decoder: .empty, operationId: "dangerouslyDeleteBySrcImages", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -61,9 +67,9 @@ struct DangerouslyDeleteBySrcImagesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.srcImages, forKey: SdkCodingKey("srcImages"))
+        try keyedContainer.encode(srcImages, forKey: SdkCodingKey("srcImages"))
         try keyedContainer.encodeIfPresent(
-            self.revalidationDeadlineSeconds,
+            revalidationDeadlineSeconds,
             forKey: SdkCodingKey("revalidationDeadlineSeconds")
         )
     }

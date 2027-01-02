@@ -9,7 +9,7 @@ import Foundation
 
 public enum MarketplaceMethods {}
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Updates an integration installation's status, external identifier, billing plan, or notification. Supply only
     /// the fields you want to change; `status` must use one of the listed installation states, and sending `null` for
     /// `notification` clears it.
@@ -19,7 +19,7 @@ extension MarketplaceMethods {
     /// - Parameters:
     ///   - notification: A notification to display to your customer. Send `null` to
     ///     clear the current notification.
-    public static func updateInstallation(
+    static func updateInstallation(
         config: ClientConfig,
         integrationConfigurationId: String,
         status: UpdateInstallationRequestBodyStatus? = nil,
@@ -52,7 +52,7 @@ extension MarketplaceMethods {
     /// change.
     ///
     /// Fetches the best account or user’s contact info
-    public static func getAccountInfo(
+    static func getAccountInfo(
         config: ClientConfig,
         integrationConfigurationId: String,
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/account"
+                "/account",
             ].joined(),
             config: config,
             decoder: .json,
@@ -76,7 +76,7 @@ extension MarketplaceMethods {
     /// user ID from the SSO OIDC token's `user_id` claim to identify the member.
     ///
     /// Returns the member role and other information for a given member ID ("user_id" claim in the SSO OIDC token).
-    public static func getMember(
+    static func getMember(
         config: ClientConfig,
         integrationConfigurationId: String,
         memberId: String,
@@ -88,7 +88,7 @@ extension MarketplaceMethods {
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/member/",
-                sdkPathParameter("memberId", memberId)
+                sdkPathParameter("memberId", memberId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -121,9 +121,9 @@ struct UpdateInstallationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("externalId"))
-        try keyedContainer.encodeIfPresent(self.billingPlan, forKey: SdkCodingKey("billingPlan"))
-        try keyedContainer.encodeIfPresent(self.notification, forKey: SdkCodingKey("notification"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("externalId"))
+        try keyedContainer.encodeIfPresent(billingPlan, forKey: SdkCodingKey("billingPlan"))
+        try keyedContainer.encodeIfPresent(notification, forKey: SdkCodingKey("notification"))
     }
 }

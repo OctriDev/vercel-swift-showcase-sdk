@@ -22,11 +22,11 @@ public struct AiGatewayVirtualModelConfigModelsItemWithSlug: Codable, Sendable {
     }
 }
 
-extension AiGatewayVirtualModelConfigModelsItemWithSlug {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfigModelsItemWithSlug {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.intelligence = try container.sdkDecodeIfPresent(.intelligence)
+        slug = try container.sdkDecodeRequired(.slug)
+        intelligence = try container.sdkDecodeIfPresent(.intelligence)
     }
 }
 
@@ -214,43 +214,43 @@ public struct AiGatewayVirtualModelConfig: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayVirtualModelConfig {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.virtualModelSlug = try container.sdkDecodeRequired(.virtualModelSlug)
-        self.allowFallbackFromFast = try container.sdkDecodeIfPresent(.allowFallbackFromFast)
-        self.baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
-        self.byokCredentialIds = try container.sdkDecodeIfPresent(.byokCredentialIds)
-        self.caching = try container.sdkDecodeIfPresent(.caching)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.disallowPromptTraining = try container.sdkDecodeIfPresent(.disallowPromptTraining)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.has = try container.sdkDecodeIfPresent(.has)
-        self.hipaaCompliant = try container.sdkDecodeIfPresent(.hipaaCompliant)
-        self.inferenceRegion = try container.sdkDecodeIfPresent(.inferenceRegion)
-        self.instanceId = try container.sdkDecodeIfPresent(.instanceId)
-        self.models = try container.sdkDecodeIfPresent(.models)
-        self.modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
-        self.observabilityTags = try container.sdkDecodeIfPresent(.observabilityTags)
-        self.providerOnly = try container.sdkDecodeIfPresent(.providerOnly)
-        self.providerOptions = try container.sdkDecodeIfPresent(.providerOptions)
-        self.providerOrder = try container.sdkDecodeIfPresent(.providerOrder)
-        self.providerTimeouts = try container.sdkDecodeIfPresent(.providerTimeouts)
-        self.selector = try container.sdkDecodeIfPresent(.selector)
-        self.selectorOptions = try container.sdkDecodeIfPresent(.selectorOptions)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.sort = try container.sdkDecodeIfPresent(.sort)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
-        self.zeroDataRetention = try container.sdkDecodeIfPresent(.zeroDataRetention)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        kind = try container.sdkDecodeRequired(.kind)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        status = try container.sdkDecodeRequired(.status)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        virtualModelSlug = try container.sdkDecodeRequired(.virtualModelSlug)
+        allowFallbackFromFast = try container.sdkDecodeIfPresent(.allowFallbackFromFast)
+        baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
+        byokCredentialIds = try container.sdkDecodeIfPresent(.byokCredentialIds)
+        caching = try container.sdkDecodeIfPresent(.caching)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        description = try container.sdkDecodeIfPresent(.description)
+        disallowPromptTraining = try container.sdkDecodeIfPresent(.disallowPromptTraining)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        has = try container.sdkDecodeIfPresent(.has)
+        hipaaCompliant = try container.sdkDecodeIfPresent(.hipaaCompliant)
+        inferenceRegion = try container.sdkDecodeIfPresent(.inferenceRegion)
+        instanceId = try container.sdkDecodeIfPresent(.instanceId)
+        models = try container.sdkDecodeIfPresent(.models)
+        modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
+        observabilityTags = try container.sdkDecodeIfPresent(.observabilityTags)
+        providerOnly = try container.sdkDecodeIfPresent(.providerOnly)
+        providerOptions = try container.sdkDecodeIfPresent(.providerOptions)
+        providerOrder = try container.sdkDecodeIfPresent(.providerOrder)
+        providerTimeouts = try container.sdkDecodeIfPresent(.providerTimeouts)
+        selector = try container.sdkDecodeIfPresent(.selector)
+        selectorOptions = try container.sdkDecodeIfPresent(.selectorOptions)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        sort = try container.sdkDecodeIfPresent(.sort)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        updatedBy = try container.sdkDecodeIfPresent(.updatedBy)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
+        zeroDataRetention = try container.sdkDecodeIfPresent(.zeroDataRetention)
     }
 }
 
@@ -280,12 +280,12 @@ public struct AiGatewayVirtualModelConfigInferenceRegionProvidersValue: Codable,
     }
 }
 
-extension AiGatewayVirtualModelConfigInferenceRegionProvidersValue {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayVirtualModelConfigInferenceRegionProvidersValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.geoRegion = try container.sdkDecodeIfPresent(.geoRegion)
-        self.providerRegion = try container.sdkDecodeIfPresent(.providerRegion)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
+        geoRegion = try container.sdkDecodeIfPresent(.geoRegion)
+        providerRegion = try container.sdkDecodeIfPresent(.providerRegion)
+        scope = try container.sdkDecodeIfPresent(.scope)
     }
 }
 
@@ -364,24 +364,24 @@ public struct AiGatewayBudget: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayBudget {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayBudget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.archived = try container.sdkDecodeRequired(.archived)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.currentByokSpend = try container.sdkDecodeRequired(.currentByokSpend)
-        self.currentSpend = try container.sdkDecodeRequired(.currentSpend)
-        self.includeByokInQuota = try container.sdkDecodeRequired(.includeByokInQuota)
-        self.limitAmount = try container.sdkDecodeRequired(.limitAmount)
-        self.quotaEntityId = try container.sdkDecodeRequired(.quotaEntityId)
-        self.refreshPeriod = try container.sdkDecodeRequired(.refreshPeriod)
-        self.scopeId = try container.sdkDecodeRequired(.scopeId)
-        self.scopeType = try container.sdkDecodeRequired(.scopeType)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        active = try container.sdkDecodeRequired(.active)
+        archived = try container.sdkDecodeRequired(.archived)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        currentByokSpend = try container.sdkDecodeRequired(.currentByokSpend)
+        currentSpend = try container.sdkDecodeRequired(.currentSpend)
+        includeByokInQuota = try container.sdkDecodeRequired(.includeByokInQuota)
+        limitAmount = try container.sdkDecodeRequired(.limitAmount)
+        quotaEntityId = try container.sdkDecodeRequired(.quotaEntityId)
+        refreshPeriod = try container.sdkDecodeRequired(.refreshPeriod)
+        scopeId = try container.sdkDecodeRequired(.scopeId)
+        scopeType = try container.sdkDecodeRequired(.scopeType)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        alertThresholds = try container.sdkDecodeIfPresent(.alertThresholds)
+        name = try container.sdkDecodeIfPresent(.name)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 
@@ -400,11 +400,11 @@ public struct AiGatewayRuleAction: Codable, Sendable {
     }
 }
 
-extension AiGatewayRuleAction {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayRuleAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.rewriteModel = try container.sdkDecodeIfPresent(.rewriteModel)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        rewriteModel = try container.sdkDecodeIfPresent(.rewriteModel)
     }
 }
 

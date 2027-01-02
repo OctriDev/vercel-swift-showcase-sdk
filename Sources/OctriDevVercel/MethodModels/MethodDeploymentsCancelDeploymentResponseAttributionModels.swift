@@ -34,12 +34,12 @@ public struct CancelDeploymentResponseAttribution: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseAttribution {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseAttribution {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.commitMeta = try container.sdkDecodeIfPresent(.commitMeta)
-        self.gitUser = try container.sdkDecodeIfPresent(.gitUser)
-        self.vercelUser = try container.sdkDecodeIfPresent(.vercelUser)
+        commitMeta = try container.sdkDecodeIfPresent(.commitMeta)
+        gitUser = try container.sdkDecodeIfPresent(.gitUser)
+        vercelUser = try container.sdkDecodeIfPresent(.vercelUser)
     }
 }
 
@@ -84,16 +84,16 @@ public struct GetDeploymentsResponseDeploymentsItemProjectSettingsSpeedInsights:
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemProjectSettingsSpeedInsights {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemProjectSettingsSpeedInsights {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
-        self.dataReceivedAt = try container.sdkDecodeIfPresent(.dataReceivedAt)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
-        self.hasData = try container.sdkDecodeIfPresent(.hasData)
-        self.paidAt = try container.sdkDecodeIfPresent(.paidAt)
+        id = try container.sdkDecodeRequired(.id)
+        canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
+        dataReceivedAt = try container.sdkDecodeIfPresent(.dataReceivedAt)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
+        hasData = try container.sdkDecodeIfPresent(.hasData)
+        paidAt = try container.sdkDecodeIfPresent(.paidAt)
     }
 }
 
@@ -115,11 +115,11 @@ public struct GetDeploymentsResponseDeploymentsItemPlatformOrigin: Codable, Send
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemPlatformOrigin {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemPlatformOrigin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -168,15 +168,15 @@ public struct CancelDeploymentResponseLambdasItem: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseLambdasItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseLambdasItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
-        self.readyState = try container.sdkDecodeIfPresent(.readyState)
-        self.readyStateAt = try container.sdkDecodeIfPresent(.readyStateAt)
+        id = try container.sdkDecodeRequired(.id)
+        output = try container.sdkDecodeRequired(.output)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
+        readyState = try container.sdkDecodeIfPresent(.readyState)
+        readyStateAt = try container.sdkDecodeIfPresent(.readyStateAt)
     }
 }
 
@@ -217,12 +217,12 @@ public struct CancelDeploymentResponseFlagsObjectDefinitionsValue: Codable, Send
     }
 }
 
-extension CancelDeploymentResponseFlagsObjectDefinitionsValue {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseFlagsObjectDefinitionsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        description = try container.sdkDecodeIfPresent(.description)
+        options = try container.sdkDecodeIfPresent(.options)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -242,11 +242,11 @@ public struct GetDeploymentsResponseDeploymentsItemCustomEnvironment: Codable, S
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemCustomEnvironment {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemCustomEnvironment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeIfPresent(.slug)
     }
 }
 
@@ -265,11 +265,11 @@ public struct CancelDeploymentResponseLambdasItemOutputItem: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseLambdasItemOutputItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseLambdasItemOutputItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.functionName = try container.sdkDecodeRequired(.functionName)
-        self.path = try container.sdkDecodeRequired(.path)
+        functionName = try container.sdkDecodeRequired(.functionName)
+        path = try container.sdkDecodeRequired(.path)
     }
 }
 
@@ -318,15 +318,15 @@ public struct CancelDeploymentResponseResourceConfigBuildMachine: Codable, Senda
     }
 }
 
-extension CancelDeploymentResponseResourceConfigBuildMachine {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseResourceConfigBuildMachine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cores = try container.sdkDecodeIfPresent(.cores)
-        self.defaultPurchaseType = try container.sdkDecodeIfPresent(.defaultPurchaseType)
-        self.machineSelectionType = try container.sdkDecodeIfPresent(.machineSelectionType)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.purchaseType = try container.sdkDecodeIfPresent(.purchaseType)
-        self.selectionSource = try container.sdkDecodeIfPresent(.selectionSource)
+        cores = try container.sdkDecodeIfPresent(.cores)
+        defaultPurchaseType = try container.sdkDecodeIfPresent(.defaultPurchaseType)
+        machineSelectionType = try container.sdkDecodeIfPresent(.machineSelectionType)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        purchaseType = try container.sdkDecodeIfPresent(.purchaseType)
+        selectionSource = try container.sdkDecodeIfPresent(.selectionSource)
     }
 }
 
@@ -461,26 +461,26 @@ public struct GetDeploymentsResponseDeploymentsItemProjectSettings: Codable, Sen
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemProjectSettings {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemProjectSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customerSupportCodeVisibility = try container.sdkDecodeIfPresent(.customerSupportCodeVisibility)
-        self.devCommand = try container.sdkDecodeIfPresent(.devCommand)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.gitComments = try container.sdkDecodeIfPresent(.gitComments)
-        self.gitForkProtection = try container.sdkDecodeIfPresent(.gitForkProtection)
-        self.gitLfs = try container.sdkDecodeIfPresent(.gitLfs)
-        self.installCommand = try container.sdkDecodeIfPresent(.installCommand)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
-        self.rootDirectory = try container.sdkDecodeIfPresent(.rootDirectory)
-        self.skipGitConnectDuringLink = try container.sdkDecodeIfPresent(.skipGitConnectDuringLink)
-        self.sourceFilesOutsideRootDirectory = try container.sdkDecodeIfPresent(.sourceFilesOutsideRootDirectory)
-        self.speedInsights = try container.sdkDecodeIfPresent(.speedInsights)
-        self.webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customerSupportCodeVisibility = try container.sdkDecodeIfPresent(.customerSupportCodeVisibility)
+        devCommand = try container.sdkDecodeIfPresent(.devCommand)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        gitComments = try container.sdkDecodeIfPresent(.gitComments)
+        gitForkProtection = try container.sdkDecodeIfPresent(.gitForkProtection)
+        gitLfs = try container.sdkDecodeIfPresent(.gitLfs)
+        installCommand = try container.sdkDecodeIfPresent(.installCommand)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
+        rootDirectory = try container.sdkDecodeIfPresent(.rootDirectory)
+        skipGitConnectDuringLink = try container.sdkDecodeIfPresent(.skipGitConnectDuringLink)
+        sourceFilesOutsideRootDirectory = try container.sdkDecodeIfPresent(.sourceFilesOutsideRootDirectory)
+        speedInsights = try container.sdkDecodeIfPresent(.speedInsights)
+        webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
     }
 }
 

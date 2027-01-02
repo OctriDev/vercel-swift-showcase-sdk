@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("buyDomains")
         let actual = try await client.domainsRegistrar.buyDomains(
-                    domains: example.argument("domains"),
-                    contactInformation: example.argument("contactInformation"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domains: example.argument("domains"),
+            contactInformation: example.argument("contactInformation"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("buyDomains", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.buyDomains(
-                    domains: example.argument("domains"),
-                    contactInformation: example.argument("contactInformation"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.buyDomains(
+                domains: example.argument("domains"),
+                contactInformation: example.argument("contactInformation"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -33,14 +33,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("buySingleDomain")
         let actual = try await client.domainsRegistrar.buySingleDomain(
-                    domain: example.argument("domain"),
-                    autoRenew: false,
-                    years: 1,
-                    expectedPrice: 0.01,
-                    contactInformation: example.argument("contactInformation"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    languageCode: "languageCode"
-                )
+            domain: example.argument("domain"),
+            autoRenew: false,
+            years: 1,
+            expectedPrice: 0.01,
+            contactInformation: example.argument("contactInformation"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            languageCode: "languageCode"
+        )
         try example.expect(actual)
     }
 
@@ -48,15 +48,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("buySingleDomain", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.buySingleDomain(
-                    domain: example.argument("domain"),
-                    autoRenew: false,
-                    years: 1,
-                    expectedPrice: 0.01,
-                    contactInformation: example.argument("contactInformation"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    languageCode: "languageCode"
-                )
+            try await client.domainsRegistrar.buySingleDomain(
+                domain: example.argument("domain"),
+                autoRenew: false,
+                years: 1,
+                expectedPrice: 0.01,
+                contactInformation: example.argument("contactInformation"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                languageCode: "languageCode"
+            )
         }
     }
 
@@ -64,9 +64,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getBulkAvailability")
         let actual = try await client.domainsRegistrar.getBulkAvailability(
-                    domains: example.argument("domains"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domains: example.argument("domains"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -74,10 +74,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getBulkAvailability", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getBulkAvailability(
-                    domains: example.argument("domains"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getBulkAvailability(
+                domains: example.argument("domains"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -85,10 +85,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getBulkPrice")
         let actual = try await client.domainsRegistrar.getBulkPrice(
-                    domains: example.argument("domains"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    years: 1
-                )
+            domains: example.argument("domains"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            years: 1
+        )
         try example.expect(actual)
     }
 
@@ -96,11 +96,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getBulkPrice", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getBulkPrice(
-                    domains: example.argument("domains"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    years: 1
-                )
+            try await client.domainsRegistrar.getBulkPrice(
+                domains: example.argument("domains"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                years: 1
+            )
         }
     }
 
@@ -108,9 +108,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getContactInfoSchema")
         let actual = try await client.domainsRegistrar.getContactInfoSchema(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -118,10 +118,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getContactInfoSchema", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getContactInfoSchema(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getContactInfoSchema(
+                domain: example.argument("domain"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -129,9 +129,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainAuthCode")
         let actual = try await client.domainsRegistrar.getDomainAuthCode(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -139,10 +139,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getDomainAuthCode", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getDomainAuthCode(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getDomainAuthCode(
+                domain: example.argument("domain"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -150,9 +150,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainAvailability")
         let actual = try await client.domainsRegistrar.getDomainAvailability(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -160,10 +160,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getDomainAvailability", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getDomainAvailability(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getDomainAvailability(
+                domain: example.argument("domain"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -171,9 +171,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainContactVerification")
         let actual = try await client.domainsRegistrar.getDomainContactVerification(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -181,10 +181,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getDomainContactVerification", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getDomainContactVerification(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getDomainContactVerification(
+                domain: example.argument("domain"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -192,10 +192,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainPrice")
         let actual = try await client.domainsRegistrar.getDomainPrice(
-                    domain: example.argument("domain"),
-                    years: "years",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            years: "years",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -203,11 +203,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getDomainPrice", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getDomainPrice(
-                    domain: example.argument("domain"),
-                    years: "years",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getDomainPrice(
+                domain: example.argument("domain"),
+                years: "years",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -215,9 +215,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDomainTransferIn")
         let actual = try await client.domainsRegistrar.getDomainTransferIn(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -225,10 +225,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getDomainTransferIn", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getDomainTransferIn(
-                    domain: example.argument("domain"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getDomainTransferIn(
+                domain: example.argument("domain"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -236,9 +236,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOrder")
         let actual = try await client.domainsRegistrar.getOrder(
-                    orderId: example.argument("orderId"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            orderId: example.argument("orderId"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -246,10 +246,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getOrder", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getOrder(
-                    orderId: example.argument("orderId"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getOrder(
+                orderId: example.argument("orderId"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -257,8 +257,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSupportedTlds")
         let actual = try await client.domainsRegistrar.getSupportedTlds(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -266,9 +266,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getSupportedTlds", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getSupportedTlds(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getSupportedTlds(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -276,9 +276,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTld")
         let actual = try await client.domainsRegistrar.getTld(
-                    tld: example.argument("tld"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            tld: example.argument("tld"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -286,10 +286,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getTld", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getTld(
-                    tld: example.argument("tld"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getTld(
+                tld: example.argument("tld"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -297,10 +297,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTldPrice")
         let actual = try await client.domainsRegistrar.getTldPrice(
-                    tld: example.argument("tld"),
-                    years: "years",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            tld: example.argument("tld"),
+            years: "years",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -308,11 +308,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getTldPrice", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.getTldPrice(
-                    tld: example.argument("tld"),
-                    years: "years",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.getTldPrice(
+                tld: example.argument("tld"),
+                years: "years",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -320,12 +320,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("renewDomain")
         let actual = try await client.domainsRegistrar.renewDomain(
-                    domain: example.argument("domain"),
-                    years: 1,
-                    expectedPrice: 0.01,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    contactInformation: example.argument("contactInformation")
-                )
+            domain: example.argument("domain"),
+            years: 1,
+            expectedPrice: 0.01,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            contactInformation: example.argument("contactInformation")
+        )
         try example.expect(actual)
     }
 
@@ -333,13 +333,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("renewDomain", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.renewDomain(
-                    domain: example.argument("domain"),
-                    years: 1,
-                    expectedPrice: 0.01,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    contactInformation: example.argument("contactInformation")
-                )
+            try await client.domainsRegistrar.renewDomain(
+                domain: example.argument("domain"),
+                years: 1,
+                expectedPrice: 0.01,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                contactInformation: example.argument("contactInformation")
+            )
         }
     }
 
@@ -347,9 +347,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchDomains")
         let actual = try await client.domainsRegistrar.searchDomains(
-                    domains: example.argument("domains"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domains: example.argument("domains"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -357,10 +357,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("searchDomains", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.searchDomains(
-                    domains: example.argument("domains"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.searchDomains(
+                domains: example.argument("domains"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -368,14 +368,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("transferInDomain")
         let actual = try await client.domainsRegistrar.transferInDomain(
-                    domain: example.argument("domain"),
-                    authCode: "authCode",
-                    autoRenew: false,
-                    years: 1,
-                    expectedPrice: 0.01,
-                    contactInformation: example.argument("contactInformation"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            authCode: "authCode",
+            autoRenew: false,
+            years: 1,
+            expectedPrice: 0.01,
+            contactInformation: example.argument("contactInformation"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
         try example.expect(actual)
     }
 
@@ -383,15 +383,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("transferInDomain", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.transferInDomain(
-                    domain: example.argument("domain"),
-                    authCode: "authCode",
-                    autoRenew: false,
-                    years: 1,
-                    expectedPrice: 0.01,
-                    contactInformation: example.argument("contactInformation"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.transferInDomain(
+                domain: example.argument("domain"),
+                authCode: "authCode",
+                autoRenew: false,
+                years: 1,
+                expectedPrice: 0.01,
+                contactInformation: example.argument("contactInformation"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -399,21 +399,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDomainAutoRenew")
         _ = try await client.domainsRegistrar.updateDomainAutoRenew(
-                    domain: example.argument("domain"),
-                    autoRenew: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            autoRenew: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
     }
 
     func testUpdateDomainAutoRenew400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateDomainAutoRenew", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.updateDomainAutoRenew(
-                    domain: example.argument("domain"),
-                    autoRenew: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.updateDomainAutoRenew(
+                domain: example.argument("domain"),
+                autoRenew: false,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 
@@ -421,21 +421,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDomainNameservers")
         _ = try await client.domainsRegistrar.updateDomainNameservers(
-                    domain: example.argument("domain"),
-                    nameservers: example.argument("nameservers"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            domain: example.argument("domain"),
+            nameservers: example.argument("nameservers"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+        )
     }
 
     func testUpdateDomainNameservers400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateDomainNameservers", "400")
         await example.expectError(400) {
-        try await client.domainsRegistrar.updateDomainNameservers(
-                    domain: example.argument("domain"),
-                    nameservers: example.argument("nameservers"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
-                )
+            try await client.domainsRegistrar.updateDomainNameservers(
+                domain: example.argument("domain"),
+                nameservers: example.argument("nameservers"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            )
         }
     }
 }

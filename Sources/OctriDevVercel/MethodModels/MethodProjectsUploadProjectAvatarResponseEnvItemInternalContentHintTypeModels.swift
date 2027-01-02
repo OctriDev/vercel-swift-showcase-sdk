@@ -27,24 +27,24 @@ public struct RemoveProjectEnvResponseWithoutSystemContentHintPostgresUser: Coda
     public init(storeId: String, type: RemoveProjectEnvResponseWithoutSystemContentHintPostgresUserType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithoutSystemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RemoveProjectEnvResponseWithoutSystemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RemoveProjectEnvResponseWithoutSystemContentHintPostgresUser {
-    public init(from decoder: Decoder) throws {
+public extension RemoveProjectEnvResponseWithoutSystemContentHintPostgresUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithoutSystemContentHintPostgresUserType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RemoveProjectEnvResponseWithoutSystemContentHintPostgresUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -77,24 +77,24 @@ public struct RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken: C
     public init(storeId: String, type: RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteTokenType) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken {
-    public init(from decoder: Decoder) throws {
+public extension RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteTokenType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -133,11 +133,11 @@ public struct DeleteProjectAvatarResponseAliasItemDeploymentAliasError: Codable,
     }
 }
 
-extension DeleteProjectAvatarResponseAliasItemDeploymentAliasError {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseAliasItemDeploymentAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -156,11 +156,11 @@ public struct UploadProjectAvatarResponseConnectConfigurationsItemAws: Codable, 
     }
 }
 
-extension UploadProjectAvatarResponseConnectConfigurationsItemAws {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseConnectConfigurationsItemAws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subnetIds = try container.sdkDecodeRequired(.subnetIds)
-        self.securityGroupId = try container.sdkDecodeIfPresent(.securityGroupId)
+        subnetIds = try container.sdkDecodeRequired(.subnetIds)
+        securityGroupId = try container.sdkDecodeIfPresent(.securityGroupId)
     }
 }
 
@@ -205,15 +205,15 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValue {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityRulesetsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
-        self.bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        action = try container.sdkDecodeRequired(.action)
+        actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
+        bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 
@@ -298,35 +298,35 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
         self.projectOwnerId = projectOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlabType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlabType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlab {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlab {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
-        self.projectNamespace = try container.sdkDecodeRequired(.projectNamespace)
-        self.projectNameWithNamespace = try container.sdkDecodeRequired(.projectNameWithNamespace)
-        self.projectUrl = try container.sdkDecodeRequired(.projectUrl)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.projectOwnerId = try container.sdkDecodeIfPresent(.projectOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlabType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
+        projectNamespace = try container.sdkDecodeRequired(.projectNamespace)
+        projectNameWithNamespace = try container.sdkDecodeRequired(.projectNameWithNamespace)
+        projectUrl = try container.sdkDecodeRequired(.projectUrl)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        projectOwnerId = try container.sdkDecodeIfPresent(.projectOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemLinkGitlabType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -366,10 +366,10 @@ public struct DeleteProjectAvatarResponseBlobs: Codable, Sendable {
     }
 }
 
-extension DeleteProjectAvatarResponseBlobs {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseBlobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
+        isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
     }
 }
 
@@ -383,7 +383,6 @@ public indirect enum UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCust
 }
 
 extension UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFrom: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -403,8 +402,10 @@ extension UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItem
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value): try container.encode(value)
-        case let .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value): try container.encode(value)
+        case let .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value): try container
+            .encode(value)
+        case let .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value): try container
+            .encode(value)
         }
     }
 }
@@ -413,11 +414,11 @@ extension UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItem
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs.self,
-            as: Self.updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs
+            as: updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs
         )
         closest.offer(
             UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset.self,
-            as: Self.updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset
+            as: updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset
         )
     }
 }
@@ -427,12 +428,12 @@ extension UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItem
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs.self
         ) {
-            return             .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value)
+            return .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset.self
         ) {
-            return             .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value)
+            return .updateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value)
         }
         return nil
     }
@@ -464,13 +465,13 @@ public struct CreateProjectResponseSecurityRulesetsValueRateLimit: Codable, Send
     }
 }
 
-extension CreateProjectResponseSecurityRulesetsValueRateLimit {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponseSecurityRulesetsValueRateLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algo = try container.sdkDecodeRequired(.algo)
-        self.keys = try container.sdkDecodeRequired(.keys)
-        self.limit = try container.sdkDecodeRequired(.limit)
-        self.window = try container.sdkDecodeRequired(.window)
+        algo = try container.sdkDecodeRequired(.algo)
+        keys = try container.sdkDecodeRequired(.keys)
+        limit = try container.sdkDecodeRequired(.limit)
+        window = try container.sdkDecodeRequired(.window)
     }
 }
 
@@ -495,8 +496,8 @@ public struct GetProjectTraceResponse: Codable, Sendable {
     }
 }
 
-extension GetProjectTraceResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectTraceResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.trace = try container.sdkDecodeRequired(.trace)
     }

@@ -19,7 +19,7 @@ enum EnvironmentCommands: CommandGroup {
                 "--exclude-ids",
                 "--exclude-project-id",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListSharedEnvVariable
         ),

@@ -17,12 +17,13 @@ enum ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperi
         config: ClientConfig
     ) async throws {
         try await printAnswer(
-            MarketplaceMethods.replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-                config: config,
-                integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
-                resourceId: arguments.requiredString("--resource-id"),
-                data: arguments.requiredDecoded("--data", as: [String: JSONValue].self)
-            )
+            MarketplaceMethods
+                .replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                    config: config,
+                    integrationConfigurationId: arguments.requiredString("--integration-configuration-id"),
+                    resourceId: arguments.requiredString("--resource-id"),
+                    data: arguments.requiredDecoded("--data", as: [String: JSONValue].self)
+                )
         )
     }
 }

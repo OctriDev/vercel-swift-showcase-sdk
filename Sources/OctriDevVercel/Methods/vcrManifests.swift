@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Uploads an image manifest to a Docker repository and associates it with the specified tag or digest reference.
     /// Use this operation to push a manifest after uploading its referenced blobs. The server computes the manifest
     /// digest and returns it in the `Docker-Content-Digest` header.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - reference: Manifest reference: a tag or digest.
-    public static func replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    static func replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -54,7 +54,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/manifests/",
-                sdkPathParameter("reference", reference)
+                sdkPathParameter("reference", reference),
             ].joined(),
             config: config,
             decoder: .json,

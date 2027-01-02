@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension GlobalConfigMethods {
+public extension GlobalConfigMethods {
     /// Retrieves a specific item from a Global Config. Use `edgeConfigId` to select the configuration and
     /// `edgeConfigItemKey` to identify the item; `edgeConfigId` must begin with `ecfg_`.
     ///
@@ -16,7 +16,7 @@ extension GlobalConfigMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getEdgeConfigItem(
+    static func getEdgeConfigItem(
         config: ClientConfig,
         edgeConfigId: String,
         edgeConfigItemKey: String,
@@ -32,13 +32,14 @@ extension GlobalConfigMethods {
                 "/v1/global-config/",
                 sdkPathParameter("edgeConfigId", edgeConfigId),
                 "/item/",
-                sdkPathParameter("edgeConfigItemKey", edgeConfigItemKey)
+                sdkPathParameter("edgeConfigItemKey", edgeConfigItemKey),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getEdgeConfigItem", options: requestOptions)
+            ], decoder: .json, operationId: "getEdgeConfigItem", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

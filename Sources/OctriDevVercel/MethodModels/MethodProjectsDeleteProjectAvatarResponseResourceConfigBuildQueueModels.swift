@@ -19,10 +19,10 @@ public struct DeleteProjectAvatarResponseResourceConfigBuildQueue: Codable, Send
     }
 }
 
-extension DeleteProjectAvatarResponseResourceConfigBuildQueue {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseResourceConfigBuildQueue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -45,7 +45,6 @@ public indirect enum UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValu
 }
 
 extension UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -65,8 +64,10 @@ extension UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo: Co
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs(value): try container.encode(value)
-        case let .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset(value): try container.encode(value)
+        case let .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs(value): try container
+            .encode(value)
+        case let .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset(value): try container
+            .encode(value)
         }
     }
 }
@@ -75,11 +76,11 @@ extension UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs.self,
-            as: Self.updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs
+            as: updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs
         )
         closest.offer(
             UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset.self,
-            as: Self.updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset
+            as: updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset
         )
     }
 }
@@ -89,12 +90,12 @@ extension UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemTo {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs.self
         ) {
-            return             .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs(value)
+            return .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithSlugs(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset.self
         ) {
-            return             .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset(value)
+            return .updateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItemToWithPreset(value)
         }
         return nil
     }
@@ -127,12 +128,12 @@ public struct DeleteProjectAvatarResponseRollbackDescription: Codable, Sendable 
     }
 }
 
-extension DeleteProjectAvatarResponseRollbackDescription {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseRollbackDescription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.username = try container.sdkDecodeRequired(.username)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeRequired(.description)
+        userId = try container.sdkDecodeRequired(.userId)
+        username = try container.sdkDecodeRequired(.username)
     }
 }

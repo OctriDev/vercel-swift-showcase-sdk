@@ -18,7 +18,6 @@ public indirect enum PropertyKey: Sendable {
 }
 
 extension PropertyKey: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -78,12 +77,12 @@ public struct InvalidAdditionalContactInfo: Codable, Sendable {
     }
 }
 
-extension InvalidAdditionalContactInfo {
-    public init(from decoder: Decoder) throws {
+public extension InvalidAdditionalContactInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -105,12 +104,12 @@ public struct BadRequest: Codable, Sendable {
     }
 }
 
-extension BadRequest {
-    public init(from decoder: Decoder) throws {
+public extension BadRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -135,13 +134,13 @@ public struct Unauthorized: Codable, Sendable {
     }
 }
 
-extension Unauthorized {
-    public init(from decoder: Decoder) throws {
+public extension Unauthorized {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
@@ -161,11 +160,11 @@ public struct HttpApiDecodeError: Codable, Sendable {
     }
 }
 
-extension HttpApiDecodeError {
-    public init(from decoder: Decoder) throws {
+public extension HttpApiDecodeError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issues = try container.sdkDecodeRequired(.issues)
-        self.message = try container.sdkDecodeRequired(.message)
+        issues = try container.sdkDecodeRequired(.issues)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -188,12 +187,12 @@ public struct AdditionalContactInfoRequired: Codable, Sendable {
     }
 }
 
-extension AdditionalContactInfoRequired {
-    public init(from decoder: Decoder) throws {
+public extension AdditionalContactInfoRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -216,12 +215,12 @@ public struct EmojiTldNotSupported: Codable, Sendable {
     }
 }
 
-extension EmojiTldNotSupported {
-    public init(from decoder: Decoder) throws {
+public extension EmojiTldNotSupported {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -241,11 +240,11 @@ public struct PropertyKeySymbol: Codable, Sendable {
     }
 }
 
-extension PropertyKeySymbol {
-    public init(from decoder: Decoder) throws {
+public extension PropertyKeySymbol {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tag = try container.sdkDecodeRequired(.tag)
-        self.key = try container.sdkDecodeRequired(.key)
+        tag = try container.sdkDecodeRequired(.tag)
+        key = try container.sdkDecodeRequired(.key)
     }
 }
 
@@ -264,17 +263,17 @@ public struct Forbidden: Codable, Sendable {
         self.status = status
         self.code = code
         self.message = message
-            try sdkValidateRawEnum("code", self.code, ForbiddenCode.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("code", self.code, ForbiddenCode.allCases.map(\.rawValue))
     }
 }
 
-extension Forbidden {
-    public init(from decoder: Decoder) throws {
+public extension Forbidden {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-            try sdkValidateRawEnum("code", self.code, ForbiddenCode.allCases.map(\.rawValue))
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        try sdkValidateRawEnum("code", code, ForbiddenCode.allCases.map(\.rawValue))
     }
 }
 
@@ -297,12 +296,12 @@ public struct ExpectedPriceMismatch: Codable, Sendable {
     }
 }
 
-extension ExpectedPriceMismatch {
-    public init(from decoder: Decoder) throws {
+public extension ExpectedPriceMismatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -325,12 +324,12 @@ public struct LanguageCodeRequired: Codable, Sendable {
     }
 }
 
-extension LanguageCodeRequired {
-    public init(from decoder: Decoder) throws {
+public extension LanguageCodeRequired {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -352,12 +351,12 @@ public struct InternalServerError: Codable, Sendable {
     }
 }
 
-extension InternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension InternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -379,11 +378,11 @@ public struct Issue: Codable, Sendable {
     }
 }
 
-extension Issue {
-    public init(from decoder: Decoder) throws {
+public extension Issue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.message = try container.sdkDecodeRequired(.message)
+        path = try container.sdkDecodeRequired(.path)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 

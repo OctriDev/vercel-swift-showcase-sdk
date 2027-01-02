@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Searches task logs across multiple invocation attempts and returns only invocations and tasks with matching
     /// lines. Supply up to 50 unique invocation attempts in `invocation` and a search string in `search`; matching is
     /// case-insensitive. When more than 1,000 lines match, the response keeps the newest lines.
@@ -23,7 +23,7 @@ extension VercelCiMethods {
     ///   - level: Only return log lines with one of these levels.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func searchVercelCiLogs(
+    static func searchVercelCiLogs(
         config: ClientConfig,
         invocation: [String],
         search: String,
@@ -36,7 +36,7 @@ extension VercelCiMethods {
 
         try validateLength("search", search, max: 256)
 
-        if let level = level {
+        if let level {
             try validateItems("level", level, min: 1)
         }
 
@@ -58,8 +58,9 @@ extension VercelCiMethods {
                 "401": SearchVercelCiLogsUnauthorizedError.self,
                 "403": SearchVercelCiLogsPermissionDeniedError.self,
                 "429": SearchVercelCiLogsRateLimitError.self,
-                "500": SearchVercelCiLogsInternalServerError.self
-            ])
+                "500": SearchVercelCiLogsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

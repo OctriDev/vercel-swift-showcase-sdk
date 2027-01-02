@@ -11,7 +11,6 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreCapabilitiesSecret
 }
 
 extension CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
@@ -30,7 +29,8 @@ extension CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation: C
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationObject(value): try container.encode(value)
+        case let .createIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationObject(value): try container
+            .encode(value)
         case let .boolValue(value): try container.encode(value)
         }
     }
@@ -44,7 +44,6 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreProductCapabilitie
 }
 
 extension CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
@@ -63,7 +62,8 @@ extension CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRota
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotationObject(value): try container.encode(value)
+        case let .createIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotationObject(value): try container
+            .encode(value)
         case let .boolValue(value): try container.encode(value)
         }
     }
@@ -77,7 +77,6 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreProductIntegration
 }
 
 extension CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
@@ -118,11 +117,11 @@ public struct CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotatio
     }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxDelayHours = try container.sdkDecodeRequired(.maxDelayHours)
-        self.customRotationWarning = try container.sdkDecodeIfPresent(.customRotationWarning)
+        maxDelayHours = try container.sdkDecodeRequired(.maxDelayHours)
+        customRotationWarning = try container.sdkDecodeIfPresent(.customRotationWarning)
     }
 }
 
@@ -142,11 +141,11 @@ public struct CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabil
     }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotationObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxDelayHours = try container.sdkDecodeRequired(.maxDelayHours)
-        self.customRotationWarning = try container.sdkDecodeIfPresent(.customRotationWarning)
+        maxDelayHours = try container.sdkDecodeRequired(.maxDelayHours)
+        customRotationWarning = try container.sdkDecodeIfPresent(.customRotationWarning)
     }
 }
 
@@ -165,10 +164,10 @@ public struct CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecret
     }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotationObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotationObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxDelayHours = try container.sdkDecodeRequired(.maxDelayHours)
-        self.customRotationWarning = try container.sdkDecodeIfPresent(.customRotationWarning)
+        maxDelayHours = try container.sdkDecodeRequired(.maxDelayHours)
+        customRotationWarning = try container.sdkDecodeIfPresent(.customRotationWarning)
     }
 }

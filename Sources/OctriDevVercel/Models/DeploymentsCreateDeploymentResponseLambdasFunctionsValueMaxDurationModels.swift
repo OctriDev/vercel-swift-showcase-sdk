@@ -9,7 +9,6 @@ public indirect enum CreateDeploymentResponseLambdasFunctionsValueMaxDuration: S
 }
 
 extension CreateDeploymentResponseLambdasFunctionsValueMaxDuration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -53,7 +52,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesExperimentalServices
 }
 
 extension CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesItemWithCaseSensitiveHasItemWithKeyValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -61,9 +59,13 @@ extension CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesIte
             return
         }
         if let value = try? container.decode(
-            CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObject.self
+            CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObject
+                .self
         ) {
-            self = .createDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObject(value)
+            self =
+                .createDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObject(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -73,7 +75,9 @@ extension CreateDeploymentResponseLambdasServicesExperimentalServicesV2RoutesIte
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .createDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObject(value):
+        case let .createDeploymentResponseLambdasServicesExperimentalServicesV2RoutesWithCaseSensitiveHasItemWithKeyValueObject(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -129,16 +133,16 @@ public struct CreateDeploymentResponseWithoutBootedAtDuration: Codable, Sendable
     }
 }
 
-extension CreateDeploymentResponseWithoutBootedAtDuration {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseWithoutBootedAtDuration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.endTimeCapped = try container.sdkDecodeIfPresent(.endTimeCapped)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.timeForBilling = try container.sdkDecodeIfPresent(.timeForBilling)
-        self.timeToContainerExit = try container.sdkDecodeIfPresent(.timeToContainerExit)
-        self.timeToContainerExitCapped = try container.sdkDecodeIfPresent(.timeToContainerExitCapped)
-        self.timeToReady = try container.sdkDecodeIfPresent(.timeToReady)
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        endTimeCapped = try container.sdkDecodeIfPresent(.endTimeCapped)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        timeForBilling = try container.sdkDecodeIfPresent(.timeForBilling)
+        timeToContainerExit = try container.sdkDecodeIfPresent(.timeToContainerExit)
+        timeToContainerExitCapped = try container.sdkDecodeIfPresent(.timeToContainerExitCapped)
+        timeToReady = try container.sdkDecodeIfPresent(.timeToReady)
     }
 }
 
@@ -204,28 +208,28 @@ public struct CreateDeploymentResponseLambdasFunctionsValue: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentResponseLambdasFunctionsValue {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasFunctionsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.affinity = try container.sdkDecodeIfPresent(.affinity)
-        self.architecture = try container.sdkDecodeIfPresent(.architecture)
-        self.excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
-        self.experimentalTriggers = try container.sdkDecodeIfPresent(.experimentalTriggers)
-        self.functionFailoverRegions = try container.sdkDecodeIfPresent(.functionFailoverRegions)
-        self.includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDuration = try container.sdkDecodeIfPresent(.maxDuration)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.supportsCancellation = try container.sdkDecodeIfPresent(.supportsCancellation)
+        affinity = try container.sdkDecodeIfPresent(.affinity)
+        architecture = try container.sdkDecodeIfPresent(.architecture)
+        excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
+        experimentalTriggers = try container.sdkDecodeIfPresent(.experimentalTriggers)
+        functionFailoverRegions = try container.sdkDecodeIfPresent(.functionFailoverRegions)
+        includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDuration = try container.sdkDecodeIfPresent(.maxDuration)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        supportsCancellation = try container.sdkDecodeIfPresent(.supportsCancellation)
     }
 }
 
 public typealias CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsList =
     [
-    CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem
-]
+        CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunctionEntrypointsItem
+    ]
 
 /// Set when this build produces a function for schedule entrypoints.
 public struct CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunction: Codable,
@@ -246,16 +250,16 @@ public struct CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2B
     ) throws {
         self.entrypoints = entrypoints
         self.outputPath = outputPath
-            try validateItems("entrypoints", self.entrypoints, min: 1, max: nil)
+        try validateItems("entrypoints", self.entrypoints, min: 1, max: nil)
     }
 }
 
-extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunction {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigScheduleFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.entrypoints = try container.sdkDecodeRequired(.entrypoints)
-        self.outputPath = try container.sdkDecodeRequired(.outputPath)
-            try validateItems("entrypoints", self.entrypoints, min: 1, max: nil)
+        entrypoints = try container.sdkDecodeRequired(.entrypoints)
+        outputPath = try container.sdkDecodeRequired(.outputPath)
+        try validateItems("entrypoints", entrypoints, min: 1, max: nil)
     }
 }
 
@@ -272,10 +276,10 @@ public struct CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransfor
     }
 }
 
-extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemWithTargetTarget {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveTransformsItemWithTargetTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
+        key = try container.sdkDecodeRequired(.key)
     }
 }
 
@@ -302,12 +306,12 @@ public struct CreateDeploymentRequestFilesItemUploadedFile: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentRequestFilesItemUploadedFile {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentRequestFilesItemUploadedFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.file = try container.sdkDecodeRequired(.file)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.size = try container.sdkDecodeIfPresent(.size)
+        file = try container.sdkDecodeRequired(.file)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        size = try container.sdkDecodeIfPresent(.size)
     }
 }
 
@@ -325,10 +329,10 @@ public struct CreateDeploymentResponseLambdasCustomEnvironmentWithOnlyId: Codabl
     }
 }
 
-extension CreateDeploymentResponseLambdasCustomEnvironmentWithOnlyId {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasCustomEnvironmentWithOnlyId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -382,29 +386,31 @@ public struct CreateDeploymentResponseLambdasServicesExperimentalServicesConfigF
         self.maxConcurrency = maxConcurrency
         self.maxDeliveries = maxDeliveries
         self.retryAfterSeconds = retryAfterSeconds
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consumer = try container.sdkDecodeRequired(.consumer)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
-        self.retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1betaType.allCases.map(\.rawValue)
-            )
+        consumer = try container.sdkDecodeRequired(.consumer)
+        topic = try container.sdkDecodeRequired(.topic)
+        type = try container.sdkDecodeRequired(.type)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
+        retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -427,11 +433,11 @@ public struct CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2H
     }
 }
 
-extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHost {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -465,13 +471,13 @@ public struct CreateDeploymentResponseLambdasAttributionGitUser: Codable, Sendab
     }
 }
 
-extension CreateDeploymentResponseLambdasAttributionGitUser {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasAttributionGitUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeRequired(.id)
+        login = try container.sdkDecodeRequired(.login)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -496,12 +502,12 @@ public struct CreateDeploymentRequestGitSourceVercel: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentRequestGitSourceVercel {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentRequestGitSourceVercel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.sha = try container.sdkDecodeRequired(.sha)
+        type = try container.sdkDecodeRequired(.type)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        sha = try container.sdkDecodeRequired(.sha)
     }
 }
 
@@ -562,19 +568,19 @@ public struct CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2H
     }
 }
 
-extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHostValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }

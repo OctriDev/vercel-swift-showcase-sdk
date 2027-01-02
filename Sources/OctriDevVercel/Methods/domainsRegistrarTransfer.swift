@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Transfers a domain to the account from another registrar. Provide the losing registrar's `authCode`, the
     /// transfer term in `years`, the `expectedPrice`, and registrant `contactInformation`; set `autoRenew` to control
     /// future renewals. A 200 response includes the transfer order's `orderId` and links for related actions.
@@ -22,7 +22,7 @@ extension DomainsRegistrarMethods {
     ///     auto-renew for a domain endpoint.
     ///   - years: The number of years to renew the domain for once it is transferred
     ///     in. This must be a valid number of transfer years for the TLD.
-    public static func transferInDomain(
+    static func transferInDomain(
         config: ClientConfig,
         domain: DomainName,
         authCode: String,
@@ -59,8 +59,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": TransferInDomainPermissionDeniedError.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -68,7 +69,7 @@ extension DomainsRegistrarMethods {
     /// domain transfer. The response reports the transfer's current state.
     ///
     /// Get the transfer status for a domain
-    public static func getDomainTransferIn(
+    static func getDomainTransferIn(
         config: ClientConfig,
         domain: DomainName,
         teamId: String? = nil,
@@ -90,8 +91,9 @@ extension DomainsRegistrarMethods {
                 "403": GetDomainTransferInPermissionDeniedError.self,
                 "404": NotFound.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -105,10 +107,10 @@ struct TransferInDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.authCode, forKey: SdkCodingKey("authCode"))
-        try keyedContainer.encode(self.autoRenew, forKey: SdkCodingKey("autoRenew"))
-        try keyedContainer.encode(self.years, forKey: SdkCodingKey("years"))
-        try keyedContainer.encode(self.expectedPrice, forKey: SdkCodingKey("expectedPrice"))
-        try keyedContainer.encode(self.contactInformation, forKey: SdkCodingKey("contactInformation"))
+        try keyedContainer.encode(authCode, forKey: SdkCodingKey("authCode"))
+        try keyedContainer.encode(autoRenew, forKey: SdkCodingKey("autoRenew"))
+        try keyedContainer.encode(years, forKey: SdkCodingKey("years"))
+        try keyedContainer.encode(expectedPrice, forKey: SdkCodingKey("expectedPrice"))
+        try keyedContainer.encode(contactInformation, forKey: SdkCodingKey("contactInformation"))
     }
 }

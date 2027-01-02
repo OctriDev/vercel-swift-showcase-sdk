@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnvironmentMethods {
+public extension EnvironmentMethods {
     /// Updates one or more shared environment variables for a team. Provide an `updates` object keyed by environment
     /// variable IDs, with each value containing the changes to apply. The response separates updated variables from
     /// entries that failed.
@@ -19,7 +19,7 @@ extension EnvironmentMethods {
     ///     key name) and the value is the update to apply
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateSharedEnvVariable(
+    static func updateSharedEnvVariable(
         config: ClientConfig,
         updates: [String: UpdateSharedEnvVariableRequestBodyUpdatesValue],
         teamId: String? = nil,
@@ -35,7 +35,8 @@ extension EnvironmentMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateSharedEnvVariable", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateSharedEnvVariable", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension EnvironmentMethods {
     ///   - ids: IDs of the Shared Environment Variables to delete
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteSharedEnvVariable(
+    static func deleteSharedEnvVariable(
         config: ClientConfig,
         ids: [String],
         teamId: String? = nil,
@@ -65,7 +66,8 @@ extension EnvironmentMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "deleteSharedEnvVariable", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "deleteSharedEnvVariable", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -75,7 +77,7 @@ struct UpdateSharedEnvVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.updates, forKey: SdkCodingKey("updates"))
+        try keyedContainer.encode(updates, forKey: SdkCodingKey("updates"))
     }
 }
 
@@ -84,6 +86,6 @@ struct DeleteSharedEnvVariableRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ids, forKey: SdkCodingKey("ids"))
+        try keyedContainer.encode(ids, forKey: SdkCodingKey("ids"))
     }
 }

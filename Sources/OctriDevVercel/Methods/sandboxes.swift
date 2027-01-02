@@ -9,8 +9,8 @@ import Foundation
 
 public enum SandboxesMethods {}
 
-extension SandboxesMethods {
-    public struct ListNamedSandboxesOptions: Codable, Sendable {
+public extension SandboxesMethods {
+    struct ListNamedSandboxesOptions: Codable, Sendable {
         public var project: String?
         public var limit: Double?
         public var sortBy: ListNamedSandboxesSortBy?
@@ -70,7 +70,7 @@ extension SandboxesMethods {
     ///     is supported at a time.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listNamedSandboxes(
+    static func listNamedSandboxes(
         config: ClientConfig,
         options: ListNamedSandboxesOptions,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("tags", object: options.tags, style: "form", explode: true),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listNamedSandboxes", options: requestOptions)
+            ], decoder: .json, operationId: "listNamedSandboxes", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -121,7 +122,7 @@ extension SandboxesMethods {
     ///     is supported at a time.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listNamedSandboxesPaginated(
+    static func listNamedSandboxesPaginated(
         config: ClientConfig,
         options: ListNamedSandboxesOptions,
         requestOptions: RequestOptions? = nil
@@ -129,13 +130,13 @@ extension SandboxesMethods {
         sdkItems(listNamedSandboxesPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListNamedSandboxesPage: Sendable {
+    struct ListNamedSandboxesPage: Sendable {
         public let data: ListNamedSandboxesResponse
         public let items: [NamedSandbox]
         public let hasMore: Bool
     }
 
-    public static func listNamedSandboxesPages(
+    static func listNamedSandboxesPages(
         config: ClientConfig,
         options: ListNamedSandboxesOptions,
         requestOptions: RequestOptions? = nil
@@ -152,11 +153,17 @@ extension SandboxesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.sandboxes
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.pagination.next ?? "").isEmpty
                 pageContinuation.yield(ListNamedSandboxesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

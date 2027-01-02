@@ -5,68 +5,68 @@ import Foundation
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithSlackConfigured(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithSlackConfigured.self, as: Self.userEventPayloadWithSlackConfigured)
-        closest.offer(UserEventPayloadWithActionArchived.self, as: Self.userEventPayloadWithActionArchived)
-        closest.offer(UserEventPayloadWithState.self, as: Self.userEventPayloadWithState)
-        closest.offer(UserEventPayloadWithActionAdded.self, as: Self.userEventPayloadWithActionAdded)
-        closest.offer(UserEventPayloadRead.self, as: Self.userEventPayloadRead)
-        closest.offer(UserEventPayloadWithPolicyId.self, as: Self.userEventPayloadWithPolicyId)
+        closest.offer(UserEventPayloadWithSlackConfigured.self, as: userEventPayloadWithSlackConfigured)
+        closest.offer(UserEventPayloadWithActionArchived.self, as: userEventPayloadWithActionArchived)
+        closest.offer(UserEventPayloadWithState.self, as: userEventPayloadWithState)
+        closest.offer(UserEventPayloadWithActionAdded.self, as: userEventPayloadWithActionAdded)
+        closest.offer(UserEventPayloadRead.self, as: userEventPayloadRead)
+        closest.offer(UserEventPayloadWithPolicyId.self, as: userEventPayloadWithPolicyId)
         closest.offer(
             UserEventPayloadWithOnlyBoardIdAndOperationId.self,
-            as: Self.userEventPayloadWithOnlyBoardIdAndOperationId
+            as: userEventPayloadWithOnlyBoardIdAndOperationId
         )
-        closest.offer(UserEventPayloadWithSpaceIdWithoutFields.self, as: Self.userEventPayloadWithSpaceIdWithoutFields)
+        closest.offer(UserEventPayloadWithSpaceIdWithoutFields.self, as: userEventPayloadWithSpaceIdWithoutFields)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithFields(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithFields.self, as: Self.userEventPayloadWithFields)
-        closest.offer(UserEventPayloadWithVisibilityPrivate.self, as: Self.userEventPayloadWithVisibilityPrivate)
-        closest.offer(UserEventPayloadWithSchemaId.self, as: Self.userEventPayloadWithSchemaId)
-        closest.offer(UserEventPayloadWithAccountRequestId.self, as: Self.userEventPayloadWithAccountRequestId)
+        closest.offer(UserEventPayloadWithFields.self, as: userEventPayloadWithFields)
+        closest.offer(UserEventPayloadWithVisibilityPrivate.self, as: userEventPayloadWithVisibilityPrivate)
+        closest.offer(UserEventPayloadWithSchemaId.self, as: userEventPayloadWithSchemaId)
+        closest.offer(UserEventPayloadWithAccountRequestId.self, as: userEventPayloadWithAccountRequestId)
         closest.offer(
             UserEventPayloadWithOnlyTeamIdAndProviderAndProviderAccountAndStripeAccountAndStripeOrganisation.self,
-            as: Self.userEventPayloadWithOnlyTeamIdAndProviderAndProviderAccountAndStripeAccountAndStripeOrganisation
+            as: userEventPayloadWithOnlyTeamIdAndProviderAndProviderAccountAndStripeAccountAndStripeOrganisation
         )
-        closest.offer(UserEventPayloadWithTeamSlugAndProvider.self, as: Self.userEventPayloadWithTeamSlugAndProvider)
-        closest.offer(UserEventPayloadWithBlockCode.self, as: Self.userEventPayloadWithBlockCode)
+        closest.offer(UserEventPayloadWithTeamSlugAndProvider.self, as: userEventPayloadWithTeamSlugAndProvider)
+        closest.offer(UserEventPayloadWithBlockCode.self, as: userEventPayloadWithBlockCode)
         closest.offer(
             UserEventPayloadWithResourceIdAndProjectName.self,
-            as: Self.userEventPayloadWithResourceIdAndProjectName
+            as: userEventPayloadWithResourceIdAndProjectName
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadAdmin(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadAdmin.self, as: Self.userEventPayloadAdmin)
-        closest.offer(UserEventPayloadWithFromPlan.self, as: Self.userEventPayloadWithFromPlan)
-        closest.offer(UserEventPayloadWithOnlyAccessPolicy.self, as: Self.userEventPayloadWithOnlyAccessPolicy)
+        closest.offer(UserEventPayloadAdmin.self, as: userEventPayloadAdmin)
+        closest.offer(UserEventPayloadWithFromPlan.self, as: userEventPayloadWithFromPlan)
+        closest.offer(UserEventPayloadWithOnlyAccessPolicy.self, as: userEventPayloadWithOnlyAccessPolicy)
         closest.offer(
             UserEventPayloadWithOnlyAccessPolicyAndPreviousName.self,
-            as: Self.userEventPayloadWithOnlyAccessPolicyAndPreviousName
+            as: userEventPayloadWithOnlyAccessPolicyAndPreviousName
         )
-        closest.offer(UserEventPayloadWithMember.self, as: Self.userEventPayloadWithMember)
-        closest.offer(UserEventPayloadWithBypassAll.self, as: Self.userEventPayloadWithBypassAll)
-        closest.offer(UserEventPayloadWithOnlyApiKey.self, as: Self.userEventPayloadWithOnlyApiKey)
-        closest.offer(UserEventPayloadWithApiKeyAndChange.self, as: Self.userEventPayloadWithApiKeyAndChange)
+        closest.offer(UserEventPayloadWithMember.self, as: userEventPayloadWithMember)
+        closest.offer(UserEventPayloadWithBypassAll.self, as: userEventPayloadWithBypassAll)
+        closest.offer(UserEventPayloadWithOnlyApiKey.self, as: userEventPayloadWithOnlyApiKey)
+        closest.offer(UserEventPayloadWithApiKeyAndChange.self, as: userEventPayloadWithApiKeyAndChange)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithCommitment(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithCommitment.self, as: Self.userEventPayloadWithCommitment)
-        closest.offer(UserEventPayloadWithScopeTypeApiKey.self, as: Self.userEventPayloadWithScopeTypeApiKey)
-        closest.offer(UserEventPayloadWithUserName.self, as: Self.userEventPayloadWithUserName)
-        closest.offer(UserEventPayloadWithOnlyCredential.self, as: Self.userEventPayloadWithOnlyCredential)
-        closest.offer(UserEventPayloadWithChanged.self, as: Self.userEventPayloadWithChanged)
+        closest.offer(UserEventPayloadWithCommitment.self, as: userEventPayloadWithCommitment)
+        closest.offer(UserEventPayloadWithScopeTypeApiKey.self, as: userEventPayloadWithScopeTypeApiKey)
+        closest.offer(UserEventPayloadWithUserName.self, as: userEventPayloadWithUserName)
+        closest.offer(UserEventPayloadWithOnlyCredential.self, as: userEventPayloadWithOnlyCredential)
+        closest.offer(UserEventPayloadWithChanged.self, as: userEventPayloadWithChanged)
         closest.offer(
             UserEventPayloadWithOnlyEnabledAndEnabledFalse.self,
-            as: Self.userEventPayloadWithOnlyEnabledAndEnabledFalse
+            as: userEventPayloadWithOnlyEnabledAndEnabledFalse
         )
-        closest.offer(UserEventPayloadWithPurchaseIntentId.self, as: Self.userEventPayloadWithPurchaseIntentId)
-        closest.offer(UserEventPayloadWithOnlyAddedAndRemoved.self, as: Self.userEventPayloadWithOnlyAddedAndRemoved)
+        closest.offer(UserEventPayloadWithPurchaseIntentId.self, as: userEventPayloadWithPurchaseIntentId)
+        closest.offer(UserEventPayloadWithOnlyAddedAndRemoved.self, as: userEventPayloadWithOnlyAddedAndRemoved)
     }
 }
 
@@ -74,65 +74,65 @@ extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithPrivateModelProviderSlug(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UserEventPayloadWithPrivateModelProviderSlug.self,
-            as: Self.userEventPayloadWithPrivateModelProviderSlug
+            as: userEventPayloadWithPrivateModelProviderSlug
         )
         closest.offer(
             UserEventPayloadWithPrivateModelWithoutPrivateModelProviderSlug.self,
-            as: Self.userEventPayloadWithPrivateModelWithoutPrivateModelProviderSlug
+            as: userEventPayloadWithPrivateModelWithoutPrivateModelProviderSlug
         )
-        closest.offer(UserEventPayloadWithPrivateProvider.self, as: Self.userEventPayloadWithPrivateProvider)
+        closest.offer(UserEventPayloadWithPrivateProvider.self, as: userEventPayloadWithPrivateProvider)
         closest.offer(
             UserEventPayloadWithModerationPolicyCount.self,
-            as: Self.userEventPayloadWithModerationPolicyCount
+            as: userEventPayloadWithModerationPolicyCount
         )
-        closest.offer(UserEventPayloadWithRegions.self, as: Self.userEventPayloadWithRegions)
-        closest.offer(UserEventPayloadWithRetention.self, as: Self.userEventPayloadWithRetention)
-        closest.offer(UserEventPayloadWithRuleRewriteModel.self, as: Self.userEventPayloadWithRuleRewriteModel)
+        closest.offer(UserEventPayloadWithRegions.self, as: userEventPayloadWithRegions)
+        closest.offer(UserEventPayloadWithRetention.self, as: userEventPayloadWithRetention)
+        closest.offer(UserEventPayloadWithRuleRewriteModel.self, as: userEventPayloadWithRuleRewriteModel)
         closest.offer(
             UserEventPayloadWithOnlyRuleWithoutRuleRewriteModel.self,
-            as: Self.userEventPayloadWithOnlyRuleWithoutRuleRewriteModel
+            as: userEventPayloadWithOnlyRuleWithoutRuleRewriteModel
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithOnlyRuleAndEnabled(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithOnlyRuleAndEnabled.self, as: Self.userEventPayloadWithOnlyRuleAndEnabled)
+        closest.offer(UserEventPayloadWithOnlyRuleAndEnabled.self, as: userEventPayloadWithOnlyRuleAndEnabled)
         closest.offer(
             UserEventPayloadWithOnlyVirtualModelConfig.self,
-            as: Self.userEventPayloadWithOnlyVirtualModelConfig
+            as: userEventPayloadWithOnlyVirtualModelConfig
         )
         closest.offer(
             UserEventPayloadWithOnlyVirtualModelConfigAndChangedFields.self,
-            as: Self.userEventPayloadWithOnlyVirtualModelConfigAndChangedFields
+            as: userEventPayloadWithOnlyVirtualModelConfigAndChangedFields
         )
         closest.offer(
             UserEventPayloadWithEntitlementsAndAccessGroup.self,
-            as: Self.userEventPayloadWithEntitlementsAndAccessGroup
+            as: userEventPayloadWithEntitlementsAndAccessGroup
         )
-        closest.offer(UserEventPayloadWithAuthor.self, as: Self.userEventPayloadWithAuthor)
-        closest.offer(UserEventPayloadWithNextRole.self, as: Self.userEventPayloadWithNextRole)
-        closest.offer(UserEventPayloadWithEntitlementsAdded.self, as: Self.userEventPayloadWithEntitlementsAdded)
+        closest.offer(UserEventPayloadWithAuthor.self, as: userEventPayloadWithAuthor)
+        closest.offer(UserEventPayloadWithNextRole.self, as: userEventPayloadWithNextRole)
+        closest.offer(UserEventPayloadWithEntitlementsAdded.self, as: userEventPayloadWithEntitlementsAdded)
         closest.offer(
             UserEventPayloadWithOptionalAccessGroupName.self,
-            as: Self.userEventPayloadWithOptionalAccessGroupName
+            as: userEventPayloadWithOptionalAccessGroupName
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithOnlyCurrencyAndPrice(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithOnlyCurrencyAndPrice.self, as: Self.userEventPayloadWithOnlyCurrencyAndPrice)
-        closest.offer(UserEventPayloadWithAliasUpdatedAt.self, as: Self.userEventPayloadWithAliasUpdatedAt)
-        closest.offer(UserEventPayloadWithAliasCount.self, as: Self.userEventPayloadWithAliasCount)
-        closest.offer(UserEventPayloadWithNewTeamAndAlias.self, as: Self.userEventPayloadWithNewTeamAndAlias)
-        closest.offer(UserEventPayloadWithAliasId.self, as: Self.userEventPayloadWithAliasId)
+        closest.offer(UserEventPayloadWithOnlyCurrencyAndPrice.self, as: userEventPayloadWithOnlyCurrencyAndPrice)
+        closest.offer(UserEventPayloadWithAliasUpdatedAt.self, as: userEventPayloadWithAliasUpdatedAt)
+        closest.offer(UserEventPayloadWithAliasCount.self, as: userEventPayloadWithAliasCount)
+        closest.offer(UserEventPayloadWithNewTeamAndAlias.self, as: userEventPayloadWithNewTeamAndAlias)
+        closest.offer(UserEventPayloadWithAliasId.self, as: userEventPayloadWithAliasId)
         closest.offer(
             UserEventPayloadWithOptionalEmailAndUsername.self,
-            as: Self.userEventPayloadWithOptionalEmailAndUsername
+            as: userEventPayloadWithOptionalEmailAndUsername
         )
-        closest.offer(UserEventPayloadWithOnlyAlias.self, as: Self.userEventPayloadWithOnlyAlias)
-        closest.offer(UserEventPayloadWithOnlyAliasAndEmail.self, as: Self.userEventPayloadWithOnlyAliasAndEmail)
+        closest.offer(UserEventPayloadWithOnlyAlias.self, as: userEventPayloadWithOnlyAlias)
+        closest.offer(UserEventPayloadWithOnlyAliasAndEmail.self, as: userEventPayloadWithOnlyAliasAndEmail)
     }
 }
 
@@ -142,104 +142,104 @@ extension UserEventPayload {
     ) {
         closest.offer(
             UserEventPayloadWithOptionalAliasIdAndProjectId.self,
-            as: Self.userEventPayloadWithOptionalAliasIdAndProjectId
+            as: userEventPayloadWithOptionalAliasIdAndProjectId
         )
-        closest.offer(UserEventPayloadWithActionRemoved.self, as: Self.userEventPayloadWithActionRemoved)
+        closest.offer(UserEventPayloadWithActionRemoved.self, as: userEventPayloadWithActionRemoved)
         closest.offer(
             UserEventPayloadWithOnlyAliasAndDeploymentUrl.self,
-            as: Self.userEventPayloadWithOnlyAliasAndDeploymentUrl
+            as: userEventPayloadWithOnlyAliasAndDeploymentUrl
         )
         closest.offer(
             UserEventPayloadWithOptionalUserIdAndAliasWithoutAliasId.self,
-            as: Self.userEventPayloadWithOptionalUserIdAndAliasWithoutAliasId
+            as: userEventPayloadWithOptionalUserIdAndAliasWithoutAliasId
         )
         closest.offer(
             UserEventPayloadWithOptionalAliasIdAndUserId.self,
-            as: Self.userEventPayloadWithOptionalAliasIdAndUserId
+            as: userEventPayloadWithOptionalAliasIdAndUserId
         )
-        closest.offer(UserEventPayloadWithScopes.self, as: Self.userEventPayloadWithScopes)
-        closest.offer(UserEventPayloadWithOnlyAppNameAndAppId.self, as: Self.userEventPayloadWithOnlyAppNameAndAppId)
-        closest.offer(UserEventPayloadWithNextScopes.self, as: Self.userEventPayloadWithNextScopes)
+        closest.offer(UserEventPayloadWithScopes.self, as: userEventPayloadWithScopes)
+        closest.offer(UserEventPayloadWithOnlyAppNameAndAppId.self, as: userEventPayloadWithOnlyAppNameAndAppId)
+        closest.offer(UserEventPayloadWithNextScopes.self, as: userEventPayloadWithNextScopes)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithOptionalAfter(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithOptionalAfter.self, as: Self.userEventPayloadWithOptionalAfter)
-        closest.offer(UserEventPayloadWithResources.self, as: Self.userEventPayloadWithResources)
-        closest.offer(UserEventPayloadWithSecretLastFourChars.self, as: Self.userEventPayloadWithSecretLastFourChars)
-        closest.offer(UserEventPayloadWithIssuedBefore.self, as: Self.userEventPayloadWithIssuedBefore)
-        closest.offer(UserEventPayloadWithAttackModeEnabled.self, as: Self.userEventPayloadWithAttackModeEnabled)
-        closest.offer(UserEventPayloadWithAutoExposeSystemEnvs.self, as: Self.userEventPayloadWithAutoExposeSystemEnvs)
-        closest.offer(UserEventPayloadWithOnlyAvatar.self, as: Self.userEventPayloadWithOnlyAvatar)
-        closest.offer(UserEventPayloadWithLineItemCount.self, as: Self.userEventPayloadWithLineItemCount)
+        closest.offer(UserEventPayloadWithOptionalAfter.self, as: userEventPayloadWithOptionalAfter)
+        closest.offer(UserEventPayloadWithResources.self, as: userEventPayloadWithResources)
+        closest.offer(UserEventPayloadWithSecretLastFourChars.self, as: userEventPayloadWithSecretLastFourChars)
+        closest.offer(UserEventPayloadWithIssuedBefore.self, as: userEventPayloadWithIssuedBefore)
+        closest.offer(UserEventPayloadWithAttackModeEnabled.self, as: userEventPayloadWithAttackModeEnabled)
+        closest.offer(UserEventPayloadWithAutoExposeSystemEnvs.self, as: userEventPayloadWithAutoExposeSystemEnvs)
+        closest.offer(UserEventPayloadWithOnlyAvatar.self, as: userEventPayloadWithOnlyAvatar)
+        closest.offer(UserEventPayloadWithLineItemCount.self, as: userEventPayloadWithLineItemCount)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithNewInvoiceId(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithNewInvoiceId.self, as: Self.userEventPayloadWithNewInvoiceId)
-        closest.offer(UserEventPayloadWithOnlySubscriptionId.self, as: Self.userEventPayloadWithOnlySubscriptionId)
+        closest.offer(UserEventPayloadWithNewInvoiceId.self, as: userEventPayloadWithNewInvoiceId)
+        closest.offer(UserEventPayloadWithOnlySubscriptionId.self, as: userEventPayloadWithOnlySubscriptionId)
         closest.offer(
             UserEventPayloadWithOnlyPaymentMethodIdAndSubscriptionId.self,
-            as: Self.userEventPayloadWithOnlyPaymentMethodIdAndSubscriptionId
+            as: userEventPayloadWithOnlyPaymentMethodIdAndSubscriptionId
         )
-        closest.offer(UserEventPayloadWithBrand.self, as: Self.userEventPayloadWithBrand)
-        closest.offer(UserEventPayloadWithChangedFields.self, as: Self.userEventPayloadWithChangedFields)
-        closest.offer(UserEventPayloadWithPlanSlug.self, as: Self.userEventPayloadWithPlanSlug)
-        closest.offer(UserEventPayloadCancelPlan.self, as: Self.userEventPayloadCancelPlan)
-        closest.offer(UserEventPayloadResumePlan.self, as: Self.userEventPayloadResumePlan)
+        closest.offer(UserEventPayloadWithBrand.self, as: userEventPayloadWithBrand)
+        closest.offer(UserEventPayloadWithChangedFields.self, as: userEventPayloadWithChangedFields)
+        closest.offer(UserEventPayloadWithPlanSlug.self, as: userEventPayloadWithPlanSlug)
+        closest.offer(UserEventPayloadCancelPlan.self, as: userEventPayloadCancelPlan)
+        closest.offer(UserEventPayloadResumePlan.self, as: userEventPayloadResumePlan)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadMutate(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadMutate.self, as: Self.userEventPayloadMutate)
-        closest.offer(UserEventPayloadWithProductAliases.self, as: Self.userEventPayloadWithProductAliases)
-        closest.offer(UserEventPayloadWithBulkRedirectsLimit.self, as: Self.userEventPayloadWithBulkRedirectsLimit)
-        closest.offer(UserEventPayloadWithVersionId.self, as: Self.userEventPayloadWithVersionId)
-        closest.offer(UserEventPayloadWithCustomAndCn.self, as: Self.userEventPayloadWithCustomAndCn)
-        closest.offer(UserEventPayloadWithCns.self, as: Self.userEventPayloadWithCns)
+        closest.offer(UserEventPayloadMutate.self, as: userEventPayloadMutate)
+        closest.offer(UserEventPayloadWithProductAliases.self, as: userEventPayloadWithProductAliases)
+        closest.offer(UserEventPayloadWithBulkRedirectsLimit.self, as: userEventPayloadWithBulkRedirectsLimit)
+        closest.offer(UserEventPayloadWithVersionId.self, as: userEventPayloadWithVersionId)
+        closest.offer(UserEventPayloadWithCustomAndCn.self, as: userEventPayloadWithCustomAndCn)
+        closest.offer(UserEventPayloadWithCns.self, as: userEventPayloadWithCns)
         closest.offer(
             UserEventPayloadWithCnAndOptionalIdWithoutCustom.self,
-            as: Self.userEventPayloadWithCnAndOptionalIdWithoutCustom
+            as: userEventPayloadWithCnAndOptionalIdWithoutCustom
         )
-        closest.offer(UserEventPayloadWithNewTeamAndId.self, as: Self.userEventPayloadWithNewTeamAndId)
+        closest.offer(UserEventPayloadWithNewTeamAndId.self, as: userEventPayloadWithNewTeamAndId)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithDst(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithDst.self, as: Self.userEventPayloadWithDst)
-        closest.offer(UserEventPayloadWithCnAndId.self, as: Self.userEventPayloadWithCnAndId)
-        closest.offer(UserEventPayloadWithOnlyCnAndCns.self, as: Self.userEventPayloadWithOnlyCnAndCns)
-        closest.offer(UserEventPayloadWithGitOwnerName.self, as: Self.userEventPayloadWithGitOwnerName)
-        closest.offer(UserEventPayloadWithDocumentId.self, as: Self.userEventPayloadWithDocumentId)
-        closest.offer(UserEventPayloadWithCount.self, as: Self.userEventPayloadWithCount)
-        closest.offer(UserEventPayloadWithOnlyConfiguration.self, as: Self.userEventPayloadWithOnlyConfiguration)
+        closest.offer(UserEventPayloadWithDst.self, as: userEventPayloadWithDst)
+        closest.offer(UserEventPayloadWithCnAndId.self, as: userEventPayloadWithCnAndId)
+        closest.offer(UserEventPayloadWithOnlyCnAndCns.self, as: userEventPayloadWithOnlyCnAndCns)
+        closest.offer(UserEventPayloadWithGitOwnerName.self, as: userEventPayloadWithGitOwnerName)
+        closest.offer(UserEventPayloadWithDocumentId.self, as: userEventPayloadWithDocumentId)
+        closest.offer(UserEventPayloadWithCount.self, as: userEventPayloadWithCount)
+        closest.offer(UserEventPayloadWithOnlyConfiguration.self, as: userEventPayloadWithOnlyConfiguration)
         closest.offer(
             UserEventPayloadWithBuildsEnabledWithoutPassive.self,
-            as: Self.userEventPayloadWithBuildsEnabledWithoutPassive
+            as: userEventPayloadWithBuildsEnabledWithoutPassive
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithPassive(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithPassive.self, as: Self.userEventPayloadWithPassive)
+        closest.offer(UserEventPayloadWithPassive.self, as: userEventPayloadWithPassive)
         closest.offer(
             UserEventPayloadWithOptionalProjectNameAndConfigurationWithoutBuildsEnabled.self,
-            as: Self.userEventPayloadWithOptionalProjectNameAndConfigurationWithoutBuildsEnabled
+            as: userEventPayloadWithOptionalProjectNameAndConfigurationWithoutBuildsEnabled
         )
         closest.offer(
             UserEventPayloadWithNewNameAndConfiguration.self,
-            as: Self.userEventPayloadWithNewNameAndConfiguration
+            as: userEventPayloadWithNewNameAndConfiguration
         )
-        closest.offer(UserEventPayloadWithOptionalHost.self, as: Self.userEventPayloadWithOptionalHost)
-        closest.offer(UserEventPayloadWithOnlyGithubLogin.self, as: Self.userEventPayloadWithOnlyGithubLogin)
-        closest.offer(UserEventPayloadWithHostAndGithubLogin.self, as: Self.userEventPayloadWithHostAndGithubLogin)
-        closest.offer(UserEventPayloadWithOptionalGitlabName.self, as: Self.userEventPayloadWithOptionalGitlabName)
-        closest.offer(UserEventPayloadWithGitlabUserId.self, as: Self.userEventPayloadWithGitlabUserId)
+        closest.offer(UserEventPayloadWithOptionalHost.self, as: userEventPayloadWithOptionalHost)
+        closest.offer(UserEventPayloadWithOnlyGithubLogin.self, as: userEventPayloadWithOnlyGithubLogin)
+        closest.offer(UserEventPayloadWithHostAndGithubLogin.self, as: userEventPayloadWithHostAndGithubLogin)
+        closest.offer(UserEventPayloadWithOptionalGitlabName.self, as: userEventPayloadWithOptionalGitlabName)
+        closest.offer(UserEventPayloadWithGitlabUserId.self, as: userEventPayloadWithGitlabUserId)
     }
 }
 
@@ -247,50 +247,50 @@ extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithOptionalBitbucketName(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UserEventPayloadWithOptionalBitbucketName.self,
-            as: Self.userEventPayloadWithOptionalBitbucketName
+            as: userEventPayloadWithOptionalBitbucketName
         )
-        closest.offer(UserEventPayloadWithBitbucketAccountId.self, as: Self.userEventPayloadWithBitbucketAccountId)
-        closest.offer(UserEventPayloadWithAcceptedTokenCount.self, as: Self.userEventPayloadWithAcceptedTokenCount)
-        closest.offer(UserEventPayloadWithPrevPurchasedAmount.self, as: Self.userEventPayloadWithPrevPurchasedAmount)
+        closest.offer(UserEventPayloadWithBitbucketAccountId.self, as: userEventPayloadWithBitbucketAccountId)
+        closest.offer(UserEventPayloadWithAcceptedTokenCount.self, as: userEventPayloadWithAcceptedTokenCount)
+        closest.offer(UserEventPayloadWithPrevPurchasedAmount.self, as: userEventPayloadWithPrevPurchasedAmount)
         closest.offer(
             UserEventPayloadWithMetricName.self,
-            as: Self.userEventPayloadWithMetricName,
+            as: userEventPayloadWithMetricName,
             keeping: \.additionalProperties
         )
-        closest.offer(UserEventPayloadWithOnlySuffixAndReason.self, as: Self.userEventPayloadWithOnlySuffixAndReason)
-        closest.offer(UserEventPayloadWithStatus.self, as: Self.userEventPayloadWithStatus)
-        closest.offer(UserEventPayloadWithOnlySuffix.self, as: Self.userEventPayloadWithOnlySuffix)
+        closest.offer(UserEventPayloadWithOnlySuffixAndReason.self, as: userEventPayloadWithOnlySuffixAndReason)
+        closest.offer(UserEventPayloadWithStatus.self, as: userEventPayloadWithStatus)
+        closest.offer(UserEventPayloadWithOnlySuffix.self, as: userEventPayloadWithOnlySuffix)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadTeam(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadTeam.self, as: Self.userEventPayloadTeam)
+        closest.offer(UserEventPayloadTeam.self, as: userEventPayloadTeam)
         closest.offer(
             UserEventPayloadWithObjectOldSsoProtection.self,
-            as: Self.userEventPayloadWithObjectOldSsoProtection
+            as: userEventPayloadWithObjectOldSsoProtection
         )
-        closest.offer(UserEventPayloadWithHookName.self, as: Self.userEventPayloadWithHookName)
-        closest.offer(UserEventPayloadWithObjectJob.self, as: Self.userEventPayloadWithObjectJob)
-        closest.offer(UserEventPayloadWithCheckIdWithoutNext.self, as: Self.userEventPayloadWithCheckIdWithoutNext)
-        closest.offer(DeploymentCheckUpdatedPayload.self, as: Self.deploymentCheckUpdatedPayload)
-        closest.offer(UserEventPayloadExternalToken.self, as: Self.userEventPayloadExternalToken)
-        closest.offer(UserEventPayloadWithChoiceJob.self, as: Self.userEventPayloadWithChoiceJob)
+        closest.offer(UserEventPayloadWithHookName.self, as: userEventPayloadWithHookName)
+        closest.offer(UserEventPayloadWithObjectJob.self, as: userEventPayloadWithObjectJob)
+        closest.offer(UserEventPayloadWithCheckIdWithoutNext.self, as: userEventPayloadWithCheckIdWithoutNext)
+        closest.offer(DeploymentCheckUpdatedPayload.self, as: deploymentCheckUpdatedPayload)
+        closest.offer(UserEventPayloadExternalToken.self, as: userEventPayloadExternalToken)
+        closest.offer(UserEventPayloadWithChoiceJob.self, as: userEventPayloadWithChoiceJob)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithNewTeamAndUrl(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithNewTeamAndUrl.self, as: Self.userEventPayloadWithNewTeamAndUrl)
-        closest.offer(UserEventPayloadIpAllowList.self, as: Self.userEventPayloadIpAllowList)
-        closest.offer(UserEventPayloadWithDeployment.self, as: Self.userEventPayloadWithDeployment)
-        closest.offer(UserEventPayloadWithRuleProvenance.self, as: Self.userEventPayloadWithRuleProvenance)
-        closest.offer(UserEventPayloadOrganization.self, as: Self.userEventPayloadOrganization)
-        closest.offer(UserEventPayloadWithModeAll.self, as: Self.userEventPayloadWithModeAll)
-        closest.offer(UserEventPayloadWithDeploymentName.self, as: Self.userEventPayloadWithDeploymentName)
+        closest.offer(UserEventPayloadWithNewTeamAndUrl.self, as: userEventPayloadWithNewTeamAndUrl)
+        closest.offer(UserEventPayloadIpAllowList.self, as: userEventPayloadIpAllowList)
+        closest.offer(UserEventPayloadWithDeployment.self, as: userEventPayloadWithDeployment)
+        closest.offer(UserEventPayloadWithRuleProvenance.self, as: userEventPayloadWithRuleProvenance)
+        closest.offer(UserEventPayloadOrganization.self, as: userEventPayloadOrganization)
+        closest.offer(UserEventPayloadWithModeAll.self, as: userEventPayloadWithModeAll)
+        closest.offer(UserEventPayloadWithDeploymentName.self, as: userEventPayloadWithDeploymentName)
         closest.offer(
             UserEventPayloadWithStringListProjectIdsWithoutConfirmedScopes.self,
-            as: Self.userEventPayloadWithStringListProjectIdsWithoutConfirmedScopes
+            as: userEventPayloadWithStringListProjectIdsWithoutConfirmedScopes
         )
     }
 }
@@ -299,31 +299,31 @@ extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithMxPriorityWithoutAction(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UserEventPayloadWithMxPriorityWithoutAction.self,
-            as: Self.userEventPayloadWithMxPriorityWithoutAction
+            as: userEventPayloadWithMxPriorityWithoutAction
         )
-        closest.offer(UserEventPayloadWithPreviousValue.self, as: Self.userEventPayloadWithPreviousValue)
+        closest.offer(UserEventPayloadWithPreviousValue.self, as: userEventPayloadWithPreviousValue)
         closest.offer(
             UserEventPayloadWithValueWithoutMxPriority.self,
-            as: Self.userEventPayloadWithValueWithoutMxPriority
+            as: userEventPayloadWithValueWithoutMxPriority
         )
-        closest.offer(UserEventPayloadWithOnlyNameAndZone.self, as: Self.userEventPayloadWithOnlyNameAndZone)
-        closest.offer(UserEventPayloadWithPrice.self, as: Self.userEventPayloadWithPrice)
-        closest.offer(UserEventPayloadWithCdnEnabled.self, as: Self.userEventPayloadWithCdnEnabled)
-        closest.offer(UserEventPayloadWithNewTeamAndName.self, as: Self.userEventPayloadWithNewTeamAndName)
-        closest.offer(UserEventPayloadWithOwnerName.self, as: Self.userEventPayloadWithOwnerName)
+        closest.offer(UserEventPayloadWithOnlyNameAndZone.self, as: userEventPayloadWithOnlyNameAndZone)
+        closest.offer(UserEventPayloadWithPrice.self, as: userEventPayloadWithPrice)
+        closest.offer(UserEventPayloadWithCdnEnabled.self, as: userEventPayloadWithCdnEnabled)
+        closest.offer(UserEventPayloadWithNewTeamAndName.self, as: userEventPayloadWithNewTeamAndName)
+        closest.offer(UserEventPayloadWithOwnerName.self, as: userEventPayloadWithOwnerName)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithDomainId(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithDomainId.self, as: Self.userEventPayloadWithDomainId)
-        closest.offer(UserEventPayloadWithNameservers.self, as: Self.userEventPayloadWithNameservers)
-        closest.offer(UserEventPayloadWithCustomNameservers.self, as: Self.userEventPayloadWithCustomNameservers)
-        closest.offer(UserEventPayloadWithOnlyDomain.self, as: Self.userEventPayloadWithOnlyDomain)
-        closest.offer(UserEventPayloadWithEchMode.self, as: Self.userEventPayloadWithEchMode)
-        closest.offer(UserEventPayloadWithOnlyDomainAndZone.self, as: Self.userEventPayloadWithOnlyDomainAndZone)
-        closest.offer(UserEventPayloadWithPreviousZone.self, as: Self.userEventPayloadWithPreviousZone)
-        closest.offer(UserEventPayloadWithFromId.self, as: Self.userEventPayloadWithFromId)
+        closest.offer(UserEventPayloadWithDomainId.self, as: userEventPayloadWithDomainId)
+        closest.offer(UserEventPayloadWithNameservers.self, as: userEventPayloadWithNameservers)
+        closest.offer(UserEventPayloadWithCustomNameservers.self, as: userEventPayloadWithCustomNameservers)
+        closest.offer(UserEventPayloadWithOnlyDomain.self, as: userEventPayloadWithOnlyDomain)
+        closest.offer(UserEventPayloadWithEchMode.self, as: userEventPayloadWithEchMode)
+        closest.offer(UserEventPayloadWithOnlyDomainAndZone.self, as: userEventPayloadWithOnlyDomainAndZone)
+        closest.offer(UserEventPayloadWithPreviousZone.self, as: userEventPayloadWithPreviousZone)
+        closest.offer(UserEventPayloadWithFromId.self, as: userEventPayloadWithFromId)
     }
 }
 
@@ -331,67 +331,67 @@ extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithNullableDestinationId(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UserEventPayloadWithNullableDestinationId.self,
-            as: Self.userEventPayloadWithNullableDestinationId
+            as: userEventPayloadWithNullableDestinationId
         )
         closest.offer(
             UserEventPayloadWithDestinationIdAndNonNullDestinationId.self,
-            as: Self.userEventPayloadWithDestinationIdAndNonNullDestinationId
+            as: userEventPayloadWithDestinationIdAndNonNullDestinationId
         )
-        closest.offer(UserEventPayloadWithRenew.self, as: Self.userEventPayloadWithRenew)
-        closest.offer(UserEventPayloadWithOptionalPriceAndName.self, as: Self.userEventPayloadWithOptionalPriceAndName)
-        closest.offer(UserEventPayloadWithOnlyNameAndName.self, as: Self.userEventPayloadWithOnlyNameAndName)
-        closest.offer(UserEventPayloadWithDrainName.self, as: Self.userEventPayloadWithDrainName)
+        closest.offer(UserEventPayloadWithRenew.self, as: userEventPayloadWithRenew)
+        closest.offer(UserEventPayloadWithOptionalPriceAndName.self, as: userEventPayloadWithOptionalPriceAndName)
+        closest.offer(UserEventPayloadWithOnlyNameAndName.self, as: userEventPayloadWithOnlyNameAndName)
+        closest.offer(UserEventPayloadWithDrainName.self, as: userEventPayloadWithDrainName)
         closest.offer(
             UserEventPayloadWithOnlyDrainUrlAndIntegrationName.self,
-            as: Self.userEventPayloadWithOnlyDrainUrlAndIntegrationName
+            as: userEventPayloadWithOnlyDrainUrlAndIntegrationName
         )
-        closest.offer(UserEventPayloadWithSrcImages.self, as: Self.userEventPayloadWithSrcImages)
+        closest.offer(UserEventPayloadWithSrcImages.self, as: userEventPayloadWithSrcImages)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithTags(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithTags.self, as: Self.userEventPayloadWithTags)
-        closest.offer(UserEventPayloadWithPath.self, as: Self.userEventPayloadWithPath)
+        closest.offer(UserEventPayloadWithTags.self, as: userEventPayloadWithTags)
+        closest.offer(UserEventPayloadWithPath.self, as: userEventPayloadWithPath)
         closest.offer(
             UserEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName.self,
-            as: Self.userEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName
+            as: userEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName
         )
         closest.offer(
             UserEventPayloadWithEdgeConfigDigestWithoutEdgeConfigBackupVersionId.self,
-            as: Self.userEventPayloadWithEdgeConfigDigestWithoutEdgeConfigBackupVersionId
+            as: userEventPayloadWithEdgeConfigDigestWithoutEdgeConfigBackupVersionId
         )
         closest.offer(
             UserEventPayloadWithEdgeConfigBackupVersionId.self,
-            as: Self.userEventPayloadWithEdgeConfigBackupVersionId
+            as: userEventPayloadWithEdgeConfigBackupVersionId
         )
-        closest.offer(UserEventPayloadWithEdgeConfigSchema.self, as: Self.userEventPayloadWithEdgeConfigSchema)
+        closest.offer(UserEventPayloadWithEdgeConfigSchema.self, as: userEventPayloadWithEdgeConfigSchema)
         closest.offer(
             UserEventPayloadWithOptionalEdgeConfigDigest.self,
-            as: Self.userEventPayloadWithOptionalEdgeConfigDigest
+            as: userEventPayloadWithOptionalEdgeConfigDigest
         )
-        closest.offer(UserEventPayloadWithEdgeConfig.self, as: Self.userEventPayloadWithEdgeConfig)
+        closest.offer(UserEventPayloadWithEdgeConfig.self, as: userEventPayloadWithEdgeConfig)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithEdgeConfigTokenId(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithEdgeConfigTokenId.self, as: Self.userEventPayloadWithEdgeConfigTokenId)
-        closest.offer(UserEventPayloadWithEdgeConfigTokenIds.self, as: Self.userEventPayloadWithEdgeConfigTokenIds)
-        closest.offer(UserEventPayloadWithOnlyEmailAndName.self, as: Self.userEventPayloadWithOnlyEmailAndName)
-        closest.offer(UserEventPayloadWithPreviousRule.self, as: Self.userEventPayloadWithPreviousRule)
-        closest.offer(UserEventPayloadWithNextRule.self, as: Self.userEventPayloadWithNextRule)
+        closest.offer(UserEventPayloadWithEdgeConfigTokenId.self, as: userEventPayloadWithEdgeConfigTokenId)
+        closest.offer(UserEventPayloadWithEdgeConfigTokenIds.self, as: userEventPayloadWithEdgeConfigTokenIds)
+        closest.offer(UserEventPayloadWithOnlyEmailAndName.self, as: userEventPayloadWithOnlyEmailAndName)
+        closest.offer(UserEventPayloadWithPreviousRule.self, as: userEventPayloadWithPreviousRule)
+        closest.offer(UserEventPayloadWithNextRule.self, as: userEventPayloadWithNextRule)
         closest.offer(
             UserEventPayloadWithDeletedUidAndEmailDomain.self,
-            as: Self.userEventPayloadWithDeletedUidAndEmailDomain
+            as: userEventPayloadWithDeletedUidAndEmailDomain
         )
         closest.offer(
             UserEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentId.self,
-            as: Self.userEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentId
+            as: userEventPayloadWithCustomEnvironmentSlugsWithoutUpdateDiffWithoutDeploymentId
         )
         closest.offer(
             UserEventPayloadWithUpdateDiffAndCustomEnvironmentSlugs.self,
-            as: Self.userEventPayloadWithUpdateDiffAndCustomEnvironmentSlugs
+            as: userEventPayloadWithUpdateDiffAndCustomEnvironmentSlugs
         )
     }
 }
@@ -402,75 +402,75 @@ extension UserEventPayload {
     ) {
         closest.offer(
             UserEventPayloadWithCustomEnvironmentSlugsAndDeploymentId.self,
-            as: Self.userEventPayloadWithCustomEnvironmentSlugsAndDeploymentId
+            as: userEventPayloadWithCustomEnvironmentSlugsAndDeploymentId
         )
-        closest.offer(UserEventPayloadWithVisibilityConfig.self, as: Self.userEventPayloadWithVisibilityConfig)
+        closest.offer(UserEventPayloadWithVisibilityConfig.self, as: userEventPayloadWithVisibilityConfig)
         closest.offer(
             UserEventPayloadWithApplyToAllCustomEnvironments.self,
-            as: Self.userEventPayloadWithApplyToAllCustomEnvironments
+            as: userEventPayloadWithApplyToAllCustomEnvironments
         )
-        closest.offer(UserEventPayloadWithEnvId.self, as: Self.userEventPayloadWithEnvId)
-        closest.offer(UserEventPayloadWithNewEnvVar.self, as: Self.userEventPayloadWithNewEnvVar)
-        closest.offer(UserEventPayloadWithNullableExpiresAt.self, as: Self.userEventPayloadWithNullableExpiresAt)
+        closest.offer(UserEventPayloadWithEnvId.self, as: userEventPayloadWithEnvId)
+        closest.offer(UserEventPayloadWithNewEnvVar.self, as: userEventPayloadWithNewEnvVar)
+        closest.offer(UserEventPayloadWithNullableExpiresAt.self, as: userEventPayloadWithNullableExpiresAt)
         closest.offer(
             UserEventPayloadWithStringScopeAndProjectIdWithoutExpiresAt.self,
-            as: Self.userEventPayloadWithStringScopeAndProjectIdWithoutExpiresAt
+            as: userEventPayloadWithStringScopeAndProjectIdWithoutExpiresAt
         )
         closest.offer(
             UserEventPayloadWithChoiceConfigVersionAndProjectId.self,
-            as: Self.userEventPayloadWithChoiceConfigVersionAndProjectId
+            as: userEventPayloadWithChoiceConfigVersionAndProjectId
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithOnlyConfigVersion(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithOnlyConfigVersion.self, as: Self.userEventPayloadWithOnlyConfigVersion)
+        closest.offer(UserEventPayloadWithOnlyConfigVersion.self, as: userEventPayloadWithOnlyConfigVersion)
         closest.offer(
             UserEventPayloadWithOptionalConfigChangeCount.self,
-            as: Self.userEventPayloadWithOptionalConfigChangeCount
+            as: userEventPayloadWithOptionalConfigChangeCount
         )
-        closest.offer(UserEventPayloadWithRestore.self, as: Self.userEventPayloadWithRestore)
-        closest.offer(UserEventPayloadWithRuleGroups.self, as: Self.userEventPayloadWithRuleGroups)
-        closest.offer(UserEventPayloadWithActive.self, as: Self.userEventPayloadWithActive)
-        closest.offer(UserEventPayloadWithConsumerProjectId.self, as: Self.userEventPayloadWithConsumerProjectId)
-        closest.offer(UserEventPayloadWithNewOwnerId.self, as: Self.userEventPayloadWithNewOwnerId)
-        closest.offer(UserEventPayloadWithOnlyAction.self, as: Self.userEventPayloadWithOnlyAction)
+        closest.offer(UserEventPayloadWithRestore.self, as: userEventPayloadWithRestore)
+        closest.offer(UserEventPayloadWithRuleGroups.self, as: userEventPayloadWithRuleGroups)
+        closest.offer(UserEventPayloadWithActive.self, as: userEventPayloadWithActive)
+        closest.offer(UserEventPayloadWithConsumerProjectId.self, as: userEventPayloadWithConsumerProjectId)
+        closest.offer(UserEventPayloadWithNewOwnerId.self, as: userEventPayloadWithNewOwnerId)
+        closest.offer(UserEventPayloadWithOnlyAction.self, as: userEventPayloadWithOnlyAction)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithSourceCreate(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithSourceCreate.self, as: Self.userEventPayloadWithSourceCreate)
-        closest.offer(UserEventPayloadWithActorAccountId.self, as: Self.userEventPayloadWithActorAccountId)
-        closest.offer(UserEventPayloadWithFromDeploymentId.self, as: Self.userEventPayloadWithFromDeploymentId)
+        closest.offer(UserEventPayloadWithSourceCreate.self, as: userEventPayloadWithSourceCreate)
+        closest.offer(UserEventPayloadWithActorAccountId.self, as: userEventPayloadWithActorAccountId)
+        closest.offer(UserEventPayloadWithFromDeploymentId.self, as: userEventPayloadWithFromDeploymentId)
         closest.offer(
             UserEventPayloadWithIntegrationNameWithoutOwnerIdAndConfigurationId.self,
-            as: Self.userEventPayloadWithIntegrationNameWithoutOwnerIdAndConfigurationId
+            as: userEventPayloadWithIntegrationNameWithoutOwnerIdAndConfigurationId
         )
-        closest.offer(UserEventPayloadWithNewOwner.self, as: Self.userEventPayloadWithNewOwner)
-        closest.offer(UserEventPayloadWithConfirmedScopes.self, as: Self.userEventPayloadWithConfirmedScopes)
+        closest.offer(UserEventPayloadWithNewOwner.self, as: userEventPayloadWithNewOwner)
+        closest.offer(UserEventPayloadWithConfirmedScopes.self, as: userEventPayloadWithConfirmedScopes)
         closest.offer(
             UserEventPayloadWithDestinationTeamIdAndIntegration.self,
-            as: Self.userEventPayloadWithDestinationTeamIdAndIntegration
+            as: userEventPayloadWithDestinationTeamIdAndIntegration
         )
         closest.offer(
             UserEventPayloadWithIntegrationAndOriginTeamId.self,
-            as: Self.userEventPayloadWithIntegrationAndOriginTeamId
+            as: userEventPayloadWithIntegrationAndOriginTeamId
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithConfigurations(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithConfigurations.self, as: Self.userEventPayloadWithConfigurations)
-        closest.offer(UserEventPayloadWithBillingPlanId.self, as: Self.userEventPayloadWithBillingPlanId)
-        closest.offer(UserEventPayloadWithChoiceProjectIds.self, as: Self.userEventPayloadWithChoiceProjectIds)
-        closest.offer(UserEventPayloadWithDatabaseName.self, as: Self.userEventPayloadWithDatabaseName)
-        closest.offer(UserEventPayloadRawCommands.self, as: Self.userEventPayloadRawCommands)
-        closest.offer(UserEventPayloadListKeys.self, as: Self.userEventPayloadListKeys)
-        closest.offer(UserEventPayloadGetKeysMetadata.self, as: Self.userEventPayloadGetKeysMetadata)
-        closest.offer(UserEventPayloadGetKeyData.self, as: Self.userEventPayloadGetKeyData)
+        closest.offer(UserEventPayloadWithConfigurations.self, as: userEventPayloadWithConfigurations)
+        closest.offer(UserEventPayloadWithBillingPlanId.self, as: userEventPayloadWithBillingPlanId)
+        closest.offer(UserEventPayloadWithChoiceProjectIds.self, as: userEventPayloadWithChoiceProjectIds)
+        closest.offer(UserEventPayloadWithDatabaseName.self, as: userEventPayloadWithDatabaseName)
+        closest.offer(UserEventPayloadRawCommands.self, as: userEventPayloadRawCommands)
+        closest.offer(UserEventPayloadListKeys.self, as: userEventPayloadListKeys)
+        closest.offer(UserEventPayloadGetKeysMetadata.self, as: userEventPayloadGetKeysMetadata)
+        closest.offer(UserEventPayloadGetKeyData.self, as: userEventPayloadGetKeyData)
     }
 }
 
@@ -480,42 +480,42 @@ extension UserEventPayload {
     ) {
         closest.offer(
             UserEventPayloadWithIntegrationNameWithoutConfigurationId.self,
-            as: Self.userEventPayloadWithIntegrationNameWithoutConfigurationId
+            as: userEventPayloadWithIntegrationNameWithoutConfigurationId
         )
-        closest.offer(UserEventPayloadWithAlgorithm.self, as: Self.userEventPayloadWithAlgorithm)
+        closest.offer(UserEventPayloadWithAlgorithm.self, as: userEventPayloadWithAlgorithm)
         closest.offer(
             UserEventPayloadWithManagedByWithoutAlgorithm.self,
-            as: Self.userEventPayloadWithManagedByWithoutAlgorithm
+            as: userEventPayloadWithManagedByWithoutAlgorithm
         )
-        closest.offer(UserEventPayloadWithOptionalKeyId.self, as: Self.userEventPayloadWithOptionalKeyId)
-        closest.offer(UserEventPayloadWithClientIdAndIssuerId.self, as: Self.userEventPayloadWithClientIdAndIssuerId)
-        closest.offer(UserEventPayloadWithPolicyKey.self, as: Self.userEventPayloadWithPolicyKey)
-        closest.offer(UserEventPayloadWithNullableLogDrainUrl.self, as: Self.userEventPayloadWithNullableLogDrainUrl)
+        closest.offer(UserEventPayloadWithOptionalKeyId.self, as: userEventPayloadWithOptionalKeyId)
+        closest.offer(UserEventPayloadWithClientIdAndIssuerId.self, as: userEventPayloadWithClientIdAndIssuerId)
+        closest.offer(UserEventPayloadWithPolicyKey.self, as: userEventPayloadWithPolicyKey)
+        closest.offer(UserEventPayloadWithNullableLogDrainUrl.self, as: userEventPayloadWithNullableLogDrainUrl)
         closest.offer(
             UserEventPayloadWithLogDrainUrlAndNonNullLogDrainUrl.self,
-            as: Self.userEventPayloadWithLogDrainUrlAndNonNullLogDrainUrl
+            as: userEventPayloadWithLogDrainUrlAndNonNullLogDrainUrl
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithLogin(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithLogin.self, as: Self.userEventPayloadWithLogin)
-        closest.offer(UserEventPayloadWithOnlyProvider.self, as: Self.userEventPayloadWithOnlyProvider)
-        closest.offer(UserEventPayloadWithChoiceFactors.self, as: Self.userEventPayloadWithChoiceFactors)
+        closest.offer(UserEventPayloadWithLogin.self, as: userEventPayloadWithLogin)
+        closest.offer(UserEventPayloadWithOnlyProvider.self, as: userEventPayloadWithOnlyProvider)
+        closest.offer(UserEventPayloadWithChoiceFactors.self, as: userEventPayloadWithChoiceFactors)
         closest.offer(
             UserEventPayloadWithToDeploymentIdWithoutFromDeploymentId.self,
-            as: Self.userEventPayloadWithToDeploymentIdWithoutFromDeploymentId
+            as: userEventPayloadWithToDeploymentIdWithoutFromDeploymentId
         )
-        closest.offer(UserEventPayloadWithInvoiceCollection.self, as: Self.userEventPayloadWithInvoiceCollection)
-        closest.offer(UserEventPayloadWithPeriods.self, as: Self.userEventPayloadWithPeriods)
+        closest.offer(UserEventPayloadWithInvoiceCollection.self, as: userEventPayloadWithInvoiceCollection)
+        closest.offer(UserEventPayloadWithPeriods.self, as: userEventPayloadWithPeriods)
         closest.offer(
             UserEventPayloadWithAllowedIntegrationCount.self,
-            as: Self.userEventPayloadWithAllowedIntegrationCount
+            as: userEventPayloadWithAllowedIntegrationCount
         )
         closest.offer(
             UserEventPayloadWithSlugAndIdWithoutAction.self,
-            as: Self.userEventPayloadWithSlugAndIdWithoutAction
+            as: userEventPayloadWithSlugAndIdWithoutAction
         )
     }
 }
@@ -526,87 +526,87 @@ extension UserEventPayload {
     ) {
         closest.offer(
             UserEventPayloadWithEnablePolyrepoBranchRouting.self,
-            as: Self.userEventPayloadWithEnablePolyrepoBranchRouting
+            as: userEventPayloadWithEnablePolyrepoBranchRouting
         )
-        closest.offer(UserEventPayloadWithOnlyGroupAndProject.self, as: Self.userEventPayloadWithOnlyGroupAndProject)
-        closest.offer(UserEventPayloadWithPrevProject.self, as: Self.userEventPayloadWithPrevProject)
-        closest.offer(UserEventPayloadWithAlertId.self, as: Self.userEventPayloadWithAlertId)
+        closest.offer(UserEventPayloadWithOnlyGroupAndProject.self, as: userEventPayloadWithOnlyGroupAndProject)
+        closest.offer(UserEventPayloadWithPrevProject.self, as: userEventPayloadWithPrevProject)
+        closest.offer(UserEventPayloadWithAlertId.self, as: userEventPayloadWithAlertId)
         closest.offer(
             UserEventPayloadWithOnlyProjectNameAndProjectIdAndOptionalProjectId.self,
-            as: Self.userEventPayloadWithOnlyProjectNameAndProjectIdAndOptionalProjectId
+            as: userEventPayloadWithOnlyProjectNameAndProjectIdAndOptionalProjectId
         )
-        closest.offer(UserEventPayloadWithAvatar.self, as: Self.userEventPayloadWithAvatar)
-        closest.offer(UserEventPayloadWithRootTeamId.self, as: Self.userEventPayloadWithRootTeamId)
+        closest.offer(UserEventPayloadWithAvatar.self, as: userEventPayloadWithAvatar)
+        closest.offer(UserEventPayloadWithRootTeamId.self, as: userEventPayloadWithRootTeamId)
         closest.offer(
             UserEventPayloadWithOnlyDirectoryIdAndOrganizationId.self,
-            as: Self.userEventPayloadWithOnlyDirectoryIdAndOrganizationId
+            as: userEventPayloadWithOnlyDirectoryIdAndOrganizationId
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithGroupName(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithGroupName.self, as: Self.userEventPayloadWithGroupName)
+        closest.offer(UserEventPayloadWithGroupName.self, as: userEventPayloadWithGroupName)
         closest.offer(
             UserEventPayloadWithDirectoryGroupIdWithoutGroupName.self,
-            as: Self.userEventPayloadWithDirectoryGroupIdWithoutGroupName
+            as: userEventPayloadWithDirectoryGroupIdWithoutGroupName
         )
-        closest.offer(UserEventPayloadWithCopiedDomains.self, as: Self.userEventPayloadWithCopiedDomains)
-        closest.offer(UserEventPayloadWithEnforcedTeamIds.self, as: Self.userEventPayloadWithEnforcedTeamIds)
-        closest.offer(UserEventPayloadWithTeamSlugAndEnabled.self, as: Self.userEventPayloadWithTeamSlugAndEnabled)
+        closest.offer(UserEventPayloadWithCopiedDomains.self, as: userEventPayloadWithCopiedDomains)
+        closest.offer(UserEventPayloadWithEnforcedTeamIds.self, as: userEventPayloadWithEnforcedTeamIds)
+        closest.offer(UserEventPayloadWithTeamSlugAndEnabled.self, as: userEventPayloadWithTeamSlugAndEnabled)
         closest.offer(
             UserEventPayloadWithOnlyOrganizationIdAndSlug.self,
-            as: Self.userEventPayloadWithOnlyOrganizationIdAndSlug
+            as: userEventPayloadWithOnlyOrganizationIdAndSlug
         )
-        closest.offer(UserEventPayloadWithBillingPlan.self, as: Self.userEventPayloadWithBillingPlan)
-        closest.offer(UserEventPayloadWithOrganizationSlug.self, as: Self.userEventPayloadWithOrganizationSlug)
+        closest.offer(UserEventPayloadWithBillingPlan.self, as: userEventPayloadWithBillingPlan)
+        closest.offer(UserEventPayloadWithOrganizationSlug.self, as: userEventPayloadWithOrganizationSlug)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithModeOrganization(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithModeOrganization.self, as: Self.userEventPayloadWithModeOrganization)
-        closest.offer(UserEventPayloadWithSiftRoute.self, as: Self.userEventPayloadWithSiftRoute)
-        closest.offer(UserEventPayloadWithNullableReason.self, as: Self.userEventPayloadWithNullableReason)
+        closest.offer(UserEventPayloadWithModeOrganization.self, as: userEventPayloadWithModeOrganization)
+        closest.offer(UserEventPayloadWithSiftRoute.self, as: userEventPayloadWithSiftRoute)
+        closest.offer(UserEventPayloadWithNullableReason.self, as: userEventPayloadWithNullableReason)
         closest.offer(
             UserEventPayloadWithBlockReasonWithoutSiftRoute.self,
-            as: Self.userEventPayloadWithBlockReasonWithoutSiftRoute
+            as: userEventPayloadWithBlockReasonWithoutSiftRoute
         )
         closest.offer(
             UserEventPayloadWithCauseWithoutBlockReasonWithoutReason.self,
-            as: Self.userEventPayloadWithCauseWithoutBlockReasonWithoutReason
+            as: userEventPayloadWithCauseWithoutBlockReasonWithoutReason
         )
         closest.offer(
             UserEventPayloadWithNextAllowUnsafeScriptSrcKeywords.self,
-            as: Self.userEventPayloadWithNextAllowUnsafeScriptSrcKeywords
+            as: userEventPayloadWithNextAllowUnsafeScriptSrcKeywords
         )
         closest.offer(
             UserEventPayloadWithHeaderNameAndJustificationAndNonNullJustification.self,
-            as: Self.userEventPayloadWithHeaderNameAndJustificationAndNonNullJustification
+            as: userEventPayloadWithHeaderNameAndJustificationAndNonNullJustification
         )
         closest.offer(
             UserEventPayloadWithNullableJustificationAndHeaderName.self,
-            as: Self.userEventPayloadWithNullableJustificationAndHeaderName
+            as: userEventPayloadWithNullableJustificationAndHeaderName
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithConnectSrcCount(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithConnectSrcCount.self, as: Self.userEventPayloadWithConnectSrcCount)
-        closest.offer(UserEventPayloadWithApprovalScope.self, as: Self.userEventPayloadWithApprovalScope)
-        closest.offer(UserEventPayloadScript.self, as: Self.userEventPayloadScript)
-        closest.offer(UserEventPayloadHeader.self, as: Self.userEventPayloadHeader)
-        closest.offer(UserEventPayloadConnectSrc.self, as: Self.userEventPayloadConnectSrc)
-        closest.offer(UserEventPayloadWithOptionalHeaderName.self, as: Self.userEventPayloadWithOptionalHeaderName)
+        closest.offer(UserEventPayloadWithConnectSrcCount.self, as: userEventPayloadWithConnectSrcCount)
+        closest.offer(UserEventPayloadWithApprovalScope.self, as: userEventPayloadWithApprovalScope)
+        closest.offer(UserEventPayloadScript.self, as: userEventPayloadScript)
+        closest.offer(UserEventPayloadHeader.self, as: userEventPayloadHeader)
+        closest.offer(UserEventPayloadConnectSrc.self, as: userEventPayloadConnectSrc)
+        closest.offer(UserEventPayloadWithOptionalHeaderName.self, as: userEventPayloadWithOptionalHeaderName)
         closest.offer(
             UserEventPayloadWithPattern.self,
-            as: Self.userEventPayloadWithPattern,
+            as: userEventPayloadWithPattern,
             keeping: \.additionalProperties
         )
         closest.offer(
             UserEventPayloadWithOnlyNewNameAndOldName.self,
-            as: Self.userEventPayloadWithOnlyNewNameAndOldName
+            as: userEventPayloadWithOnlyNewNameAndOldName
         )
     }
 }

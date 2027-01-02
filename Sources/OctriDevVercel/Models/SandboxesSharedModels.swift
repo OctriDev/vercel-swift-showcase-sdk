@@ -22,12 +22,12 @@ public struct NamedSandboxMountsValue: Codable, Sendable {
     }
 }
 
-extension NamedSandboxMountsValue {
-    public init(from decoder: Decoder) throws {
+public extension NamedSandboxMountsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.drive = try container.sdkDecodeRequired(.drive)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.snapshot = try container.sdkDecodeIfPresent(.snapshot)
+        drive = try container.sdkDecodeRequired(.drive)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        snapshot = try container.sdkDecodeIfPresent(.snapshot)
     }
 }
 
@@ -74,14 +74,14 @@ public struct SandboxNetworkPolicy: Codable, Sendable {
     }
 }
 
-extension SandboxNetworkPolicy {
-    public init(from decoder: Decoder) throws {
+public extension SandboxNetworkPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.allowedCidrs = try container.sdkDecodeIfPresent(.allowedCidrs)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.deniedCidrs = try container.sdkDecodeIfPresent(.deniedCidrs)
-        self.injectionRules = try container.sdkDecodeIfPresent(.injectionRules)
+        mode = try container.sdkDecodeRequired(.mode)
+        allowedCidrs = try container.sdkDecodeIfPresent(.allowedCidrs)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        deniedCidrs = try container.sdkDecodeIfPresent(.deniedCidrs)
+        injectionRules = try container.sdkDecodeIfPresent(.injectionRules)
     }
 }
 
@@ -266,38 +266,38 @@ public struct NamedSandbox: Codable, Sendable {
     }
 }
 
-extension NamedSandbox {
-    public init(from decoder: Decoder) throws {
+public extension NamedSandbox {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.currentSessionId = try container.sdkDecodeRequired(.currentSessionId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.persistent = try container.sdkDecodeRequired(.persistent)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.statusUpdatedAt = try container.sdkDecodeRequired(.statusUpdatedAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.architecture = try container.sdkDecodeIfPresent(.architecture)
-        self.currentSnapshotId = try container.sdkDecodeIfPresent(.currentSnapshotId)
-        self.cwd = try container.sdkDecodeIfPresent(.cwd)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.failoverRegions = try container.sdkDecodeIfPresent(.failoverRegions)
-        self.image = try container.sdkDecodeIfPresent(.image)
-        self.keepLastSnapshots = try container.sdkDecodeIfPresent(.keepLastSnapshots)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.mounts = try container.sdkDecodeIfPresent(.mounts)
-        self.networkId = try container.sdkDecodeIfPresent(.networkId)
-        self.networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.snapshotExpiration = try container.sdkDecodeIfPresent(.snapshotExpiration)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.timeout = try container.sdkDecodeIfPresent(.timeout)
-        self.totalActiveCpuDurationMs = try container.sdkDecodeIfPresent(.totalActiveCpuDurationMs)
-        self.totalDurationMs = try container.sdkDecodeIfPresent(.totalDurationMs)
-        self.totalEgressBytes = try container.sdkDecodeIfPresent(.totalEgressBytes)
-        self.totalIngressBytes = try container.sdkDecodeIfPresent(.totalIngressBytes)
-        self.v0 = try container.sdkDecodeIfPresent(.v0)
-        self.vcpus = try container.sdkDecodeIfPresent(.vcpus)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        currentSessionId = try container.sdkDecodeRequired(.currentSessionId)
+        name = try container.sdkDecodeRequired(.name)
+        persistent = try container.sdkDecodeRequired(.persistent)
+        status = try container.sdkDecodeRequired(.status)
+        statusUpdatedAt = try container.sdkDecodeRequired(.statusUpdatedAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        architecture = try container.sdkDecodeIfPresent(.architecture)
+        currentSnapshotId = try container.sdkDecodeIfPresent(.currentSnapshotId)
+        cwd = try container.sdkDecodeIfPresent(.cwd)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        failoverRegions = try container.sdkDecodeIfPresent(.failoverRegions)
+        image = try container.sdkDecodeIfPresent(.image)
+        keepLastSnapshots = try container.sdkDecodeIfPresent(.keepLastSnapshots)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        mounts = try container.sdkDecodeIfPresent(.mounts)
+        networkId = try container.sdkDecodeIfPresent(.networkId)
+        networkPolicy = try container.sdkDecodeIfPresent(.networkPolicy)
+        region = try container.sdkDecodeIfPresent(.region)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        snapshotExpiration = try container.sdkDecodeIfPresent(.snapshotExpiration)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        timeout = try container.sdkDecodeIfPresent(.timeout)
+        totalActiveCpuDurationMs = try container.sdkDecodeIfPresent(.totalActiveCpuDurationMs)
+        totalDurationMs = try container.sdkDecodeIfPresent(.totalDurationMs)
+        totalEgressBytes = try container.sdkDecodeIfPresent(.totalEgressBytes)
+        totalIngressBytes = try container.sdkDecodeIfPresent(.totalIngressBytes)
+        v0 = try container.sdkDecodeIfPresent(.v0)
+        vcpus = try container.sdkDecodeIfPresent(.vcpus)
     }
 }
 
@@ -321,11 +321,11 @@ public struct SandboxInjectionRule: Codable, Sendable {
     }
 }
 
-extension SandboxInjectionRule {
-    public init(from decoder: Decoder) throws {
+public extension SandboxInjectionRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.headerNames = try container.sdkDecodeIfPresent(.headerNames)
+        domain = try container.sdkDecodeRequired(.domain)
+        headerNames = try container.sdkDecodeIfPresent(.headerNames)
     }
 }
 
@@ -424,23 +424,23 @@ public struct Snapshot: Codable, Sendable {
     }
 }
 
-extension Snapshot {
-    public init(from decoder: Decoder) throws {
+public extension Snapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-        self.sourceSessionId = try container.sdkDecodeRequired(.sourceSessionId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.architecture = try container.sdkDecodeIfPresent(.architecture)
-        self.creationMethod = try container.sdkDecodeIfPresent(.creationMethod)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.v0 = try container.sdkDecodeIfPresent(.v0)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        sourceSessionId = try container.sdkDecodeRequired(.sourceSessionId)
+        status = try container.sdkDecodeRequired(.status)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        architecture = try container.sdkDecodeIfPresent(.architecture)
+        creationMethod = try container.sdkDecodeIfPresent(.creationMethod)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        region = try container.sdkDecodeIfPresent(.region)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        v0 = try container.sdkDecodeIfPresent(.v0)
     }
 }
 
@@ -524,21 +524,21 @@ public struct Drive: Codable, Sendable {
     }
 }
 
-extension Drive {
-    public init(from decoder: Decoder) throws {
+public extension Drive {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.maxSizeBytes = try container.sdkDecodeRequired(.maxSizeBytes)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.currentSandboxName = try container.sdkDecodeIfPresent(.currentSandboxName)
-        self.currentSessionId = try container.sdkDecodeIfPresent(.currentSessionId)
-        self.parentDriveId = try container.sdkDecodeIfPresent(.parentDriveId)
-        self.rootDriveId = try container.sdkDecodeIfPresent(.rootDriveId)
-        self.v0 = try container.sdkDecodeIfPresent(.v0)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        maxSizeBytes = try container.sdkDecodeRequired(.maxSizeBytes)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        region = try container.sdkDecodeRequired(.region)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        currentSandboxName = try container.sdkDecodeIfPresent(.currentSandboxName)
+        currentSessionId = try container.sdkDecodeIfPresent(.currentSessionId)
+        parentDriveId = try container.sdkDecodeIfPresent(.parentDriveId)
+        rootDriveId = try container.sdkDecodeIfPresent(.rootDriveId)
+        v0 = try container.sdkDecodeIfPresent(.v0)
     }
 }
 
@@ -559,11 +559,11 @@ public struct SessionNetworkTransfer: Codable, Sendable {
     }
 }
 
-extension SessionNetworkTransfer {
-    public init(from decoder: Decoder) throws {
+public extension SessionNetworkTransfer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.egress = try container.sdkDecodeRequired(.egress)
-        self.ingress = try container.sdkDecodeRequired(.ingress)
+        egress = try container.sdkDecodeRequired(.egress)
+        ingress = try container.sdkDecodeRequired(.ingress)
     }
 }
 
@@ -592,11 +592,11 @@ public struct NamedSandboxKeepLastSnapshots: Codable, Sendable {
     }
 }
 
-extension NamedSandboxKeepLastSnapshots {
-    public init(from decoder: Decoder) throws {
+public extension NamedSandboxKeepLastSnapshots {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.deleteEvicted = try container.sdkDecodeRequired(.deleteEvicted)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
+        count = try container.sdkDecodeRequired(.count)
+        deleteEvicted = try container.sdkDecodeRequired(.deleteEvicted)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
     }
 }

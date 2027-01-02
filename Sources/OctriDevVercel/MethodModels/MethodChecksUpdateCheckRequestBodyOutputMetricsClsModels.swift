@@ -29,17 +29,17 @@ public struct UpdateCheckRequestBodyOutputMetricsCLS: Codable, Sendable {
     }
 }
 
-extension UpdateCheckRequestBodyOutputMetricsCLS {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCheckRequestBodyOutputMetricsCLS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        value = try container.sdkDecodeIfPresent(.value)
+        source = try container.sdkDecodeRequired(.source)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
-extension UpdateCheckRequestBodyOutputMetricsCLS {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateCheckRequestBodyOutputMetricsCLS {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(value, forKey: .value)
         try container.encode(source, forKey: .source)
@@ -77,12 +77,12 @@ public struct GetCheckResponseOutputMetricsVirtualExperienceScore: Codable, Send
     }
 }
 
-extension GetCheckResponseOutputMetricsVirtualExperienceScore {
-    public init(from decoder: Decoder) throws {
+public extension GetCheckResponseOutputMetricsVirtualExperienceScore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        source = try container.sdkDecodeRequired(.source)
+        value = try container.sdkDecodeIfPresent(.value)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
@@ -125,13 +125,13 @@ public struct UpdateCheckRequestBodyOutputMetrics: Codable, Sendable {
     }
 }
 
-extension UpdateCheckRequestBodyOutputMetrics {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCheckRequestBodyOutputMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fcp = try container.sdkDecodeRequired(.fcp)
-        self.lcp = try container.sdkDecodeRequired(.lcp)
-        self.cls = try container.sdkDecodeRequired(.cls)
-        self.tbt = try container.sdkDecodeRequired(.tbt)
-        self.virtualExperienceScore = try container.sdkDecodeIfPresent(.virtualExperienceScore)
+        fcp = try container.sdkDecodeRequired(.fcp)
+        lcp = try container.sdkDecodeRequired(.lcp)
+        cls = try container.sdkDecodeRequired(.cls)
+        tbt = try container.sdkDecodeRequired(.tbt)
+        virtualExperienceScore = try container.sdkDecodeIfPresent(.virtualExperienceScore)
     }
 }

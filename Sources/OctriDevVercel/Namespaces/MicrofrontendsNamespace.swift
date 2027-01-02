@@ -22,7 +22,7 @@ public final class MicrofrontendsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await MicrofrontendsMethods.getMicrofrontendsGroups(
+        try await MicrofrontendsMethods.getMicrofrontendsGroups(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -40,7 +40,7 @@ public final class MicrofrontendsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetMicrofrontendsInGroupResponse {
-        return try await MicrofrontendsMethods.getMicrofrontendsInGroup(
+        try await MicrofrontendsMethods.getMicrofrontendsInGroup(
             config: config,
             groupId: groupId,
             teamId: teamId,
@@ -59,7 +59,7 @@ public final class MicrofrontendsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetMicrofrontendsConfigResponse {
-        return try await MicrofrontendsMethods.getMicrofrontendsConfig(
+        try await MicrofrontendsMethods.getMicrofrontendsConfig(
             config: config,
             deploymentId: deploymentId,
             teamId: teamId,
@@ -78,7 +78,7 @@ public final class MicrofrontendsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetMicrofrontendsConfigForProjectResponse {
-        return try await MicrofrontendsMethods.getMicrofrontendsConfigForProject(
+        try await MicrofrontendsMethods.getMicrofrontendsConfigForProject(
             config: config,
             projectIdOrName: projectIdOrName,
             teamId: teamId,
@@ -99,7 +99,7 @@ public final class MicrofrontendsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateMicrofrontendsGroupWithApplicationsResponse {
-        return try await MicrofrontendsMethods.createMicrofrontendsGroupWithApplications(
+        try await MicrofrontendsMethods.createMicrofrontendsGroupWithApplications(
             config: config,
             groupName: groupName,
             defaultApp: defaultApp,

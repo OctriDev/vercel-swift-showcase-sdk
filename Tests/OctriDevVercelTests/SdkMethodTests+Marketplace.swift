@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createEvent")
         _ = try await client.marketplace.createEvent(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    event: example.argument("event")
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            event: example.argument("event")
+        )
     }
 
     func testCreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems() async throws {
@@ -20,44 +20,46 @@ extension SdkMethodTests {
         let example = try MethodExample(
             "createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems"
         )
-        _ = try await client.marketplace.createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1",
-                    items: example.argument("items")
-                )
+        _ = try await client.marketplace
+            .createInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems(
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1",
+                items: example.argument("items")
+            )
     }
 
     func testDeleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId() async
         throws {
         let client = try mockClient()
-        _ = try await client.marketplace.deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1",
-                    itemId: "item-1"
-                )
+        _ = try await client.marketplace
+            .deleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1",
+                itemId: "item-1"
+            )
     }
 
     func testDeleteIntegrationResource() async throws {
         let client = try mockClient()
         _ = try await client.marketplace.deleteIntegrationResource(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            resourceId: "resource-1"
+        )
     }
 
     func testFinalizeInstallation() async throws {
         let client = try mockClient()
         _ = try await client.marketplace.finalizeInstallation(
-                    integrationConfigurationId: "integrationConfiguration-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1"
+        )
     }
 
     func testGetAccountInfo() async throws {
         let client = try mockClient()
         let example = try MethodExample("getAccountInfo")
         let actual = try await client.marketplace.getAccountInfo(
-                    integrationConfigurationId: "integrationConfiguration-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1"
+        )
         try example.expect(actual)
     }
 
@@ -67,10 +69,11 @@ extension SdkMethodTests {
         let example = try MethodExample(
             "getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig"
         )
-        let actual = try await client.marketplace.getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1"
-                )
+        let actual = try await client.marketplace
+            .getInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1"
+            )
         try example.expect(actual)
     }
 
@@ -78,9 +81,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getIntegrationResource")
         let actual = try await client.marketplace.getIntegrationResource(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            resourceId: "resource-1"
+        )
         try example.expect(actual)
     }
 
@@ -88,8 +91,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getIntegrationResources")
         let actual = try await client.marketplace.getIntegrationResources(
-                    integrationConfigurationId: "integrationConfiguration-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1"
+        )
         try example.expect(actual)
     }
 
@@ -97,9 +100,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getInvoice")
         let actual = try await client.marketplace.getInvoice(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    invoiceId: "invoice-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            invoiceId: "invoice-1"
+        )
         try example.expect(actual)
     }
 
@@ -107,40 +110,41 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getMember")
         let actual = try await client.marketplace.getMember(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    memberId: "member-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            memberId: "member-1"
+        )
         try example.expect(actual)
     }
 
     func testHeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig() async
         throws {
         let client = try mockClient()
-        _ = try await client.marketplace.headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1"
-                )
+        _ = try await client.marketplace
+            .headInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1"
+            )
     }
 
     func testImportResource() async throws {
         let client = try mockClient()
         let example = try MethodExample("importResource")
         let actual = try await client.marketplace.importResource(
-                    options: MarketplaceMethods.ImportResourceOptions(
-                        integrationConfigurationId: "integrationConfiguration-1",
-                        resourceId: "resource-1",
-                        productId: "product-1",
-                        name: "Example Name",
-                        status: example.argument("status"),
-                        ownership: example.argument("ownership"),
-                        metadata: example.argument("metadata"),
-                        billingPlan: example.argument("billingPlan"),
-                        notification: example.argument("notification"),
-                        extras: example.argument("extras"),
-                        secrets: example.argument("secrets"),
-                        customClaims: example.argument("customClaims")
-                    )
-                )
+            options: MarketplaceMethods.ImportResourceOptions(
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1",
+                productId: "product-1",
+                name: "Example Name",
+                status: example.argument("status"),
+                ownership: example.argument("ownership"),
+                metadata: example.argument("metadata"),
+                billingPlan: example.argument("billingPlan"),
+                notification: example.argument("notification"),
+                extras: example.argument("extras"),
+                secrets: example.argument("secrets"),
+                customClaims: example.argument("customClaims")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -150,11 +154,12 @@ extension SdkMethodTests {
         let example = try MethodExample(
             "replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig"
         )
-        let actual = try await client.marketplace.replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1",
-                    data: example.argument("data")
-                )
+        let actual = try await client.marketplace
+            .replaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig(
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1",
+                data: example.argument("data")
+            )
         try example.expect(actual)
     }
 
@@ -162,11 +167,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeInstallationCredential")
         let actual = try await client.marketplace.revokeInstallationCredential(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    token: "token",
-                    clientSecret: "client_secret",
-                    clientId: "client-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            token: "token",
+            clientSecret: "client_secret",
+            clientId: "client-1"
+        )
         try example.expect(actual)
     }
 
@@ -174,10 +179,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("rotateInstallationCredential")
         let actual = try await client.marketplace.rotateInstallationCredential(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    clientSecret: "client_secret",
-                    clientId: "client-1"
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            clientSecret: "client_secret",
+            clientId: "client-1"
+        )
         try example.expect(actual)
     }
 
@@ -185,31 +190,31 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("submitBillingData")
         _ = try await client.marketplace.submitBillingData(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    timestamp: example.argument("timestamp"),
-                    eod: example.argument("timestamp"),
-                    period: example.argument("period"),
-                    billing: example.argument("billing"),
-                    usage: example.argument("usage")
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            timestamp: example.argument("timestamp"),
+            eod: example.argument("timestamp"),
+            period: example.argument("period"),
+            billing: example.argument("billing"),
+            usage: example.argument("usage")
+        )
     }
 
     func testSubmitInvoice() async throws {
         let client = try mockClient()
         let example = try MethodExample("submitInvoice")
         let actual = try await client.marketplace.submitInvoice(
-                    options: MarketplaceMethods.SubmitInvoiceOptions(
-                        integrationConfigurationId: "integrationConfiguration-1",
-                        invoiceDate: example.argument("invoiceDate"),
-                        period: example.argument("period"),
-                        items: example.argument("items"),
-                        externalId: "external-1",
-                        memo: "memo",
-                        discounts: example.argument("discounts"),
-                        final: false,
-                        test: example.argument("test")
-                    )
-                )
+            options: MarketplaceMethods.SubmitInvoiceOptions(
+                integrationConfigurationId: "integrationConfiguration-1",
+                invoiceDate: example.argument("invoiceDate"),
+                period: example.argument("period"),
+                items: example.argument("items"),
+                externalId: "external-1",
+                memo: "memo",
+                discounts: example.argument("discounts"),
+                final: false,
+                test: example.argument("test")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -217,22 +222,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("submitPrepaymentBalances")
         _ = try await client.marketplace.submitPrepaymentBalances(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    timestamp: example.argument("timestamp"),
-                    balances: example.argument("balances")
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            timestamp: example.argument("timestamp"),
+            balances: example.argument("balances")
+        )
     }
 
     func testUpdateInstallation() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateInstallation")
         _ = try await client.marketplace.updateInstallation(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    status: example.argument("status"),
-                    externalId: "external-1",
-                    billingPlan: example.argument("billingPlan"),
-                    notification: example.argument("notification")
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            status: example.argument("status"),
+            externalId: "external-1",
+            billingPlan: example.argument("billingPlan"),
+            notification: example.argument("notification")
+        )
     }
 
     func testUpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId() async
@@ -241,8 +246,10 @@ extension SdkMethodTests {
         let example = try MethodExample(
             "updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId"
         )
-        _ = try await client.marketplace.updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
-                    options: MarketplaceMethods.UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions(
+        _ = try await client.marketplace
+            .updateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId(
+                options: MarketplaceMethods
+                    .UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdOptions(
                         integrationConfigurationId: "integrationConfiguration-1",
                         resourceId: "resource-1",
                         itemId: "item-1",
@@ -255,39 +262,39 @@ extension SdkMethodTests {
                         createdAt: 1,
                         updatedAt: 1
                     )
-                )
+            )
     }
 
     func testUpdateInvoice() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateInvoice")
         _ = try await client.marketplace.updateInvoice(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    invoiceId: "invoice-1",
-                    action: example.argument("action"),
-                    reason: "reason",
-                    total: "0"
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            invoiceId: "invoice-1",
+            action: example.argument("action"),
+            reason: "reason",
+            total: "0"
+        )
     }
 
     func testUpdateResource() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateResource")
         let actual = try await client.marketplace.updateResource(
-                    options: MarketplaceMethods.UpdateResourceOptions(
-                        integrationConfigurationId: "integrationConfiguration-1",
-                        resourceId: "resource-1",
-                        ownership: example.argument("ownership"),
-                        name: "Example Name",
-                        status: example.argument("status"),
-                        metadata: example.argument("metadata"),
-                        billingPlan: example.argument("billingPlan"),
-                        notification: example.argument("notification"),
-                        extras: example.argument("extras"),
-                        secrets: example.argument("secrets"),
-                        customClaims: example.argument("customClaims")
-                    )
-                )
+            options: MarketplaceMethods.UpdateResourceOptions(
+                integrationConfigurationId: "integrationConfiguration-1",
+                resourceId: "resource-1",
+                ownership: example.argument("ownership"),
+                name: "Example Name",
+                status: example.argument("status"),
+                metadata: example.argument("metadata"),
+                billingPlan: example.argument("billingPlan"),
+                notification: example.argument("notification"),
+                extras: example.argument("extras"),
+                secrets: example.argument("secrets"),
+                customClaims: example.argument("customClaims")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -296,22 +303,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateResourceSecrets")
         _ = try await client.marketplace.updateResourceSecrets(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    integrationProductIdOrSlug: "integrationProductIdOrSlug",
-                    resourceId: "resource-1",
-                    secrets: example.argument("secrets"),
-                    partial: false
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            integrationProductIdOrSlug: "integrationProductIdOrSlug",
+            resourceId: "resource-1",
+            secrets: example.argument("secrets"),
+            partial: false
+        )
     }
 
     func testUpdateResourceSecretsById() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateResourceSecretsById")
         _ = try await client.marketplace.updateResourceSecretsById(
-                    integrationConfigurationId: "integrationConfiguration-1",
-                    resourceId: "resource-1",
-                    secrets: example.argument("secrets"),
-                    partial: false
-                )
+            integrationConfigurationId: "integrationConfiguration-1",
+            resourceId: "resource-1",
+            secrets: example.argument("secrets"),
+            partial: false
+        )
     }
 }

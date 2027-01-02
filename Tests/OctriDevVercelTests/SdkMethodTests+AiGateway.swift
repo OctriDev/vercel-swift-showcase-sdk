@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveAiGatewayBudget")
         let actual = try await client.aiGateway.archiveBudget(
-                    scopeType: example.argument("scopeType"),
-                    projectId: "project-1",
-                    userId: "user-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            scopeType: example.argument("scopeType"),
+            projectId: "project-1",
+            userId: "user-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -23,19 +23,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveAiGatewayBudgetDefault")
         _ = try await client.aiGateway.archiveBudgetDefault(
-                    scopeType: example.argument("scopeType"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            scopeType: example.argument("scopeType"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testCreateAiGatewayRule() async throws {
         let client = try mockClient()
         let example = try MethodExample("createAiGatewayRule")
         let actual = try await client.aiGateway.createRule(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -43,58 +43,58 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAiGatewayVirtualModelConfig")
         let actual = try await client.aiGateway.createVirtualModelConfig(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testDeleteAiGatewayRule() async throws {
         let client = try mockClient()
         _ = try await client.aiGateway.deleteRule(
-                    ruleId: "rule-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            ruleId: "rule-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteAiGatewayVirtualModelConfig() async throws {
         let client = try mockClient()
         _ = try await client.aiGateway.deleteVirtualModelConfig(
-                    virtualModelSlug: "virtualModelSlug",
-                    ownerId: "owner-1",
-                    updatedBy: "2024-01-01T00:00:00Z",
-                    actingIp: "actingIp",
-                    actingUserAgent: "actingUserAgent",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            virtualModelSlug: "virtualModelSlug",
+            ownerId: "owner-1",
+            updatedBy: "2024-01-01T00:00:00Z",
+            actingIp: "actingIp",
+            actingUserAgent: "actingUserAgent",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteAiGatewayVirtualModelConfigBySlug() async throws {
         let client = try mockClient()
         _ = try await client.aiGateway.deleteVirtualModelConfigBySlug(
-                    vmcSlug: "vmcSlug",
-                    ownerId: "owner-1",
-                    updatedBy: "2024-01-01T00:00:00Z",
-                    actingIp: "actingIp",
-                    actingUserAgent: "actingUserAgent",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            vmcSlug: "vmcSlug",
+            ownerId: "owner-1",
+            updatedBy: "2024-01-01T00:00:00Z",
+            actingIp: "actingIp",
+            actingUserAgent: "actingUserAgent",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testGetAiGatewayVirtualModelConfig() async throws {
         let client = try mockClient()
         let example = try MethodExample("getAiGatewayVirtualModelConfig")
         let actual = try await client.aiGateway.getVirtualModelConfig(
-                    ownerId: "owner-1",
-                    virtualModelSlug: "virtualModelSlug",
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            ownerId: "owner-1",
+            virtualModelSlug: "virtualModelSlug",
+            limit: 1,
+            cursor: "cursor",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -102,11 +102,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAiGatewayVirtualModelConfigBySlug")
         let actual = try await client.aiGateway.getVirtualModelConfigBySlug(
-                    vmcSlug: "vmcSlug",
-                    ownerId: "owner-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            vmcSlug: "vmcSlug",
+            ownerId: "owner-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -114,9 +114,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAiGatewayBudgetDefaults")
         let actual = try await client.aiGateway.listBudgetDefaults(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -124,13 +124,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAiGatewayBudgets")
         let actual = try await client.aiGateway.listBudgets(
-                    scopeType: example.argument("scopeType"),
-                    includeDefaultCovered: example.argument("includeDefaultCovered"),
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            scopeType: example.argument("scopeType"),
+            includeDefaultCovered: example.argument("includeDefaultCovered"),
+            limit: 1,
+            cursor: "cursor",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -138,10 +138,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAiGatewayRouters")
         let actual = try await client.aiGateway.listRouters(
-                    ownerId: "owner-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            ownerId: "owner-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -149,12 +149,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAiGatewayRules")
         let actual = try await client.aiGateway.listRules(
-                    includeDisabled: example.argument("includeDisabled"),
-                    limit: 1,
-                    cursor: "cursor",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            includeDisabled: example.argument("includeDisabled"),
+            limit: 1,
+            cursor: "cursor",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -162,13 +162,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAiGatewayVirtualModelConfigs")
         let actual = try await client.aiGateway.listVirtualModelConfigs(
-                    ownerId: "owner-1",
-                    limit: 1,
-                    cursor: "cursor",
-                    includeArchived: example.argument("includeArchived"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            ownerId: "owner-1",
+            limit: 1,
+            cursor: "cursor",
+            includeArchived: example.argument("includeArchived"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -176,9 +176,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAiGatewayRule")
         let actual = try await client.aiGateway.updateRule(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -186,9 +186,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAiGatewayVirtualModelConfig")
         let actual = try await client.aiGateway.updateVirtualModelConfig(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -196,10 +196,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAiGatewayVirtualModelConfigBySlug")
         let actual = try await client.aiGateway.updateVirtualModelConfigBySlug(
-                    vmcSlug: "vmcSlug",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            vmcSlug: "vmcSlug",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -207,18 +207,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("upsertAiGatewayBudget")
         let actual = try await client.aiGateway.upsertBudget(
-                    options: AiGatewayMethods.UpsertAiGatewayBudgetOptions(
-                        scopeType: example.argument("scopeType"),
-                        limitAmount: 1,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        projectId: "project-1",
-                        userId: "user-1",
-                        refreshPeriod: example.argument("refreshPeriod"),
-                        includeByokInQuota: false,
-                        alertThresholds: [50]
-                    )
-                )
+            options: AiGatewayMethods.UpsertAiGatewayBudgetOptions(
+                scopeType: example.argument("scopeType"),
+                limitAmount: 1,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                projectId: "project-1",
+                userId: "user-1",
+                refreshPeriod: example.argument("refreshPeriod"),
+                includeByokInQuota: false,
+                alertThresholds: [50]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -226,13 +226,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("upsertAiGatewayBudgetDefault")
         let actual = try await client.aiGateway.upsertBudgetDefault(
-                    scopeType: example.argument("scopeType"),
-                    limitAmount: 1,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    refreshPeriod: example.argument("refreshPeriod"),
-                    alertThresholds: [50]
-                )
+            scopeType: example.argument("scopeType"),
+            limitAmount: 1,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            refreshPeriod: example.argument("refreshPeriod"),
+            alertThresholds: [50]
+        )
         try example.expect(actual)
     }
 }

@@ -11,7 +11,6 @@ public indirect enum RegistrantField: Sendable {
 }
 
 extension RegistrantField: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,21 +40,27 @@ extension RegistrantField: Codable {
 
 extension RegistrantField {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(RegistrantFieldString.self, as: Self.registrantFieldString)
-        closest.offer(RegistrantFieldEnum.self, as: Self.registrantFieldEnum)
-        closest.offer(RegistrantFieldAcknowledgement.self, as: Self.registrantFieldAcknowledgement)
-        closest.offer(RegistrantFieldNotice.self, as: Self.registrantFieldNotice)
+        closest.offer(RegistrantFieldString.self, as: registrantFieldString)
+        closest.offer(RegistrantFieldEnum.self, as: registrantFieldEnum)
+        closest.offer(RegistrantFieldAcknowledgement.self, as: registrantFieldAcknowledgement)
+        closest.offer(RegistrantFieldNotice.self, as: registrantFieldNotice)
     }
 }
 
 extension RegistrantField {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RegistrantFieldString.self) { return .registrantFieldString(value) }
-        if let value = try? container.decode(RegistrantFieldEnum.self) { return .registrantFieldEnum(value) }
+        if let value = try? container.decode(RegistrantFieldString.self) {
+            return .registrantFieldString(value)
+        }
+        if let value = try? container.decode(RegistrantFieldEnum.self) {
+            return .registrantFieldEnum(value)
+        }
         if let value = try? container.decode(RegistrantFieldAcknowledgement.self) {
             return .registrantFieldAcknowledgement(value)
         }
-        if let value = try? container.decode(RegistrantFieldNotice.self) { return .registrantFieldNotice(value) }
+        if let value = try? container.decode(RegistrantFieldNotice.self) {
+            return .registrantFieldNotice(value)
+        }
         return nil
     }
 }
@@ -78,12 +83,12 @@ public struct RegistrantFieldEnumOptionsItem: Codable, Sendable {
     }
 }
 
-extension RegistrantFieldEnumOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldEnumOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.fields = try container.sdkDecodeIfPresent(.fields)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeRequired(.label)
+        fields = try container.sdkDecodeIfPresent(.fields)
     }
 }
 
@@ -93,7 +98,6 @@ public indirect enum RegistrantFieldEnumRequiredWhen: Sendable {
 }
 
 extension RegistrantFieldEnumRequiredWhen: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -151,20 +155,20 @@ public struct RegistrantFieldNotice: Codable, Sendable {
         self.label = label
         self.validation = validation
         self.requiredWhen = requiredWhen
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldNoticeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RegistrantFieldNoticeType.allCases.map(\.rawValue))
     }
 }
 
-extension RegistrantFieldNotice {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldNotice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.required = try container.sdkDecodeRequired(.required)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.validation = try container.sdkDecodeIfPresent(.validation)
-        self.requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldNoticeType.allCases.map(\.rawValue))
+        description = try container.sdkDecodeRequired(.description)
+        required = try container.sdkDecodeRequired(.required)
+        type = try container.sdkDecodeRequired(.type)
+        label = try container.sdkDecodeIfPresent(.label)
+        validation = try container.sdkDecodeIfPresent(.validation)
+        requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
+        try sdkValidateRawEnum("type", type, RegistrantFieldNoticeType.allCases.map(\.rawValue))
     }
 }
 
@@ -203,21 +207,21 @@ public struct RegistrantFieldAcknowledgement: Codable, Sendable {
         self.validation = validation
         self.requiredWhen = requiredWhen
         self.value = value
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldAcknowledgementType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RegistrantFieldAcknowledgementType.allCases.map(\.rawValue))
     }
 }
 
-extension RegistrantFieldAcknowledgement {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldAcknowledgement {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.required = try container.sdkDecodeRequired(.required)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.validation = try container.sdkDecodeIfPresent(.validation)
-        self.requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
-        self.value = try container.sdkDecodeIfPresent(.value)
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldAcknowledgementType.allCases.map(\.rawValue))
+        description = try container.sdkDecodeRequired(.description)
+        required = try container.sdkDecodeRequired(.required)
+        type = try container.sdkDecodeRequired(.type)
+        label = try container.sdkDecodeIfPresent(.label)
+        validation = try container.sdkDecodeIfPresent(.validation)
+        requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
+        value = try container.sdkDecodeIfPresent(.value)
+        try sdkValidateRawEnum("type", type, RegistrantFieldAcknowledgementType.allCases.map(\.rawValue))
     }
 }
 
@@ -233,10 +237,10 @@ public struct RegistrantFieldStringRequiredWhenObject: Codable, Sendable {
     }
 }
 
-extension RegistrantFieldStringRequiredWhenObject {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldStringRequiredWhenObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.valueIn = try container.sdkDecodeRequired(.valueIn)
+        valueIn = try container.sdkDecodeRequired(.valueIn)
     }
 }
 
@@ -252,10 +256,10 @@ public struct RegistrantFieldNoticeRequiredWhenObject: Codable, Sendable {
     }
 }
 
-extension RegistrantFieldNoticeRequiredWhenObject {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldNoticeRequiredWhenObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.valueIn = try container.sdkDecodeRequired(.valueIn)
+        valueIn = try container.sdkDecodeRequired(.valueIn)
     }
 }
 
@@ -271,10 +275,10 @@ public struct RegistrantFieldAcknowledgementRequiredWhenObject: Codable, Sendabl
     }
 }
 
-extension RegistrantFieldAcknowledgementRequiredWhenObject {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldAcknowledgementRequiredWhenObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.valueIn = try container.sdkDecodeRequired(.valueIn)
+        valueIn = try container.sdkDecodeRequired(.valueIn)
     }
 }
 
@@ -284,7 +288,6 @@ public indirect enum RegistrantFieldNoticeRequiredWhen: Sendable {
 }
 
 extension RegistrantFieldNoticeRequiredWhen: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -323,10 +326,10 @@ public struct RegistrantFieldEnumRequiredWhenObject: Codable, Sendable {
     }
 }
 
-extension RegistrantFieldEnumRequiredWhenObject {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldEnumRequiredWhenObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.valueIn = try container.sdkDecodeRequired(.valueIn)
+        valueIn = try container.sdkDecodeRequired(.valueIn)
     }
 }
 
@@ -369,22 +372,22 @@ public struct RegistrantFieldEnum: Codable, Sendable {
         self.validation = validation
         self.requiredWhen = requiredWhen
         self.fields = fields
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldEnumType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RegistrantFieldEnumType.allCases.map(\.rawValue))
     }
 }
 
-extension RegistrantFieldEnum {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldEnum {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.required = try container.sdkDecodeRequired(.required)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.options = try container.sdkDecodeRequired(.options)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.validation = try container.sdkDecodeIfPresent(.validation)
-        self.requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
-        self.fields = try container.sdkDecodeIfPresent(.fields)
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldEnumType.allCases.map(\.rawValue))
+        description = try container.sdkDecodeRequired(.description)
+        required = try container.sdkDecodeRequired(.required)
+        type = try container.sdkDecodeRequired(.type)
+        options = try container.sdkDecodeRequired(.options)
+        label = try container.sdkDecodeIfPresent(.label)
+        validation = try container.sdkDecodeIfPresent(.validation)
+        requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
+        fields = try container.sdkDecodeIfPresent(.fields)
+        try sdkValidateRawEnum("type", type, RegistrantFieldEnumType.allCases.map(\.rawValue))
     }
 }
 
@@ -427,22 +430,22 @@ public struct RegistrantFieldString: Codable, Sendable {
         self.requiredWhen = requiredWhen
         self.options = options
         self.fields = fields
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldStringType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RegistrantFieldStringType.allCases.map(\.rawValue))
     }
 }
 
-extension RegistrantFieldString {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.required = try container.sdkDecodeRequired(.required)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.validation = try container.sdkDecodeIfPresent(.validation)
-        self.requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.fields = try container.sdkDecodeIfPresent(.fields)
-            try sdkValidateRawEnum("type", self.type, RegistrantFieldStringType.allCases.map(\.rawValue))
+        description = try container.sdkDecodeRequired(.description)
+        required = try container.sdkDecodeRequired(.required)
+        type = try container.sdkDecodeRequired(.type)
+        label = try container.sdkDecodeIfPresent(.label)
+        validation = try container.sdkDecodeIfPresent(.validation)
+        requiredWhen = try container.sdkDecodeIfPresent(.requiredWhen)
+        options = try container.sdkDecodeIfPresent(.options)
+        fields = try container.sdkDecodeIfPresent(.fields)
+        try sdkValidateRawEnum("type", type, RegistrantFieldStringType.allCases.map(\.rawValue))
     }
 }
 
@@ -464,12 +467,12 @@ public struct RegistrantFieldStringOptionsItem: Codable, Sendable {
     }
 }
 
-extension RegistrantFieldStringOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension RegistrantFieldStringOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.fields = try container.sdkDecodeIfPresent(.fields)
+        value = try container.sdkDecodeRequired(.value)
+        label = try container.sdkDecodeRequired(.label)
+        fields = try container.sdkDecodeIfPresent(.fields)
     }
 }
 
@@ -479,7 +482,6 @@ public indirect enum RegistrantFieldStringRequiredWhen: Sendable {
 }
 
 extension RegistrantFieldStringRequiredWhen: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -524,87 +526,87 @@ public struct RateLimitNotice: Codable, Sendable {
         self.reset = reset
         self.resetMs = resetMs
         self.total = total
-            try validateRange(
-                "remaining",
-                Double(self.remaining),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "reset",
-                Double(self.reset),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "resetMs",
-                Double(self.resetMs),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "total",
-                Double(self.total),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "remaining",
+            Double(self.remaining),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "reset",
+            Double(self.reset),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "resetMs",
+            Double(self.resetMs),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "total",
+            Double(self.total),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension RateLimitNotice {
-    public init(from decoder: Decoder) throws {
+public extension RateLimitNotice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.remaining = try container.sdkDecodeRequired(.remaining)
-        self.reset = try container.sdkDecodeRequired(.reset)
-        self.resetMs = try container.sdkDecodeRequired(.resetMs)
-        self.total = try container.sdkDecodeRequired(.total)
-            try validateRange(
-                "remaining",
-                Double(self.remaining),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "reset",
-                Double(self.reset),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "resetMs",
-                Double(self.resetMs),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "total",
-                Double(self.total),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        remaining = try container.sdkDecodeRequired(.remaining)
+        reset = try container.sdkDecodeRequired(.reset)
+        resetMs = try container.sdkDecodeRequired(.resetMs)
+        total = try container.sdkDecodeRequired(.total)
+        try validateRange(
+            "remaining",
+            Double(remaining),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "reset",
+            Double(reset),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "resetMs",
+            Double(resetMs),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "total",
+            Double(total),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Updates a project's deployment protection automation bypass settings. Use `generate` to create a bypass,
     /// `revoke` to revoke one and optionally regenerate it, or `update` to change an existing bypass. If none of these
     /// actions is provided, the API generates a new random secret.
     ///
     /// Update the deployment protection automation bypass for a project
-    public func updateProtectionBypass(
+    func updateProtectionBypass(
         idOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -22,7 +22,7 @@ extension ProjectsNamespace {
         update: UpdateProjectProtectionBypassRequestBodyUpdate? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateProjectProtectionBypassResponse {
-        return try await ProjectsMethods.updateProjectProtectionBypass(
+        try await ProjectsMethods.updateProjectProtectionBypass(
             config: config,
             idOrName: idOrName,
             teamId: teamId,

@@ -10,7 +10,6 @@ public indirect enum UpdateDomainsResponse: Sendable {
 }
 
 extension UpdateDomainsResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension UpdateDomainsResponse: Codable {
 
 extension UpdateDomainsResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UpdateDomainsResponseWithOnlyMoved.self, as: Self.updateDomainsResponseWithOnlyMoved)
-        closest.offer(UpdateDomainsResponseWithToken.self, as: Self.updateDomainsResponseWithToken)
-        closest.offer(UpdateDomainsResponseWithEchMode.self, as: Self.updateDomainsResponseWithEchMode)
+        closest.offer(UpdateDomainsResponseWithOnlyMoved.self, as: updateDomainsResponseWithOnlyMoved)
+        closest.offer(UpdateDomainsResponseWithToken.self, as: updateDomainsResponseWithToken)
+        closest.offer(UpdateDomainsResponseWithEchMode.self, as: updateDomainsResponseWithEchMode)
     }
 }
 
@@ -75,11 +74,11 @@ public struct UpdateDomainsResponseWithToken: Codable, Sendable {
     }
 }
 
-extension UpdateDomainsResponseWithToken {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDomainsResponseWithToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.moved = try container.sdkDecodeRequired(.moved)
-        self.token = try container.sdkDecodeRequired(.token)
+        moved = try container.sdkDecodeRequired(.moved)
+        token = try container.sdkDecodeRequired(.token)
     }
 }
 
@@ -95,10 +94,10 @@ public struct UpdateDomainsResponseWithOnlyMoved: Codable, Sendable {
     }
 }
 
-extension UpdateDomainsResponseWithOnlyMoved {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDomainsResponseWithOnlyMoved {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.moved = try container.sdkDecodeRequired(.moved)
+        moved = try container.sdkDecodeRequired(.moved)
     }
 }
 
@@ -128,13 +127,13 @@ public struct UpdateDomainsResponseWithEchMode: Codable, Sendable {
     }
 }
 
-extension UpdateDomainsResponseWithEchMode {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDomainsResponseWithEchMode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.echMode = try container.sdkDecodeRequired(.echMode)
-        self.customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
-        self.renew = try container.sdkDecodeIfPresent(.renew)
-        self.zone = try container.sdkDecodeIfPresent(.zone)
+        echMode = try container.sdkDecodeRequired(.echMode)
+        customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
+        renew = try container.sdkDecodeIfPresent(.renew)
+        zone = try container.sdkDecodeIfPresent(.zone)
     }
 }
 

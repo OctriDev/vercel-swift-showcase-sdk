@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Lists a Vercel team's contract commitments in FOCUS v1.3 JSONL format. Use this endpoint for Enterprise contract
     /// commitment allocations by contract period. Non-Enterprise customers receive an empty response.
     ///
@@ -18,7 +18,7 @@ extension BillingMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listContractCommitments(
+    static func listContractCommitments(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,

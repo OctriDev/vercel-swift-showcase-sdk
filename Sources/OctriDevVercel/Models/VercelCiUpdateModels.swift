@@ -18,11 +18,11 @@ public struct UpdateVercelCiRepositorySettingsInternalServerErrorError: Codable,
     }
 }
 
-extension UpdateVercelCiRepositorySettingsInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -38,8 +38,8 @@ public struct UpdateVercelCiRepositorySettingsRateLimitError: Codable, Sendable 
     }
 }
 
-extension UpdateVercelCiRepositorySettingsRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -60,11 +60,11 @@ public struct UpdateVercelCiRepositorySettingsUnauthorizedErrorError: Codable, S
     }
 }
 
-extension UpdateVercelCiRepositorySettingsUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -80,8 +80,8 @@ public struct UpdateVercelCiRepositorySettingsUnauthorizedError: Codable, Sendab
     }
 }
 
-extension UpdateVercelCiRepositorySettingsUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -102,11 +102,11 @@ public struct UpdateVercelCiRepositorySettingsPermissionDeniedErrorError: Codabl
     }
 }
 
-extension UpdateVercelCiRepositorySettingsPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -122,8 +122,8 @@ public struct UpdateVercelCiRepositorySettingsInternalServerError: Codable, Send
     }
 }
 
-extension UpdateVercelCiRepositorySettingsInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -150,13 +150,13 @@ public struct UpdateVercelCiRepositorySettingsRateLimitErrorError: Codable, Send
     }
 }
 
-extension UpdateVercelCiRepositorySettingsRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -172,8 +172,8 @@ public struct UpdateVercelCiRepositorySettingsPermissionDeniedError: Codable, Se
     }
 }
 
-extension UpdateVercelCiRepositorySettingsPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVercelCiRepositorySettingsPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }

@@ -15,8 +15,8 @@ public struct GetVercelCiJobDefinitionRateLimitError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiJobDefinitionRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -34,8 +34,8 @@ public struct GetVercelCiJobDefinitionUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiJobDefinitionUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -56,11 +56,11 @@ public struct GetVercelCiJobDefinitionUnauthorizedErrorError: Codable, Sendable 
     }
 }
 
-extension GetVercelCiJobDefinitionUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -76,8 +76,8 @@ public struct GetVercelCiJobDefinitionPermissionDeniedError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiJobDefinitionPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -98,11 +98,11 @@ public struct GetVercelCiJobDefinitionInternalServerErrorError: Codable, Sendabl
     }
 }
 
-extension GetVercelCiJobDefinitionInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -127,13 +127,13 @@ public struct GetVercelCiJobDefinitionRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiJobDefinitionRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -152,11 +152,11 @@ public struct GetVercelCiJobDefinitionPermissionDeniedErrorError: Codable, Senda
     }
 }
 
-extension GetVercelCiJobDefinitionPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -172,8 +172,8 @@ public struct GetVercelCiJobDefinitionInternalServerError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiJobDefinitionInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiJobDefinitionInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }

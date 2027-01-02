@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
+public extension ConnectMethods {
     /// Replaces the complete set of trigger destinations for a connector. Submit all destinations you want to retain in
     /// `destinations`; an empty array removes every destination, and the replacement can contain at most three entries.
     ///
@@ -27,7 +27,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func replaceConnectorTriggerDestinations(
+    static func replaceConnectorTriggerDestinations(
         config: ClientConfig,
         connector: String,
         destinations: [ConnectTriggerDestinationInput],
@@ -58,8 +58,9 @@ extension ConnectMethods {
                 "404": ConnectError.self,
                 "409": ConnectError.self,
                 "410": ConnectError.self,
-                "422": ConnectError.self
-            ])
+                "422": ConnectError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -69,6 +70,6 @@ struct ReplaceConnectorTriggerDestinationsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.destinations, forKey: SdkCodingKey("destinations"))
+        try keyedContainer.encode(destinations, forKey: SdkCodingKey("destinations"))
     }
 }

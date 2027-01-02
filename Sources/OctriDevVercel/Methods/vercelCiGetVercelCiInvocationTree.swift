@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Retrieves an invocation attempt with its job definitions, latest job runs, and task definitions and active task
     /// runs. Use `attempt` to select an attempt, or omit it to use the latest; set `follow` to `1` to receive
     /// newline-delimited JSON updates until the attempt finishes or the stream times out.
@@ -25,7 +25,7 @@ extension VercelCiMethods {
     ///     attempt finishes.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVercelCiInvocationTree(
+    static func getVercelCiInvocationTree(
         config: ClientConfig,
         invocationId: String,
         attempt: String? = nil,
@@ -34,7 +34,7 @@ extension VercelCiMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiInvocationTreeResponse {
-        if let attempt = attempt {
+        if let attempt {
             try sdkValidatePattern("attempt", attempt, #"^[1-9][0-9]*$"#)
         }
 
@@ -55,8 +55,9 @@ extension VercelCiMethods {
                 "401": GetVercelCiInvocationTreeUnauthorizedError.self,
                 "403": GetVercelCiInvocationTreePermissionDeniedError.self,
                 "429": GetVercelCiInvocationTreeRateLimitError.self,
-                "500": GetVercelCiInvocationTreeInternalServerError.self
-            ])
+                "500": GetVercelCiInvocationTreeInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

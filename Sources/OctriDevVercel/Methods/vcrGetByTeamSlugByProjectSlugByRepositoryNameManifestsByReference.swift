@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Retrieves an image manifest from a Docker repository using its tag or digest as the reference. Use this
     /// operation when you need to fetch the manifest associated with a repository reference. Supply a valid `reference`
     /// along with the repository components.
@@ -19,7 +19,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - reference: Manifest reference: a tag or digest.
-    public static func getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    static func getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -53,7 +53,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/manifests/",
-                sdkPathParameter("reference", reference)
+                sdkPathParameter("reference", reference),
             ].joined(),
             config: config,
             decoder: .empty,

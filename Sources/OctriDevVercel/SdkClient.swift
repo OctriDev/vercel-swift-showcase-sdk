@@ -20,12 +20,12 @@ public struct RequestContext {
 /// Sends an authenticated HTTP request and decodes the JSON response into `T`.
 /// Returns an `SdkResponse` envelope with metadata (status, headers, latency, etc.).
 /// Supports retry with exponential backoff, per-request timeout, and request-id capture.
-public func sdkRequest<T: Decodable, B: Encodable>(
+public func sdkRequest<T: Decodable>(
     _ method: String,
     _ path: String,
     config: ClientConfig? = nil,
     query: [SdkQueryParameter] = [],
-    body: B? = Optional<EmptyBody>.none,
+    body: (some Encodable)? = EmptyBody?.none,
     rawBody: Data? = nil,
     contentType: String = "application/json",
     bracketFields: Set<String> = [],
@@ -33,7 +33,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
     operationId: String = "",
     extraHeaders: [String: String] = [:],
     options: RequestOptions? = nil,
-    errors: [String: any (Decodable & Sendable).Type] = [:]
+    errors: [String: any(Decodable & Sendable).Type] = [:]
 ) async throws -> SdkResponse<T> {
     let cfg = config ?? getClientConfig()
     let retry = options?.retry ?? cfg.retry ?? RetryConfig()
@@ -79,12 +79,17 @@ public func sdkRequest<T: Decodable, B: Encodable>(
                 method: method,
                 path: path,
                 query: mergedQuery,
-                resolvedAuthHeaders: authResolved.headers)
+                resolvedAuthHeaders: authResolved.headers
+            )
             request.httpBody = bodyData
             // A request without a body carries no Content-Type either.
-            if bodyData != nil { request.setValue(contentType, forHTTPHeaderField: "Content-Type") }
+            if bodyData != nil {
+                request.setValue(contentType, forHTTPHeaderField: "Content-Type")
+            }
             request.timeoutInterval = timeout
-            if let key = idempotencyKey { try sdkSetHeader(&request, idem.headerName, key) }
+            if let key = idempotencyKey {
+                try sdkSetHeader(&request, idem.headerName, key)
+            }
             try sdkSetHeaders(&request, callHeaders, foreign: foreign)
 
             var headers: [String: String] = [:]
@@ -144,7 +149,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
             throw CancellationError()
         } catch {
             lastError = error
-            if attempt < retry.maxAttempts && mayRepeatRequest(upperMethod, operationId, idempotencyKey) {
+            if attempt < retry.maxAttempts, mayRepeatRequest(upperMethod, operationId, idempotencyKey) {
                 try await pause(backoff(retry, attempt: attempt))
                 continue
             }
@@ -198,7 +203,7 @@ func logError<E: Swift.Error>(
     _ error: E
 ) -> E {
     guard let logging = config.logging, logging.enabled == true,
-        let endpoint = logging.endpoint, let url = URL(string: endpoint)
+          let endpoint = logging.endpoint, let url = URL(string: endpoint)
     else {
         return error
     }
@@ -223,16 +228,26 @@ func logError<E: Swift.Error>(
     ]
     if let httpError = error as? SdkHttpError {
         payload["statusCode"] = httpError.statusCode
-        if !httpError.requestId.isEmpty { payload["requestId"] = httpError.requestId }
+        if !httpError.requestId.isEmpty {
+            payload["requestId"] = httpError.requestId
+        }
     } else if let networkError = error as? SdkNetworkError, !networkError.requestId.isEmpty {
         payload["requestId"] = networkError.requestId
     } else if let timeoutError = error as? SdkTimeoutError, !timeoutError.requestId.isEmpty {
         payload["requestId"] = timeoutError.requestId
     }
-    if let environment = logging.environment { payload["environment"] = environment }
-    if let release = logging.release { payload["release"] = release }
-    if let user = logging.user { payload["user"] = user }
-    if let tags = logging.tags { payload["tags"] = tags }
+    if let environment = logging.environment {
+        payload["environment"] = environment
+    }
+    if let release = logging.release {
+        payload["release"] = release
+    }
+    if let user = logging.user {
+        payload["user"] = user
+    }
+    if let tags = logging.tags {
+        payload["tags"] = tags
+    }
 
     let safePayload = sanitizeTelemetry(payload, enabled: logging.filterPii)
     guard let bodyData = try? JSONSerialization.data(withJSONObject: safePayload) else {
@@ -256,11 +271,13 @@ func logError<E: Swift.Error>(
 
 /// Composes a middleware stack around `terminal`. The first middleware in the
 /// stack is the outermost; returns `terminal` directly when stack is empty.
-internal func composeMiddleware(
+func composeMiddleware(
     stack: [Middleware],
     terminal: @escaping @Sendable (SdkRequest) async throws -> SdkRawResponse
 ) -> (SdkRequest) async throws -> SdkRawResponse {
-    if stack.isEmpty { return terminal }
+    if stack.isEmpty {
+        return terminal
+    }
     var next = terminal
     for mw in stack.reversed() {
         let captured = next
@@ -269,7 +286,7 @@ internal func composeMiddleware(
     return next
 }
 
-internal func buildRequest(
+func buildRequest(
     config: ClientConfig,
     operationId: String,
     method: String,
@@ -281,7 +298,9 @@ internal func buildRequest(
     let isAbsolute = path.hasPrefix("http://") || path.hasPrefix("https://")
     let foreign = sdkLeavesOrigin(config, operationId: operationId, path: path)
     var urlString = isAbsolute ? path : "\(sdkRequestBase(config, operationId: operationId))\(path)"
-    if foreign { urlString = sdkWithoutCredentialQuery(path) }
+    if foreign {
+        urlString = sdkWithoutCredentialQuery(path)
+    }
     let nonNilQuery = query.flatMap { parameter in
         parameter.values.map { URLQueryItem(name: parameter.name, value: $0) }
             + parameter.memberPairs.map { URLQueryItem(name: $0.name, value: $0.value) }
@@ -305,7 +324,9 @@ internal func buildRequest(
         components.percentEncodedQuery = encodedQuery
         urlString = components.url?.absoluteString ?? urlString
     }
-    guard let url = URL(string: urlString) else { throw URLError(.badURL) }
+    guard let url = URL(string: urlString) else {
+        throw URLError(.badURL)
+    }
     var request = URLRequest(url: url)
     request.httpMethod = method
     // The headers a caller can replace. URLRequest matches header names without regard

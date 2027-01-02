@@ -9,7 +9,6 @@ public indirect enum CountEventsResponseData: Sendable {
 }
 
 extension CountEventsResponseData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,10 +38,10 @@ extension CountEventsResponseData {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CountEventsResponseDataWithBrowserName.self,
-            as: Self.countEventsResponseDataWithBrowserName,
+            as: countEventsResponseDataWithBrowserName,
             keeping: \.additionalProperties
         )
-        closest.offer(CountEventsResponseDataWithCount.self, as: Self.countEventsResponseDataWithCount)
+        closest.offer(CountEventsResponseDataWithCount.self, as: countEventsResponseDataWithCount)
     }
 }
 
@@ -51,7 +50,7 @@ extension CountEventsResponseData {
         if let value = try? container.decode(
             CountEventsResponseDataWithBrowserName.self
         ) {
-            return             .countEventsResponseDataWithBrowserName(value)
+            return .countEventsResponseDataWithBrowserName(value)
         }
         if let value = try? container.decode(CountEventsResponseDataWithCount.self) {
             return .countEventsResponseDataWithCount(value)
@@ -66,7 +65,6 @@ public indirect enum CountEventsSince: Sendable {
 }
 
 extension CountEventsSince: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -108,7 +106,6 @@ public indirect enum CountEventsUntil: Sendable {
 }
 
 extension CountEventsUntil: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -159,11 +156,11 @@ public struct CountEventsResponseDataWithCount: Codable, Sendable {
     }
 }
 
-extension CountEventsResponseDataWithCount {
-    public init(from decoder: Decoder) throws {
+public extension CountEventsResponseDataWithCount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.visitors = try container.sdkDecodeRequired(.visitors)
+        count = try container.sdkDecodeRequired(.count)
+        visitors = try container.sdkDecodeRequired(.visitors)
     }
 }
 
@@ -259,35 +256,35 @@ public struct CountEventsResponseDataWithBrowserName: Codable, Sendable {
     }
 }
 
-extension CountEventsResponseDataWithBrowserName {
-    public init(from decoder: Decoder) throws {
+public extension CountEventsResponseDataWithBrowserName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.browserName = try container.sdkDecodeRequired(.browserName)
-        self.country = try container.sdkDecodeRequired(.country)
-        self.deviceType = try container.sdkDecodeRequired(.deviceType)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.eventData = try container.sdkDecodeRequired(.eventData)
-        self.eventName = try container.sdkDecodeRequired(.eventName)
-        self.flags = try container.sdkDecodeRequired(.flags)
-        self.osName = try container.sdkDecodeRequired(.osName)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
-        self.referrerHostname = try container.sdkDecodeRequired(.referrerHostname)
-        self.requestHostname = try container.sdkDecodeRequired(.requestHostname)
-        self.requestPath = try container.sdkDecodeRequired(.requestPath)
-        self.route = try container.sdkDecodeRequired(.route)
-        self.utmCampaign = try container.sdkDecodeRequired(.utmCampaign)
-        self.utmContent = try container.sdkDecodeRequired(.utmContent)
-        self.utmMedium = try container.sdkDecodeRequired(.utmMedium)
-        self.utmSource = try container.sdkDecodeRequired(.utmSource)
-        self.utmTerm = try container.sdkDecodeRequired(.utmTerm)
-        self.visitorId = try container.sdkDecodeRequired(.visitorId)
+        browserName = try container.sdkDecodeRequired(.browserName)
+        country = try container.sdkDecodeRequired(.country)
+        deviceType = try container.sdkDecodeRequired(.deviceType)
+        environment = try container.sdkDecodeRequired(.environment)
+        eventData = try container.sdkDecodeRequired(.eventData)
+        eventName = try container.sdkDecodeRequired(.eventName)
+        flags = try container.sdkDecodeRequired(.flags)
+        osName = try container.sdkDecodeRequired(.osName)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
+        referrerHostname = try container.sdkDecodeRequired(.referrerHostname)
+        requestHostname = try container.sdkDecodeRequired(.requestHostname)
+        requestPath = try container.sdkDecodeRequired(.requestPath)
+        route = try container.sdkDecodeRequired(.route)
+        utmCampaign = try container.sdkDecodeRequired(.utmCampaign)
+        utmContent = try container.sdkDecodeRequired(.utmContent)
+        utmMedium = try container.sdkDecodeRequired(.utmMedium)
+        utmSource = try container.sdkDecodeRequired(.utmSource)
+        utmTerm = try container.sdkDecodeRequired(.utmTerm)
+        visitorId = try container.sdkDecodeRequired(.visitorId)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CountEventsResponseDataWithBrowserName {
-    public func encode(to encoder: Encoder) throws {
+public extension CountEventsResponseDataWithBrowserName {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(browserName, forKey: .browserName)

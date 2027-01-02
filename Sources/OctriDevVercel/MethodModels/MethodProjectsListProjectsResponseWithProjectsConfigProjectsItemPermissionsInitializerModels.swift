@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPermissions {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPermissions {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         accessGroup: [ACLAction]? = nil,
         agent: [ACLAction]? = nil,
         aiGatewayApiKey: [ACLAction]? = nil,
@@ -608,11 +608,11 @@ public struct UpdateProjectResponseSecurityManagedRulesVercelRuleset: Codable, S
     }
 }
 
-extension UpdateProjectResponseSecurityManagedRulesVercelRuleset {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponseSecurityManagedRulesVercelRuleset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 

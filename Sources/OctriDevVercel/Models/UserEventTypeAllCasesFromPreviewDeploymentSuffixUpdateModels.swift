@@ -356,15 +356,15 @@ extension UserEventType {
 extension UserEventType: CaseIterable {
     public static var allCases: [UserEventType] {
         allCasesFromAccessGroupCreated
-        +         allCasesFromAliasChown
-        +         allCasesFromDeploymentCheckCreated
-        +         allCasesFromEnvVariableRotated
-        +         allCasesFromMarketplaceBillingCollectionUpdated
-        +         allCasesFromPreviewDeploymentSuffixUpdate
-        +         allCasesFromProjectName
-        +         allCasesFromSharedEnvVariableRepoLink
-        +         allCasesFromTeamMfaEnforcementUpdated
-        +         allCasesFromWebAnalyticsTierUpdated
+            + allCasesFromAliasChown
+            + allCasesFromDeploymentCheckCreated
+            + allCasesFromEnvVariableRotated
+            + allCasesFromMarketplaceBillingCollectionUpdated
+            + allCasesFromPreviewDeploymentSuffixUpdate
+            + allCasesFromProjectName
+            + allCasesFromSharedEnvVariableRepoLink
+            + allCasesFromTeamMfaEnforcementUpdated
+            + allCasesFromWebAnalyticsTierUpdated
     }
 }
 

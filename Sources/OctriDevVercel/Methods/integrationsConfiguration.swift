@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IntegrationsMethods {
+public extension IntegrationsMethods {
     /// Retrieves an integration configuration by its identifier. Use `teamId` or `slug` to make the request on behalf
     /// of a team, and access is limited to the configuration's owner. The response contains the configuration details.
     ///
@@ -18,7 +18,7 @@ extension IntegrationsMethods {
     ///   - id: ID of the configuration to check
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getConfiguration(
+    static func getConfiguration(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -32,7 +32,8 @@ extension IntegrationsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getConfiguration", options: requestOptions)
+            ], decoder: .json, operationId: "getConfiguration", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension IntegrationsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteConfiguration(
+    static func deleteConfiguration(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -60,7 +61,8 @@ extension IntegrationsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteConfiguration", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteConfiguration", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

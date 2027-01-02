@@ -9,7 +9,6 @@ public indirect enum SearchDomainsResponseResultsItem: Sendable {
 }
 
 extension SearchDomainsResponseResultsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension SearchDomainsResponseResultsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             SearchDomainsResponseResultsItemWithAvailableFalse.self,
-            as: Self.searchDomainsResponseResultsItemWithAvailableFalse
+            as: searchDomainsResponseResultsItemWithAvailableFalse
         )
         closest.offer(
             SearchDomainsResponseResultsItemWithYears.self,
-            as: Self.searchDomainsResponseResultsItemWithYears
+            as: searchDomainsResponseResultsItemWithYears
         )
     }
 }
@@ -53,12 +52,12 @@ extension SearchDomainsResponseResultsItem {
         if let value = try? container.decode(
             SearchDomainsResponseResultsItemWithAvailableFalse.self
         ) {
-            return             .searchDomainsResponseResultsItemWithAvailableFalse(value)
+            return .searchDomainsResponseResultsItemWithAvailableFalse(value)
         }
         if let value = try? container.decode(
             SearchDomainsResponseResultsItemWithYears.self
         ) {
-            return             .searchDomainsResponseResultsItemWithYears(value)
+            return .searchDomainsResponseResultsItemWithYears(value)
         }
         return nil
     }
@@ -81,11 +80,11 @@ public struct SearchDomainsResponseResultsItemWithAvailableFalse: Codable, Senda
     }
 }
 
-extension SearchDomainsResponseResultsItemWithAvailableFalse {
-    public init(from decoder: Decoder) throws {
+public extension SearchDomainsResponseResultsItemWithAvailableFalse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.available = try container.sdkDecodeRequired(.available)
+        domain = try container.sdkDecodeRequired(.domain)
+        available = try container.sdkDecodeRequired(.available)
     }
 }
 
@@ -124,14 +123,14 @@ public struct SearchDomainsResponseResultsItemWithYears: Codable, Sendable {
     }
 }
 
-extension SearchDomainsResponseResultsItemWithYears {
-    public init(from decoder: Decoder) throws {
+public extension SearchDomainsResponseResultsItemWithYears {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.available = try container.sdkDecodeRequired(.available)
-        self.years = try container.sdkDecodeRequired(.years)
-        self.price = try container.sdkDecodeRequired(.price)
-        self.renewalPrice = try container.sdkDecodeRequired(.renewalPrice)
-        self.premium = try container.sdkDecodeRequired(.premium)
+        domain = try container.sdkDecodeRequired(.domain)
+        available = try container.sdkDecodeRequired(.available)
+        years = try container.sdkDecodeRequired(.years)
+        price = try container.sdkDecodeRequired(.price)
+        renewalPrice = try container.sdkDecodeRequired(.renewalPrice)
+        premium = try container.sdkDecodeRequired(.premium)
     }
 }

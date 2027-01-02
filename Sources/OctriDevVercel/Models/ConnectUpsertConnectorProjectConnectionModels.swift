@@ -15,14 +15,14 @@ public struct ConnectUpsertProjectConnectionRequest: Codable, Sendable {
 
     public init(environments: [String]) throws {
         self.environments = environments
-            try validateItems("environments", self.environments, min: 1, max: nil)
+        try validateItems("environments", self.environments, min: 1, max: nil)
     }
 }
 
-extension ConnectUpsertProjectConnectionRequest {
-    public init(from decoder: Decoder) throws {
+public extension ConnectUpsertProjectConnectionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeRequired(.environments)
-            try validateItems("environments", self.environments, min: 1, max: nil)
+        environments = try container.sdkDecodeRequired(.environments)
+        try validateItems("environments", environments, min: 1, max: nil)
     }
 }

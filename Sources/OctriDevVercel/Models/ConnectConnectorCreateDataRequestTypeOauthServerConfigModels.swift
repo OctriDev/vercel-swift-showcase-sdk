@@ -204,59 +204,59 @@ public struct ConnectConnectorCreateDataRequestTypeOauthServerConfig: Codable, S
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeOauthServerConfig {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeOauthServerConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issuer = try container.sdkDecodeIfPresent(.issuer)
-        self.authorizationEndpoint = try container.sdkDecodeIfPresent(.authorizationEndpoint)
-        self.tokenEndpoint = try container.sdkDecodeIfPresent(.tokenEndpoint)
-        self.userinfoEndpoint = try container.sdkDecodeIfPresent(.userinfoEndpoint)
-        self.jwksUri = try container.sdkDecodeIfPresent(.jwksUri)
-        self.jwks = try container.sdkDecodeIfPresent(.jwks)
-        self.revocationEndpoint = try container.sdkDecodeIfPresent(.revocationEndpoint)
-        self.introspectionEndpoint = try container.sdkDecodeIfPresent(.introspectionEndpoint)
-        self.endSessionEndpoint = try container.sdkDecodeIfPresent(.endSessionEndpoint)
-        self.deviceAuthorizationEndpoint = try container.sdkDecodeIfPresent(.deviceAuthorizationEndpoint)
-        self.registrationEndpoint = try container.sdkDecodeIfPresent(.registrationEndpoint)
-        self.responseTypesSupported = try container.sdkDecodeIfPresent(.responseTypesSupported)
-        self.tokenEndpointAuthMethodsSupported = try container.sdkDecodeIfPresent(.tokenEndpointAuthMethodsSupported)
-        self.tokenEndpointAuthSigningAlgValuesSupported = try container.sdkDecodeIfPresent(
+        issuer = try container.sdkDecodeIfPresent(.issuer)
+        authorizationEndpoint = try container.sdkDecodeIfPresent(.authorizationEndpoint)
+        tokenEndpoint = try container.sdkDecodeIfPresent(.tokenEndpoint)
+        userinfoEndpoint = try container.sdkDecodeIfPresent(.userinfoEndpoint)
+        jwksUri = try container.sdkDecodeIfPresent(.jwksUri)
+        jwks = try container.sdkDecodeIfPresent(.jwks)
+        revocationEndpoint = try container.sdkDecodeIfPresent(.revocationEndpoint)
+        introspectionEndpoint = try container.sdkDecodeIfPresent(.introspectionEndpoint)
+        endSessionEndpoint = try container.sdkDecodeIfPresent(.endSessionEndpoint)
+        deviceAuthorizationEndpoint = try container.sdkDecodeIfPresent(.deviceAuthorizationEndpoint)
+        registrationEndpoint = try container.sdkDecodeIfPresent(.registrationEndpoint)
+        responseTypesSupported = try container.sdkDecodeIfPresent(.responseTypesSupported)
+        tokenEndpointAuthMethodsSupported = try container.sdkDecodeIfPresent(.tokenEndpointAuthMethodsSupported)
+        tokenEndpointAuthSigningAlgValuesSupported = try container.sdkDecodeIfPresent(
             .tokenEndpointAuthSigningAlgValuesSupported
         )
-        self.scopesSupported = try container.sdkDecodeIfPresent(.scopesSupported)
-        self.grantTypesSupported = try container.sdkDecodeIfPresent(.grantTypesSupported)
-        self.authorizationGrantProfilesSupported =
+        scopesSupported = try container.sdkDecodeIfPresent(.scopesSupported)
+        grantTypesSupported = try container.sdkDecodeIfPresent(.grantTypesSupported)
+        authorizationGrantProfilesSupported =
             try container.sdkDecodeIfPresent(.authorizationGrantProfilesSupported)
-        self.identityChainingRequestedTokenTypesSupported = try container.sdkDecodeIfPresent(
+        identityChainingRequestedTokenTypesSupported = try container.sdkDecodeIfPresent(
             .identityChainingRequestedTokenTypesSupported
         )
-        self.responseModesSupported = try container.sdkDecodeIfPresent(.responseModesSupported)
-        self.subjectTypesSupported = try container.sdkDecodeIfPresent(.subjectTypesSupported)
-        self.idTokenSigningAlgValuesSupported = try container.sdkDecodeIfPresent(.idTokenSigningAlgValuesSupported)
-        self.idTokenEncryptionAlgValuesSupported =
+        responseModesSupported = try container.sdkDecodeIfPresent(.responseModesSupported)
+        subjectTypesSupported = try container.sdkDecodeIfPresent(.subjectTypesSupported)
+        idTokenSigningAlgValuesSupported = try container.sdkDecodeIfPresent(.idTokenSigningAlgValuesSupported)
+        idTokenEncryptionAlgValuesSupported =
             try container.sdkDecodeIfPresent(.idTokenEncryptionAlgValuesSupported)
-        self.idTokenEncryptionEncValuesSupported =
+        idTokenEncryptionEncValuesSupported =
             try container.sdkDecodeIfPresent(.idTokenEncryptionEncValuesSupported)
-        self.claimTypesSupported = try container.sdkDecodeIfPresent(.claimTypesSupported)
-        self.claimsSupported = try container.sdkDecodeIfPresent(.claimsSupported)
-        self.codeChallengeMethodsSupported = try container.sdkDecodeIfPresent(.codeChallengeMethodsSupported)
-        self.promptValuesSupported = try container.sdkDecodeIfPresent(.promptValuesSupported)
-        self.claimsParameterSupported = try container.sdkDecodeIfPresent(.claimsParameterSupported)
-        self.requestParameterSupported = try container.sdkDecodeIfPresent(.requestParameterSupported)
-        self.requestUriParameterSupported = try container.sdkDecodeIfPresent(.requestUriParameterSupported)
-        self.requireRequestUriRegistration = try container.sdkDecodeIfPresent(.requireRequestUriRegistration)
-        self.serviceDocumentation = try container.sdkDecodeIfPresent(.serviceDocumentation)
-        self.opPolicyUri = try container.sdkDecodeIfPresent(.opPolicyUri)
-        self.opTosUri = try container.sdkDecodeIfPresent(.opTosUri)
-        self.logoUri = try container.sdkDecodeIfPresent(.logoUri)
-        self.clientIdMetadataDocumentSupported = try container.sdkDecodeIfPresent(.clientIdMetadataDocumentSupported)
-        self.authorizationDetailsTypesSupported = try container.sdkDecodeIfPresent(.authorizationDetailsTypesSupported)
+        claimTypesSupported = try container.sdkDecodeIfPresent(.claimTypesSupported)
+        claimsSupported = try container.sdkDecodeIfPresent(.claimsSupported)
+        codeChallengeMethodsSupported = try container.sdkDecodeIfPresent(.codeChallengeMethodsSupported)
+        promptValuesSupported = try container.sdkDecodeIfPresent(.promptValuesSupported)
+        claimsParameterSupported = try container.sdkDecodeIfPresent(.claimsParameterSupported)
+        requestParameterSupported = try container.sdkDecodeIfPresent(.requestParameterSupported)
+        requestUriParameterSupported = try container.sdkDecodeIfPresent(.requestUriParameterSupported)
+        requireRequestUriRegistration = try container.sdkDecodeIfPresent(.requireRequestUriRegistration)
+        serviceDocumentation = try container.sdkDecodeIfPresent(.serviceDocumentation)
+        opPolicyUri = try container.sdkDecodeIfPresent(.opPolicyUri)
+        opTosUri = try container.sdkDecodeIfPresent(.opTosUri)
+        logoUri = try container.sdkDecodeIfPresent(.logoUri)
+        clientIdMetadataDocumentSupported = try container.sdkDecodeIfPresent(.clientIdMetadataDocumentSupported)
+        authorizationDetailsTypesSupported = try container.sdkDecodeIfPresent(.authorizationDetailsTypesSupported)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeOauthServerConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeOauthServerConfig {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(issuer, forKey: .issuer)
@@ -357,39 +357,39 @@ public struct ConnectConnectorCreateDataRequestTypeGithub: Codable, Sendable {
         self.privateKeyPem = privateKeyPem
         self.webhookSecret = webhookSecret
         self.extras = extras
-            try validateRange(
-                "appId",
-                Double(self.appId),
-                min: nil,
-                max: nil,
-                exclusiveMin: 0,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "appId",
+            Double(self.appId),
+            min: nil,
+            max: nil,
+            exclusiveMin: 0,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeGithub {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeRequired(.appId)
-        self.appSlug = try container.sdkDecodeRequired(.appSlug)
-        self.appName = try container.sdkDecodeRequired(.appName)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.privateKeyPem = try container.sdkDecodeIfPresent(.privateKeyPem)
-        self.webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
-        self.extras = try container.sdkDecodeIfPresent(.extras)
-            try validateRange(
-                "appId",
-                Double(self.appId),
-                min: nil,
-                max: nil,
-                exclusiveMin: 0,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        appId = try container.sdkDecodeRequired(.appId)
+        appSlug = try container.sdkDecodeRequired(.appSlug)
+        appName = try container.sdkDecodeRequired(.appName)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        privateKeyPem = try container.sdkDecodeIfPresent(.privateKeyPem)
+        webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
+        extras = try container.sdkDecodeIfPresent(.extras)
+        try validateRange(
+            "appId",
+            Double(appId),
+            min: nil,
+            max: nil,
+            exclusiveMin: 0,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -411,11 +411,11 @@ public struct ConnectConnectorCreateDataRequestTypeOauthUserAuthorization: Codab
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeOauthUserAuthorization {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeOauthUserAuthorization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
     }
 }
 
@@ -514,28 +514,28 @@ public struct ConnectConnectorCreateDataRequestTypeLinearApplication: Codable, S
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeLinearApplication {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeLinearApplication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.developer = try container.sdkDecodeIfPresent(.developer)
-        self.developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
-        self.distribution = try container.sdkDecodeIfPresent(.distribution)
-        self.webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
-        self.webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
-        self.webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        developer = try container.sdkDecodeIfPresent(.developer)
+        developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
+        distribution = try container.sdkDecodeIfPresent(.distribution)
+        webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
+        webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
+        webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeLinearApplication {
-    public func encode(to encoder: Encoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeLinearApplication {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(clientId, forKey: .clientId)
@@ -577,26 +577,26 @@ public struct ConnectConnectorCreateDataRequestTypeSlackSlashCommandsItem: Codab
         self.description = description
         self.usageHint = usageHint
         self.shouldEscape = shouldEscape
-            try validateLength("command", self.command, min: nil, max: 32)
-            try sdkValidatePattern("command", self.command, #"^\\/"#)
-            try validateLength("description", self.description, min: nil, max: 2000)
+        try validateLength("command", self.command, min: nil, max: 32)
+        try sdkValidatePattern("command", self.command, #"^\\/"#)
+        try validateLength("description", self.description, min: nil, max: 2000)
         if let value = self.usageHint {
             try validateLength("usageHint", value, min: nil, max: 1000)
         }
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeSlackSlashCommandsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeSlackSlashCommandsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.usageHint = try container.sdkDecodeIfPresent(.usageHint)
-        self.shouldEscape = try container.sdkDecodeIfPresent(.shouldEscape)
-            try validateLength("command", self.command, min: nil, max: 32)
-            try sdkValidatePattern("command", self.command, #"^\\/"#)
-            try validateLength("description", self.description, min: nil, max: 2000)
-        if let value = self.usageHint {
+        command = try container.sdkDecodeRequired(.command)
+        description = try container.sdkDecodeRequired(.description)
+        usageHint = try container.sdkDecodeIfPresent(.usageHint)
+        shouldEscape = try container.sdkDecodeIfPresent(.shouldEscape)
+        try validateLength("command", command, min: nil, max: 32)
+        try sdkValidatePattern("command", command, #"^\\/"#)
+        try validateLength("description", description, min: nil, max: 2000)
+        if let value = usageHint {
             try validateLength("usageHint", value, min: nil, max: 1000)
         }
     }

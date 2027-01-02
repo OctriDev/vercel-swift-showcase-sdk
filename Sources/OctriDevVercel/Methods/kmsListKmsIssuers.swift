@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
+public extension KmsMethods {
     /// Lists KMS issuers belonging to the authenticated user's team. Use `limit` to control the page size and `next` to
     /// continue from a previous page; `teamId` or `slug` can scope the request to a team.
     ///
@@ -18,7 +18,7 @@ extension KmsMethods {
     ///   - next: Continuation cursor to retrieve the next page of results.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listKmsIssuers(
+    static func listKmsIssuers(
         config: ClientConfig,
         limit: Int? = nil,
         next: String? = nil,
@@ -26,11 +26,11 @@ extension KmsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListKmsIssuersResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let next = next {
+        if let next {
             try validateLength("next", next, max: 1024)
             try sdkValidatePattern("next", next, #"^[A-Za-z0-9_-]+$"#)
         }
@@ -44,7 +44,8 @@ extension KmsMethods {
                 SdkQueryParameter("next", value: next),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listKmsIssuers", options: requestOptions)
+            ], decoder: .json, operationId: "listKmsIssuers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

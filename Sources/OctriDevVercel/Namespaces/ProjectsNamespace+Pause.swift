@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Pauses a project identified by its project ID. Use `teamId` or `slug` to select the team context when needed.
     /// When the project disables automatic assignment of custom production domains, pausing also blocks its active
     /// production deployment.
@@ -16,13 +16,13 @@ extension ProjectsNamespace {
     /// request will fail with 400 status code. If the project disables auto assigning custom production domains and
     /// blocks the active Production Deployment then the request will return with 200 status code.
     @discardableResult
-    public func pause(
+    func pause(
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.pauseProject(
+        try await ProjectsMethods.pauseProject(
             config: config,
             projectId: projectId,
             teamId: teamId,

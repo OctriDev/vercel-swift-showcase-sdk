@@ -9,7 +9,7 @@ import Foundation
 
 public enum ChecksV2Methods {}
 
-extension ChecksV2Methods {
+public extension ChecksV2Methods {
     /// Lists the checks configured for a project, with an optional filter for the deployment target that a check
     /// blocks. Use `blocks` to select a target, or omit it to retrieve checks without that filter.
     ///
@@ -18,7 +18,7 @@ extension ChecksV2Methods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listProjectChecks(
+    static func listProjectChecks(
         config: ClientConfig,
         projectIdOrName: String,
         blocks: ListProjectChecksBlocks? = nil,
@@ -34,11 +34,12 @@ extension ChecksV2Methods {
                 SdkQueryParameter("blocks", value: blocks),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listProjectChecks", options: requestOptions)
+            ], decoder: .json, operationId: "listProjectChecks", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
-    public struct CreateProjectCheckOptions: Codable, Sendable {
+    struct CreateProjectCheckOptions: Codable, Sendable {
         public var projectIdOrName: String
         public var name: String
         public var requires: CreateProjectCheckRequestBodyRequires
@@ -84,7 +85,7 @@ extension ChecksV2Methods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createProjectCheck(
+    static func createProjectCheck(
         config: ClientConfig,
         options: CreateProjectCheckOptions,
         requestOptions: RequestOptions? = nil
@@ -98,7 +99,8 @@ extension ChecksV2Methods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createProjectCheck", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createProjectCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -136,22 +138,22 @@ struct CreateProjectCheckRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.requires, forKey: SdkCodingKey("requires"))
-        try keyedContainer.encodeIfPresent(self.isRerequestable, forKey: SdkCodingKey("isRerequestable"))
-        try keyedContainer.encodeIfPresent(self.targets, forKey: SdkCodingKey("targets"))
-        try keyedContainer.encodeIfPresent(self.blocks, forKey: SdkCodingKey("blocks"))
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
-        try keyedContainer.encodeIfPresent(self.timeout, forKey: SdkCodingKey("timeout"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(requires, forKey: SdkCodingKey("requires"))
+        try keyedContainer.encodeIfPresent(isRerequestable, forKey: SdkCodingKey("isRerequestable"))
+        try keyedContainer.encodeIfPresent(targets, forKey: SdkCodingKey("targets"))
+        try keyedContainer.encodeIfPresent(blocks, forKey: SdkCodingKey("blocks"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(timeout, forKey: SdkCodingKey("timeout"))
     }
 
     init(options: ChecksV2Methods.CreateProjectCheckOptions) {
-        self.name = options.name
-        self.requires = options.requires
-        self.isRerequestable = options.isRerequestable
-        self.targets = options.targets
-        self.blocks = options.blocks
-        self.source = options.source
-        self.timeout = options.timeout
+        name = options.name
+        requires = options.requires
+        isRerequestable = options.isRerequestable
+        targets = options.targets
+        blocks = options.blocks
+        source = options.source
+        timeout = options.timeout
     }
 }

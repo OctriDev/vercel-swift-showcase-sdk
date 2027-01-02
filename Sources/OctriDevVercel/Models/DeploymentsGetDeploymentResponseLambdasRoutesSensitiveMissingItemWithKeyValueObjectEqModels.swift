@@ -9,7 +9,6 @@ public indirect enum GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveMiss
 }
 
 extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveMissingItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -60,11 +59,11 @@ public struct GetDeploymentResponseLambdasLambdasItemOutputItem: Codable, Sendab
     }
 }
 
-extension GetDeploymentResponseLambdasLambdasItemOutputItem {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasLambdasItemOutputItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.functionName = try container.sdkDecodeRequired(.functionName)
-        self.path = try container.sdkDecodeRequired(.path)
+        functionName = try container.sdkDecodeRequired(.functionName)
+        path = try container.sdkDecodeRequired(.path)
     }
 }
 
@@ -130,22 +129,22 @@ public struct GetDeploymentResponseLambdasOidcTokenClaims: Codable, Sendable {
     }
 }
 
-extension GetDeploymentResponseLambdasOidcTokenClaims {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasOidcTokenClaims {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aud = try container.sdkDecodeRequired(.aud)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.iss = try container.sdkDecodeRequired(.iss)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.sub = try container.sdkDecodeRequired(.sub)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
+        aud = try container.sdkDecodeRequired(.aud)
+        environment = try container.sdkDecodeRequired(.environment)
+        iss = try container.sdkDecodeRequired(.iss)
+        owner = try container.sdkDecodeRequired(.owner)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        project = try container.sdkDecodeRequired(.project)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        scope = try container.sdkDecodeRequired(.scope)
+        sub = try container.sdkDecodeRequired(.sub)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        mfeGroupIds = try container.sdkDecodeIfPresent(.mfeGroupIds)
+        plan = try container.sdkDecodeIfPresent(.plan)
     }
 }
 
@@ -229,7 +228,7 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilde
         functions: SdkMap<GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigFunctionsValue>? =
             nil,
         helpers: Bool? = nil,
-        `import`: [String: String]? = nil,
+        import: [String: String]? = nil,
         includeFiles: GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigIncludeFiles? = nil,
         installCommand: String? = nil,
         ldsflags: String? = nil,
@@ -260,7 +259,7 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilde
         self.framework = framework
         self.functions = functions
         self.helpers = helpers
-        self.`import` = `import`
+        self.import = `import`
         self.includeFiles = includeFiles
         self.installCommand = installCommand
         self.ldsflags = ldsflags
@@ -278,35 +277,35 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilde
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfig {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.buildpack = try container.sdkDecodeIfPresent(.buildpack)
-        self.bundle = try container.sdkDecodeIfPresent(.bundle)
-        self.bunVersion = try container.sdkDecodeIfPresent(.bunVersion)
-        self.daemon = try container.sdkDecodeIfPresent(.daemon)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        buildpack = try container.sdkDecodeIfPresent(.buildpack)
+        bundle = try container.sdkDecodeIfPresent(.bundle)
+        bunVersion = try container.sdkDecodeIfPresent(.bunVersion)
+        daemon = try container.sdkDecodeIfPresent(.daemon)
         self.debug = try container.sdkDecodeIfPresent(.debug)
-        self.devCommand = try container.sdkDecodeIfPresent(.devCommand)
-        self.excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.functions = try container.sdkDecodeIfPresent(.functions)
-        self.helpers = try container.sdkDecodeIfPresent(.helpers)
-        self.`import` = try container.sdkDecodeIfPresent(.`import`)
-        self.includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
-        self.installCommand = try container.sdkDecodeIfPresent(.installCommand)
-        self.ldsflags = try container.sdkDecodeIfPresent(.ldsflags)
-        self.maxLambdaSize = try container.sdkDecodeIfPresent(.maxLambdaSize)
-        self.middleware = try container.sdkDecodeIfPresent(.middleware)
-        self.middlewareMatcher = try container.sdkDecodeIfPresent(.middlewareMatcher)
-        self.middlewareRuntime = try container.sdkDecodeIfPresent(.middlewareRuntime)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
-        self.projectSettings = try container.sdkDecodeIfPresent(.projectSettings)
-        self.rust = try container.sdkDecodeIfPresent(.rust)
-        self.scheduleFunction = try container.sdkDecodeIfPresent(.scheduleFunction)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.zeroConfig = try container.sdkDecodeIfPresent(.zeroConfig)
+        devCommand = try container.sdkDecodeIfPresent(.devCommand)
+        excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        functions = try container.sdkDecodeIfPresent(.functions)
+        helpers = try container.sdkDecodeIfPresent(.helpers)
+        self.import = try container.sdkDecodeIfPresent(.import)
+        includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
+        installCommand = try container.sdkDecodeIfPresent(.installCommand)
+        ldsflags = try container.sdkDecodeIfPresent(.ldsflags)
+        maxLambdaSize = try container.sdkDecodeIfPresent(.maxLambdaSize)
+        middleware = try container.sdkDecodeIfPresent(.middleware)
+        middlewareMatcher = try container.sdkDecodeIfPresent(.middlewareMatcher)
+        middlewareRuntime = try container.sdkDecodeIfPresent(.middlewareRuntime)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
+        projectSettings = try container.sdkDecodeIfPresent(.projectSettings)
+        rust = try container.sdkDecodeIfPresent(.rust)
+        scheduleFunction = try container.sdkDecodeIfPresent(.scheduleFunction)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        zeroConfig = try container.sdkDecodeIfPresent(.zeroConfig)
     }
 }
 
@@ -326,10 +325,10 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Buil
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResources {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requests = try container.sdkDecodeRequired(.requests)
+        requests = try container.sdkDecodeRequired(.requests)
     }
 }
 
@@ -361,18 +360,18 @@ public struct GetDeploymentResponseLambdasMicrofrontendsWithIsDefaultAppFalse: C
         self.groupIds = groupIds
         self.defaultRoute = defaultRoute
         self.isDefaultApp = isDefaultApp
-            try validateItems("groupIds", self.groupIds, min: 1, max: nil)
+        try validateItems("groupIds", self.groupIds, min: 1, max: nil)
     }
 }
 
-extension GetDeploymentResponseLambdasMicrofrontendsWithIsDefaultAppFalse {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasMicrofrontendsWithIsDefaultAppFalse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultAppProjectName = try container.sdkDecodeRequired(.defaultAppProjectName)
-        self.groupIds = try container.sdkDecodeRequired(.groupIds)
-        self.defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
-        self.isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
-            try validateItems("groupIds", self.groupIds, min: 1, max: nil)
+        defaultAppProjectName = try container.sdkDecodeRequired(.defaultAppProjectName)
+        groupIds = try container.sdkDecodeRequired(.groupIds)
+        defaultRoute = try container.sdkDecodeIfPresent(.defaultRoute)
+        isDefaultApp = try container.sdkDecodeIfPresent(.isDefaultApp)
+        try validateItems("groupIds", groupIds, min: 1, max: nil)
     }
 }
 
@@ -382,7 +381,6 @@ public indirect enum GetDeploymentResponseLambdasServicesItemExperimentalService
 }
 
 extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigFunctionsValueMaxDuration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -436,19 +434,19 @@ public struct GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadataAu
     }
 }
 
-extension GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadataAuthor {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasGitSourceVercelWithOrgCommitMetadataAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
 public typealias GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersList =
     [
-    GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItem
-]
+        GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItem
+    ]
 
 /// Function configuration scoped to this service.
 public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValue: Codable, Sendable {
@@ -485,48 +483,48 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Func
         affinity: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueAffinity? = nil,
         architecture: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueArchitecture? = nil,
         excludeFiles: String? = nil,
-        experimentalTriggers:
-                GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersList? =
-                    nil,
-                functionFailoverRegions: [String]? = nil,
-                includeFiles: String? = nil,
-                maxConcurrency: Double? = nil,
-                maxDuration: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueMaxDuration? =
-                    nil,
-                memory: Double? = nil,
-                regions: [String]? = nil,
-                runtime: String? = nil,
-                supportsCancellation: Bool? = nil) {
-            self.affinity = affinity
-            self.architecture = architecture
-            self.excludeFiles = excludeFiles
-            self.experimentalTriggers = experimentalTriggers
-            self.functionFailoverRegions = functionFailoverRegions
-            self.includeFiles = includeFiles
-            self.maxConcurrency = maxConcurrency
-            self.maxDuration = maxDuration
-            self.memory = memory
-            self.regions = regions
-            self.runtime = runtime
-            self.supportsCancellation = supportsCancellation
-        }
+        experimentalTriggers: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersList? =
+            nil,
+        functionFailoverRegions: [String]? = nil,
+        includeFiles: String? = nil,
+        maxConcurrency: Double? = nil,
+        maxDuration: GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValueMaxDuration? =
+            nil,
+        memory: Double? = nil,
+        regions: [String]? = nil,
+        runtime: String? = nil,
+        supportsCancellation: Bool? = nil
+    ) {
+        self.affinity = affinity
+        self.architecture = architecture
+        self.excludeFiles = excludeFiles
+        self.experimentalTriggers = experimentalTriggers
+        self.functionFailoverRegions = functionFailoverRegions
+        self.includeFiles = includeFiles
+        self.maxConcurrency = maxConcurrency
+        self.maxDuration = maxDuration
+        self.memory = memory
+        self.regions = regions
+        self.runtime = runtime
+        self.supportsCancellation = supportsCancellation
+    }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValue {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2FunctionsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.affinity = try container.sdkDecodeIfPresent(.affinity)
-        self.architecture = try container.sdkDecodeIfPresent(.architecture)
-        self.excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
-        self.experimentalTriggers = try container.sdkDecodeIfPresent(.experimentalTriggers)
-        self.functionFailoverRegions = try container.sdkDecodeIfPresent(.functionFailoverRegions)
-        self.includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDuration = try container.sdkDecodeIfPresent(.maxDuration)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.supportsCancellation = try container.sdkDecodeIfPresent(.supportsCancellation)
+        affinity = try container.sdkDecodeIfPresent(.affinity)
+        architecture = try container.sdkDecodeIfPresent(.architecture)
+        excludeFiles = try container.sdkDecodeIfPresent(.excludeFiles)
+        experimentalTriggers = try container.sdkDecodeIfPresent(.experimentalTriggers)
+        functionFailoverRegions = try container.sdkDecodeIfPresent(.functionFailoverRegions)
+        includeFiles = try container.sdkDecodeIfPresent(.includeFiles)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDuration = try container.sdkDecodeIfPresent(.maxDuration)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        supportsCancellation = try container.sdkDecodeIfPresent(.supportsCancellation)
     }
 }
 
@@ -549,10 +547,10 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Head
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHost {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemMissingItemHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }

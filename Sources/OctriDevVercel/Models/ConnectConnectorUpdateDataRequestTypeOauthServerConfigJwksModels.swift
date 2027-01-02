@@ -19,16 +19,16 @@ public struct ConnectConnectorUpdateDataRequestTypeOauthServerConfigJwks: Codabl
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauthServerConfigJwks {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauthServerConfigJwks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keys = try container.sdkDecodeRequired(.keys)
+        keys = try container.sdkDecodeRequired(.keys)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauthServerConfigJwks {
-    public func encode(to encoder: Encoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauthServerConfigJwks {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(keys, forKey: .keys)
@@ -53,11 +53,11 @@ public struct ConnectConnectorUpdateDataRequestTypeOauthUserAuthorization: Codab
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauthUserAuthorization {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauthUserAuthorization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
     }
 }
 
@@ -66,7 +66,6 @@ public indirect enum ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItemValu
 }
 
 extension ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -122,13 +121,13 @@ public struct ConnectConnectorUpdateDataRequestTypeOauthClientAssertion: Codable
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauthClientAssertion {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauthClientAssertion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        if let value = self.ttl {
+        type = try container.sdkDecodeIfPresent(.type)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
@@ -208,19 +207,19 @@ public struct ConnectConnectorUpdateDataRequestTypeGithub: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeGithub {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.appSlug = try container.sdkDecodeIfPresent(.appSlug)
-        self.appName = try container.sdkDecodeIfPresent(.appName)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.privateKeyPem = try container.sdkDecodeIfPresent(.privateKeyPem)
-        self.webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
-        self.extras = try container.sdkDecodeIfPresent(.extras)
-        if let value = self.appId {
+        appId = try container.sdkDecodeIfPresent(.appId)
+        appSlug = try container.sdkDecodeIfPresent(.appSlug)
+        appName = try container.sdkDecodeIfPresent(.appName)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        privateKeyPem = try container.sdkDecodeIfPresent(.privateKeyPem)
+        webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
+        extras = try container.sdkDecodeIfPresent(.extras)
+        if let value = appId {
             try validateRange(
                 "appId",
                 Double(value),
@@ -265,13 +264,13 @@ public struct ConnectConnectorUpdateDataRequestTypeGithubOwner: Codable, Sendabl
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeGithubOwner {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeGithubOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -307,13 +306,13 @@ public struct ConnectConnectorUpdateDataRequestTypeApiKeyToAddItem: Codable, Sen
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeApiKeyToAddItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeApiKeyToAddItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        value = try container.sdkDecodeRequired(.value)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try validateRange(
                 "expiresAt",
                 Double(value),
@@ -450,29 +449,29 @@ public struct ConnectConnectorUpdateDataRequestTypeOauth: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauth {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serverUrl = try container.sdkDecodeIfPresent(.serverUrl)
-        self.serverConfig = try container.sdkDecodeIfPresent(.serverConfig)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientName = try container.sdkDecodeIfPresent(.clientName)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.tokenEndpointAuthMethod = try container.sdkDecodeIfPresent(.tokenEndpointAuthMethod)
-        self.responseType = try container.sdkDecodeIfPresent(.responseType)
-        self.pkceRequired = try container.sdkDecodeIfPresent(.pkceRequired)
-        self.codeChallengeMethod = try container.sdkDecodeIfPresent(.codeChallengeMethod)
-        self.userAuthorization = try container.sdkDecodeIfPresent(.userAuthorization)
-        self.refreshTokens = try container.sdkDecodeIfPresent(.refreshTokens)
-        self.clientCredentials = try container.sdkDecodeIfPresent(.clientCredentials)
-        self.forwardedClaims = try container.sdkDecodeIfPresent(.forwardedClaims)
-        self.defaultAudience = try container.sdkDecodeIfPresent(.defaultAudience)
-        self.defaultResource = try container.sdkDecodeIfPresent(.defaultResource)
-        self.defaultTokenExpiresIn = try container.sdkDecodeIfPresent(.defaultTokenExpiresIn)
-        self.authorizationUrlParams = try container.sdkDecodeIfPresent(.authorizationUrlParams)
-        self.jwtBearer = try container.sdkDecodeIfPresent(.jwtBearer)
-        self.clientAssertion = try container.sdkDecodeIfPresent(.clientAssertion)
-        if let value = self.defaultTokenExpiresIn {
+        serverUrl = try container.sdkDecodeIfPresent(.serverUrl)
+        serverConfig = try container.sdkDecodeIfPresent(.serverConfig)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientName = try container.sdkDecodeIfPresent(.clientName)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        tokenEndpointAuthMethod = try container.sdkDecodeIfPresent(.tokenEndpointAuthMethod)
+        responseType = try container.sdkDecodeIfPresent(.responseType)
+        pkceRequired = try container.sdkDecodeIfPresent(.pkceRequired)
+        codeChallengeMethod = try container.sdkDecodeIfPresent(.codeChallengeMethod)
+        userAuthorization = try container.sdkDecodeIfPresent(.userAuthorization)
+        refreshTokens = try container.sdkDecodeIfPresent(.refreshTokens)
+        clientCredentials = try container.sdkDecodeIfPresent(.clientCredentials)
+        forwardedClaims = try container.sdkDecodeIfPresent(.forwardedClaims)
+        defaultAudience = try container.sdkDecodeIfPresent(.defaultAudience)
+        defaultResource = try container.sdkDecodeIfPresent(.defaultResource)
+        defaultTokenExpiresIn = try container.sdkDecodeIfPresent(.defaultTokenExpiresIn)
+        authorizationUrlParams = try container.sdkDecodeIfPresent(.authorizationUrlParams)
+        jwtBearer = try container.sdkDecodeIfPresent(.jwtBearer)
+        clientAssertion = try container.sdkDecodeIfPresent(.clientAssertion)
+        if let value = defaultTokenExpiresIn {
             try validateRange(
                 "defaultTokenExpiresIn",
                 Double(value),

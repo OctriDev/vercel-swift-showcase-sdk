@@ -21,10 +21,10 @@ public struct VcrRepositoryPermissionList: Codable, Sendable, SdkResource {
     }
 }
 
-extension VcrRepositoryPermissionList {
-    public init(from decoder: Decoder) throws {
+public extension VcrRepositoryPermissionList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }

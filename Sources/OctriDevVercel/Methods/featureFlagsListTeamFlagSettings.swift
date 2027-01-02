@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Lists feature flag settings for projects in a team. Use `limit` to control the maximum number of settings
     /// returned and `cursor` to continue through the results.
     ///
@@ -18,7 +18,7 @@ extension FeatureFlagsMethods {
     ///   - limit: Maximum number of settings to return.
     ///   - cursor: Pagination cursor to continue from.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listTeamFlagSettings(
+    static func listTeamFlagSettings(
         config: ClientConfig,
         teamId: String,
         limit: Int? = nil,
@@ -26,7 +26,7 @@ extension FeatureFlagsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTeamFlagSettingsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -38,7 +38,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("cursor", value: cursor),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listTeamFlagSettings", options: requestOptions)
+            ], decoder: .json, operationId: "listTeamFlagSettings", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

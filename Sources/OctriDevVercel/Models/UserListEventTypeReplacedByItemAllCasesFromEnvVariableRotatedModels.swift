@@ -526,15 +526,15 @@ extension ListEventTypeReplacedByItem {
 extension ListEventTypeReplacedByItem: CaseIterable {
     public static var allCases: [ListEventTypeReplacedByItem] {
         allCasesFromAccessGroupCreated
-        +         allCasesFromAliasChown
-        +         allCasesFromDeploymentCheckCreated
-        +         allCasesFromEnvVariableRotated
-        +         allCasesFromMarketplaceBillingCollectionUpdated
-        +         allCasesFromPreviewDeploymentSuffixUpdate
-        +         allCasesFromProjectName
-        +         allCasesFromSharedEnvVariableRepoLink
-        +         allCasesFromTeamMfaEnforcementUpdated
-        +         allCasesFromWebAnalyticsTierUpdated
+            + allCasesFromAliasChown
+            + allCasesFromDeploymentCheckCreated
+            + allCasesFromEnvVariableRotated
+            + allCasesFromMarketplaceBillingCollectionUpdated
+            + allCasesFromPreviewDeploymentSuffixUpdate
+            + allCasesFromProjectName
+            + allCasesFromSharedEnvVariableRepoLink
+            + allCasesFromTeamMfaEnforcementUpdated
+            + allCasesFromWebAnalyticsTierUpdated
     }
 }
 

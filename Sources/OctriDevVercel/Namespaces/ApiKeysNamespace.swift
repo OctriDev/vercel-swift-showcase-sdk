@@ -25,7 +25,7 @@ public final class ApiKeysNamespace: Sendable {
         metadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateApiKeysResponse {
-        return try await ApiKeysMethods.createApiKeys(
+        try await ApiKeysMethods.createApiKeys(
             config: config,
             purpose: purpose,
             projectId: projectId,

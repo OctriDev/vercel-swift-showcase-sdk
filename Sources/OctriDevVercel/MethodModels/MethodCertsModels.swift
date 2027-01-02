@@ -31,14 +31,14 @@ public struct GetCertByIdResponse: Codable, Sendable {
     }
 }
 
-extension GetCertByIdResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetCertByIdResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoRenew = try container.sdkDecodeRequired(.autoRenew)
-        self.cns = try container.sdkDecodeRequired(.cns)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
+        autoRenew = try container.sdkDecodeRequired(.autoRenew)
+        cns = try container.sdkDecodeRequired(.cns)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -66,14 +66,14 @@ public struct UploadCertResponse: Codable, Sendable {
     }
 }
 
-extension UploadCertResponse {
-    public init(from decoder: Decoder) throws {
+public extension UploadCertResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoRenew = try container.sdkDecodeRequired(.autoRenew)
-        self.cns = try container.sdkDecodeRequired(.cns)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
+        autoRenew = try container.sdkDecodeRequired(.autoRenew)
+        cns = try container.sdkDecodeRequired(.cns)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -101,14 +101,14 @@ public struct GetCertsResponseCertsItem: Codable, Sendable {
     }
 }
 
-extension GetCertsResponseCertsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetCertsResponseCertsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoRenew = try container.sdkDecodeRequired(.autoRenew)
-        self.cns = try container.sdkDecodeRequired(.cns)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
+        autoRenew = try container.sdkDecodeRequired(.autoRenew)
+        cns = try container.sdkDecodeRequired(.cns)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -129,11 +129,11 @@ public struct GetCertsResponse: Codable, Sendable {
     }
 }
 
-extension GetCertsResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetCertsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certs = try container.sdkDecodeRequired(.certs)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
+        certs = try container.sdkDecodeRequired(.certs)
+        pagination = try container.sdkDecodeRequired(.pagination)
     }
 }
 
@@ -161,13 +161,13 @@ public struct IssueCertResponse: Codable, Sendable {
     }
 }
 
-extension IssueCertResponse {
-    public init(from decoder: Decoder) throws {
+public extension IssueCertResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoRenew = try container.sdkDecodeRequired(.autoRenew)
-        self.cns = try container.sdkDecodeRequired(.cns)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
+        autoRenew = try container.sdkDecodeRequired(.autoRenew)
+        cns = try container.sdkDecodeRequired(.cns)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

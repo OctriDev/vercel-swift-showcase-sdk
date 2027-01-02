@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LogDrainsMethods {
-    public struct CreateLogDrainOptions: Codable, Sendable {
+public extension LogDrainsMethods {
+    struct CreateLogDrainOptions: Codable, Sendable {
         public var name: String
         public var url: String
         public var teamId: String?
@@ -62,7 +62,7 @@ extension LogDrainsMethods {
     ///     verify their authenticity
     ///   - deliveryFormat: The delivery log format
     ///   - headers: Headers to be sent together with the request
-    public static func createLogDrain(
+    static func createLogDrain(
         config: ClientConfig,
         options: CreateLogDrainOptions,
         requestOptions: RequestOptions? = nil
@@ -99,7 +99,8 @@ extension LogDrainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createLogDrain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createLogDrain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -148,24 +149,24 @@ struct CreateLogDrainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encodeIfPresent(self.projectIds, forKey: SdkCodingKey("projectIds"))
-        try keyedContainer.encodeIfPresent(self.secret, forKey: SdkCodingKey("secret"))
-        try keyedContainer.encodeIfPresent(self.deliveryFormat, forKey: SdkCodingKey("deliveryFormat"))
-        try keyedContainer.encodeIfPresent(self.sources, forKey: SdkCodingKey("sources"))
-        try keyedContainer.encodeIfPresent(self.headers, forKey: SdkCodingKey("headers"))
-        try keyedContainer.encodeIfPresent(self.environments, forKey: SdkCodingKey("environments"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encodeIfPresent(projectIds, forKey: SdkCodingKey("projectIds"))
+        try keyedContainer.encodeIfPresent(secret, forKey: SdkCodingKey("secret"))
+        try keyedContainer.encodeIfPresent(deliveryFormat, forKey: SdkCodingKey("deliveryFormat"))
+        try keyedContainer.encodeIfPresent(sources, forKey: SdkCodingKey("sources"))
+        try keyedContainer.encodeIfPresent(headers, forKey: SdkCodingKey("headers"))
+        try keyedContainer.encodeIfPresent(environments, forKey: SdkCodingKey("environments"))
     }
 
     init(options: LogDrainsMethods.CreateLogDrainOptions) {
-        self.name = options.name
-        self.url = options.url
-        self.projectIds = options.projectIds
-        self.secret = options.secret
-        self.deliveryFormat = options.deliveryFormat
-        self.sources = options.sources
-        self.headers = options.headers
-        self.environments = options.environments
+        name = options.name
+        url = options.url
+        projectIds = options.projectIds
+        secret = options.secret
+        deliveryFormat = options.deliveryFormat
+        sources = options.sources
+        headers = options.headers
+        environments = options.environments
     }
 }

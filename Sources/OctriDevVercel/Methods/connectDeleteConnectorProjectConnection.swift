@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
+public extension ConnectMethods {
     /// Deletes the connection between a connector and a project. Supply the connector identifier or URL-encoded
     /// team-scoped UID in `connector` and the Vercel project ID in `projectId`. Use `teamId` or `slug` to select a team
     /// when the token or authenticated user's default team should not be used.
@@ -26,7 +26,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func deleteConnectorProjectConnection(
+    static func deleteConnectorProjectConnection(
         config: ClientConfig,
         connector: String,
         projectId: String,
@@ -40,7 +40,7 @@ extension ConnectMethods {
                 "/v1/connect/connectors/",
                 sdkPathParameter("connector", connector),
                 "/projects/",
-                sdkPathParameter("projectId", projectId)
+                sdkPathParameter("projectId", projectId),
             ].joined(),
             config: config,
             query: [
@@ -56,8 +56,9 @@ extension ConnectMethods {
                 "403": ConnectError.self,
                 "404": ConnectError.self,
                 "409": ConnectError.self,
-                "410": ConnectError.self
-            ])
+                "410": ConnectError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

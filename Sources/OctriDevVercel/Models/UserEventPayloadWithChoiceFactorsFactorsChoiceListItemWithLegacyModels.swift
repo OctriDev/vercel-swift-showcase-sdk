@@ -33,14 +33,14 @@ public struct UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy: 
     }
 }
 
-extension UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithChoiceFactorsFactorsChoiceListItemWithLegacy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.legacy = try container.sdkDecodeIfPresent(.legacy)
-        self.ssoType = try container.sdkDecodeIfPresent(.ssoType)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        origin = try container.sdkDecodeRequired(.origin)
+        legacy = try container.sdkDecodeIfPresent(.legacy)
+        ssoType = try container.sdkDecodeIfPresent(.ssoType)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -56,10 +56,10 @@ public struct UserEventPayloadWithNextPassportAndOnlyNextAndPreviousNext: Codabl
     }
 }
 
-extension UserEventPayloadWithNextPassportAndOnlyNextAndPreviousNext {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextPassportAndOnlyNextAndPreviousNext {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.passport = try container.sdkDecodeIfPresent(.passport)
+        passport = try container.sdkDecodeIfPresent(.passport)
     }
 }
 
@@ -75,10 +75,10 @@ public struct UserEventPayloadLogoutGeolocationMostSpecificSubdivision: Codable,
     }
 }
 
-extension UserEventPayloadLogoutGeolocationMostSpecificSubdivision {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadLogoutGeolocationMostSpecificSubdivision {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.names = try container.sdkDecodeRequired(.names)
+        names = try container.sdkDecodeRequired(.names)
     }
 }
 
@@ -109,12 +109,12 @@ public struct UserEventPayloadWithScopeTypeApiKey: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithScopeTypeApiKey {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithScopeTypeApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.change = try container.sdkDecodeRequired(.change)
-        self.scopeType = try container.sdkDecodeRequired(.scopeType)
-        self.budget = try container.sdkDecodeIfPresent(.budget)
+        change = try container.sdkDecodeRequired(.change)
+        scopeType = try container.sdkDecodeRequired(.scopeType)
+        budget = try container.sdkDecodeIfPresent(.budget)
     }
 }
 
@@ -137,11 +137,11 @@ public struct UserEventPayloadWithEnabledDefaultForce: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithEnabledDefaultForce {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithEnabledDefaultForce {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.environment = try container.sdkDecodeRequired(.environment)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        environment = try container.sdkDecodeRequired(.environment)
     }
 }
 
@@ -172,13 +172,13 @@ public struct UserEventPayloadWithNextSkewProtectionBoundaryAt: Codable, Sendabl
     }
 }
 
-extension UserEventPayloadWithNextSkewProtectionBoundaryAt {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextSkewProtectionBoundaryAt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.next = try container.sdkDecodeRequired(.next)
-        self.previous = try container.sdkDecodeRequired(.previous)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
+        next = try container.sdkDecodeRequired(.next)
+        previous = try container.sdkDecodeRequired(.previous)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
     }
 }
 
@@ -201,12 +201,12 @@ public struct UserEventPayloadMutate: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadMutate {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadMutate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.subscriptionId = try container.sdkDecodeIfPresent(.subscriptionId)
+        action = try container.sdkDecodeRequired(.action)
+        data = try container.sdkDecodeRequired(.data)
+        subscriptionId = try container.sdkDecodeIfPresent(.subscriptionId)
     }
 }
 
@@ -223,10 +223,10 @@ public struct UserEventPayloadWithFileId: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithFileId {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithFileId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
+        fileId = try container.sdkDecodeRequired(.fileId)
     }
 }
 
@@ -256,13 +256,13 @@ public struct UserEventPayloadWithConfigurationsConfigurationsItem: Codable, Sen
     }
 }
 
-extension UserEventPayloadWithConfigurationsConfigurationsItem {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithConfigurationsConfigurationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configurationId = try container.sdkDecodeRequired(.configurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.integrationSlug = try container.sdkDecodeRequired(.integrationSlug)
-        self.integrationName = try container.sdkDecodeIfPresent(.integrationName)
+        configurationId = try container.sdkDecodeRequired(.configurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        integrationSlug = try container.sdkDecodeRequired(.integrationSlug)
+        integrationName = try container.sdkDecodeIfPresent(.integrationName)
     }
 }
 
@@ -287,13 +287,13 @@ public struct UserEventPayloadWithChoiceJobJobCursorOriginPushDeployHook: Codabl
     }
 }
 
-extension UserEventPayloadWithChoiceJobJobCursorOriginPushDeployHook {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithChoiceJobJobCursorOriginPushDeployHook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
     }
 }
 
@@ -310,10 +310,10 @@ public struct UserEventPayloadWithOnlyNameAndOptionalName: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithOnlyNameAndOptionalName {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOnlyNameAndOptionalName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -329,10 +329,10 @@ public struct UserEventPayloadWithNextBranchMatcherNext: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithNextBranchMatcherNext {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextBranchMatcherNext {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
     }
 }
 
@@ -350,7 +350,6 @@ public indirect enum UserEventPayloadWithChoiceJobJob: Sendable {
 }
 
 extension UserEventPayloadWithChoiceJobJob: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -391,29 +390,29 @@ extension UserEventPayloadWithChoiceJobJob {
     ) {
         closest.offer(
             UserEventPayloadWithChoiceJobJobBitbucketPush.self,
-            as: Self.userEventPayloadWithChoiceJobJobBitbucketPush
+            as: userEventPayloadWithChoiceJobJobBitbucketPush
         )
         closest.offer(
             UserEventPayloadWithChoiceJobJobBitbucketNowComment.self,
-            as: Self.userEventPayloadWithChoiceJobJobBitbucketNowComment
+            as: userEventPayloadWithChoiceJobJobBitbucketNowComment
         )
-        closest.offer(UserEventPayloadWithChoiceJobJobPr.self, as: Self.userEventPayloadWithChoiceJobJobPr)
-        closest.offer(UserEventPayloadWithChoiceJobJobPush.self, as: Self.userEventPayloadWithChoiceJobJobPush)
+        closest.offer(UserEventPayloadWithChoiceJobJobPr.self, as: userEventPayloadWithChoiceJobJobPr)
+        closest.offer(UserEventPayloadWithChoiceJobJobPush.self, as: userEventPayloadWithChoiceJobJobPush)
         closest.offer(
             UserEventPayloadWithChoiceJobJobNowComment.self,
-            as: Self.userEventPayloadWithChoiceJobJobNowComment
+            as: userEventPayloadWithChoiceJobJobNowComment
         )
         closest.offer(
             UserEventPayloadWithChoiceJobJobGitlabPush.self,
-            as: Self.userEventPayloadWithChoiceJobJobGitlabPush
+            as: userEventPayloadWithChoiceJobJobGitlabPush
         )
         closest.offer(
             UserEventPayloadWithChoiceJobJobGitlabNowComment.self,
-            as: Self.userEventPayloadWithChoiceJobJobGitlabNowComment
+            as: userEventPayloadWithChoiceJobJobGitlabNowComment
         )
         closest.offer(
             UserEventPayloadWithChoiceJobJobVercelPush.self,
-            as: Self.userEventPayloadWithChoiceJobJobVercelPush
+            as: userEventPayloadWithChoiceJobJobVercelPush
         )
     }
 }
@@ -424,11 +423,11 @@ extension UserEventPayloadWithChoiceJobJob {
     ) {
         closest.offer(
             UserEventPayloadWithChoiceJobJobCursorOriginPush.self,
-            as: Self.userEventPayloadWithChoiceJobJobCursorOriginPush
+            as: userEventPayloadWithChoiceJobJobCursorOriginPush
         )
         closest.offer(
             UserEventPayloadWithChoiceJobJobCursorOriginNowComment.self,
-            as: Self.userEventPayloadWithChoiceJobJobCursorOriginNowComment
+            as: userEventPayloadWithChoiceJobJobCursorOriginNowComment
         )
     }
 }
@@ -438,12 +437,12 @@ extension UserEventPayloadWithChoiceJobJob {
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobBitbucketPush.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobBitbucketPush(value)
+            return .userEventPayloadWithChoiceJobJobBitbucketPush(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobBitbucketNowComment.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobBitbucketNowComment(value)
+            return .userEventPayloadWithChoiceJobJobBitbucketNowComment(value)
         }
         if let value = try? container.decode(UserEventPayloadWithChoiceJobJobPr.self) {
             return .userEventPayloadWithChoiceJobJobPr(value)
@@ -451,37 +450,37 @@ extension UserEventPayloadWithChoiceJobJob {
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobPush.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobPush(value)
+            return .userEventPayloadWithChoiceJobJobPush(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobNowComment.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobNowComment(value)
+            return .userEventPayloadWithChoiceJobJobNowComment(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobGitlabPush.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobGitlabPush(value)
+            return .userEventPayloadWithChoiceJobJobGitlabPush(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobGitlabNowComment.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobGitlabNowComment(value)
+            return .userEventPayloadWithChoiceJobJobGitlabNowComment(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobVercelPush.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobVercelPush(value)
+            return .userEventPayloadWithChoiceJobJobVercelPush(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobCursorOriginPush.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobCursorOriginPush(value)
+            return .userEventPayloadWithChoiceJobJobCursorOriginPush(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithChoiceJobJobCursorOriginNowComment.self
         ) {
-            return             .userEventPayloadWithChoiceJobJobCursorOriginNowComment(value)
+            return .userEventPayloadWithChoiceJobJobCursorOriginNowComment(value)
         }
         return nil
     }
@@ -521,15 +520,15 @@ public struct UserEventPayloadWithChoiceJobJobGitlabPushCommit: Codable, Sendabl
     }
 }
 
-extension UserEventPayloadWithChoiceJobJobGitlabPushCommit {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithChoiceJobJobGitlabPushCommit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.authorAvatar = try container.sdkDecodeIfPresent(.authorAvatar)
-        self.authorEmail = try container.sdkDecodeIfPresent(.authorEmail)
-        self.authorId = try container.sdkDecodeIfPresent(.authorId)
-        self.authorLogin = try container.sdkDecodeIfPresent(.authorLogin)
-        self.authorName = try container.sdkDecodeIfPresent(.authorName)
+        id = try container.sdkDecodeRequired(.id)
+        authorAvatar = try container.sdkDecodeIfPresent(.authorAvatar)
+        authorEmail = try container.sdkDecodeIfPresent(.authorEmail)
+        authorId = try container.sdkDecodeIfPresent(.authorId)
+        authorLogin = try container.sdkDecodeIfPresent(.authorLogin)
+        authorName = try container.sdkDecodeIfPresent(.authorName)
     }
 }
 
@@ -545,10 +544,10 @@ public struct UserEventPayloadWithChoiceMapNextNextValueWithAccessGroupId: Codab
     }
 }
 
-extension UserEventPayloadWithChoiceMapNextNextValueWithAccessGroupId {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithChoiceMapNextNextValueWithAccessGroupId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
+        accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
     }
 }
 
@@ -573,13 +572,13 @@ public struct UserEventPayloadWithChoiceJobJobPushDeployHook: Codable, Sendable 
     }
 }
 
-extension UserEventPayloadWithChoiceJobJobPushDeployHook {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithChoiceJobJobPushDeployHook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
     }
 }
 
@@ -606,11 +605,11 @@ public struct UserEventPayloadWithNextRule: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithNextRule {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.team = try container.sdkDecodeRequired(.team)
-        self.nextRule = try container.sdkDecodeIfPresent(.nextRule)
-        self.previousRule = try container.sdkDecodeIfPresent(.previousRule)
+        team = try container.sdkDecodeRequired(.team)
+        nextRule = try container.sdkDecodeIfPresent(.nextRule)
+        previousRule = try container.sdkDecodeIfPresent(.previousRule)
     }
 }

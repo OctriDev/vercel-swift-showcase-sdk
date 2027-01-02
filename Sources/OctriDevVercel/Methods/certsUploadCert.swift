@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CertsMethods {
+public extension CertsMethods {
     /// Uploads a certificate using its certificate authority, key, and certificate data. Provide `ca`, `key`, and
     /// `cert` in the request body; you can also set `skipValidation` to control certificate validation. The response
     /// includes the uploaded certificate details.
@@ -21,7 +21,7 @@ extension CertsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - skipValidation: Skip validation of the certificate
-    public static func uploadCert(
+    static func uploadCert(
         config: ClientConfig,
         ca: String,
         key: String,
@@ -40,7 +40,8 @@ extension CertsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "uploadCert", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "uploadCert", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -53,9 +54,9 @@ struct UploadCertRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ca, forKey: SdkCodingKey("ca"))
-        try keyedContainer.encode(self.key, forKey: SdkCodingKey("key"))
-        try keyedContainer.encode(self.cert, forKey: SdkCodingKey("cert"))
-        try keyedContainer.encodeIfPresent(self.skipValidation, forKey: SdkCodingKey("skipValidation"))
+        try keyedContainer.encode(ca, forKey: SdkCodingKey("ca"))
+        try keyedContainer.encode(key, forKey: SdkCodingKey("key"))
+        try keyedContainer.encode(cert, forKey: SdkCodingKey("cert"))
+        try keyedContainer.encodeIfPresent(skipValidation, forKey: SdkCodingKey("skipValidation"))
     }
 }

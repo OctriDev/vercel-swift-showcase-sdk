@@ -56,7 +56,6 @@ public indirect enum UpdateMicrofrontendsResponseEnvItemContentHint: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseEnvItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -72,7 +71,8 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint: Codable {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromUpdateMicrofrontendsResponseEnvItemContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromUpdateMicrofrontendsResponseEnvItemContentHintPostgresPassword(from: container) {
             self = value
             return
         }
@@ -80,8 +80,12 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromUpdateMicrofrontendsResponseEnvItemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromUpdateMicrofrontendsResponseEnvItemContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromUpdateMicrofrontendsResponseEnvItemContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromUpdateMicrofrontendsResponseEnvItemContentHintPostgresPassword(to: encoder) {
+            return
+        }
     }
 }
 
@@ -91,35 +95,35 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint {
     ) {
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisUrl.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintRedisUrl
+            as: updateMicrofrontendsResponseEnvItemContentHintRedisUrl
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl
+            as: updateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken
+            as: updateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken
+            as: updateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken
+            as: updateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintBlobStoreId.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintBlobStoreId
+            as: updateMicrofrontendsResponseEnvItemContentHintBlobStoreId
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey
+            as: updateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrl.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresUrl
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresUrl
         )
     }
 }
@@ -130,35 +134,35 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint {
     ) {
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUser.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresUser
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresUser
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresHost.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresHost
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresHost
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresPassword.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresPassword
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresPassword
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresDatabase.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresDatabase
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresDatabase
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl
+            as: updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret
+            as: updateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -169,7 +173,7 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint {
     ) {
         closest.offer(
             UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString.self,
-            as: Self.updateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString
+            as: updateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString
         )
     }
 }
@@ -181,62 +185,62 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisUrl.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintRedisUrl(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintBlobStoreId.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintBlobStoreId(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrl.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresUrl(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUser.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresUser(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresHost.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresHost(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -249,27 +253,27 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresPassword.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresPassword(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresDatabase.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresDatabase(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString.self
         ) {
-            return             .updateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString(value)
+            return .updateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -279,18 +283,30 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint {
     func encodeBranchesFromUpdateMicrofrontendsResponseEnvItemContentHintRedisUrl(to encoder: Encoder) throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateMicrofrontendsResponseEnvItemContentHintRedisUrl(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintBlobStoreId(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUrl(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUser(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresHost(value): try container.encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintRedisUrl(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiUrl(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiToken(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintBlobReadWriteToken(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintBlobStoreId(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintBlobWebhookPublicKey(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUrl(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNonPooling(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresPrismaUrl(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUser(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresHost(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -301,11 +317,16 @@ extension UpdateMicrofrontendsResponseEnvItemContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresPassword(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresDatabase(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret(value): try container.encode(value); return true
-        case let .updateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString(value): try container.encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresPassword(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresDatabase(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintPostgresUrlNoSsl(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintIntegrationStoreSecret(value): try container
+            .encode(value); return true
+        case let .updateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -317,7 +338,6 @@ public indirect enum UpdateMicrofrontendsResponseExpiration: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -347,11 +367,11 @@ extension UpdateMicrofrontendsResponseExpiration {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseExpirationWithExpiresAt.self,
-            as: Self.updateMicrofrontendsResponseExpirationWithExpiresAt
+            as: updateMicrofrontendsResponseExpirationWithExpiresAt
         )
         closest.offer(
             UpdateMicrofrontendsResponseExpirationWithLockedAt.self,
-            as: Self.updateMicrofrontendsResponseExpirationWithLockedAt
+            as: updateMicrofrontendsResponseExpirationWithLockedAt
         )
     }
 }
@@ -361,12 +381,12 @@ extension UpdateMicrofrontendsResponseExpiration {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseExpirationWithExpiresAt.self
         ) {
-            return             .updateMicrofrontendsResponseExpirationWithExpiresAt(value)
+            return .updateMicrofrontendsResponseExpirationWithExpiresAt(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseExpirationWithLockedAt.self
         ) {
-            return             .updateMicrofrontendsResponseExpirationWithLockedAt(value)
+            return .updateMicrofrontendsResponseExpirationWithLockedAt(value)
         }
         return nil
     }
@@ -380,7 +400,6 @@ public indirect enum UpdateMicrofrontendsResponseInternalRoutesItem: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseInternalRoutesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -410,11 +429,11 @@ extension UpdateMicrofrontendsResponseInternalRoutesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseInternalRoutesItemWithStatus.self,
-            as: Self.updateMicrofrontendsResponseInternalRoutesItemWithStatus
+            as: updateMicrofrontendsResponseInternalRoutesItemWithStatus
         )
         closest.offer(
             UpdateMicrofrontendsResponseInternalRoutesItemWithHas.self,
-            as: Self.updateMicrofrontendsResponseInternalRoutesItemWithHas
+            as: updateMicrofrontendsResponseInternalRoutesItemWithHas
         )
     }
 }
@@ -424,12 +443,12 @@ extension UpdateMicrofrontendsResponseInternalRoutesItem {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseInternalRoutesItemWithStatus.self
         ) {
-            return             .updateMicrofrontendsResponseInternalRoutesItemWithStatus(value)
+            return .updateMicrofrontendsResponseInternalRoutesItemWithStatus(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseInternalRoutesItemWithHas.self
         ) {
-            return             .updateMicrofrontendsResponseInternalRoutesItemWithHas(value)
+            return .updateMicrofrontendsResponseInternalRoutesItemWithHas(value)
         }
         return nil
     }

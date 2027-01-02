@@ -55,13 +55,13 @@ public struct UpdateCheckRequestBodyOutputMetricsVirtualExperienceScore: Codable
     }
 }
 
-extension UpdateCheckRequestBodyOutputMetricsVirtualExperienceScore {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCheckRequestBodyOutputMetricsVirtualExperienceScore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
-        if let value = self.value {
+        value = try container.sdkDecodeIfPresent(.value)
+        source = try container.sdkDecodeRequired(.source)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        if let value {
             try validateRange(
                 "value",
                 Double(value),
@@ -72,7 +72,7 @@ extension UpdateCheckRequestBodyOutputMetricsVirtualExperienceScore {
                 multipleOf: nil
             )
         }
-        if let value = self.previousValue {
+        if let value = previousValue {
             try validateRange(
                 "previousValue",
                 Double(value),
@@ -86,8 +86,8 @@ extension UpdateCheckRequestBodyOutputMetricsVirtualExperienceScore {
     }
 }
 
-extension UpdateCheckRequestBodyOutputMetricsVirtualExperienceScore {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateCheckRequestBodyOutputMetricsVirtualExperienceScore {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(value, forKey: .value)
         try container.encode(source, forKey: .source)
@@ -121,12 +121,12 @@ public struct CreateCheckResponseOutputMetricsLCP: Codable, Sendable {
     }
 }
 
-extension CreateCheckResponseOutputMetricsLCP {
-    public init(from decoder: Decoder) throws {
+public extension CreateCheckResponseOutputMetricsLCP {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        source = try container.sdkDecodeRequired(.source)
+        value = try container.sdkDecodeIfPresent(.value)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
@@ -160,17 +160,17 @@ public struct UpdateCheckRequestBodyOutputMetricsLCP: Codable, Sendable {
     }
 }
 
-extension UpdateCheckRequestBodyOutputMetricsLCP {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCheckRequestBodyOutputMetricsLCP {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        value = try container.sdkDecodeIfPresent(.value)
+        source = try container.sdkDecodeRequired(.source)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
-extension UpdateCheckRequestBodyOutputMetricsLCP {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateCheckRequestBodyOutputMetricsLCP {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(value, forKey: .value)
         try container.encode(source, forKey: .source)
@@ -216,14 +216,14 @@ public struct GetCheckResponseOutputMetrics: Codable, Sendable {
     }
 }
 
-extension GetCheckResponseOutputMetrics {
-    public init(from decoder: Decoder) throws {
+public extension GetCheckResponseOutputMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cls = try container.sdkDecodeRequired(.cls)
-        self.fcp = try container.sdkDecodeRequired(.fcp)
-        self.lcp = try container.sdkDecodeRequired(.lcp)
-        self.tbt = try container.sdkDecodeRequired(.tbt)
-        self.virtualExperienceScore = try container.sdkDecodeIfPresent(.virtualExperienceScore)
+        cls = try container.sdkDecodeRequired(.cls)
+        fcp = try container.sdkDecodeRequired(.fcp)
+        lcp = try container.sdkDecodeRequired(.lcp)
+        tbt = try container.sdkDecodeRequired(.tbt)
+        virtualExperienceScore = try container.sdkDecodeIfPresent(.virtualExperienceScore)
     }
 }
 
@@ -239,10 +239,10 @@ public struct ListChecksResponseChecksItemOutput: Codable, Sendable {
     }
 }
 
-extension ListChecksResponseChecksItemOutput {
-    public init(from decoder: Decoder) throws {
+public extension ListChecksResponseChecksItemOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
     }
 }
 
@@ -258,10 +258,10 @@ public struct GetCheckResponseOutput: Codable, Sendable {
     }
 }
 
-extension GetCheckResponseOutput {
-    public init(from decoder: Decoder) throws {
+public extension GetCheckResponseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
     }
 }
 
@@ -344,25 +344,25 @@ public struct CreateCheckResponse: Codable, Sendable {
     }
 }
 
-extension CreateCheckResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateCheckResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blocking = try container.sdkDecodeRequired(.blocking)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.rerequestable = try container.sdkDecodeIfPresent(.rerequestable)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        blocking = try container.sdkDecodeRequired(.blocking)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        name = try container.sdkDecodeRequired(.name)
+        status = try container.sdkDecodeRequired(.status)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        detailsUrl = try container.sdkDecodeIfPresent(.detailsUrl)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        output = try container.sdkDecodeIfPresent(.output)
+        path = try container.sdkDecodeIfPresent(.path)
+        rerequestable = try container.sdkDecodeIfPresent(.rerequestable)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
     }
 }
 
@@ -407,12 +407,12 @@ public struct GetCheckResponseOutputMetricsCLS: Codable, Sendable {
     }
 }
 
-extension GetCheckResponseOutputMetricsCLS {
-    public init(from decoder: Decoder) throws {
+public extension GetCheckResponseOutputMetricsCLS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        source = try container.sdkDecodeRequired(.source)
+        value = try container.sdkDecodeIfPresent(.value)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
@@ -442,12 +442,12 @@ public struct UpdateCheckResponseOutputMetricsCLS: Codable, Sendable {
     }
 }
 
-extension UpdateCheckResponseOutputMetricsCLS {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCheckResponseOutputMetricsCLS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        source = try container.sdkDecodeRequired(.source)
+        value = try container.sdkDecodeIfPresent(.value)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
@@ -481,12 +481,12 @@ public struct ListChecksResponseChecksItemOutputMetricsLCP: Codable, Sendable {
     }
 }
 
-extension ListChecksResponseChecksItemOutputMetricsLCP {
-    public init(from decoder: Decoder) throws {
+public extension ListChecksResponseChecksItemOutputMetricsLCP {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        source = try container.sdkDecodeRequired(.source)
+        value = try container.sdkDecodeIfPresent(.value)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
@@ -520,12 +520,12 @@ public struct ListChecksResponseChecksItemOutputMetricsVirtualExperienceScore: C
     }
 }
 
-extension ListChecksResponseChecksItemOutputMetricsVirtualExperienceScore {
-    public init(from decoder: Decoder) throws {
+public extension ListChecksResponseChecksItemOutputMetricsVirtualExperienceScore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        source = try container.sdkDecodeRequired(.source)
+        value = try container.sdkDecodeIfPresent(.value)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 
@@ -551,10 +551,10 @@ public struct UpdateCheckRequestBodyOutput: Codable, Sendable {
     }
 }
 
-extension UpdateCheckRequestBodyOutput {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCheckRequestBodyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
     }
 }
 
@@ -576,12 +576,12 @@ public struct CreateCheckResponseOutputMetricsCLS: Codable, Sendable {
     }
 }
 
-extension CreateCheckResponseOutputMetricsCLS {
-    public init(from decoder: Decoder) throws {
+public extension CreateCheckResponseOutputMetricsCLS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.previousValue = try container.sdkDecodeIfPresent(.previousValue)
+        source = try container.sdkDecodeRequired(.source)
+        value = try container.sdkDecodeIfPresent(.value)
+        previousValue = try container.sdkDecodeIfPresent(.previousValue)
     }
 }
 

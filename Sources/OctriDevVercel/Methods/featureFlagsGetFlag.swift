@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Retrieves a feature flag by its ID or slug within a project. Use `ifMatch` to send an ETag condition and
     /// `withMetadata` to include metadata in the response. The result contains the flag configuration, including its
     /// environments, variants, and current state.
@@ -22,7 +22,7 @@ extension FeatureFlagsMethods {
     ///   - withMetadata: Whether to include metadata in the response
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getFlag(
+    static func getFlag(
         config: ClientConfig,
         projectIdOrName: String,
         flagIdOrSlug: String,
@@ -38,7 +38,7 @@ extension FeatureFlagsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/feature-flags/flags/",
-                sdkPathParameter("flagIdOrSlug", flagIdOrSlug)
+                sdkPathParameter("flagIdOrSlug", flagIdOrSlug),
             ].joined(),
             config: config,
             query: [
@@ -46,7 +46,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("withMetadata", value: withMetadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getFlag", options: requestOptions)
+            ], decoder: .json, operationId: "getFlag", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

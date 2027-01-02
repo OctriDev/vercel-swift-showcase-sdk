@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
-    public struct CreateConnectorAuthorizationRequestOptions: Codable, Sendable {
+public extension ConnectMethods {
+    struct CreateConnectorAuthorizationRequestOptions: Codable, Sendable {
         public var connector: String
         public var subject: CreateConnectorAuthorizationRequestRequestSubject?
         public var installationId: String?
@@ -64,7 +64,7 @@ extension ConnectMethods {
     ///
     /// Create an authorization request for a connector and return the URL and verifier details needed to complete the
     /// flow.
-    public static func createConnectorAuthorizationRequest(
+    static func createConnectorAuthorizationRequest(
         config: ClientConfig,
         options: CreateConnectorAuthorizationRequestOptions,
         requestOptions: RequestOptions? = nil
@@ -105,34 +105,34 @@ struct CreateConnectorAuthorizationRequestRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.installationId, forKey: SdkCodingKey("installationId"))
-        try keyedContainer.encodeIfPresent(self.audience, forKey: SdkCodingKey("audience"))
-        try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
-        try keyedContainer.encodeIfPresent(self.authorizationDetails, forKey: SdkCodingKey("authorizationDetails"))
-        try keyedContainer.encodeIfPresent(self.validityBufferMs, forKey: SdkCodingKey("validityBufferMs"))
-        try keyedContainer.encodeIfPresent(self.returnUrl, forKey: SdkCodingKey("returnUrl"))
-        try keyedContainer.encodeIfPresent(self.webhook, forKey: SdkCodingKey("webhook"))
-        try keyedContainer.encodeIfPresent(self.prompt, forKey: SdkCodingKey("prompt"))
-        try keyedContainer.encodeIfPresent(self.deviceCode, forKey: SdkCodingKey("deviceCode"))
-        try keyedContainer.encodeIfPresent(self.expiresInMs, forKey: SdkCodingKey("expiresInMs"))
-        try keyedContainer.encodeIfPresent(self.additionalParams, forKey: SdkCodingKey("additionalParams"))
+        try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(installationId, forKey: SdkCodingKey("installationId"))
+        try keyedContainer.encodeIfPresent(audience, forKey: SdkCodingKey("audience"))
+        try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(authorizationDetails, forKey: SdkCodingKey("authorizationDetails"))
+        try keyedContainer.encodeIfPresent(validityBufferMs, forKey: SdkCodingKey("validityBufferMs"))
+        try keyedContainer.encodeIfPresent(returnUrl, forKey: SdkCodingKey("returnUrl"))
+        try keyedContainer.encodeIfPresent(webhook, forKey: SdkCodingKey("webhook"))
+        try keyedContainer.encodeIfPresent(prompt, forKey: SdkCodingKey("prompt"))
+        try keyedContainer.encodeIfPresent(deviceCode, forKey: SdkCodingKey("deviceCode"))
+        try keyedContainer.encodeIfPresent(expiresInMs, forKey: SdkCodingKey("expiresInMs"))
+        try keyedContainer.encodeIfPresent(additionalParams, forKey: SdkCodingKey("additionalParams"))
     }
 
     init(options: ConnectMethods.CreateConnectorAuthorizationRequestOptions) {
-        self.subject = options.subject
-        self.installationId = options.installationId
-        self.audience = options.audience
-        self.scopes = options.scopes
-        self.resources = options.resources
-        self.authorizationDetails = options.authorizationDetails
-        self.validityBufferMs = options.validityBufferMs
-        self.returnUrl = options.returnUrl
-        self.webhook = options.webhook
-        self.prompt = options.prompt
-        self.deviceCode = options.deviceCode
-        self.expiresInMs = options.expiresInMs
-        self.additionalParams = options.additionalParams
+        subject = options.subject
+        installationId = options.installationId
+        audience = options.audience
+        scopes = options.scopes
+        resources = options.resources
+        authorizationDetails = options.authorizationDetails
+        validityBufferMs = options.validityBufferMs
+        returnUrl = options.returnUrl
+        webhook = options.webhook
+        prompt = options.prompt
+        deviceCode = options.deviceCode
+        expiresInMs = options.expiresInMs
+        additionalParams = options.additionalParams
     }
 }

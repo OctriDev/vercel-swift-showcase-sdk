@@ -56,7 +56,6 @@ public indirect enum DeleteProjectAvatarResponseEnvItemContentHint: Sendable {
 }
 
 extension DeleteProjectAvatarResponseEnvItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -72,7 +71,8 @@ extension DeleteProjectAvatarResponseEnvItemContentHint: Codable {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromDeleteProjectAvatarResponseEnvItemContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromDeleteProjectAvatarResponseEnvItemContentHintPostgresPassword(from: container) {
             self = value
             return
         }
@@ -80,8 +80,12 @@ extension DeleteProjectAvatarResponseEnvItemContentHint: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromDeleteProjectAvatarResponseEnvItemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromDeleteProjectAvatarResponseEnvItemContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromDeleteProjectAvatarResponseEnvItemContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromDeleteProjectAvatarResponseEnvItemContentHintPostgresPassword(to: encoder) {
+            return
+        }
     }
 }
 
@@ -91,35 +95,35 @@ extension DeleteProjectAvatarResponseEnvItemContentHint {
     ) {
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintRedisUrl.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintRedisUrl
+            as: deleteProjectAvatarResponseEnvItemContentHintRedisUrl
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl
+            as: deleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken
+            as: deleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken
+            as: deleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken
+            as: deleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintBlobStoreId.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintBlobStoreId
+            as: deleteProjectAvatarResponseEnvItemContentHintBlobStoreId
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey
+            as: deleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUrl.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresUrl
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresUrl
         )
     }
 }
@@ -130,35 +134,35 @@ extension DeleteProjectAvatarResponseEnvItemContentHint {
     ) {
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUser.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresUser
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresUser
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresHost.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresHost
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresHost
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresPassword.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresPassword
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresPassword
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresDatabase.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresDatabase
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresDatabase
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl
+            as: deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret
+            as: deleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -169,7 +173,7 @@ extension DeleteProjectAvatarResponseEnvItemContentHint {
     ) {
         closest.offer(
             DeleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString.self,
-            as: Self.deleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString
+            as: deleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString
         )
     }
 }
@@ -181,62 +185,62 @@ extension DeleteProjectAvatarResponseEnvItemContentHint {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintRedisUrl.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintRedisUrl(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintBlobStoreId.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintBlobStoreId(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUrl.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresUrl(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUser.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresUser(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresHost.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresHost(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -249,27 +253,27 @@ extension DeleteProjectAvatarResponseEnvItemContentHint {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresPassword.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresPassword(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresDatabase.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresDatabase(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString.self
         ) {
-            return             .deleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value)
+            return .deleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -280,17 +284,28 @@ extension DeleteProjectAvatarResponseEnvItemContentHint {
         var container = encoder.singleValueContainer()
         switch self {
         case let .deleteProjectAvatarResponseEnvItemContentHintRedisUrl(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintBlobStoreId(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUrl(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUser(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresHost(value): try container.encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiUrl(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiToken(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintRedisRestApiReadOnlyToken(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintBlobReadWriteToken(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintBlobStoreId(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintBlobWebhookPublicKey(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUrl(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNonPooling(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresPrismaUrl(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUser(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresHost(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -301,11 +316,16 @@ extension DeleteProjectAvatarResponseEnvItemContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresPassword(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresDatabase(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value): try container.encode(value); return true
-        case let .deleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value): try container.encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresPassword(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresDatabase(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintPostgresUrlNoSsl(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintIntegrationStoreSecret(value): try container
+            .encode(value); return true
+        case let .deleteProjectAvatarResponseEnvItemContentHintFlagsConnectionString(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -317,7 +337,6 @@ public indirect enum DeleteProjectAvatarResponseExpiration: Sendable {
 }
 
 extension DeleteProjectAvatarResponseExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -347,11 +366,11 @@ extension DeleteProjectAvatarResponseExpiration {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DeleteProjectAvatarResponseExpirationWithExpiresAt.self,
-            as: Self.deleteProjectAvatarResponseExpirationWithExpiresAt
+            as: deleteProjectAvatarResponseExpirationWithExpiresAt
         )
         closest.offer(
             DeleteProjectAvatarResponseExpirationWithLockedAt.self,
-            as: Self.deleteProjectAvatarResponseExpirationWithLockedAt
+            as: deleteProjectAvatarResponseExpirationWithLockedAt
         )
     }
 }
@@ -361,12 +380,12 @@ extension DeleteProjectAvatarResponseExpiration {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseExpirationWithExpiresAt.self
         ) {
-            return             .deleteProjectAvatarResponseExpirationWithExpiresAt(value)
+            return .deleteProjectAvatarResponseExpirationWithExpiresAt(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseExpirationWithLockedAt.self
         ) {
-            return             .deleteProjectAvatarResponseExpirationWithLockedAt(value)
+            return .deleteProjectAvatarResponseExpirationWithLockedAt(value)
         }
         return nil
     }
@@ -380,7 +399,6 @@ public indirect enum DeleteProjectAvatarResponseInternalRoutesItem: Sendable {
 }
 
 extension DeleteProjectAvatarResponseInternalRoutesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -410,11 +428,11 @@ extension DeleteProjectAvatarResponseInternalRoutesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DeleteProjectAvatarResponseInternalRoutesItemWithStatus.self,
-            as: Self.deleteProjectAvatarResponseInternalRoutesItemWithStatus
+            as: deleteProjectAvatarResponseInternalRoutesItemWithStatus
         )
         closest.offer(
             DeleteProjectAvatarResponseInternalRoutesItemWithHas.self,
-            as: Self.deleteProjectAvatarResponseInternalRoutesItemWithHas
+            as: deleteProjectAvatarResponseInternalRoutesItemWithHas
         )
     }
 }
@@ -424,12 +442,12 @@ extension DeleteProjectAvatarResponseInternalRoutesItem {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseInternalRoutesItemWithStatus.self
         ) {
-            return             .deleteProjectAvatarResponseInternalRoutesItemWithStatus(value)
+            return .deleteProjectAvatarResponseInternalRoutesItemWithStatus(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseInternalRoutesItemWithHas.self
         ) {
-            return             .deleteProjectAvatarResponseInternalRoutesItemWithHas(value)
+            return .deleteProjectAvatarResponseInternalRoutesItemWithHas(value)
         }
         return nil
     }
@@ -447,7 +465,6 @@ public indirect enum DeleteProjectAvatarResponseLink: Sendable {
 }
 
 extension DeleteProjectAvatarResponseLink: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -481,22 +498,22 @@ extension DeleteProjectAvatarResponseLink: Codable {
 
 extension DeleteProjectAvatarResponseLink {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DeleteProjectAvatarResponseLinkGithub.self, as: Self.deleteProjectAvatarResponseLinkGithub)
+        closest.offer(DeleteProjectAvatarResponseLinkGithub.self, as: deleteProjectAvatarResponseLinkGithub)
         closest.offer(
             DeleteProjectAvatarResponseLinkGithubLimited.self,
-            as: Self.deleteProjectAvatarResponseLinkGithubLimited
+            as: deleteProjectAvatarResponseLinkGithubLimited
         )
         closest.offer(
             DeleteProjectAvatarResponseLinkGithubCustomHost.self,
-            as: Self.deleteProjectAvatarResponseLinkGithubCustomHost
+            as: deleteProjectAvatarResponseLinkGithubCustomHost
         )
-        closest.offer(DeleteProjectAvatarResponseLinkGitlab.self, as: Self.deleteProjectAvatarResponseLinkGitlab)
-        closest.offer(DeleteProjectAvatarResponseLinkBitbucket.self, as: Self.deleteProjectAvatarResponseLinkBitbucket)
-        closest.offer(DeleteProjectAvatarResponseLinkVercel.self, as: Self.deleteProjectAvatarResponseLinkVercel)
-        closest.offer(DeleteProjectAvatarResponseLinkV0.self, as: Self.deleteProjectAvatarResponseLinkV0)
+        closest.offer(DeleteProjectAvatarResponseLinkGitlab.self, as: deleteProjectAvatarResponseLinkGitlab)
+        closest.offer(DeleteProjectAvatarResponseLinkBitbucket.self, as: deleteProjectAvatarResponseLinkBitbucket)
+        closest.offer(DeleteProjectAvatarResponseLinkVercel.self, as: deleteProjectAvatarResponseLinkVercel)
+        closest.offer(DeleteProjectAvatarResponseLinkV0.self, as: deleteProjectAvatarResponseLinkV0)
         closest.offer(
             DeleteProjectAvatarResponseLinkCursorOrigin.self,
-            as: Self.deleteProjectAvatarResponseLinkCursorOrigin
+            as: deleteProjectAvatarResponseLinkCursorOrigin
         )
     }
 }
@@ -506,32 +523,32 @@ extension DeleteProjectAvatarResponseLink {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseLinkGithub.self
         ) {
-            return             .deleteProjectAvatarResponseLinkGithub(value)
+            return .deleteProjectAvatarResponseLinkGithub(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseLinkGithubLimited.self
         ) {
-            return             .deleteProjectAvatarResponseLinkGithubLimited(value)
+            return .deleteProjectAvatarResponseLinkGithubLimited(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseLinkGithubCustomHost.self
         ) {
-            return             .deleteProjectAvatarResponseLinkGithubCustomHost(value)
+            return .deleteProjectAvatarResponseLinkGithubCustomHost(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseLinkGitlab.self
         ) {
-            return             .deleteProjectAvatarResponseLinkGitlab(value)
+            return .deleteProjectAvatarResponseLinkGitlab(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseLinkBitbucket.self
         ) {
-            return             .deleteProjectAvatarResponseLinkBitbucket(value)
+            return .deleteProjectAvatarResponseLinkBitbucket(value)
         }
         if let value = try? container.decode(
             DeleteProjectAvatarResponseLinkVercel.self
         ) {
-            return             .deleteProjectAvatarResponseLinkVercel(value)
+            return .deleteProjectAvatarResponseLinkVercel(value)
         }
         if let value = try? container.decode(DeleteProjectAvatarResponseLinkV0.self) {
             return .deleteProjectAvatarResponseLinkV0(value)
@@ -539,7 +556,7 @@ extension DeleteProjectAvatarResponseLink {
         if let value = try? container.decode(
             DeleteProjectAvatarResponseLinkCursorOrigin.self
         ) {
-            return             .deleteProjectAvatarResponseLinkCursorOrigin(value)
+            return .deleteProjectAvatarResponseLinkCursorOrigin(value)
         }
         return nil
     }

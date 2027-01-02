@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension IntegrationsMethods {
-    public struct CreateIntegrationStoreDirectOptions: Codable, Sendable {
+public extension IntegrationsMethods {
+    struct CreateIntegrationStoreDirectOptions: Codable, Sendable {
         public var name: String
         public var integrationConfigurationId: String
         public var integrationProductIdOrSlug: CreateIntegrationStoreDirectRequestBodyIntegrationProductIdOrSlug
@@ -78,7 +78,7 @@ extension IntegrationsMethods {
     ///     default payment method if not provided.
     ///   - prepaymentAmountCents: Amount in cents for prepayment billing plans.
     ///     Required only for prepayment plans with variable amounts.
-    public static func createIntegrationStoreDirect(
+    static func createIntegrationStoreDirect(
         config: ClientConfig,
         options: CreateIntegrationStoreDirectOptions,
         requestOptions: RequestOptions? = nil
@@ -104,7 +104,8 @@ extension IntegrationsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createIntegrationStoreDirect", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createIntegrationStoreDirect", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -141,28 +142,28 @@ struct CreateIntegrationStoreDirectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.integrationConfigurationId, forKey: SdkCodingKey("integrationConfigurationId"))
-        try keyedContainer.encode(self.integrationProductIdOrSlug, forKey: SdkCodingKey("integrationProductIdOrSlug"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-        try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("externalId"))
-        try keyedContainer.encodeIfPresent(self.protocolSettings, forKey: SdkCodingKey("protocolSettings"))
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
-        try keyedContainer.encodeIfPresent(self.billingPlanId, forKey: SdkCodingKey("billingPlanId"))
-        try keyedContainer.encodeIfPresent(self.paymentMethodId, forKey: SdkCodingKey("paymentMethodId"))
-        try keyedContainer.encodeIfPresent(self.prepaymentAmountCents, forKey: SdkCodingKey("prepaymentAmountCents"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(integrationConfigurationId, forKey: SdkCodingKey("integrationConfigurationId"))
+        try keyedContainer.encode(integrationProductIdOrSlug, forKey: SdkCodingKey("integrationProductIdOrSlug"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("externalId"))
+        try keyedContainer.encodeIfPresent(protocolSettings, forKey: SdkCodingKey("protocolSettings"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(billingPlanId, forKey: SdkCodingKey("billingPlanId"))
+        try keyedContainer.encodeIfPresent(paymentMethodId, forKey: SdkCodingKey("paymentMethodId"))
+        try keyedContainer.encodeIfPresent(prepaymentAmountCents, forKey: SdkCodingKey("prepaymentAmountCents"))
     }
 
     init(options: IntegrationsMethods.CreateIntegrationStoreDirectOptions) {
-        self.name = options.name
-        self.integrationConfigurationId = options.integrationConfigurationId
-        self.integrationProductIdOrSlug = options.integrationProductIdOrSlug
-        self.metadata = options.metadata
-        self.externalId = options.externalId
-        self.protocolSettings = options.protocolSettings
-        self.source = options.source
-        self.billingPlanId = options.billingPlanId
-        self.paymentMethodId = options.paymentMethodId
-        self.prepaymentAmountCents = options.prepaymentAmountCents
+        name = options.name
+        integrationConfigurationId = options.integrationConfigurationId
+        integrationProductIdOrSlug = options.integrationProductIdOrSlug
+        metadata = options.metadata
+        externalId = options.externalId
+        protocolSettings = options.protocolSettings
+        source = options.source
+        billingPlanId = options.billingPlanId
+        paymentMethodId = options.paymentMethodId
+        prepaymentAmountCents = options.prepaymentAmountCents
     }
 }

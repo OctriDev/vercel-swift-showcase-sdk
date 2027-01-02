@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
-    public struct UpdateTeamOptions: Codable, Sendable {
+public extension TeamsMethods {
+    struct UpdateTeamOptions: Codable, Sendable {
         public var teamId: String
         public var slug: String?
         public var avatar: String?
@@ -158,7 +158,7 @@ extension TeamsMethods {
     ///   - strictConnectors: When enabled, creating and managing connectors requires
     ///     Owner role.
     ///   - resourceConfig: Resource configuration for the team.
-    public static func updateTeam(
+    static func updateTeam(
         config: ClientConfig,
         options: UpdateTeamOptions,
         requestOptions: RequestOptions? = nil
@@ -184,7 +184,8 @@ extension TeamsMethods {
             config: config,
             query: [
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateTeam", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateTeam", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -228,103 +229,103 @@ extension TeamsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.avatar, forKey: SdkCodingKey("avatar"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.emailDomain, forKey: SdkCodingKey("emailDomain"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(avatar, forKey: SdkCodingKey("avatar"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(emailDomain, forKey: SdkCodingKey("emailDomain"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
             try keyedContainer.encodeIfPresent(
-                self.previewDeploymentSuffix,
+                previewDeploymentSuffix,
                 forKey: SdkCodingKey("previewDeploymentSuffix")
             )
-            try keyedContainer.encodeIfPresent(self.regenerateInviteCode, forKey: SdkCodingKey("regenerateInviteCode"))
-            try keyedContainer.encodeIfPresent(self.saml, forKey: SdkCodingKey("saml"))
-            try keyedContainer.encodeIfPresent(self.slug2, forKey: SdkCodingKey("slug"))
+            try keyedContainer.encodeIfPresent(regenerateInviteCode, forKey: SdkCodingKey("regenerateInviteCode"))
+            try keyedContainer.encodeIfPresent(saml, forKey: SdkCodingKey("saml"))
+            try keyedContainer.encodeIfPresent(slug2, forKey: SdkCodingKey("slug"))
             try keyedContainer.encodeIfPresent(
-                self.enablePreviewFeedback,
+                enablePreviewFeedback,
                 forKey: SdkCodingKey("enablePreviewFeedback")
             )
             try keyedContainer.encodeIfPresent(
-                self.enableProductionFeedback,
+                enableProductionFeedback,
                 forKey: SdkCodingKey("enableProductionFeedback")
             )
             try keyedContainer.encodeIfPresent(
-                self.sensitiveEnvironmentVariablePolicy,
+                sensitiveEnvironmentVariablePolicy,
                 forKey: SdkCodingKey("sensitiveEnvironmentVariablePolicy")
             )
             try keyedContainer.encodeIfPresent(
-                self.disjunctiveProductionSecretPolicy,
+                disjunctiveProductionSecretPolicy,
                 forKey: SdkCodingKey("disjunctiveProductionSecretPolicy")
             )
-            try keyedContainer.encodeIfPresent(self.remoteCaching, forKey: SdkCodingKey("remoteCaching"))
-            try keyedContainer.encodeIfPresent(self.hideIpAddresses, forKey: SdkCodingKey("hideIpAddresses"))
+            try keyedContainer.encodeIfPresent(remoteCaching, forKey: SdkCodingKey("remoteCaching"))
+            try keyedContainer.encodeIfPresent(hideIpAddresses, forKey: SdkCodingKey("hideIpAddresses"))
             try keyedContainer.encodeIfPresent(
-                self.hideIpAddressesInLogDrains,
+                hideIpAddressesInLogDrains,
                 forKey: SdkCodingKey("hideIpAddressesInLogDrains")
             )
-            try keyedContainer.encodeIfPresent(self.dpAccessRequestsMode, forKey: SdkCodingKey("dpAccessRequestsMode"))
+            try keyedContainer.encodeIfPresent(dpAccessRequestsMode, forKey: SdkCodingKey("dpAccessRequestsMode"))
             try keyedContainer.encodeIfPresent(
-                self.requireVerifiedCommits,
+                requireVerifiedCommits,
                 forKey: SdkCodingKey("requireVerifiedCommits")
             )
             try keyedContainer.encodeIfPresent(
-                self.disableRepositoryDispatchEvents,
+                disableRepositoryDispatchEvents,
                 forKey: SdkCodingKey("disableRepositoryDispatchEvents")
             )
             try keyedContainer.encodeIfPresent(
-                self.defaultDeploymentProtection,
+                defaultDeploymentProtection,
                 forKey: SdkCodingKey("defaultDeploymentProtection")
             )
-            try keyedContainer.encodeIfPresent(self.defaultPassport, forKey: SdkCodingKey("defaultPassport"))
+            try keyedContainer.encodeIfPresent(defaultPassport, forKey: SdkCodingKey("defaultPassport"))
             try keyedContainer.encodeIfPresent(
-                self.defaultExpirationSettings,
+                defaultExpirationSettings,
                 forKey: SdkCodingKey("defaultExpirationSettings")
             )
-            try keyedContainer.encodeIfPresent(self.deploymentPolicy, forKey: SdkCodingKey("deploymentPolicy"))
+            try keyedContainer.encodeIfPresent(deploymentPolicy, forKey: SdkCodingKey("deploymentPolicy"))
             try keyedContainer.encodeIfPresent(
-                self.strictDeploymentProtectionSettings,
+                strictDeploymentProtectionSettings,
                 forKey: SdkCodingKey("strictDeploymentProtectionSettings")
             )
-            try keyedContainer.encodeIfPresent(self.strictShareableLinks, forKey: SdkCodingKey("strictShareableLinks"))
+            try keyedContainer.encodeIfPresent(strictShareableLinks, forKey: SdkCodingKey("strictShareableLinks"))
             try keyedContainer.encodeIfPresent(
-                self.strictPasswordProtectionSettings,
+                strictPasswordProtectionSettings,
                 forKey: SdkCodingKey("strictPasswordProtectionSettings")
             )
-            try keyedContainer.encodeIfPresent(self.strictConnectors, forKey: SdkCodingKey("strictConnectors"))
-            try keyedContainer.encodeIfPresent(self.nsnbConfig, forKey: SdkCodingKey("nsnbConfig"))
-            try keyedContainer.encodeIfPresent(self.defaultProjectJobs, forKey: SdkCodingKey("defaultProjectJobs"))
-            try keyedContainer.encodeIfPresent(self.resourceConfig, forKey: SdkCodingKey("resourceConfig"))
+            try keyedContainer.encodeIfPresent(strictConnectors, forKey: SdkCodingKey("strictConnectors"))
+            try keyedContainer.encodeIfPresent(nsnbConfig, forKey: SdkCodingKey("nsnbConfig"))
+            try keyedContainer.encodeIfPresent(defaultProjectJobs, forKey: SdkCodingKey("defaultProjectJobs"))
+            try keyedContainer.encodeIfPresent(resourceConfig, forKey: SdkCodingKey("resourceConfig"))
         }
 
         init(options: UpdateTeamOptions) {
-            self.avatar = options.avatar
-            self.description = options.description
-            self.emailDomain = options.emailDomain
-            self.name = options.name
-            self.previewDeploymentSuffix = options.previewDeploymentSuffix
-            self.regenerateInviteCode = options.regenerateInviteCode
-            self.saml = options.saml
-            self.slug2 = options.slug2
-            self.enablePreviewFeedback = options.enablePreviewFeedback
-            self.enableProductionFeedback = options.enableProductionFeedback
-            self.sensitiveEnvironmentVariablePolicy = options.sensitiveEnvironmentVariablePolicy
-            self.disjunctiveProductionSecretPolicy = options.disjunctiveProductionSecretPolicy
-            self.remoteCaching = options.remoteCaching
-            self.hideIpAddresses = options.hideIpAddresses
-            self.hideIpAddressesInLogDrains = options.hideIpAddressesInLogDrains
-            self.dpAccessRequestsMode = options.dpAccessRequestsMode
-            self.requireVerifiedCommits = options.requireVerifiedCommits
-            self.disableRepositoryDispatchEvents = options.disableRepositoryDispatchEvents
-            self.defaultDeploymentProtection = options.defaultDeploymentProtection
-            self.defaultPassport = options.defaultPassport
-            self.defaultExpirationSettings = options.defaultExpirationSettings
-            self.deploymentPolicy = options.deploymentPolicy
-            self.strictDeploymentProtectionSettings = options.strictDeploymentProtectionSettings
-            self.strictShareableLinks = options.strictShareableLinks
-            self.strictPasswordProtectionSettings = options.strictPasswordProtectionSettings
-            self.strictConnectors = options.strictConnectors
-            self.nsnbConfig = options.nsnbConfig
-            self.defaultProjectJobs = options.defaultProjectJobs
-            self.resourceConfig = options.resourceConfig
+            avatar = options.avatar
+            description = options.description
+            emailDomain = options.emailDomain
+            name = options.name
+            previewDeploymentSuffix = options.previewDeploymentSuffix
+            regenerateInviteCode = options.regenerateInviteCode
+            saml = options.saml
+            slug2 = options.slug2
+            enablePreviewFeedback = options.enablePreviewFeedback
+            enableProductionFeedback = options.enableProductionFeedback
+            sensitiveEnvironmentVariablePolicy = options.sensitiveEnvironmentVariablePolicy
+            disjunctiveProductionSecretPolicy = options.disjunctiveProductionSecretPolicy
+            remoteCaching = options.remoteCaching
+            hideIpAddresses = options.hideIpAddresses
+            hideIpAddressesInLogDrains = options.hideIpAddressesInLogDrains
+            dpAccessRequestsMode = options.dpAccessRequestsMode
+            requireVerifiedCommits = options.requireVerifiedCommits
+            disableRepositoryDispatchEvents = options.disableRepositoryDispatchEvents
+            defaultDeploymentProtection = options.defaultDeploymentProtection
+            defaultPassport = options.defaultPassport
+            defaultExpirationSettings = options.defaultExpirationSettings
+            deploymentPolicy = options.deploymentPolicy
+            strictDeploymentProtectionSettings = options.strictDeploymentProtectionSettings
+            strictShareableLinks = options.strictShareableLinks
+            strictPasswordProtectionSettings = options.strictPasswordProtectionSettings
+            strictConnectors = options.strictConnectors
+            nsnbConfig = options.nsnbConfig
+            defaultProjectJobs = options.defaultProjectJobs
+            resourceConfig = options.resourceConfig
         }
     }
 }

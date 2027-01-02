@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Lists the authenticated team's active and archived AI Gateway routers. Use `ownerId` only for trusted-origin
     /// requests; public callers select their team with `teamId` or `slug`. The response contains the team's router
     /// configurations.
@@ -20,7 +20,7 @@ extension AiGatewayMethods {
     ///     and a supplied ownerId never overrides the authenticated team.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayRouters(
+    static func listAiGatewayRouters(
         config: ClientConfig,
         ownerId: String? = nil,
         teamId: String? = nil,
@@ -35,7 +35,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("ownerId", value: ownerId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAiGatewayRouters", options: requestOptions)
+            ], decoder: .json, operationId: "listAiGatewayRouters", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

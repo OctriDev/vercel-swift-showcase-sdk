@@ -9,7 +9,6 @@ public indirect enum ListAuthTokensResponse: Sendable {
 }
 
 extension ListAuthTokensResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension ListAuthTokensResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListAuthTokensResponseWithObjectPagination.self,
-            as: Self.listAuthTokensResponseWithObjectPagination
+            as: listAuthTokensResponseWithObjectPagination
         )
         closest.offer(
             ListAuthTokensResponseWithPaginationPagination.self,
-            as: Self.listAuthTokensResponseWithPaginationPagination
+            as: listAuthTokensResponseWithPaginationPagination
         )
     }
 }
@@ -53,12 +52,12 @@ extension ListAuthTokensResponse {
         if let value = try? container.decode(
             ListAuthTokensResponseWithObjectPagination.self
         ) {
-            return             .listAuthTokensResponseWithObjectPagination(value)
+            return .listAuthTokensResponseWithObjectPagination(value)
         }
         if let value = try? container.decode(
             ListAuthTokensResponseWithPaginationPagination.self
         ) {
-            return             .listAuthTokensResponseWithPaginationPagination(value)
+            return .listAuthTokensResponseWithPaginationPagination(value)
         }
         return nil
     }
@@ -79,11 +78,11 @@ public struct ListAuthTokensResponseWithObjectPagination: Codable, Sendable {
     }
 }
 
-extension ListAuthTokensResponseWithObjectPagination {
-    public init(from decoder: Decoder) throws {
+public extension ListAuthTokensResponseWithObjectPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.tokens = try container.sdkDecodeRequired(.tokens)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        tokens = try container.sdkDecodeRequired(.tokens)
     }
 }
 
@@ -104,11 +103,11 @@ public struct ListAuthTokensResponseWithPaginationPagination: Codable, Sendable 
     }
 }
 
-extension ListAuthTokensResponseWithPaginationPagination {
-    public init(from decoder: Decoder) throws {
+public extension ListAuthTokensResponseWithPaginationPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.tokens = try container.sdkDecodeRequired(.tokens)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        tokens = try container.sdkDecodeRequired(.tokens)
     }
 }
 
@@ -130,11 +129,11 @@ public struct ListAuthTokensResponseWithObjectPaginationPagination: Codable, Sen
     }
 }
 
-extension ListAuthTokensResponseWithObjectPaginationPagination {
-    public init(from decoder: Decoder) throws {
+public extension ListAuthTokensResponseWithObjectPaginationPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
+        count = try container.sdkDecodeRequired(.count)
+        next = try container.sdkDecodeIfPresent(.next)
+        prev = try container.sdkDecodeIfPresent(.prev)
     }
 }

@@ -105,7 +105,7 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
         id: String,
         name: String,
         plan: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemPlan,
-        `private`: Bool,
+        private: Bool,
         readyState: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemReadyState,
         type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemType,
         url: String,
@@ -121,107 +121,106 @@ public struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjec
         buildingAt: Double? = nil,
         builds: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemBuildsList? =
             nil,
-        checksConclusion:
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemChecksConclusion? =
-                    nil,
-                checksState: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemChecksState? =
-                    nil,
-                connectBuildsEnabled: Bool? = nil,
-                connectConfigurationId: String? = nil,
-                deletedAt: Double? = nil,
-                forced: Bool? = nil,
-                meta: [String: String]? = nil,
-                monorepoManager: String? = nil,
-                oidcTokenClaims:
-                ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemOidcTokenClaims? =
-                    nil,
-                previewCommentsEnabled: Bool? = nil,
-                readyAt: Double? = nil,
-                readySubstate: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemReadySubstate? =
-                    nil,
-                requestedAt: Double? = nil,
-                target: String? = nil,
-                teamId: String? = nil,
-                userId: String? = nil,
-                withCache: Bool? = nil) {
-            self.createdAt = createdAt
-            self.createdIn = createdIn
-            self.creator = creator
-            self.deploymentHostname = deploymentHostname
-            self.id = id
-            self.name = name
-            self.plan = plan
-            self.`private` = `private`
-            self.readyState = readyState
-            self.type = type
-            self.url = url
-            self.alias = alias
-            self.aliasAssigned = aliasAssigned
-            self.aliasError = aliasError
-            self.aliasFinal = aliasFinal
-            self.automaticAliases = automaticAliases
-            self.branchMatcher = branchMatcher
-            self.buildingAt = buildingAt
-            self.builds = builds
-            self.checksConclusion = checksConclusion
-            self.checksState = checksState
-            self.connectBuildsEnabled = connectBuildsEnabled
-            self.connectConfigurationId = connectConfigurationId
-            self.deletedAt = deletedAt
-            self.forced = forced
-            self.meta = meta
-            self.monorepoManager = monorepoManager
-            self.oidcTokenClaims = oidcTokenClaims
-            self.previewCommentsEnabled = previewCommentsEnabled
-            self.readyAt = readyAt
-            self.readySubstate = readySubstate
-            self.requestedAt = requestedAt
-            self.target = target
-            self.teamId = teamId
-            self.userId = userId
-            self.withCache = withCache
-        }
+        checksConclusion: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemChecksConclusion? =
+            nil,
+        checksState: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemChecksState? =
+            nil,
+        connectBuildsEnabled: Bool? = nil,
+        connectConfigurationId: String? = nil,
+        deletedAt: Double? = nil,
+        forced: Bool? = nil,
+        meta: [String: String]? = nil,
+        monorepoManager: String? = nil,
+        oidcTokenClaims: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemOidcTokenClaims? =
+            nil,
+        previewCommentsEnabled: Bool? = nil,
+        readyAt: Double? = nil,
+        readySubstate: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItemReadySubstate? =
+            nil,
+        requestedAt: Double? = nil,
+        target: String? = nil,
+        teamId: String? = nil,
+        userId: String? = nil,
+        withCache: Bool? = nil
+    ) {
+        self.createdAt = createdAt
+        self.createdIn = createdIn
+        self.creator = creator
+        self.deploymentHostname = deploymentHostname
+        self.id = id
+        self.name = name
+        self.plan = plan
+        self.private = `private`
+        self.readyState = readyState
+        self.type = type
+        self.url = url
+        self.alias = alias
+        self.aliasAssigned = aliasAssigned
+        self.aliasError = aliasError
+        self.aliasFinal = aliasFinal
+        self.automaticAliases = automaticAliases
+        self.branchMatcher = branchMatcher
+        self.buildingAt = buildingAt
+        self.builds = builds
+        self.checksConclusion = checksConclusion
+        self.checksState = checksState
+        self.connectBuildsEnabled = connectBuildsEnabled
+        self.connectConfigurationId = connectConfigurationId
+        self.deletedAt = deletedAt
+        self.forced = forced
+        self.meta = meta
+        self.monorepoManager = monorepoManager
+        self.oidcTokenClaims = oidcTokenClaims
+        self.previewCommentsEnabled = previewCommentsEnabled
+        self.readyAt = readyAt
+        self.readySubstate = readySubstate
+        self.requestedAt = requestedAt
+        self.target = target
+        self.teamId = teamId
+        self.userId = userId
+        self.withCache = withCache
+    }
 }
 
-extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLatestDeploymentsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdIn = try container.sdkDecodeRequired(.createdIn)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.deploymentHostname = try container.sdkDecodeRequired(.deploymentHostname)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.plan = try container.sdkDecodeRequired(.plan)
-        self.`private` = try container.sdkDecodeRequired(.`private`)
-        self.readyState = try container.sdkDecodeRequired(.readyState)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.aliasAssigned = try container.sdkDecodeIfPresent(.aliasAssigned)
-        self.aliasError = try container.sdkDecodeIfPresent(.aliasError)
-        self.aliasFinal = try container.sdkDecodeIfPresent(.aliasFinal)
-        self.automaticAliases = try container.sdkDecodeIfPresent(.automaticAliases)
-        self.branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
-        self.buildingAt = try container.sdkDecodeIfPresent(.buildingAt)
-        self.builds = try container.sdkDecodeIfPresent(.builds)
-        self.checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
-        self.checksState = try container.sdkDecodeIfPresent(.checksState)
-        self.connectBuildsEnabled = try container.sdkDecodeIfPresent(.connectBuildsEnabled)
-        self.connectConfigurationId = try container.sdkDecodeIfPresent(.connectConfigurationId)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.forced = try container.sdkDecodeIfPresent(.forced)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.monorepoManager = try container.sdkDecodeIfPresent(.monorepoManager)
-        self.oidcTokenClaims = try container.sdkDecodeIfPresent(.oidcTokenClaims)
-        self.previewCommentsEnabled = try container.sdkDecodeIfPresent(.previewCommentsEnabled)
-        self.readyAt = try container.sdkDecodeIfPresent(.readyAt)
-        self.readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
-        self.requestedAt = try container.sdkDecodeIfPresent(.requestedAt)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.withCache = try container.sdkDecodeIfPresent(.withCache)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdIn = try container.sdkDecodeRequired(.createdIn)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        deploymentHostname = try container.sdkDecodeRequired(.deploymentHostname)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        plan = try container.sdkDecodeRequired(.plan)
+        self.private = try container.sdkDecodeRequired(.private)
+        readyState = try container.sdkDecodeRequired(.readyState)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        aliasAssigned = try container.sdkDecodeIfPresent(.aliasAssigned)
+        aliasError = try container.sdkDecodeIfPresent(.aliasError)
+        aliasFinal = try container.sdkDecodeIfPresent(.aliasFinal)
+        automaticAliases = try container.sdkDecodeIfPresent(.automaticAliases)
+        branchMatcher = try container.sdkDecodeIfPresent(.branchMatcher)
+        buildingAt = try container.sdkDecodeIfPresent(.buildingAt)
+        builds = try container.sdkDecodeIfPresent(.builds)
+        checksConclusion = try container.sdkDecodeIfPresent(.checksConclusion)
+        checksState = try container.sdkDecodeIfPresent(.checksState)
+        connectBuildsEnabled = try container.sdkDecodeIfPresent(.connectBuildsEnabled)
+        connectConfigurationId = try container.sdkDecodeIfPresent(.connectConfigurationId)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        forced = try container.sdkDecodeIfPresent(.forced)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        monorepoManager = try container.sdkDecodeIfPresent(.monorepoManager)
+        oidcTokenClaims = try container.sdkDecodeIfPresent(.oidcTokenClaims)
+        previewCommentsEnabled = try container.sdkDecodeIfPresent(.previewCommentsEnabled)
+        readyAt = try container.sdkDecodeIfPresent(.readyAt)
+        readySubstate = try container.sdkDecodeIfPresent(.readySubstate)
+        requestedAt = try container.sdkDecodeIfPresent(.requestedAt)
+        target = try container.sdkDecodeIfPresent(.target)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        withCache = try container.sdkDecodeIfPresent(.withCache)
     }
 }
 
@@ -306,11 +305,11 @@ public struct ListProjectsResponseItemEnvItemInternalContentHint: Codable, Senda
     }
 }
 
-extension ListProjectsResponseItemEnvItemInternalContentHint {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseItemEnvItemInternalContentHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
-        self.type = try container.sdkDecodeRequired(.type)
+        encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -338,10 +337,10 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithOnlyDeploymentType {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTrustedIpsWithOnlyDeploymentType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 
@@ -374,11 +373,11 @@ public struct DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcher: Cod
     }
 }
 
-extension DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension DeleteProjectAvatarResponseLatestDeploymentsItemBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -406,10 +405,10 @@ public struct ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsIt
     }
 }
 
-extension ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHostValue {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsServerlessFunctionRegionProjectsItemInternalRoutesItemWithHasHasItemHostValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeRequired(.eq)
+        eq = try container.sdkDecodeRequired(.eq)
     }
 }
 
@@ -423,7 +422,6 @@ public indirect enum UploadProjectAvatarResponseProtectionBypassValue: Sendable 
 }
 
 extension UploadProjectAvatarResponseProtectionBypassValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -443,7 +441,8 @@ extension UploadProjectAvatarResponseProtectionBypassValue: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .uploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass(value): try container.encode(value)
+        case let .uploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass(value): try container
+            .encode(value)
         case let .uploadProjectAvatarResponseProtectionBypassValueAutomationBypass(value): try container.encode(value)
         }
     }
@@ -453,11 +452,11 @@ extension UploadProjectAvatarResponseProtectionBypassValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass.self,
-            as: Self.uploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass
+            as: uploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass
         )
         closest.offer(
             UploadProjectAvatarResponseProtectionBypassValueAutomationBypass.self,
-            as: Self.uploadProjectAvatarResponseProtectionBypassValueAutomationBypass
+            as: uploadProjectAvatarResponseProtectionBypassValueAutomationBypass
         )
     }
 }
@@ -467,12 +466,12 @@ extension UploadProjectAvatarResponseProtectionBypassValue {
         if let value = try? container.decode(
             UploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass.self
         ) {
-            return             .uploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass(value)
+            return .uploadProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass(value)
         }
         if let value = try? container.decode(
             UploadProjectAvatarResponseProtectionBypassValueAutomationBypass.self
         ) {
-            return             .uploadProjectAvatarResponseProtectionBypassValueAutomationBypass(value)
+            return .uploadProjectAvatarResponseProtectionBypassValueAutomationBypass(value)
         }
         return nil
     }
@@ -496,11 +495,11 @@ public struct UploadProjectAvatarResponseCustomEnvironmentsItemBranchMatcher: Co
     }
 }
 
-extension UploadProjectAvatarResponseCustomEnvironmentsItemBranchMatcher {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseCustomEnvironmentsItemBranchMatcher {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.type = try container.sdkDecodeRequired(.type)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -545,13 +544,13 @@ public struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsI
     }
 }
 
-extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemWebAnalytics {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemWebAnalytics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
-        self.hasData = try container.sdkDecodeIfPresent(.hasData)
+        id = try container.sdkDecodeRequired(.id)
+        canceledAt = try container.sdkDecodeIfPresent(.canceledAt)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        enabledAt = try container.sdkDecodeIfPresent(.enabledAt)
+        hasData = try container.sdkDecodeIfPresent(.hasData)
     }
 }

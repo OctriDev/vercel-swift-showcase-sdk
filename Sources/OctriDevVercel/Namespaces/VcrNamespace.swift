@@ -20,6 +20,6 @@ public final class VcrNamespace: Sendable {
     /// GET /v2/ Docker Registry v2 version check. Returns a 401 challenge when no credentials are provided, prompting
     /// the Docker client to send auth. With valid credentials, returns 200 so the client can proceed.
     public func getRoot(requestOptions: RequestOptions? = nil) async throws -> [String: JSONValue] {
-        return try await VcrMethods.getRoot(config: config, requestOptions: requestOptions)
+        try await VcrMethods.getRoot(config: config, requestOptions: requestOptions)
     }
 }

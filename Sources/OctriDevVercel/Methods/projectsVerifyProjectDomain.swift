@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Verifies a project domain by checking its verification challenge when the domain is not yet verified. Use this
     /// operation after completing one of the challenges associated with the domain.
     ///
@@ -19,7 +19,7 @@ extension ProjectsMethods {
     ///   - domain: The domain name you want to verify
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func verifyProjectDomain(
+    static func verifyProjectDomain(
         config: ClientConfig,
         idOrName: String,
         domain: String,
@@ -34,13 +34,14 @@ extension ProjectsMethods {
                 sdkPathParameter("idOrName", idOrName),
                 "/domains/",
                 sdkPathParameter("domain", domain),
-                "/verify"
+                "/verify",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "verifyProjectDomain", options: requestOptions)
+            ], decoder: .json, operationId: "verifyProjectDomain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

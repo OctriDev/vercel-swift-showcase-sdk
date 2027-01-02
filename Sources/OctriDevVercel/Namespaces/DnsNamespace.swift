@@ -27,7 +27,7 @@ public final class DnsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRecordsResponse {
-        return try await DnsMethods.getRecords(
+        try await DnsMethods.getRecords(
             config: config,
             domain: domain,
             limit: limit,
@@ -50,7 +50,7 @@ public final class DnsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateRecordResponse {
-        return try await DnsMethods.createRecord(
+        try await DnsMethods.createRecord(
             config: config,
             domain: domain,
             type: type,
@@ -69,7 +69,7 @@ public final class DnsNamespace: Sendable {
         options: DnsMethods.UpdateRecordOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateRecordResponse {
-        return try await DnsMethods.updateRecord(config: config, options: options, requestOptions: requestOptions)
+        try await DnsMethods.updateRecord(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes an existing DNS record from a domain. Supply the domain and record identifiers to select the record to
@@ -83,7 +83,7 @@ public final class DnsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await DnsMethods.removeRecord(
+        try await DnsMethods.removeRecord(
             config: config,
             domain: domain,
             recordId: recordId,

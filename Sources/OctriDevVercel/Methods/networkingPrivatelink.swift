@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Creates a PrivateLink endpoint connecting a project to an AWS VPC endpoint service. Supply `projectId`, `name`,
     /// `vercelRegion`, and `awsServiceName`; Advanced Networking must be enabled for the project in the selected Vercel
     /// region. The endpoint is provisioned asynchronously, and the 201 response includes its current status.
@@ -30,7 +30,7 @@ extension NetworkingMethods {
     ///     private DNS names, which are then returned in `privateDnsNames`. Defaults to
     ///     `false`, in which case the endpoint is reachable through the DNS names in
     ///     `awsDnsEntries`.
-    public static func createPrivateLinkEndpoint(
+    static func createPrivateLinkEndpoint(
         config: ClientConfig,
         projectId: String,
         name: String,
@@ -58,7 +58,8 @@ extension NetworkingMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createPrivateLinkEndpoint", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createPrivateLinkEndpoint", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -72,10 +73,10 @@ struct CreatePrivateLinkEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.vercelRegion, forKey: SdkCodingKey("vercelRegion"))
-        try keyedContainer.encode(self.awsServiceName, forKey: SdkCodingKey("awsServiceName"))
-        try keyedContainer.encodeIfPresent(self.enablePrivateDns, forKey: SdkCodingKey("enablePrivateDns"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(vercelRegion, forKey: SdkCodingKey("vercelRegion"))
+        try keyedContainer.encode(awsServiceName, forKey: SdkCodingKey("awsServiceName"))
+        try keyedContainer.encodeIfPresent(enablePrivateDns, forKey: SdkCodingKey("enablePrivateDns"))
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
-    public struct GetTeamMembersOptions: Codable, Sendable {
+public extension TeamsMethods {
+    struct GetTeamMembersOptions: Codable, Sendable {
         public var teamId: String
         public var limit: Double?
         public var since: Double?
@@ -59,7 +59,7 @@ extension TeamsMethods {
     ///   - eligibleMembersForProjectId: Include team members who are eligible to be
     ///     members of the specified project.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getTeamMembers(
+    static func getTeamMembers(
         config: ClientConfig,
         options: GetTeamMembersOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,8 @@ extension TeamsMethods {
                 SdkQueryParameter("excludeProject", value: options.excludeProject),
                 SdkQueryParameter("eligibleMembersForProjectId", value: options.eligibleMembersForProjectId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "getTeamMembers", options: requestOptions)
+            ], decoder: .json, operationId: "getTeamMembers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -102,7 +103,7 @@ extension TeamsMethods {
     ///   - eligibleMembersForProjectId: Include team members who are eligible to be
     ///     members of the specified project.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getTeamMembersPaginated(
+    static func getTeamMembersPaginated(
         config: ClientConfig,
         options: GetTeamMembersOptions,
         requestOptions: RequestOptions? = nil
@@ -110,13 +111,13 @@ extension TeamsMethods {
         sdkItems(getTeamMembersPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct GetTeamMembersPage: Sendable {
+    struct GetTeamMembersPage: Sendable {
         public let data: GetTeamMembersResponse
         public let items: [GetTeamMembersResponseEmailInviteCodesItem]
         public let hasMore: Bool
     }
 
-    public static func getTeamMembersPages(
+    static func getTeamMembersPages(
         config: ClientConfig,
         options: GetTeamMembersOptions,
         requestOptions: RequestOptions? = nil
@@ -133,11 +134,17 @@ extension TeamsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.emailInviteCodes ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.pagination.next != nil
                 pageContinuation.yield(GetTeamMembersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

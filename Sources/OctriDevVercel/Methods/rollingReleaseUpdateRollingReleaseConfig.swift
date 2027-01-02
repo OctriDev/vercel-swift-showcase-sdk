@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RollingReleaseMethods {
+public extension RollingReleaseMethods {
     /// Updates a project's rolling release configuration, including enabling or disabling rolling releases. When
     /// disabling, `disableRolloutAction` controls how an active rollout is resolved if the resolve-on-disable feature
     /// is enabled; enabling or updating configuration affects the next production deployment, not an in-flight rollout.
@@ -24,7 +24,7 @@ extension RollingReleaseMethods {
     ///   - idOrName: Project ID or project name (URL-encoded)
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateRollingReleaseConfig(
+    static func updateRollingReleaseConfig(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -38,7 +38,8 @@ extension RollingReleaseMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "updateRollingReleaseConfig", options: requestOptions)
+            ], decoder: .json, operationId: "updateRollingReleaseConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

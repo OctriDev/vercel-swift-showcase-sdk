@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// Deletes a firewall configuration version. Supply `configVersion` to identify the version to remove; use this
     /// operation when that version should no longer be available.
     ///
@@ -15,7 +15,7 @@ extension SecurityMethods {
     ///
     /// - Parameters:
     ///   - configVersion: The deployed configVersion for the firewall configuration
-    public static func deleteSecurityFirewallConfigByConfigVersion(
+    static func deleteSecurityFirewallConfigByConfigVersion(
         config: ClientConfig,
         configVersion: String,
         requestOptions: RequestOptions? = nil
@@ -38,20 +38,21 @@ extension SecurityMethods {
     ///
     /// - Parameters:
     ///   - configVersion: The deployed configVersion for the firewall configuration
-    public static func createSecurityFirewallConfigByConfigVersionActivate(
+    static func createSecurityFirewallConfigByConfigVersionActivate(
         config: ClientConfig,
         configVersion: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSecurityFirewallConfigByConfigVersionActivateResponse {
         let responseEnvelope: SdkResponse<CreateSecurityFirewallConfigByConfigVersionActivateResponse> =
             try await sdkRequest(
-            "POST",
-            ["/v1/security/firewall/config/", sdkPathParameter("configVersion", configVersion), "/activate"].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "createSecurityFirewallConfigByConfigVersionActivate",
-            options: requestOptions
-        )
+                "POST",
+                ["/v1/security/firewall/config/", sdkPathParameter("configVersion", configVersion), "/activate"]
+                    .joined(),
+                config: config,
+                decoder: .json,
+                operationId: "createSecurityFirewallConfigByConfigVersionActivate",
+                options: requestOptions
+            )
         return responseEnvelope.data
     }
 }

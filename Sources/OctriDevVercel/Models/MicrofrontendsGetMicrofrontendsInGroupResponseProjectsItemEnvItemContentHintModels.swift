@@ -58,23 +58,32 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentH
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
             Self.offerMembersFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(to: &closest)
-            Self.offerMembersFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling(to: &closest)
-            Self.offerMembersFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString(to: &closest)
+            Self
+                .offerMembersFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString(
+                    to: &closest
+                )
             if let member = closest.member {
                 self = member
                 return
             }
         }
-        if let value = Self.decodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(from: container) {
+        if let value = Self
+            .decodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(from: container) {
             self = value
             return
         }
-        if let value = Self.decodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(from: container) {
+        if let value = Self
+            .decodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(
+                from: container
+            ) {
             self = value
             return
         }
@@ -82,8 +91,14 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint: Codabl
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(to: encoder) { return }
-        if try encodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(to: encoder) { return }
+        if try encodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(
+            to: encoder
+        ) {
+            return
+        }
     }
 }
 
@@ -93,35 +108,35 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
     ) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiUrl.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiUrl
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiUrl
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiToken.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiToken
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiToken
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobReadWriteToken.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobReadWriteToken
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobReadWriteToken
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobWebhookPublicKey.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobWebhookPublicKey
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobWebhookPublicKey
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl
         )
     }
 }
@@ -132,35 +147,35 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
     ) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUser.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUser
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUser
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresHost.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresHost
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresHost
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresDatabase.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresDatabase
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresDatabase
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintIntegrationStoreSecret.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintIntegrationStoreSecret
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintIntegrationStoreSecret
         )
     }
 }
@@ -171,7 +186,7 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
     ) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString
+            as: getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString
         )
     }
 }
@@ -183,62 +198,62 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiUrl.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiUrl(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiUrl(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiToken.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiToken(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiToken(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiReadOnlyToken(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobReadWriteToken.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobReadWriteToken(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobReadWriteToken(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobWebhookPublicKey.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobWebhookPublicKey(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobWebhookPublicKey(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUser.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUser(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUser(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresHost.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresHost(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresHost(value)
         }
         return nil
     }
@@ -251,27 +266,27 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresDatabase.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresDatabase(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresDatabase(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintIntegrationStoreSecret.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintIntegrationStoreSecret(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintIntegrationStoreSecret(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString(value)
         }
         return nil
     }
@@ -282,7 +297,8 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(value): try container.encode(value); return true
+        case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisUrl(value): try container
+            .encode(value); return true
         case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintRedisRestApiUrl(value):
             try container.encode(value)
             return true
@@ -295,11 +311,13 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
         case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobReadWriteToken(value):
             try container.encode(value)
             return true
-        case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId(value): try container.encode(value); return true
+        case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobStoreId(value): try container
+            .encode(value); return true
         case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintBlobWebhookPublicKey(value):
             try container.encode(value)
             return true
-        case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl(value): try container.encode(value); return true
+        case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrl(value): try container
+            .encode(value); return true
         case let .getMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNonPooling(value):
             try container.encode(value)
             return true
@@ -318,7 +336,9 @@ extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint {
-    func encodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(to encoder: Encoder)
+    func encodeBranchesFromGetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPassword(
+        to encoder: Encoder
+    )
         throws -> Bool {
         var container = encoder.singleValueContainer()
         switch self {
@@ -352,7 +372,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemExpiration: Sen
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemExpiration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -372,7 +391,8 @@ extension GetMicrofrontendsInGroupResponseProjectsItemExpiration: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt(value): try container.encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt(value): try container
+            .encode(value)
         case let .getMicrofrontendsInGroupResponseProjectsItemExpirationWithLockedAt(value): try container.encode(value)
         }
     }
@@ -382,11 +402,11 @@ extension GetMicrofrontendsInGroupResponseProjectsItemExpiration {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt
+            as: getMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemExpirationWithLockedAt.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemExpirationWithLockedAt
+            as: getMicrofrontendsInGroupResponseProjectsItemExpirationWithLockedAt
         )
     }
 }
@@ -396,12 +416,12 @@ extension GetMicrofrontendsInGroupResponseProjectsItemExpiration {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemExpirationWithExpiresAt(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemExpirationWithLockedAt.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemExpirationWithLockedAt(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemExpirationWithLockedAt(value)
         }
         return nil
     }
@@ -417,7 +437,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesI
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -437,8 +456,10 @@ extension GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem: Codabl
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus(value): try container.encode(value)
-        case let .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas(value): try container.encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus(value): try container
+            .encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas(value): try container
+            .encode(value)
         }
     }
 }
@@ -447,11 +468,11 @@ extension GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus
+            as: getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas
+            as: getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas
         )
     }
 }
@@ -461,12 +482,12 @@ extension GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithStatus(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHas(value)
         }
         return nil
     }

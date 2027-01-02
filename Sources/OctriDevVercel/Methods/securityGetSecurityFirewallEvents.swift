@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
-    public struct GetSecurityFirewallEventsOptions: Codable, Sendable {
+public extension SecurityMethods {
+    struct GetSecurityFirewallEventsOptions: Codable, Sendable {
         public var projectId: String
         public var sort: GetSecurityFirewallEventsSort?
         public var limit: Double?
@@ -77,7 +77,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSecurityFirewallEvents(
+    static func getSecurityFirewallEvents(
         config: ClientConfig,
         options: GetSecurityFirewallEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -126,7 +126,8 @@ extension SecurityMethods {
                 SdkQueryParameter("ruleId", values: options.ruleId, style: "form", explode: true),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "getSecurityFirewallEvents", options: requestOptions)
+            ], decoder: .json, operationId: "getSecurityFirewallEvents", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -147,7 +148,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSecurityFirewallEventsPaginated(
+    static func getSecurityFirewallEventsPaginated(
         config: ClientConfig,
         options: GetSecurityFirewallEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -157,13 +158,13 @@ extension SecurityMethods {
         ) { $0.items }
     }
 
-    public struct GetSecurityFirewallEventsPage: Sendable {
+    struct GetSecurityFirewallEventsPage: Sendable {
         public let data: GetSecurityFirewallEventsResponse
         public let items: [GetSecurityFirewallEventsResponseActionsItem]
         public let hasMore: Bool
     }
 
-    public static func getSecurityFirewallEventsPages(
+    static func getSecurityFirewallEventsPages(
         config: ClientConfig,
         options: GetSecurityFirewallEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -180,13 +181,19 @@ extension SecurityMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.actions
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.pagination.next ?? "").isEmpty
                 pageContinuation.yield(
                     GetSecurityFirewallEventsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

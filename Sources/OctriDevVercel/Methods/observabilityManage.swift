@@ -9,7 +9,7 @@ import Foundation
 
 public enum ObservabilityMethods {}
 
-extension ObservabilityMethods {
+public extension ObservabilityMethods {
     /// Lists the projects currently configured as disabled for Observability Plus on a team. Use this request to review
     /// which projects have the disabled setting and when that setting was applied.
     ///
@@ -18,7 +18,7 @@ extension ObservabilityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getObservabilityConfigurationProjects(
+    static func getObservabilityConfigurationProjects(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -31,7 +31,8 @@ extension ObservabilityMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getObservabilityConfigurationProjects", options: requestOptions)
+            ], decoder: .json, operationId: "getObservabilityConfigurationProjects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -45,7 +46,7 @@ extension ObservabilityMethods {
     ///   - disabled: Whether Observability Plus should be disabled for the project
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateObservabilityConfigurationProject(
+    static func updateObservabilityConfigurationProject(
         config: ClientConfig,
         projectIdOrName: String,
         disabled: Bool,
@@ -59,7 +60,7 @@ extension ObservabilityMethods {
             "PUT",
             [
                 "/v1/observability/manage/configuration/projects/",
-                sdkPathParameter("projectIdOrName", projectIdOrName)
+                sdkPathParameter("projectIdOrName", projectIdOrName),
             ].joined(),
             config: config,
             query: [
@@ -69,7 +70,8 @@ extension ObservabilityMethods {
             body: requestBody,
             decoder: .json,
             operationId: "updateObservabilityConfigurationProject",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -79,6 +81,6 @@ struct UpdateObservabilityConfigurationProjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.disabled, forKey: SdkCodingKey("disabled"))
+        try keyedContainer.encode(disabled, forKey: SdkCodingKey("disabled"))
     }
 }

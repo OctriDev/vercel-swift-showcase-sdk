@@ -93,27 +93,27 @@ public struct ListVercelCiInvocationAttemptsResponseAttemptsItem: Codable, Senda
     }
 }
 
-extension ListVercelCiInvocationAttemptsResponseAttemptsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiInvocationAttemptsResponseAttemptsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invocationId = try container.sdkDecodeRequired(.invocationId)
-        self.attempt = try container.sdkDecodeRequired(.attempt)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.repositoryKey = try container.sdkDecodeRequired(.repositoryKey)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.commitSha = try container.sdkDecodeRequired(.commitSha)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.skipped = try container.sdkDecodeIfPresent(.skipped)
-        self.bootstrappingStarted = try container.sdkDecodeIfPresent(.bootstrappingStarted)
-        self.bootstrappingFailed = try container.sdkDecodeIfPresent(.bootstrappingFailed)
-        self.sandboxSnapshotted = try container.sdkDecodeIfPresent(.sandboxSnapshotted)
-        self.sandboxNamed = try container.sdkDecodeIfPresent(.sandboxNamed)
-        self.jobDefinitionsCreated = try container.sdkDecodeIfPresent(.jobDefinitionsCreated)
-        self.completed = try container.sdkDecodeIfPresent(.completed)
-        self.setupConclusion = try container.sdkDecodeIfPresent(.setupConclusion)
-        self.runConclusion = try container.sdkDecodeIfPresent(.runConclusion)
+        invocationId = try container.sdkDecodeRequired(.invocationId)
+        attempt = try container.sdkDecodeRequired(.attempt)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        source = try container.sdkDecodeRequired(.source)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        repositoryKey = try container.sdkDecodeRequired(.repositoryKey)
+        ref = try container.sdkDecodeRequired(.ref)
+        commitSha = try container.sdkDecodeRequired(.commitSha)
+        status = try container.sdkDecodeRequired(.status)
+        skipped = try container.sdkDecodeIfPresent(.skipped)
+        bootstrappingStarted = try container.sdkDecodeIfPresent(.bootstrappingStarted)
+        bootstrappingFailed = try container.sdkDecodeIfPresent(.bootstrappingFailed)
+        sandboxSnapshotted = try container.sdkDecodeIfPresent(.sandboxSnapshotted)
+        sandboxNamed = try container.sdkDecodeIfPresent(.sandboxNamed)
+        jobDefinitionsCreated = try container.sdkDecodeIfPresent(.jobDefinitionsCreated)
+        completed = try container.sdkDecodeIfPresent(.completed)
+        setupConclusion = try container.sdkDecodeIfPresent(.setupConclusion)
+        runConclusion = try container.sdkDecodeIfPresent(.runConclusion)
     }
 }
 
@@ -222,27 +222,27 @@ public struct ListVercelCiInvocationsResponseInvocationsItem: Codable, Sendable 
     }
 }
 
-extension ListVercelCiInvocationsResponseInvocationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiInvocationsResponseInvocationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invocationId = try container.sdkDecodeRequired(.invocationId)
-        self.attempt = try container.sdkDecodeRequired(.attempt)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.repositoryKey = try container.sdkDecodeRequired(.repositoryKey)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.commitSha = try container.sdkDecodeRequired(.commitSha)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.skipped = try container.sdkDecodeIfPresent(.skipped)
-        self.bootstrappingStarted = try container.sdkDecodeIfPresent(.bootstrappingStarted)
-        self.bootstrappingFailed = try container.sdkDecodeIfPresent(.bootstrappingFailed)
-        self.sandboxSnapshotted = try container.sdkDecodeIfPresent(.sandboxSnapshotted)
-        self.sandboxNamed = try container.sdkDecodeIfPresent(.sandboxNamed)
-        self.jobDefinitionsCreated = try container.sdkDecodeIfPresent(.jobDefinitionsCreated)
-        self.completed = try container.sdkDecodeIfPresent(.completed)
-        self.setupConclusion = try container.sdkDecodeIfPresent(.setupConclusion)
-        self.runConclusion = try container.sdkDecodeIfPresent(.runConclusion)
+        invocationId = try container.sdkDecodeRequired(.invocationId)
+        attempt = try container.sdkDecodeRequired(.attempt)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        source = try container.sdkDecodeRequired(.source)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        repositoryKey = try container.sdkDecodeRequired(.repositoryKey)
+        ref = try container.sdkDecodeRequired(.ref)
+        commitSha = try container.sdkDecodeRequired(.commitSha)
+        status = try container.sdkDecodeRequired(.status)
+        skipped = try container.sdkDecodeIfPresent(.skipped)
+        bootstrappingStarted = try container.sdkDecodeIfPresent(.bootstrappingStarted)
+        bootstrappingFailed = try container.sdkDecodeIfPresent(.bootstrappingFailed)
+        sandboxSnapshotted = try container.sdkDecodeIfPresent(.sandboxSnapshotted)
+        sandboxNamed = try container.sdkDecodeIfPresent(.sandboxNamed)
+        jobDefinitionsCreated = try container.sdkDecodeIfPresent(.jobDefinitionsCreated)
+        completed = try container.sdkDecodeIfPresent(.completed)
+        setupConclusion = try container.sdkDecodeIfPresent(.setupConclusion)
+        runConclusion = try container.sdkDecodeIfPresent(.runConclusion)
     }
 }
 
@@ -315,19 +315,19 @@ public struct ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem: Codable, S
     }
 }
 
-extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invocationId = try container.sdkDecodeRequired(.invocationId)
-        self.invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
-        self.jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
-        self.jobRunAttempt = try container.sdkDecodeRequired(.jobRunAttempt)
-        self.taskDefinitionId = try container.sdkDecodeRequired(.taskDefinitionId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.dependencyTaskDefinitionIds = try container.sdkDecodeRequired(.dependencyTaskDefinitionIds)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.packageDirectory = try container.sdkDecodeIfPresent(.packageDirectory)
+        invocationId = try container.sdkDecodeRequired(.invocationId)
+        invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
+        jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
+        jobRunAttempt = try container.sdkDecodeRequired(.jobRunAttempt)
+        taskDefinitionId = try container.sdkDecodeRequired(.taskDefinitionId)
+        name = try container.sdkDecodeRequired(.name)
+        operation = try container.sdkDecodeRequired(.operation)
+        dependencyTaskDefinitionIds = try container.sdkDecodeRequired(.dependencyTaskDefinitionIds)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        packageDirectory = try container.sdkDecodeIfPresent(.packageDirectory)
     }
 }
 
@@ -343,10 +343,10 @@ public struct ListVercelCiBranchesResponse: Codable, Sendable {
     }
 }
 
-extension ListVercelCiBranchesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiBranchesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branches = try container.sdkDecodeRequired(.branches)
+        branches = try container.sdkDecodeRequired(.branches)
     }
 }
 
@@ -368,11 +368,11 @@ public struct GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted: Co
     }
 }
 
-extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.completedAt = try container.sdkDecodeRequired(.completedAt)
-        self.conclusion = try container.sdkDecodeRequired(.conclusion)
+        completedAt = try container.sdkDecodeRequired(.completedAt)
+        conclusion = try container.sdkDecodeRequired(.conclusion)
     }
 }
 
@@ -414,16 +414,16 @@ public struct GetVercelCiInvocationTreeResponseJobsItemDefinition: Codable, Send
     }
 }
 
-extension GetVercelCiInvocationTreeResponseJobsItemDefinition {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseJobsItemDefinition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invocationId = try container.sdkDecodeRequired(.invocationId)
-        self.invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
-        self.jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        invocationId = try container.sdkDecodeRequired(.invocationId)
+        invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
+        jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
+        kind = try container.sdkDecodeRequired(.kind)
+        name = try container.sdkDecodeRequired(.name)
+        command = try container.sdkDecodeRequired(.command)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -451,11 +451,11 @@ public struct GetVercelCiInvocationTreeResponseRepositoriesValue: Codable, Senda
     }
 }
 
-extension GetVercelCiInvocationTreeResponseRepositoriesValue {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseRepositoriesValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.name = try container.sdkDecodeRequired(.name)
+        owner = try container.sdkDecodeRequired(.owner)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -471,10 +471,10 @@ public struct GetVercelCiInvocationTreeResponseJobsItemTasksItemRunStarted: Coda
     }
 }
 
-extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunStarted {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunStarted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
     }
 }
 
@@ -490,10 +490,10 @@ public struct ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingSta
     }
 }
 
-extension ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingStarted {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingStarted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
     }
 }
 
@@ -535,16 +535,16 @@ public struct ListVercelCiJobRunsResponseJobRunsItem: Codable, Sendable {
     }
 }
 
-extension ListVercelCiJobRunsResponseJobRunsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiJobRunsResponseJobRunsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invocationId = try container.sdkDecodeRequired(.invocationId)
-        self.invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
-        self.jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
-        self.attempt = try container.sdkDecodeRequired(.attempt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.started = try container.sdkDecodeIfPresent(.started)
-        self.completed = try container.sdkDecodeIfPresent(.completed)
+        invocationId = try container.sdkDecodeRequired(.invocationId)
+        invocationAttempt = try container.sdkDecodeRequired(.invocationAttempt)
+        jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
+        attempt = try container.sdkDecodeRequired(.attempt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        started = try container.sdkDecodeIfPresent(.started)
+        completed = try container.sdkDecodeIfPresent(.completed)
     }
 }
 
@@ -590,16 +590,16 @@ public struct GetVercelCiTaskLogsResponseTasksItem: Codable, Sendable {
     }
 }
 
-extension GetVercelCiTaskLogsResponseTasksItem {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiTaskLogsResponseTasksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
-        self.jobName = try container.sdkDecodeRequired(.jobName)
-        self.jobRunAttempt = try container.sdkDecodeRequired(.jobRunAttempt)
-        self.taskDefinitionId = try container.sdkDecodeRequired(.taskDefinitionId)
-        self.taskName = try container.sdkDecodeRequired(.taskName)
-        self.lines = try container.sdkDecodeRequired(.lines)
-        self.taskRunAttempt = try container.sdkDecodeIfPresent(.taskRunAttempt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        jobDefinitionId = try container.sdkDecodeRequired(.jobDefinitionId)
+        jobName = try container.sdkDecodeRequired(.jobName)
+        jobRunAttempt = try container.sdkDecodeRequired(.jobRunAttempt)
+        taskDefinitionId = try container.sdkDecodeRequired(.taskDefinitionId)
+        taskName = try container.sdkDecodeRequired(.taskName)
+        lines = try container.sdkDecodeRequired(.lines)
+        taskRunAttempt = try container.sdkDecodeIfPresent(.taskRunAttempt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
     }
 }

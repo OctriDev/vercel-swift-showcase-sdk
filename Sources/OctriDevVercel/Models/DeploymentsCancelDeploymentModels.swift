@@ -9,7 +9,6 @@ public indirect enum CancelDeploymentResponseAtproto: Sendable {
 }
 
 extension CancelDeploymentResponseAtproto: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension CancelDeploymentResponseAtproto {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CancelDeploymentResponseAtprotoWithEnabledFalse.self,
-            as: Self.cancelDeploymentResponseAtprotoWithEnabledFalse
+            as: cancelDeploymentResponseAtprotoWithEnabledFalse
         )
         closest.offer(
             CancelDeploymentResponseAtprotoWithSubscription.self,
-            as: Self.cancelDeploymentResponseAtprotoWithSubscription
+            as: cancelDeploymentResponseAtprotoWithSubscription
         )
     }
 }
@@ -53,12 +52,12 @@ extension CancelDeploymentResponseAtproto {
         if let value = try? container.decode(
             CancelDeploymentResponseAtprotoWithEnabledFalse.self
         ) {
-            return             .cancelDeploymentResponseAtprotoWithEnabledFalse(value)
+            return .cancelDeploymentResponseAtprotoWithEnabledFalse(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseAtprotoWithSubscription.self
         ) {
-            return             .cancelDeploymentResponseAtprotoWithSubscription(value)
+            return .cancelDeploymentResponseAtprotoWithSubscription(value)
         }
         return nil
     }
@@ -70,7 +69,6 @@ public indirect enum CancelDeploymentResponseCustomEnvironment: Sendable {
 }
 
 extension CancelDeploymentResponseCustomEnvironment: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -100,11 +98,11 @@ extension CancelDeploymentResponseCustomEnvironment {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CancelDeploymentResponseCustomEnvironmentWithCreatedAt.self,
-            as: Self.cancelDeploymentResponseCustomEnvironmentWithCreatedAt
+            as: cancelDeploymentResponseCustomEnvironmentWithCreatedAt
         )
         closest.offer(
             CancelDeploymentResponseCustomEnvironmentWithOnlyId.self,
-            as: Self.cancelDeploymentResponseCustomEnvironmentWithOnlyId
+            as: cancelDeploymentResponseCustomEnvironmentWithOnlyId
         )
     }
 }
@@ -114,12 +112,12 @@ extension CancelDeploymentResponseCustomEnvironment {
         if let value = try? container.decode(
             CancelDeploymentResponseCustomEnvironmentWithCreatedAt.self
         ) {
-            return             .cancelDeploymentResponseCustomEnvironmentWithCreatedAt(value)
+            return .cancelDeploymentResponseCustomEnvironmentWithCreatedAt(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseCustomEnvironmentWithOnlyId.self
         ) {
-            return             .cancelDeploymentResponseCustomEnvironmentWithOnlyId(value)
+            return .cancelDeploymentResponseCustomEnvironmentWithOnlyId(value)
         }
         return nil
     }
@@ -134,7 +132,6 @@ public indirect enum CancelDeploymentResponseGitRepo: Sendable {
 }
 
 extension CancelDeploymentResponseGitRepo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -165,13 +162,13 @@ extension CancelDeploymentResponseGitRepo: Codable {
 
 extension CancelDeploymentResponseGitRepo {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CancelDeploymentResponseGitRepoGitlab.self, as: Self.cancelDeploymentResponseGitRepoGitlab)
-        closest.offer(CancelDeploymentResponseGitRepoGithub.self, as: Self.cancelDeploymentResponseGitRepoGithub)
-        closest.offer(CancelDeploymentResponseGitRepoBitbucket.self, as: Self.cancelDeploymentResponseGitRepoBitbucket)
-        closest.offer(CancelDeploymentResponseGitRepoVercel.self, as: Self.cancelDeploymentResponseGitRepoVercel)
+        closest.offer(CancelDeploymentResponseGitRepoGitlab.self, as: cancelDeploymentResponseGitRepoGitlab)
+        closest.offer(CancelDeploymentResponseGitRepoGithub.self, as: cancelDeploymentResponseGitRepoGithub)
+        closest.offer(CancelDeploymentResponseGitRepoBitbucket.self, as: cancelDeploymentResponseGitRepoBitbucket)
+        closest.offer(CancelDeploymentResponseGitRepoVercel.self, as: cancelDeploymentResponseGitRepoVercel)
         closest.offer(
             CancelDeploymentResponseGitRepoCursorOrigin.self,
-            as: Self.cancelDeploymentResponseGitRepoCursorOrigin
+            as: cancelDeploymentResponseGitRepoCursorOrigin
         )
     }
 }
@@ -181,27 +178,27 @@ extension CancelDeploymentResponseGitRepo {
         if let value = try? container.decode(
             CancelDeploymentResponseGitRepoGitlab.self
         ) {
-            return             .cancelDeploymentResponseGitRepoGitlab(value)
+            return .cancelDeploymentResponseGitRepoGitlab(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitRepoGithub.self
         ) {
-            return             .cancelDeploymentResponseGitRepoGithub(value)
+            return .cancelDeploymentResponseGitRepoGithub(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitRepoBitbucket.self
         ) {
-            return             .cancelDeploymentResponseGitRepoBitbucket(value)
+            return .cancelDeploymentResponseGitRepoBitbucket(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitRepoVercel.self
         ) {
-            return             .cancelDeploymentResponseGitRepoVercel(value)
+            return .cancelDeploymentResponseGitRepoVercel(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitRepoCursorOrigin.self
         ) {
-            return             .cancelDeploymentResponseGitRepoCursorOrigin(value)
+            return .cancelDeploymentResponseGitRepoCursorOrigin(value)
         }
         return nil
     }
@@ -234,7 +231,6 @@ public indirect enum CancelDeploymentResponseGitSource: Sendable {
 }
 
 extension CancelDeploymentResponseGitSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -258,38 +254,42 @@ extension CancelDeploymentResponseGitSource: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromCancelDeploymentResponseGitSourceGithub(to: encoder) { return }
-        if try encodeBranchesFromCancelDeploymentResponseGitSourceGithubWithRef(to: encoder) { return }
+        if try encodeBranchesFromCancelDeploymentResponseGitSourceGithub(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromCancelDeploymentResponseGitSourceGithubWithRef(to: encoder) {
+            return
+        }
     }
 }
 
 extension CancelDeploymentResponseGitSource {
     static func offerMembersFromCancelDeploymentResponseGitSourceGithub(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CancelDeploymentResponseGitSourceGithub.self, as: Self.cancelDeploymentResponseGitSourceGithub)
+        closest.offer(CancelDeploymentResponseGitSourceGithub.self, as: cancelDeploymentResponseGitSourceGithub)
         closest.offer(
             CancelDeploymentResponseGitSourceGithubWithOrg.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubWithOrg
+            as: cancelDeploymentResponseGitSourceGithubWithOrg
         )
         closest.offer(
             CancelDeploymentResponseGitSourceGithubCustomHost.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubCustomHost
+            as: cancelDeploymentResponseGitSourceGithubCustomHost
         )
         closest.offer(
             CancelDeploymentResponseGitSourceGithubCustomHostWithOrg.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubCustomHostWithOrg
+            as: cancelDeploymentResponseGitSourceGithubCustomHostWithOrg
         )
         closest.offer(
             CancelDeploymentResponseGitSourceGithubLimited.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubLimited
+            as: cancelDeploymentResponseGitSourceGithubLimited
         )
         closest.offer(
             CancelDeploymentResponseGitSourceGithubLimitedWithOrg.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubLimitedWithOrg
+            as: cancelDeploymentResponseGitSourceGithubLimitedWithOrg
         )
-        closest.offer(CancelDeploymentResponseGitSourceGitlab.self, as: Self.cancelDeploymentResponseGitSourceGitlab)
+        closest.offer(CancelDeploymentResponseGitSourceGitlab.self, as: cancelDeploymentResponseGitSourceGitlab)
         closest.offer(
             CancelDeploymentResponseGitSourceBitbucket.self,
-            as: Self.cancelDeploymentResponseGitSourceBitbucket
+            as: cancelDeploymentResponseGitSourceBitbucket
         )
     }
 }
@@ -300,29 +300,29 @@ extension CancelDeploymentResponseGitSource {
     ) {
         closest.offer(
             CancelDeploymentResponseGitSourceBitbucketWithOwner.self,
-            as: Self.cancelDeploymentResponseGitSourceBitbucketWithOwner
+            as: cancelDeploymentResponseGitSourceBitbucketWithOwner
         )
-        closest.offer(CancelDeploymentResponseGitSourceVercel.self, as: Self.cancelDeploymentResponseGitSourceVercel)
+        closest.offer(CancelDeploymentResponseGitSourceVercel.self, as: cancelDeploymentResponseGitSourceVercel)
         closest.offer(
             CancelDeploymentResponseGitSourceCursorOrigin.self,
-            as: Self.cancelDeploymentResponseGitSourceCursorOrigin
+            as: cancelDeploymentResponseGitSourceCursorOrigin
         )
-        closest.offer(CancelDeploymentResponseGitSourceCustom.self, as: Self.cancelDeploymentResponseGitSourceCustom)
+        closest.offer(CancelDeploymentResponseGitSourceCustom.self, as: cancelDeploymentResponseGitSourceCustom)
         closest.offer(
             CancelDeploymentResponseGitSourceGithubWithRef.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubWithRef
+            as: cancelDeploymentResponseGitSourceGithubWithRef
         )
         closest.offer(
             CancelDeploymentResponseGitSourceGithubCustomHostWithRef.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubCustomHostWithRef
+            as: cancelDeploymentResponseGitSourceGithubCustomHostWithRef
         )
         closest.offer(
             CancelDeploymentResponseGitSourceGithubLimitedWithRef.self,
-            as: Self.cancelDeploymentResponseGitSourceGithubLimitedWithRef
+            as: cancelDeploymentResponseGitSourceGithubLimitedWithRef
         )
         closest.offer(
             CancelDeploymentResponseGitSourceGitlabWithRef.self,
-            as: Self.cancelDeploymentResponseGitSourceGitlabWithRef
+            as: cancelDeploymentResponseGitSourceGitlabWithRef
         )
     }
 }
@@ -333,15 +333,15 @@ extension CancelDeploymentResponseGitSource {
     ) {
         closest.offer(
             CancelDeploymentResponseGitSourceBitbucketWithRef.self,
-            as: Self.cancelDeploymentResponseGitSourceBitbucketWithRef
+            as: cancelDeploymentResponseGitSourceBitbucketWithRef
         )
         closest.offer(
             CancelDeploymentResponseGitSourceVercelWithOrg.self,
-            as: Self.cancelDeploymentResponseGitSourceVercelWithOrg
+            as: cancelDeploymentResponseGitSourceVercelWithOrg
         )
         closest.offer(
             CancelDeploymentResponseGitSourceCursorOriginWithOwner.self,
-            as: Self.cancelDeploymentResponseGitSourceCursorOriginWithOwner
+            as: cancelDeploymentResponseGitSourceCursorOriginWithOwner
         )
     }
 }
@@ -353,62 +353,62 @@ extension CancelDeploymentResponseGitSource {
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithub.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithub(value)
+            return .cancelDeploymentResponseGitSourceGithub(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubWithOrg.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubWithOrg(value)
+            return .cancelDeploymentResponseGitSourceGithubWithOrg(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubCustomHost.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubCustomHost(value)
+            return .cancelDeploymentResponseGitSourceGithubCustomHost(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubCustomHostWithOrg.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubCustomHostWithOrg(value)
+            return .cancelDeploymentResponseGitSourceGithubCustomHostWithOrg(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubLimited.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubLimited(value)
+            return .cancelDeploymentResponseGitSourceGithubLimited(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubLimitedWithOrg.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubLimitedWithOrg(value)
+            return .cancelDeploymentResponseGitSourceGithubLimitedWithOrg(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGitlab.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGitlab(value)
+            return .cancelDeploymentResponseGitSourceGitlab(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceBitbucket.self
         ) {
-            return             .cancelDeploymentResponseGitSourceBitbucket(value)
+            return .cancelDeploymentResponseGitSourceBitbucket(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceBitbucketWithOwner.self
         ) {
-            return             .cancelDeploymentResponseGitSourceBitbucketWithOwner(value)
+            return .cancelDeploymentResponseGitSourceBitbucketWithOwner(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceVercel.self
         ) {
-            return             .cancelDeploymentResponseGitSourceVercel(value)
+            return .cancelDeploymentResponseGitSourceVercel(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceCursorOrigin.self
         ) {
-            return             .cancelDeploymentResponseGitSourceCursorOrigin(value)
+            return .cancelDeploymentResponseGitSourceCursorOrigin(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceCustom.self
         ) {
-            return             .cancelDeploymentResponseGitSourceCustom(value)
+            return .cancelDeploymentResponseGitSourceCustom(value)
         }
         return nil
     }
@@ -421,37 +421,37 @@ extension CancelDeploymentResponseGitSource {
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubWithRef.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubWithRef(value)
+            return .cancelDeploymentResponseGitSourceGithubWithRef(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubCustomHostWithRef.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubCustomHostWithRef(value)
+            return .cancelDeploymentResponseGitSourceGithubCustomHostWithRef(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGithubLimitedWithRef.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGithubLimitedWithRef(value)
+            return .cancelDeploymentResponseGitSourceGithubLimitedWithRef(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceGitlabWithRef.self
         ) {
-            return             .cancelDeploymentResponseGitSourceGitlabWithRef(value)
+            return .cancelDeploymentResponseGitSourceGitlabWithRef(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceBitbucketWithRef.self
         ) {
-            return             .cancelDeploymentResponseGitSourceBitbucketWithRef(value)
+            return .cancelDeploymentResponseGitSourceBitbucketWithRef(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceVercelWithOrg.self
         ) {
-            return             .cancelDeploymentResponseGitSourceVercelWithOrg(value)
+            return .cancelDeploymentResponseGitSourceVercelWithOrg(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseGitSourceCursorOriginWithOwner.self
         ) {
-            return             .cancelDeploymentResponseGitSourceCursorOriginWithOwner(value)
+            return .cancelDeploymentResponseGitSourceCursorOriginWithOwner(value)
         }
         return nil
     }
@@ -464,7 +464,8 @@ extension CancelDeploymentResponseGitSource {
         case let .cancelDeploymentResponseGitSourceGithub(value): try container.encode(value); return true
         case let .cancelDeploymentResponseGitSourceGithubWithOrg(value): try container.encode(value); return true
         case let .cancelDeploymentResponseGitSourceGithubCustomHost(value): try container.encode(value); return true
-        case let .cancelDeploymentResponseGitSourceGithubCustomHostWithOrg(value): try container.encode(value); return true
+        case let .cancelDeploymentResponseGitSourceGithubCustomHostWithOrg(value): try container
+            .encode(value); return true
         case let .cancelDeploymentResponseGitSourceGithubLimited(value): try container.encode(value); return true
         case let .cancelDeploymentResponseGitSourceGithubLimitedWithOrg(value): try container.encode(value); return true
         case let .cancelDeploymentResponseGitSourceGitlab(value): try container.encode(value); return true
@@ -483,12 +484,14 @@ extension CancelDeploymentResponseGitSource {
         var container = encoder.singleValueContainer()
         switch self {
         case let .cancelDeploymentResponseGitSourceGithubWithRef(value): try container.encode(value); return true
-        case let .cancelDeploymentResponseGitSourceGithubCustomHostWithRef(value): try container.encode(value); return true
+        case let .cancelDeploymentResponseGitSourceGithubCustomHostWithRef(value): try container
+            .encode(value); return true
         case let .cancelDeploymentResponseGitSourceGithubLimitedWithRef(value): try container.encode(value); return true
         case let .cancelDeploymentResponseGitSourceGitlabWithRef(value): try container.encode(value); return true
         case let .cancelDeploymentResponseGitSourceBitbucketWithRef(value): try container.encode(value); return true
         case let .cancelDeploymentResponseGitSourceVercelWithOrg(value): try container.encode(value); return true
-        case let .cancelDeploymentResponseGitSourceCursorOriginWithOwner(value): try container.encode(value); return true
+        case let .cancelDeploymentResponseGitSourceCursorOriginWithOwner(value): try container
+            .encode(value); return true
         default: return false
         }
     }
@@ -504,7 +507,6 @@ public indirect enum CancelDeploymentResponseMicrofrontends: Sendable {
 }
 
 extension CancelDeploymentResponseMicrofrontends: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -534,11 +536,11 @@ extension CancelDeploymentResponseMicrofrontends {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CancelDeploymentResponseMicrofrontendsWithIsDefaultAppFalse.self,
-            as: Self.cancelDeploymentResponseMicrofrontendsWithIsDefaultAppFalse
+            as: cancelDeploymentResponseMicrofrontendsWithIsDefaultAppFalse
         )
         closest.offer(
             CancelDeploymentResponseMicrofrontendsWithMfeConfigUploadState.self,
-            as: Self.cancelDeploymentResponseMicrofrontendsWithMfeConfigUploadState
+            as: cancelDeploymentResponseMicrofrontendsWithMfeConfigUploadState
         )
     }
 }
@@ -548,12 +550,12 @@ extension CancelDeploymentResponseMicrofrontends {
         if let value = try? container.decode(
             CancelDeploymentResponseMicrofrontendsWithIsDefaultAppFalse.self
         ) {
-            return             .cancelDeploymentResponseMicrofrontendsWithIsDefaultAppFalse(value)
+            return .cancelDeploymentResponseMicrofrontendsWithIsDefaultAppFalse(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseMicrofrontendsWithMfeConfigUploadState.self
         ) {
-            return             .cancelDeploymentResponseMicrofrontendsWithMfeConfigUploadState(value)
+            return .cancelDeploymentResponseMicrofrontendsWithMfeConfigUploadState(value)
         }
         return nil
     }

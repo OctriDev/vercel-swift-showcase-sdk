@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CreateProjectResponsePermissions {
+public extension CreateProjectResponsePermissions {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         accessGroup: [ACLAction]? = nil,
         agent: [ACLAction]? = nil,
         aiGatewayApiKey: [ACLAction]? = nil,
@@ -611,10 +611,10 @@ public struct UploadProjectAvatarResponseEnvItemInternalContentHint: Codable, Se
     }
 }
 
-extension UploadProjectAvatarResponseEnvItemInternalContentHint {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseEnvItemInternalContentHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
-        self.type = try container.sdkDecodeRequired(.type)
+        encryptedValue = try container.sdkDecodeRequired(.encryptedValue)
+        type = try container.sdkDecodeRequired(.type)
     }
 }

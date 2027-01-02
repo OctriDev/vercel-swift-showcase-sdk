@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UserMethods {
+public extension UserMethods {
     /// Lists user-facing event types and their descriptions, along with the event categories. Use `teamId` or `slug` to
     /// select the team context for the request. Refer to the returned types and categories when filtering or presenting
     /// user events.
@@ -17,7 +17,7 @@ extension UserMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listEventTypes(
+    static func listEventTypes(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -30,7 +30,8 @@ extension UserMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listEventTypes", options: requestOptions)
+            ], decoder: .json, operationId: "listEventTypes", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

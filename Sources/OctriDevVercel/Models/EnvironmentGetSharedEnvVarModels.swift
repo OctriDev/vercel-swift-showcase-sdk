@@ -9,7 +9,6 @@ public indirect enum GetSharedEnvVarResponseLastEditedByPrincipal: Sendable {
 }
 
 extension GetSharedEnvVarResponseLastEditedByPrincipal: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension GetSharedEnvVarResponseLastEditedByPrincipal {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetSharedEnvVarResponseLastEditedByPrincipalUser.self,
-            as: Self.getSharedEnvVarResponseLastEditedByPrincipalUser
+            as: getSharedEnvVarResponseLastEditedByPrincipalUser
         )
         closest.offer(
             GetSharedEnvVarResponseLastEditedByPrincipalApp.self,
-            as: Self.getSharedEnvVarResponseLastEditedByPrincipalApp
+            as: getSharedEnvVarResponseLastEditedByPrincipalApp
         )
     }
 }
@@ -53,12 +52,12 @@ extension GetSharedEnvVarResponseLastEditedByPrincipal {
         if let value = try? container.decode(
             GetSharedEnvVarResponseLastEditedByPrincipalUser.self
         ) {
-            return             .getSharedEnvVarResponseLastEditedByPrincipalUser(value)
+            return .getSharedEnvVarResponseLastEditedByPrincipalUser(value)
         }
         if let value = try? container.decode(
             GetSharedEnvVarResponseLastEditedByPrincipalApp.self
         ) {
-            return             .getSharedEnvVarResponseLastEditedByPrincipalApp(value)
+            return .getSharedEnvVarResponseLastEditedByPrincipalApp(value)
         }
         return nil
     }
@@ -89,26 +88,26 @@ public struct GetSharedEnvVarResponseLastEditedByPrincipalApp: Codable, Sendable
         self.name = name
         self.type = type
         self.avatar = avatar
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetSharedEnvVarResponseLastEditedByPrincipalAppType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetSharedEnvVarResponseLastEditedByPrincipalAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetSharedEnvVarResponseLastEditedByPrincipalApp {
-    public init(from decoder: Decoder) throws {
+public extension GetSharedEnvVarResponseLastEditedByPrincipalApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetSharedEnvVarResponseLastEditedByPrincipalAppType.allCases.map(\.rawValue)
-            )
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetSharedEnvVarResponseLastEditedByPrincipalAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -141,27 +140,27 @@ public struct GetSharedEnvVarResponseLastEditedByPrincipalUser: Codable, Sendabl
         self.username = username
         self.avatar = avatar
         self.name = name
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetSharedEnvVarResponseLastEditedByPrincipalUserType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetSharedEnvVarResponseLastEditedByPrincipalUserType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetSharedEnvVarResponseLastEditedByPrincipalUser {
-    public init(from decoder: Decoder) throws {
+public extension GetSharedEnvVarResponseLastEditedByPrincipalUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetSharedEnvVarResponseLastEditedByPrincipalUserType.allCases.map(\.rawValue)
-            )
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        username = try container.sdkDecodeRequired(.username)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetSharedEnvVarResponseLastEditedByPrincipalUserType.allCases.map(\.rawValue)
+        )
     }
 }
 

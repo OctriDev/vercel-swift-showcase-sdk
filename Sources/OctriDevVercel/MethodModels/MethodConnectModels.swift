@@ -55,16 +55,16 @@ public struct CreateConnectorAuthorizationRequestResponseConnector: Codable, Sen
     }
 }
 
-extension CreateConnectorAuthorizationRequestResponseConnector {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestResponseConnector {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.service = try container.sdkDecodeIfPresent(.service)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        uid = try container.sdkDecodeRequired(.uid)
+        service = try container.sdkDecodeIfPresent(.service)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
     }
 }
 
@@ -131,21 +131,21 @@ public struct GetConnectorTokenResponse: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connector = try container.sdkDecodeRequired(.connector)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
-        self.authorizationId = try container.sdkDecodeIfPresent(.authorizationId)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.externalSubject = try container.sdkDecodeIfPresent(.externalSubject)
-        self.installationId = try container.sdkDecodeIfPresent(.installationId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.tenantId = try container.sdkDecodeIfPresent(.tenantId)
-        self.tokenGroupId = try container.sdkDecodeIfPresent(.tokenGroupId)
+        connector = try container.sdkDecodeRequired(.connector)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        token = try container.sdkDecodeRequired(.token)
+        tokenId = try container.sdkDecodeRequired(.tokenId)
+        authorizationId = try container.sdkDecodeIfPresent(.authorizationId)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        externalSubject = try container.sdkDecodeIfPresent(.externalSubject)
+        installationId = try container.sdkDecodeIfPresent(.installationId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        tenantId = try container.sdkDecodeIfPresent(.tenantId)
+        tokenGroupId = try container.sdkDecodeIfPresent(.tokenGroupId)
     }
 }
 
@@ -167,12 +167,12 @@ public struct GetConnectorTokenResponseConnector: Codable, Sendable {
     }
 }
 
-extension GetConnectorTokenResponseConnector {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenResponseConnector {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.uid = try container.sdkDecodeRequired(.uid)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        uid = try container.sdkDecodeRequired(.uid)
     }
 }
 
@@ -210,15 +210,15 @@ public struct CreateConnectorAuthorizationRequestResponse: Codable, Sendable {
     }
 }
 
-extension CreateConnectorAuthorizationRequestResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connector = try container.sdkDecodeRequired(.connector)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.request = try container.sdkDecodeRequired(.request)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.verifier = try container.sdkDecodeRequired(.verifier)
-        self.deviceCode = try container.sdkDecodeIfPresent(.deviceCode)
+        connector = try container.sdkDecodeRequired(.connector)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        request = try container.sdkDecodeRequired(.request)
+        url = try container.sdkDecodeRequired(.url)
+        verifier = try container.sdkDecodeRequired(.verifier)
+        deviceCode = try container.sdkDecodeIfPresent(.deviceCode)
     }
 }
 
@@ -236,16 +236,16 @@ public struct CreateConnectorAuthorizationRequestRequestBodyAuthorizationDetails
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestBodyAuthorizationDetailsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestBodyAuthorizationDetailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CreateConnectorAuthorizationRequestRequestBodyAuthorizationDetailsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateConnectorAuthorizationRequestRequestBodyAuthorizationDetailsItem {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(type, forKey: .type)
@@ -266,16 +266,16 @@ public struct GetConnectorTokenRequestBodyAuthorizationDetailsItem: Codable, Sen
     }
 }
 
-extension GetConnectorTokenRequestBodyAuthorizationDetailsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectorTokenRequestBodyAuthorizationDetailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension GetConnectorTokenRequestBodyAuthorizationDetailsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension GetConnectorTokenRequestBodyAuthorizationDetailsItem {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(type, forKey: .type)

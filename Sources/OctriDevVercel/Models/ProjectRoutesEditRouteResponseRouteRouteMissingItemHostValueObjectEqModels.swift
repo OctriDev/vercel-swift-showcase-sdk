@@ -9,7 +9,6 @@ public indirect enum EditRouteResponseRouteRouteMissingItemHostValueObjectEq: Se
 }
 
 extension EditRouteResponseRouteRouteMissingItemHostValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -51,7 +50,6 @@ public indirect enum EditRouteResponseRouteRouteHasItemWithKeyValue: Sendable {
 }
 
 extension EditRouteResponseRouteRouteHasItemWithKeyValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -86,7 +84,6 @@ public indirect enum EditRouteResponseRouteRouteTransformsItemWithTargetTargetKe
 }
 
 extension EditRouteResponseRouteRouteTransformsItemWithTargetTargetKey: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -125,10 +122,10 @@ public struct EditRouteResponseRouteRouteTransformsItemWithTargetTarget: Codable
     }
 }
 
-extension EditRouteResponseRouteRouteTransformsItemWithTargetTarget {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteResponseRouteRouteTransformsItemWithTargetTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
+        key = try container.sdkDecodeRequired(.key)
     }
 }
 
@@ -182,19 +179,19 @@ public struct EditRouteResponseRouteRouteTransformsItemWithTargetTargetKeyObject
     }
 }
 
-extension EditRouteResponseRouteRouteTransformsItemWithTargetTargetKeyObject {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteResponseRouteRouteTransformsItemWithTargetTargetKeyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -204,7 +201,6 @@ public indirect enum EditRouteResponseRouteRouteMissingItemWithKeyValueObjectEq:
 }
 
 extension EditRouteResponseRouteRouteMissingItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -294,20 +290,20 @@ public struct EditRouteResponseRouteRouteMissingItemWithKeyValueObject: Codable,
     }
 }
 
-extension EditRouteResponseRouteRouteMissingItemWithKeyValueObject {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteResponseRouteRouteMissingItemWithKeyValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -317,7 +313,6 @@ public indirect enum EditRouteResponseRouteRouteTransformsItemWithTargetTargetKe
 }
 
 extension EditRouteResponseRouteRouteTransformsItemWithTargetTargetKeyObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -359,7 +354,6 @@ public indirect enum EditRouteResponseRouteRouteTransformsItemWithTargetArgs: Se
 }
 
 extension EditRouteResponseRouteRouteTransformsItemWithTargetArgs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -416,13 +410,13 @@ public struct EditRouteResponseRouteRouteTransformsItemRequestPath: Codable, Sen
     }
 }
 
-extension EditRouteResponseRouteRouteTransformsItemRequestPath {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteResponseRouteRouteTransformsItemRequestPath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.args = try container.sdkDecodeRequired(.args)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.env = try container.sdkDecodeIfPresent(.env)
+        args = try container.sdkDecodeRequired(.args)
+        op = try container.sdkDecodeRequired(.op)
+        type = try container.sdkDecodeRequired(.type)
+        env = try container.sdkDecodeIfPresent(.env)
     }
 }
 
@@ -448,12 +442,12 @@ public struct EditRouteResponseRouteRouteMissingItemWithKey: Codable, Sendable {
     }
 }
 
-extension EditRouteResponseRouteRouteMissingItemWithKey {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteResponseRouteRouteMissingItemWithKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -463,7 +457,6 @@ public indirect enum EditRouteResponseRouteRouteHasItemWithKeyValueObjectEq: Sen
 }
 
 extension EditRouteResponseRouteRouteHasItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -517,11 +510,11 @@ public struct EditRouteResponseRouteRouteMissingItemHost: Codable, Sendable {
     }
 }
 
-extension EditRouteResponseRouteRouteMissingItemHost {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteResponseRouteRouteMissingItemHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -531,7 +524,6 @@ public indirect enum EditRouteResponseRouteRouteHasItemHostValue: Sendable {
 }
 
 extension EditRouteResponseRouteRouteHasItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

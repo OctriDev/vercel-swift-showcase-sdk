@@ -10,7 +10,6 @@ public indirect enum ListProjectChecksResponseChecksItemSource: Sendable {
 }
 
 extension ListProjectChecksResponseChecksItemSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,15 +40,15 @@ extension ListProjectChecksResponseChecksItemSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListProjectChecksResponseChecksItemSourceIntegration.self,
-            as: Self.listProjectChecksResponseChecksItemSourceIntegration
+            as: listProjectChecksResponseChecksItemSourceIntegration
         )
         closest.offer(
             ListProjectChecksResponseChecksItemSourceWebhook.self,
-            as: Self.listProjectChecksResponseChecksItemSourceWebhook
+            as: listProjectChecksResponseChecksItemSourceWebhook
         )
         closest.offer(
             ListProjectChecksResponseChecksItemSourceGitProvider.self,
-            as: Self.listProjectChecksResponseChecksItemSourceGitProvider
+            as: listProjectChecksResponseChecksItemSourceGitProvider
         )
     }
 }
@@ -59,17 +58,17 @@ extension ListProjectChecksResponseChecksItemSource {
         if let value = try? container.decode(
             ListProjectChecksResponseChecksItemSourceIntegration.self
         ) {
-            return             .listProjectChecksResponseChecksItemSourceIntegration(value)
+            return .listProjectChecksResponseChecksItemSourceIntegration(value)
         }
         if let value = try? container.decode(
             ListProjectChecksResponseChecksItemSourceWebhook.self
         ) {
-            return             .listProjectChecksResponseChecksItemSourceWebhook(value)
+            return .listProjectChecksResponseChecksItemSourceWebhook(value)
         }
         if let value = try? container.decode(
             ListProjectChecksResponseChecksItemSourceGitProvider.self
         ) {
-            return             .listProjectChecksResponseChecksItemSourceGitProvider(value)
+            return .listProjectChecksResponseChecksItemSourceGitProvider(value)
         }
         return nil
     }
@@ -94,25 +93,25 @@ public struct ListProjectChecksResponseChecksItemSourceGitProvider: Codable, Sen
         self.externalCheckName = externalCheckName
         self.kind = kind
         self.provider = provider
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListProjectChecksResponseChecksItemSourceGitProviderKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListProjectChecksResponseChecksItemSourceGitProviderKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectChecksResponseChecksItemSourceGitProvider {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectChecksResponseChecksItemSourceGitProvider {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.externalCheckName = try container.sdkDecodeRequired(.externalCheckName)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.provider = try container.sdkDecodeRequired(.provider)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListProjectChecksResponseChecksItemSourceGitProviderKind.allCases.map(\.rawValue)
-            )
+        externalCheckName = try container.sdkDecodeRequired(.externalCheckName)
+        kind = try container.sdkDecodeRequired(.kind)
+        provider = try container.sdkDecodeRequired(.provider)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListProjectChecksResponseChecksItemSourceGitProviderKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -143,27 +142,27 @@ public struct ListProjectChecksResponseChecksItemSourceIntegration: Codable, Sen
         self.kind = kind
         self.externalResourceId = externalResourceId
         self.resourceId = resourceId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListProjectChecksResponseChecksItemSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListProjectChecksResponseChecksItemSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectChecksResponseChecksItemSourceIntegration {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectChecksResponseChecksItemSourceIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListProjectChecksResponseChecksItemSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        kind = try container.sdkDecodeRequired(.kind)
+        externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListProjectChecksResponseChecksItemSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -179,24 +178,24 @@ public struct ListProjectChecksResponseChecksItemSourceWebhook: Codable, Sendabl
     public init(kind: ListProjectChecksResponseChecksItemSourceWebhookKind, webhookId: String? = nil) throws {
         self.kind = kind
         self.webhookId = webhookId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListProjectChecksResponseChecksItemSourceWebhookKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListProjectChecksResponseChecksItemSourceWebhookKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListProjectChecksResponseChecksItemSourceWebhook {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectChecksResponseChecksItemSourceWebhook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.webhookId = try container.sdkDecodeIfPresent(.webhookId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListProjectChecksResponseChecksItemSourceWebhookKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        webhookId = try container.sdkDecodeIfPresent(.webhookId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListProjectChecksResponseChecksItemSourceWebhookKind.allCases.map(\.rawValue)
+        )
     }
 }
 

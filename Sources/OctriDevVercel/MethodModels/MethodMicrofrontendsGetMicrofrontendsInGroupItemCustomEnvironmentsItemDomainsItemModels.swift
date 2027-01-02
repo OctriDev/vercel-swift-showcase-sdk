@@ -70,20 +70,20 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItem
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemCustomEnvironmentsItemDomainsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apexName = try container.sdkDecodeRequired(.apexName)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
+        apexName = try container.sdkDecodeRequired(.apexName)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        verified = try container.sdkDecodeRequired(.verified)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
     }
 }
 
@@ -118,12 +118,12 @@ public struct GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWi
     }
 }
 
-extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopmentDevelopment {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopmentDevelopment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fallback = try container.sdkDecodeRequired(.fallback)
-        self.local = try container.sdkDecodeIfPresent(.local)
-        self.task = try container.sdkDecodeIfPresent(.task)
+        fallback = try container.sdkDecodeRequired(.fallback)
+        local = try container.sdkDecodeIfPresent(.local)
+        task = try container.sdkDecodeIfPresent(.task)
     }
 }
 
@@ -159,27 +159,29 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueA
         self.scope = scope
         self.isEnvVar = isEnvVar
         self.note = note
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "scope",
+            self.scope,
+            GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypassScope.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypass {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.isEnvVar = try container.sdkDecodeIfPresent(.isEnvVar)
-        self.note = try container.sdkDecodeIfPresent(.note)
-            try sdkValidateRawEnum(
-                "scope",
-                self.scope,
-                GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypassScope.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        scope = try container.sdkDecodeRequired(.scope)
+        isEnvVar = try container.sdkDecodeIfPresent(.isEnvVar)
+        note = try container.sdkDecodeIfPresent(.note)
+        try sdkValidateRawEnum(
+            "scope",
+            scope,
+            GetMicrofrontendsInGroupResponseProjectsItemProtectionBypassValueAutomationBypassScope.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -227,14 +229,14 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemTargetsValueCreator: C
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemTargetsValueCreator {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemTargetsValueCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
-        self.gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
+        email = try container.sdkDecodeRequired(.email)
+        uid = try container.sdkDecodeRequired(.uid)
+        username = try container.sdkDecodeRequired(.username)
+        githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
+        gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
     }
 }
 
@@ -282,14 +284,14 @@ public struct GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting:
     }
 }
 
-extension GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsConfigResponseConfigApplicationsValueWithRouting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.routing = try container.sdkDecodeRequired(.routing)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.assetPrefix = try container.sdkDecodeIfPresent(.assetPrefix)
-        self.development = try container.sdkDecodeIfPresent(.development)
-        self.packageName = try container.sdkDecodeIfPresent(.packageName)
+        routing = try container.sdkDecodeRequired(.routing)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        assetPrefix = try container.sdkDecodeIfPresent(.assetPrefix)
+        development = try container.sdkDecodeIfPresent(.development)
+        packageName = try container.sdkDecodeIfPresent(.packageName)
     }
 }
 
@@ -329,14 +331,14 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemUsageStatus: Codable, 
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemUsageStatus {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemUsageStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.bypassThrottleUntil = try container.sdkDecodeIfPresent(.bypassThrottleUntil)
-        self.exceededAllowanceUntil = try container.sdkDecodeIfPresent(.exceededAllowanceUntil)
-        self.teamThrottled = try container.sdkDecodeIfPresent(.teamThrottled)
-        self.throttled = try container.sdkDecodeIfPresent(.throttled)
+        kind = try container.sdkDecodeRequired(.kind)
+        bypassThrottleUntil = try container.sdkDecodeIfPresent(.bypassThrottleUntil)
+        exceededAllowanceUntil = try container.sdkDecodeIfPresent(.exceededAllowanceUntil)
+        teamThrottled = try container.sdkDecodeIfPresent(.teamThrottled)
+        throttled = try container.sdkDecodeIfPresent(.throttled)
     }
 }
 
@@ -373,14 +375,14 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentCre
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentCreator {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemAliasItemDeploymentCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
-        self.gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
+        email = try container.sdkDecodeRequired(.email)
+        uid = try container.sdkDecodeRequired(.uid)
+        username = try container.sdkDecodeRequired(.username)
+        githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
+        gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
     }
 }
 
@@ -390,7 +392,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemSecurityLogHead
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemSecurityLogHeaders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {

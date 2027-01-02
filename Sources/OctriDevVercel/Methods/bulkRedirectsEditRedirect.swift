@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BulkRedirectsMethods {
+public extension BulkRedirectsMethods {
     /// Updates a single staged project redirect by matching its source path, then stages a new version. Supply the
     /// redirect's `source` in the body; use `restore` to restore that redirect from the latest production version to
     /// staging.
@@ -22,7 +22,7 @@ extension BulkRedirectsMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - restore: If true, restores the redirect from the latest production version
     ///     to staging.
-    public static func editRedirect(
+    static func editRedirect(
         config: ClientConfig,
         projectId: String,
         redirect: EditRedirectRequestBodyRedirect,
@@ -32,7 +32,7 @@ extension BulkRedirectsMethods {
         restore: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EditRedirectResponse {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 256)
         }
 
@@ -46,7 +46,8 @@ extension BulkRedirectsMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "editRedirect", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "editRedirect", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -58,8 +59,8 @@ struct EditRedirectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.redirect, forKey: SdkCodingKey("redirect"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.restore, forKey: SdkCodingKey("restore"))
+        try keyedContainer.encode(redirect, forKey: SdkCodingKey("redirect"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(restore, forKey: SdkCodingKey("restore"))
     }
 }

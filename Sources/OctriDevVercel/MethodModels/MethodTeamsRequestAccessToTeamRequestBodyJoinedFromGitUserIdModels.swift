@@ -13,7 +13,6 @@ public indirect enum RequestAccessToTeamRequestBodyJoinedFromGitUserId: Sendable
 }
 
 extension RequestAccessToTeamRequestBodyJoinedFromGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -79,14 +78,14 @@ public struct UpdateMicrofrontendsGroupResponseUpdatedMicrofrontendsGroup: Codab
     }
 }
 
-extension UpdateMicrofrontendsGroupResponseUpdatedMicrofrontendsGroup {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsGroupResponseUpdatedMicrofrontendsGroup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.enablePolyrepoBranchRouting = try container.sdkDecodeIfPresent(.enablePolyrepoBranchRouting)
-        self.fallbackEnvironment = try container.sdkDecodeIfPresent(.fallbackEnvironment)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
+        id = try container.sdkDecodeRequired(.id)
+        enablePolyrepoBranchRouting = try container.sdkDecodeIfPresent(.enablePolyrepoBranchRouting)
+        fallbackEnvironment = try container.sdkDecodeIfPresent(.fallbackEnvironment)
+        name = try container.sdkDecodeIfPresent(.name)
+        slug = try container.sdkDecodeIfPresent(.slug)
     }
 }
 
@@ -113,17 +112,17 @@ public struct InviteUserToTeamRequestBodyItem: Codable, Sendable {
         self.email = email
         self.role = role
         self.projects = projects
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension InviteUserToTeamRequestBodyItem {
-    public init(from decoder: Decoder) throws {
+public extension InviteUserToTeamRequestBodyItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.projects = try container.sdkDecodeIfPresent(.projects)
-            try sdkValidateEmail("email", self.email)
+        email = try container.sdkDecodeRequired(.email)
+        role = try container.sdkDecodeIfPresent(.role)
+        projects = try container.sdkDecodeIfPresent(.projects)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -152,15 +151,15 @@ public struct PostTeamDsyncRolesRequestBodyRolesValueObject: Codable, Sendable {
 
     public init(accessGroupId: String) throws {
         self.accessGroupId = accessGroupId
-            try sdkValidatePattern("accessGroupId", self.accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
+        try sdkValidatePattern("accessGroupId", self.accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
     }
 }
 
-extension PostTeamDsyncRolesRequestBodyRolesValueObject {
-    public init(from decoder: Decoder) throws {
+public extension PostTeamDsyncRolesRequestBodyRolesValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
-            try sdkValidatePattern("accessGroupId", self.accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
+        accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
+        try sdkValidatePattern("accessGroupId", accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
     }
 }
 
@@ -170,7 +169,6 @@ public indirect enum GetTeamAccessRequestResponseJoinedFromGitUserId: Sendable {
 }
 
 extension GetTeamAccessRequestResponseJoinedFromGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -236,13 +234,13 @@ public struct JoinTeamResponse: Codable, Sendable {
     }
 }
 
-extension JoinTeamResponse {
-    public init(from decoder: Decoder) throws {
+public extension JoinTeamResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
+        from = try container.sdkDecodeRequired(.from)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        teamId = try container.sdkDecodeRequired(.teamId)
     }
 }
 
@@ -264,11 +262,11 @@ public struct ListTeamsResponse: Codable, Sendable {
     }
 }
 
-extension ListTeamsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListTeamsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.teams = try container.sdkDecodeRequired(.teams)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        teams = try container.sdkDecodeRequired(.teams)
     }
 }
 
@@ -290,11 +288,11 @@ public struct DeleteTeamRequestBodyReasonsItem: Codable, Sendable {
     }
 }
 
-extension DeleteTeamRequestBodyReasonsItem {
-    public init(from decoder: Decoder) throws {
+public extension DeleteTeamRequestBodyReasonsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.description = try container.sdkDecodeRequired(.description)
+        slug = try container.sdkDecodeRequired(.slug)
+        description = try container.sdkDecodeRequired(.description)
     }
 }
 
@@ -316,11 +314,11 @@ public struct CreateTeamResponse: Codable, Sendable {
     }
 }
 
-extension CreateTeamResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateTeamResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
     }
 }
 
@@ -330,7 +328,6 @@ public indirect enum UpdateTeamRequestBodySamlRolesValue: Sendable {
 }
 
 extension UpdateTeamRequestBodySamlRolesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -366,15 +363,15 @@ public struct UpdateTeamRequestBodySamlRolesValueObject: Codable, Sendable {
 
     public init(accessGroupId: String) throws {
         self.accessGroupId = accessGroupId
-            try sdkValidatePattern("accessGroupId", self.accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
+        try sdkValidatePattern("accessGroupId", self.accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
     }
 }
 
-extension UpdateTeamRequestBodySamlRolesValueObject {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamRequestBodySamlRolesValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
-            try sdkValidatePattern("accessGroupId", self.accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
+        accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
+        try sdkValidatePattern("accessGroupId", accessGroupId, #"^ag_[A-z0-9_ -]+$"#)
     }
 }
 
@@ -410,16 +407,16 @@ public struct UpdateTeamRequestBodyDefaultDeploymentProtection: Codable, Sendabl
     }
 }
 
-extension UpdateTeamRequestBodyDefaultDeploymentProtection {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamRequestBodyDefaultDeploymentProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.passwordProtection = try container.sdkDecodeIfPresent(.passwordProtection)
-        self.ssoProtection = try container.sdkDecodeIfPresent(.ssoProtection)
+        passwordProtection = try container.sdkDecodeIfPresent(.passwordProtection)
+        ssoProtection = try container.sdkDecodeIfPresent(.ssoProtection)
     }
 }
 
-extension UpdateTeamRequestBodyDefaultDeploymentProtection {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateTeamRequestBodyDefaultDeploymentProtection {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(passwordProtection, forKey: .passwordProtection)
         try container.encodeIfPresent(ssoProtection, forKey: .ssoProtection)
@@ -447,15 +444,15 @@ public struct UpdateTeamMemberRequestBodyJoinedFrom: Codable, Sendable {
     }
 }
 
-extension UpdateTeamMemberRequestBodyJoinedFrom {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamMemberRequestBodyJoinedFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ssoUserId = try container.sdkDecodeIfPresent(.ssoUserId)
+        ssoUserId = try container.sdkDecodeIfPresent(.ssoUserId)
     }
 }
 
-extension UpdateTeamMemberRequestBodyJoinedFrom {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateTeamMemberRequestBodyJoinedFrom {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(ssoUserId, forKey: .ssoUserId)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -508,15 +505,15 @@ public struct UpdateTeamRequestBodyDefaultExpirationSettings: Codable, Sendable 
     }
 }
 
-extension UpdateTeamRequestBodyDefaultExpirationSettings {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamRequestBodyDefaultExpirationSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.expirationProduction = try container.sdkDecodeIfPresent(.expirationProduction)
-        self.expirationCanceled = try container.sdkDecodeIfPresent(.expirationCanceled)
-        self.expirationErrored = try container.sdkDecodeIfPresent(.expirationErrored)
-        self.keepCurrentRetention = try container.sdkDecodeIfPresent(.keepCurrentRetention)
-        self.acknowledgeStorageBilling = try container.sdkDecodeIfPresent(.acknowledgeStorageBilling)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        expirationProduction = try container.sdkDecodeIfPresent(.expirationProduction)
+        expirationCanceled = try container.sdkDecodeIfPresent(.expirationCanceled)
+        expirationErrored = try container.sdkDecodeIfPresent(.expirationErrored)
+        keepCurrentRetention = try container.sdkDecodeIfPresent(.keepCurrentRetention)
+        acknowledgeStorageBilling = try container.sdkDecodeIfPresent(.acknowledgeStorageBilling)
     }
 }
 
@@ -605,9 +602,9 @@ public struct GetTeamAccessRequestResponseBitbucket: Codable, Sendable {
     }
 }
 
-extension GetTeamAccessRequestResponseBitbucket {
-    public init(from decoder: Decoder) throws {
+public extension GetTeamAccessRequestResponseBitbucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeIfPresent(.login)
+        login = try container.sdkDecodeIfPresent(.login)
     }
 }

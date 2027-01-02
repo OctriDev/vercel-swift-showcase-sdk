@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksV2Methods {
+public extension ChecksV2Methods {
     /// Retrieves the details of a single check configured for a project. Provide the project identifier or name and the
     /// check identifier to select the check you want to inspect.
     ///
@@ -17,7 +17,7 @@ extension ChecksV2Methods {
     ///   - checkId: The ID of the resource that will be updated.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getProjectCheck(
+    static func getProjectCheck(
         config: ClientConfig,
         projectIdOrName: String,
         checkId: String,
@@ -31,17 +31,18 @@ extension ChecksV2Methods {
                 "/v2/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/checks/",
-                sdkPathParameter("checkId", checkId)
+                sdkPathParameter("checkId", checkId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getProjectCheck", options: requestOptions)
+            ], decoder: .json, operationId: "getProjectCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
-    public struct UpdateProjectCheckOptions: Codable, Sendable {
+    struct UpdateProjectCheckOptions: Codable, Sendable {
         public var projectIdOrName: String
         public var checkId: String
         public var teamId: String?
@@ -87,7 +88,7 @@ extension ChecksV2Methods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateProjectCheck(
+    static func updateProjectCheck(
         config: ClientConfig,
         options: UpdateProjectCheckOptions,
         requestOptions: RequestOptions? = nil
@@ -100,13 +101,14 @@ extension ChecksV2Methods {
                 "/v2/projects/",
                 sdkPathParameter("projectIdOrName", options.projectIdOrName),
                 "/checks/",
-                sdkPathParameter("checkId", options.checkId)
+                sdkPathParameter("checkId", options.checkId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateProjectCheck", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateProjectCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -143,20 +145,20 @@ struct UpdateProjectCheckRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.isRerequestable, forKey: SdkCodingKey("isRerequestable"))
-        try keyedContainer.encodeIfPresent(self.requires, forKey: SdkCodingKey("requires"))
-        try keyedContainer.encodeIfPresent(self.targets, forKey: SdkCodingKey("targets"))
-        try keyedContainer.encodeIfPresent(self.blocks, forKey: SdkCodingKey("blocks"))
-        try keyedContainer.encodeIfPresent(self.timeout, forKey: SdkCodingKey("timeout"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(isRerequestable, forKey: SdkCodingKey("isRerequestable"))
+        try keyedContainer.encodeIfPresent(requires, forKey: SdkCodingKey("requires"))
+        try keyedContainer.encodeIfPresent(targets, forKey: SdkCodingKey("targets"))
+        try keyedContainer.encodeIfPresent(blocks, forKey: SdkCodingKey("blocks"))
+        try keyedContainer.encodeIfPresent(timeout, forKey: SdkCodingKey("timeout"))
     }
 
     init(options: ChecksV2Methods.UpdateProjectCheckOptions) {
-        self.name = options.name
-        self.isRerequestable = options.isRerequestable
-        self.requires = options.requires
-        self.targets = options.targets
-        self.blocks = options.blocks
-        self.timeout = options.timeout
+        name = options.name
+        isRerequestable = options.isRerequestable
+        requires = options.requires
+        targets = options.targets
+        blocks = options.blocks
+        timeout = options.timeout
     }
 }

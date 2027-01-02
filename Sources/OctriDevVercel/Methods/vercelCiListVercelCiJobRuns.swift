@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Lists the runs for a job definition in a specific invocation attempt. Use `invocationId`, `attempt`, and
     /// `jobDefinitionId` to select the job whose run history you want to inspect. Each result includes the run attempt
     /// number and creation time, with start and completion details when available.
@@ -17,7 +17,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listVercelCiJobRuns(
+    static func listVercelCiJobRuns(
         config: ClientConfig,
         invocationId: String,
         attempt: String,
@@ -35,7 +35,7 @@ extension VercelCiMethods {
                 sdkPathParameter("attempt", attempt),
                 "/job-definitions/",
                 sdkPathParameter("jobDefinitionId", jobDefinitionId),
-                "/runs"
+                "/runs",
             ].joined(),
             config: config,
             query: [
@@ -49,8 +49,9 @@ extension VercelCiMethods {
                 "401": ListVercelCiJobRunsUnauthorizedError.self,
                 "403": ListVercelCiJobRunsPermissionDeniedError.self,
                 "429": ListVercelCiJobRunsRateLimitError.self,
-                "500": ListVercelCiJobRunsInternalServerError.self
-            ])
+                "500": ListVercelCiJobRunsInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -63,7 +64,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getVercelCiJobRun(
+    static func getVercelCiJobRun(
         config: ClientConfig,
         invocationId: String,
         attempt: String,
@@ -83,7 +84,7 @@ extension VercelCiMethods {
                 "/job-definitions/",
                 sdkPathParameter("jobDefinitionId", jobDefinitionId),
                 "/runs/",
-                sdkPathParameter("runAttempt", runAttempt)
+                sdkPathParameter("runAttempt", runAttempt),
             ].joined(),
             config: config,
             query: [
@@ -97,8 +98,9 @@ extension VercelCiMethods {
                 "401": GetVercelCiJobRunUnauthorizedError.self,
                 "403": GetVercelCiJobRunPermissionDeniedError.self,
                 "429": GetVercelCiJobRunRateLimitError.self,
-                "500": GetVercelCiJobRunInternalServerError.self
-            ])
+                "500": GetVercelCiJobRunInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

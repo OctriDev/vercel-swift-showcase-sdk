@@ -19,7 +19,6 @@ public indirect enum ConnectConnectorUpdateDataRequest: Sendable {
 }
 
 extension ConnectConnectorUpdateDataRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -60,35 +59,35 @@ extension ConnectConnectorUpdateDataRequest {
     static func offerMembersFromConnectConnectorUpdateDataRequestTypeOauth(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeOauth.self,
-            as: Self.connectConnectorUpdateDataRequestTypeOauth
+            as: connectConnectorUpdateDataRequestTypeOauth
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeApiKey.self,
-            as: Self.connectConnectorUpdateDataRequestTypeApiKey
+            as: connectConnectorUpdateDataRequestTypeApiKey
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeGithub.self,
-            as: Self.connectConnectorUpdateDataRequestTypeGithub
+            as: connectConnectorUpdateDataRequestTypeGithub
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeLinear.self,
-            as: Self.connectConnectorUpdateDataRequestTypeLinear
+            as: connectConnectorUpdateDataRequestTypeLinear
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeSalesforce.self,
-            as: Self.connectConnectorUpdateDataRequestTypeSalesforce
+            as: connectConnectorUpdateDataRequestTypeSalesforce
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeSlack.self,
-            as: Self.connectConnectorUpdateDataRequestTypeSlack
+            as: connectConnectorUpdateDataRequestTypeSlack
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeSnowflake.self,
-            as: Self.connectConnectorUpdateDataRequestTypeSnowflake
+            as: connectConnectorUpdateDataRequestTypeSnowflake
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeSnowflakeWif.self,
-            as: Self.connectConnectorUpdateDataRequestTypeSnowflakeWif
+            as: connectConnectorUpdateDataRequestTypeSnowflakeWif
         )
     }
 }
@@ -97,15 +96,15 @@ extension ConnectConnectorUpdateDataRequest {
     static func offerMembersFromConnectConnectorUpdateDataRequestTypeLinq(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeLinq.self,
-            as: Self.connectConnectorUpdateDataRequestTypeLinq
+            as: connectConnectorUpdateDataRequestTypeLinq
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypeSendblue.self,
-            as: Self.connectConnectorUpdateDataRequestTypeSendblue
+            as: connectConnectorUpdateDataRequestTypeSendblue
         )
         closest.offer(
             ConnectConnectorUpdateDataRequestTypePhoton.self,
-            as: Self.connectConnectorUpdateDataRequestTypePhoton
+            as: connectConnectorUpdateDataRequestTypePhoton
         )
     }
 }
@@ -115,59 +114,61 @@ extension ConnectConnectorUpdateDataRequest {
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeOauth.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeOauth(value)
+            return .connectConnectorUpdateDataRequestTypeOauth(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeApiKey.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeApiKey(value)
+            return .connectConnectorUpdateDataRequestTypeApiKey(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeGithub.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeGithub(value)
+            return .connectConnectorUpdateDataRequestTypeGithub(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeLinear.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeLinear(value)
+            return .connectConnectorUpdateDataRequestTypeLinear(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeSalesforce.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeSalesforce(value)
+            return .connectConnectorUpdateDataRequestTypeSalesforce(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeSlack.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeSlack(value)
+            return .connectConnectorUpdateDataRequestTypeSlack(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeSnowflake.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeSnowflake(value)
+            return .connectConnectorUpdateDataRequestTypeSnowflake(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeSnowflakeWif.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeSnowflakeWif(value)
+            return .connectConnectorUpdateDataRequestTypeSnowflakeWif(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeLinq.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeLinq(value)
+            return .connectConnectorUpdateDataRequestTypeLinq(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypeSendblue.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypeSendblue(value)
+            return .connectConnectorUpdateDataRequestTypeSendblue(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataRequestTypePhoton.self
         ) {
-            return             .connectConnectorUpdateDataRequestTypePhoton(value)
+            return .connectConnectorUpdateDataRequestTypePhoton(value)
         }
-        if let value = try? container.decode([String: JSONValue].self) { return .jsonValue(value) }
+        if let value = try? container.decode([String: JSONValue].self) {
+            return .jsonValue(value)
+        }
         return nil
     }
 }
@@ -234,18 +235,18 @@ public struct ConnectConnectorUpdateDataRequestTypeOauthJwtBearer: Codable, Send
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauthJwtBearer {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauthJwtBearer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.sub = try container.sdkDecodeIfPresent(.sub)
-        self.iss = try container.sdkDecodeIfPresent(.iss)
-        self.aud = try container.sdkDecodeIfPresent(.aud)
-        self.additionalClaims = try container.sdkDecodeIfPresent(.additionalClaims)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.useClientCredentials = try container.sdkDecodeIfPresent(.useClientCredentials)
-        if let value = self.ttl {
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        sub = try container.sdkDecodeIfPresent(.sub)
+        iss = try container.sdkDecodeIfPresent(.iss)
+        aud = try container.sdkDecodeIfPresent(.aud)
+        additionalClaims = try container.sdkDecodeIfPresent(.additionalClaims)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        useClientCredentials = try container.sdkDecodeIfPresent(.useClientCredentials)
+        if let value = ttl {
             try validateRange(
                 "ttl",
                 Double(value),
@@ -291,13 +292,13 @@ public struct ConnectConnectorUpdateResult: Codable, Sendable, SdkResource {
     }
 }
 
-extension ConnectConnectorUpdateResult {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connector = try container.sdkDecodeRequired(.connector)
-        self.reconsentNeeded = try container.sdkDecodeIfPresent(.reconsentNeeded)
-        self.reinstallNeeded = try container.sdkDecodeIfPresent(.reinstallNeeded)
-        self.serviceSync = try container.sdkDecodeIfPresent(.serviceSync)
+        connector = try container.sdkDecodeRequired(.connector)
+        reconsentNeeded = try container.sdkDecodeIfPresent(.reconsentNeeded)
+        reinstallNeeded = try container.sdkDecodeIfPresent(.reinstallNeeded)
+        serviceSync = try container.sdkDecodeIfPresent(.serviceSync)
     }
 }
 
@@ -396,28 +397,28 @@ public struct ConnectConnectorUpdateDataRequestTypeLinearApplication: Codable, S
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeLinearApplication {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeLinearApplication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.developer = try container.sdkDecodeIfPresent(.developer)
-        self.developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
-        self.distribution = try container.sdkDecodeIfPresent(.distribution)
-        self.webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
-        self.webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
-        self.webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        developer = try container.sdkDecodeIfPresent(.developer)
+        developerUrl = try container.sdkDecodeIfPresent(.developerUrl)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
+        distribution = try container.sdkDecodeIfPresent(.distribution)
+        webhookResourceTypes = try container.sdkDecodeIfPresent(.webhookResourceTypes)
+        webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
+        webhookEnabled = try container.sdkDecodeIfPresent(.webhookEnabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeLinearApplication {
-    public func encode(to encoder: Encoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeLinearApplication {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(clientId, forKey: .clientId)
@@ -452,10 +453,10 @@ public struct ConnectConnectorUpdateDataRequestTypeOauthForwardedClaims: Codable
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauthForwardedClaims {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauthForwardedClaims {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.idToken = try container.sdkDecodeIfPresent(.idToken)
+        idToken = try container.sdkDecodeIfPresent(.idToken)
     }
 }
 
@@ -473,10 +474,10 @@ public struct ConnectReconsent: Codable, Sendable {
     }
 }
 
-extension ConnectReconsent {
-    public init(from decoder: Decoder) throws {
+public extension ConnectReconsent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scope = try container.sdkDecodeRequired(.scope)
+        scope = try container.sdkDecodeRequired(.scope)
     }
 }
 
@@ -510,13 +511,13 @@ public struct ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItem: Codable, 
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        value = try container.sdkDecodeIfPresent(.value)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -536,11 +537,11 @@ public struct ConnectConnectorUpdateDataRequestTypeLinq: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeLinq {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeLinq {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiToken = try container.sdkDecodeIfPresent(.apiToken)
-        self.phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
+        apiToken = try container.sdkDecodeIfPresent(.apiToken)
+        phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
     }
 }
 
@@ -562,11 +563,11 @@ public struct ConnectConnectorUpdateDataRequestTypeOauthClientCredentials: Codab
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeOauthClientCredentials {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeOauthClientCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
     }
 }
 
@@ -597,20 +598,20 @@ public struct ConnectConnectorUpdateDataRequestTypeSlackShortcutsItem: Codable, 
         self.name = name
         self.callbackId = callbackId
         self.description = description
-            try validateLength("callbackId", self.callbackId, min: nil, max: 255)
-            try validateLength("description", self.description, min: nil, max: 150)
+        try validateLength("callbackId", self.callbackId, min: nil, max: 255)
+        try validateLength("description", self.description, min: nil, max: 150)
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSlackShortcutsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSlackShortcutsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.callbackId = try container.sdkDecodeRequired(.callbackId)
-        self.description = try container.sdkDecodeRequired(.description)
-            try validateLength("callbackId", self.callbackId, min: nil, max: 255)
-            try validateLength("description", self.description, min: nil, max: 150)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        callbackId = try container.sdkDecodeRequired(.callbackId)
+        description = try container.sdkDecodeRequired(.description)
+        try validateLength("callbackId", callbackId, min: nil, max: 255)
+        try validateLength("description", description, min: nil, max: 150)
     }
 }
 

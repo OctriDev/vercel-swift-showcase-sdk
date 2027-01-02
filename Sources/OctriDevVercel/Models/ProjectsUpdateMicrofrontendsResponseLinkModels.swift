@@ -15,7 +15,6 @@ public indirect enum UpdateMicrofrontendsResponseLink: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseLink: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -49,25 +48,25 @@ extension UpdateMicrofrontendsResponseLink: Codable {
 
 extension UpdateMicrofrontendsResponseLink {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UpdateMicrofrontendsResponseLinkGithub.self, as: Self.updateMicrofrontendsResponseLinkGithub)
+        closest.offer(UpdateMicrofrontendsResponseLinkGithub.self, as: updateMicrofrontendsResponseLinkGithub)
         closest.offer(
             UpdateMicrofrontendsResponseLinkGithubLimited.self,
-            as: Self.updateMicrofrontendsResponseLinkGithubLimited
+            as: updateMicrofrontendsResponseLinkGithubLimited
         )
         closest.offer(
             UpdateMicrofrontendsResponseLinkGithubCustomHost.self,
-            as: Self.updateMicrofrontendsResponseLinkGithubCustomHost
+            as: updateMicrofrontendsResponseLinkGithubCustomHost
         )
-        closest.offer(UpdateMicrofrontendsResponseLinkGitlab.self, as: Self.updateMicrofrontendsResponseLinkGitlab)
+        closest.offer(UpdateMicrofrontendsResponseLinkGitlab.self, as: updateMicrofrontendsResponseLinkGitlab)
         closest.offer(
             UpdateMicrofrontendsResponseLinkBitbucket.self,
-            as: Self.updateMicrofrontendsResponseLinkBitbucket
+            as: updateMicrofrontendsResponseLinkBitbucket
         )
-        closest.offer(UpdateMicrofrontendsResponseLinkVercel.self, as: Self.updateMicrofrontendsResponseLinkVercel)
-        closest.offer(UpdateMicrofrontendsResponseLinkV0.self, as: Self.updateMicrofrontendsResponseLinkV0)
+        closest.offer(UpdateMicrofrontendsResponseLinkVercel.self, as: updateMicrofrontendsResponseLinkVercel)
+        closest.offer(UpdateMicrofrontendsResponseLinkV0.self, as: updateMicrofrontendsResponseLinkV0)
         closest.offer(
             UpdateMicrofrontendsResponseLinkCursorOrigin.self,
-            as: Self.updateMicrofrontendsResponseLinkCursorOrigin
+            as: updateMicrofrontendsResponseLinkCursorOrigin
         )
     }
 }
@@ -77,32 +76,32 @@ extension UpdateMicrofrontendsResponseLink {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseLinkGithub.self
         ) {
-            return             .updateMicrofrontendsResponseLinkGithub(value)
+            return .updateMicrofrontendsResponseLinkGithub(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseLinkGithubLimited.self
         ) {
-            return             .updateMicrofrontendsResponseLinkGithubLimited(value)
+            return .updateMicrofrontendsResponseLinkGithubLimited(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseLinkGithubCustomHost.self
         ) {
-            return             .updateMicrofrontendsResponseLinkGithubCustomHost(value)
+            return .updateMicrofrontendsResponseLinkGithubCustomHost(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseLinkGitlab.self
         ) {
-            return             .updateMicrofrontendsResponseLinkGitlab(value)
+            return .updateMicrofrontendsResponseLinkGitlab(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseLinkBitbucket.self
         ) {
-            return             .updateMicrofrontendsResponseLinkBitbucket(value)
+            return .updateMicrofrontendsResponseLinkBitbucket(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseLinkVercel.self
         ) {
-            return             .updateMicrofrontendsResponseLinkVercel(value)
+            return .updateMicrofrontendsResponseLinkVercel(value)
         }
         if let value = try? container.decode(UpdateMicrofrontendsResponseLinkV0.self) {
             return .updateMicrofrontendsResponseLinkV0(value)
@@ -110,7 +109,7 @@ extension UpdateMicrofrontendsResponseLink {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseLinkCursorOrigin.self
         ) {
-            return             .updateMicrofrontendsResponseLinkCursorOrigin(value)
+            return .updateMicrofrontendsResponseLinkCursorOrigin(value)
         }
         return nil
     }
@@ -129,7 +128,6 @@ public indirect enum UpdateMicrofrontendsResponseMicrofrontends: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseMicrofrontends: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -150,7 +148,8 @@ extension UpdateMicrofrontendsResponseMicrofrontends: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .updateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp(value): try container.encode(value)
-        case let .updateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value): try container.encode(value)
+        case let .updateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value): try container
+            .encode(value)
         case let .updateMicrofrontendsResponseMicrofrontendsWithEnabledFalse(value): try container.encode(value)
         }
     }
@@ -160,15 +159,15 @@ extension UpdateMicrofrontendsResponseMicrofrontends {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp.self,
-            as: Self.updateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp
+            as: updateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp
         )
         closest.offer(
             UpdateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self,
-            as: Self.updateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
+            as: updateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
         )
         closest.offer(
             UpdateMicrofrontendsResponseMicrofrontendsWithEnabledFalse.self,
-            as: Self.updateMicrofrontendsResponseMicrofrontendsWithEnabledFalse
+            as: updateMicrofrontendsResponseMicrofrontendsWithEnabledFalse
         )
     }
 }
@@ -178,17 +177,17 @@ extension UpdateMicrofrontendsResponseMicrofrontends {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp.self
         ) {
-            return             .updateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp(value)
+            return .updateMicrofrontendsResponseMicrofrontendsWithIsDefaultApp(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self
         ) {
-            return             .updateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value)
+            return .updateMicrofrontendsResponseMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseMicrofrontendsWithEnabledFalse.self
         ) {
-            return             .updateMicrofrontendsResponseMicrofrontendsWithEnabledFalse(value)
+            return .updateMicrofrontendsResponseMicrofrontendsWithEnabledFalse(value)
         }
         return nil
     }
@@ -202,7 +201,6 @@ public indirect enum UpdateMicrofrontendsResponseTrustedIps: Sendable {
 }
 
 extension UpdateMicrofrontendsResponseTrustedIps: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -232,11 +230,11 @@ extension UpdateMicrofrontendsResponseTrustedIps {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             UpdateMicrofrontendsResponseTrustedIpsWithAddresses.self,
-            as: Self.updateMicrofrontendsResponseTrustedIpsWithAddresses
+            as: updateMicrofrontendsResponseTrustedIpsWithAddresses
         )
         closest.offer(
             UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType.self,
-            as: Self.updateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType
+            as: updateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType
         )
     }
 }
@@ -246,12 +244,12 @@ extension UpdateMicrofrontendsResponseTrustedIps {
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseTrustedIpsWithAddresses.self
         ) {
-            return             .updateMicrofrontendsResponseTrustedIpsWithAddresses(value)
+            return .updateMicrofrontendsResponseTrustedIpsWithAddresses(value)
         }
         if let value = try? container.decode(
             UpdateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType.self
         ) {
-            return             .updateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType(value)
+            return .updateMicrofrontendsResponseTrustedIpsWithOnlyDeploymentType(value)
         }
         return nil
     }
@@ -318,34 +316,34 @@ public struct UpdateMicrofrontendsResponseLinkGithubCustomHost: Codable, Sendabl
         self.repoOwnerId = repoOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkGithubCustomHost {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkGithubCustomHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        host = try container.sdkDecodeRequired(.host)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseLinkGithubCustomHostType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -402,33 +400,33 @@ public struct UpdateMicrofrontendsResponseLinkGithub: Codable, Sendable {
         self.repoOwnerId = repoOwnerId
         self.sourceless = sourceless
         self.updatedAt = updatedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkGithubType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseLinkGithubType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkGithub {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployHooks = try container.sdkDecodeRequired(.deployHooks)
-        self.gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
-        self.org = try container.sdkDecodeRequired(.org)
-        self.productionBranch = try container.sdkDecodeRequired(.productionBranch)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
-        self.sourceless = try container.sdkDecodeIfPresent(.sourceless)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseLinkGithubType.allCases.map(\.rawValue)
-            )
+        deployHooks = try container.sdkDecodeRequired(.deployHooks)
+        gitCredentialId = try container.sdkDecodeRequired(.gitCredentialId)
+        org = try container.sdkDecodeRequired(.org)
+        productionBranch = try container.sdkDecodeRequired(.productionBranch)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoOwnerId = try container.sdkDecodeIfPresent(.repoOwnerId)
+        sourceless = try container.sdkDecodeIfPresent(.sourceless)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseLinkGithubType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -444,10 +442,10 @@ public struct UpdateMicrofrontendsResponseInternalRoutesItemWithHasHasItemHeader
     }
 }
 
-extension UpdateMicrofrontendsResponseInternalRoutesItemWithHasHasItemHeaderValue {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseInternalRoutesItemWithHasHasItemHeaderValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeRequired(.eq)
+        eq = try container.sdkDecodeRequired(.eq)
     }
 }
 
@@ -475,14 +473,14 @@ public struct UpdateMicrofrontendsResponseLinkCursorOriginDeployHooksItem: Codab
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkCursorOriginDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkCursorOriginDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -510,14 +508,14 @@ public struct UpdateMicrofrontendsResponseLinkGithubCustomHostDeployHooksItem: C
     }
 }
 
-extension UpdateMicrofrontendsResponseLinkGithubCustomHostDeployHooksItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseLinkGithubCustomHostDeployHooksItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ref = try container.sdkDecodeRequired(.ref)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -536,24 +534,24 @@ public struct UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionStrin
     ) throws {
         self.projectId = projectId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            UpdateMicrofrontendsResponseEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -570,9 +568,9 @@ public struct UpdateMicrofrontendsResponseExpirationWithExpiresAt: Codable, Send
     }
 }
 
-extension UpdateMicrofrontendsResponseExpirationWithExpiresAt {
-    public init(from decoder: Decoder) throws {
+public extension UpdateMicrofrontendsResponseExpirationWithExpiresAt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
     }
 }

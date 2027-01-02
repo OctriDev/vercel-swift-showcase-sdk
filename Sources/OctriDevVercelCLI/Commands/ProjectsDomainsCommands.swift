@@ -21,7 +21,7 @@ enum ProjectsDomainsCommands: CommandGroup {
                 "--until",
                 "--order",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListProjectsDomains
         ),
@@ -48,7 +48,7 @@ enum ProjectsDomainsCommands: CommandGroup {
                 "--git-branch",
                 "--custom-environment-id",
                 "--redirect",
-                "--redirect-status-code"
+                "--redirect-status-code",
             ],
             run: runAddProjectDomain
         ),

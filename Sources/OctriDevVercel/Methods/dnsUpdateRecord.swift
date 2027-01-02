@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DnsMethods {
-    public struct UpdateRecordOptions: Codable, Sendable {
+public extension DnsMethods {
+    struct UpdateRecordOptions: Codable, Sendable {
         public var recordId: String
         public var teamId: String?
         public var slug: String?
@@ -64,7 +64,7 @@ extension DnsMethods {
     ///   - ttl: The Time to live (TTL) value of the DNS record
     ///   - mxPriority: The MX priority value of the DNS record
     ///   - comment: A comment to add context on what this DNS record is for
-    public static func updateRecord(
+    static func updateRecord(
         config: ClientConfig,
         options: UpdateRecordOptions,
         requestOptions: RequestOptions? = nil
@@ -74,7 +74,7 @@ extension DnsMethods {
         }
 
         if let ttl = options.ttl {
-            try validateRange("ttl", Double(ttl), min: 60, max: 2147483647)
+            try validateRange("ttl", Double(ttl), min: 60, max: 2_147_483_647)
         }
 
         if let comment = options.comment {
@@ -90,7 +90,8 @@ extension DnsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateRecord", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateRecord", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -116,25 +117,25 @@ extension DnsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.value, forKey: SdkCodingKey("value"))
-            try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-            try keyedContainer.encodeIfPresent(self.ttl, forKey: SdkCodingKey("ttl"))
-            try keyedContainer.encodeIfPresent(self.mxPriority, forKey: SdkCodingKey("mxPriority"))
-            try keyedContainer.encodeIfPresent(self.srv, forKey: SdkCodingKey("srv"))
-            try keyedContainer.encodeIfPresent(self.https, forKey: SdkCodingKey("https"))
-            try keyedContainer.encodeIfPresent(self.comment, forKey: SdkCodingKey("comment"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(value, forKey: SdkCodingKey("value"))
+            try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+            try keyedContainer.encodeIfPresent(ttl, forKey: SdkCodingKey("ttl"))
+            try keyedContainer.encodeIfPresent(mxPriority, forKey: SdkCodingKey("mxPriority"))
+            try keyedContainer.encodeIfPresent(srv, forKey: SdkCodingKey("srv"))
+            try keyedContainer.encodeIfPresent(https, forKey: SdkCodingKey("https"))
+            try keyedContainer.encodeIfPresent(comment, forKey: SdkCodingKey("comment"))
         }
 
         init(options: UpdateRecordOptions) {
-            self.name = options.name
-            self.value = options.value
-            self.type = options.type
-            self.ttl = options.ttl
-            self.mxPriority = options.mxPriority
-            self.srv = options.srv
-            self.https = options.https
-            self.comment = options.comment
+            name = options.name
+            value = options.value
+            type = options.type
+            ttl = options.ttl
+            mxPriority = options.mxPriority
+            srv = options.srv
+            https = options.https
+            comment = options.comment
         }
     }
 }

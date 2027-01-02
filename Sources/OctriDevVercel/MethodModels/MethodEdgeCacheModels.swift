@@ -13,7 +13,6 @@ public indirect enum InvalidateByTagsRequestBodyTags: Sendable {
 }
 
 extension InvalidateByTagsRequestBodyTags: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -50,7 +49,6 @@ public indirect enum DangerouslyDeleteByTagsRequestBodyTags: Sendable {
 }
 
 extension DangerouslyDeleteByTagsRequestBodyTags: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {

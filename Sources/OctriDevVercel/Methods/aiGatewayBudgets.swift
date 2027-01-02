@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Lists the authenticated team's AI Gateway budgets as a flat list, with optional filtering by scope. Use
     /// `scopeType` to filter by team, project, user, or API key, and use `limit` and `cursor` to paginate results.
     /// Paged responses include `nextCursor` and `defaultCoveredCounts`.
@@ -26,7 +26,7 @@ extension AiGatewayMethods {
     ///   - cursor: Opaque cursor returned by a prior call as nextCursor.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayBudgets(
+    static func listAiGatewayBudgets(
         config: ClientConfig,
         scopeType: ListAiGatewayBudgetsScopeType? = nil,
         includeDefaultCovered: ListAiGatewayBudgetsIncludeDefaultCovered? = nil,
@@ -36,7 +36,7 @@ extension AiGatewayMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiGatewayBudgetList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1)
         }
 
@@ -51,7 +51,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("cursor", value: cursor),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAiGatewayBudgets", options: requestOptions)
+            ], decoder: .json, operationId: "listAiGatewayBudgets", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -73,7 +74,7 @@ extension AiGatewayMethods {
     ///   - cursor: Opaque cursor returned by a prior call as nextCursor.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAiGatewayBudgetsPaginated(
+    static func listAiGatewayBudgetsPaginated(
         config: ClientConfig,
         scopeType: ListAiGatewayBudgetsScopeType? = nil,
         includeDefaultCovered: ListAiGatewayBudgetsIncludeDefaultCovered? = nil,
@@ -97,13 +98,13 @@ extension AiGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ListAiGatewayBudgetsPage: Sendable {
+    struct ListAiGatewayBudgetsPage: Sendable {
         public let data: AiGatewayBudgetList
         public let items: [AiGatewayBudget]
         public let hasMore: Bool
     }
 
-    public static func listAiGatewayBudgetsPages(
+    static func listAiGatewayBudgetsPages(
         config: ClientConfig,
         scopeType: ListAiGatewayBudgetsScopeType? = nil,
         includeDefaultCovered: ListAiGatewayBudgetsIncludeDefaultCovered? = nil,
@@ -113,7 +114,7 @@ extension AiGatewayMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAiGatewayBudgetsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listAiGatewayBudgets(
@@ -127,11 +128,17 @@ extension AiGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.budgets
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(ListAiGatewayBudgetsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -26,26 +26,26 @@ public struct FlagEnvironmentsValueFallthroughSplit: Codable, Sendable {
         self.defaultVariantId = defaultVariantId
         self.type = type
         self.weights = weights
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FlagEnvironmentsValueFallthroughSplitType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            FlagEnvironmentsValueFallthroughSplitType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension FlagEnvironmentsValueFallthroughSplit {
-    public init(from decoder: Decoder) throws {
+public extension FlagEnvironmentsValueFallthroughSplit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.base = try container.sdkDecodeRequired(.base)
-        self.defaultVariantId = try container.sdkDecodeRequired(.defaultVariantId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.weights = try container.sdkDecodeRequired(.weights)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                FlagEnvironmentsValueFallthroughSplitType.allCases.map(\.rawValue)
-            )
+        base = try container.sdkDecodeRequired(.base)
+        defaultVariantId = try container.sdkDecodeRequired(.defaultVariantId)
+        type = try container.sdkDecodeRequired(.type)
+        weights = try container.sdkDecodeRequired(.weights)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            FlagEnvironmentsValueFallthroughSplitType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -64,11 +64,11 @@ public struct FlagEnvironmentsValueFallthroughRolloutSlotsItem: Codable, Sendabl
     }
 }
 
-extension FlagEnvironmentsValueFallthroughRolloutSlotsItem {
-    public init(from decoder: Decoder) throws {
+public extension FlagEnvironmentsValueFallthroughRolloutSlotsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.durationMs = try container.sdkDecodeRequired(.durationMs)
-        self.promille = try container.sdkDecodeRequired(.promille)
+        durationMs = try container.sdkDecodeRequired(.durationMs)
+        promille = try container.sdkDecodeRequired(.promille)
     }
 }
 

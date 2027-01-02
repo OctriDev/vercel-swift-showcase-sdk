@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccessGroupsMethods {
+public extension AccessGroupsMethods {
     /// Lists members of an access group, with optional search and cursor-based pagination. Use `search` to match
     /// members by name, username, or email, and `next` to retrieve the next page.
     ///
@@ -20,7 +20,7 @@ extension AccessGroupsMethods {
     ///   - search: Search project members by their name, username, and email.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAccessGroupMembers(
+    static func listAccessGroupMembers(
         config: ClientConfig,
         idOrName: String,
         limit: Int? = nil,
@@ -30,7 +30,7 @@ extension AccessGroupsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAccessGroupMembersResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -44,7 +44,8 @@ extension AccessGroupsMethods {
                 SdkQueryParameter("search", value: search),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAccessGroupMembers", options: requestOptions)
+            ], decoder: .json, operationId: "listAccessGroupMembers", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

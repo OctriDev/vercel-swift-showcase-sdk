@@ -24,7 +24,7 @@ public final class AliasesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAliasesForDeploymentResponse {
-        return try await AliasesMethods.listAliasesForDeployment(
+        try await AliasesMethods.listAliasesForDeployment(
             config: config,
             id: id,
             teamId: teamId,
@@ -48,7 +48,7 @@ public final class AliasesNamespace: Sendable {
         redirect: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssignAliasResponse {
-        return try await AliasesMethods.assignAlias(
+        try await AliasesMethods.assignAlias(
             config: config,
             id: id,
             teamId: teamId,
@@ -69,7 +69,7 @@ public final class AliasesNamespace: Sendable {
         options: AliasesMethods.ListAliasesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAliasesResponse {
-        return try await AliasesMethods.listAliases(config: config, options: options, requestOptions: requestOptions)
+        try await AliasesMethods.listAliases(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists aliases for the authenticated user or team, with optional filters for domain, project, creation time, or
@@ -82,7 +82,7 @@ public final class AliasesNamespace: Sendable {
         options: AliasesMethods.ListAliasesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAliasesResponseAliasesItem, Swift.Error> {
-        return AliasesMethods.listAliasesPaginated(config: config, options: options, requestOptions: requestOptions)
+        AliasesMethods.listAliasesPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves an alias by its hostname or alias ID. Use `projectId` to restrict the result to an alias assigned to a
@@ -99,7 +99,7 @@ public final class AliasesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetAliasResponse {
-        return try await AliasesMethods.getAlias(
+        try await AliasesMethods.getAlias(
             config: config,
             idOrAlias: idOrAlias,
             from: from,
@@ -122,7 +122,7 @@ public final class AliasesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteAliasResponse {
-        return try await AliasesMethods.deleteAlias(
+        try await AliasesMethods.deleteAlias(
             config: config,
             aliasId: aliasId,
             teamId: teamId,
@@ -145,7 +145,7 @@ public final class AliasesNamespace: Sendable {
         body: PatchUrlProtectionBypassRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await AliasesMethods.patchUrlProtectionBypass(
+        try await AliasesMethods.patchUrlProtectionBypass(
             config: config,
             id: id,
             teamId: teamId,

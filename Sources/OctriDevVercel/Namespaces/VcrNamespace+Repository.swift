@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrNamespace {
+public extension VcrNamespace {
     /// Creates a container registry repository for a project. Supply `projectId` and `name` in the request body; the
     /// name must follow the allowed lowercase repository-name format. The `teamId` or `slug` query parameter selects
     /// the team to act on behalf of.
     ///
     /// Create a container registry repository for a project.
-    public func createRepository(
+    func createRepository(
         projectId: String,
         name: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateRepositoryResponse {
-        return try await VcrMethods.createRepository(
+        try await VcrMethods.createRepository(
             config: config,
             projectId: projectId,
             name: name,
@@ -34,7 +34,7 @@ extension VcrNamespace {
     /// project; use `cursor` to continue through paginated results and `limit` to control the page size.
     ///
     /// List container registry repositories for a project.
-    public func listRepositories(
+    func listRepositories(
         projectId: String,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -42,7 +42,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VcrRepositoryList {
-        return try await VcrMethods.listRepositories(
+        try await VcrMethods.listRepositories(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -57,7 +57,7 @@ extension VcrNamespace {
     /// project; use `cursor` to continue through paginated results and `limit` to control the page size.
     ///
     /// List container registry repositories for a project.
-    public func listRepositoriesPaginated(
+    func listRepositoriesPaginated(
         projectId: String,
         limit: Int? = nil,
         cursor: String? = nil,
@@ -65,7 +65,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VcrRepository, Swift.Error> {
-        return VcrMethods.listRepositoriesPaginated(
+        VcrMethods.listRepositoriesPaginated(
             config: config,
             projectId: projectId,
             limit: limit,
@@ -80,14 +80,14 @@ extension VcrNamespace {
     /// the project; IDs take precedence over names when identifying the project.
     ///
     /// Fetch a container registry repository for a project by ID or name.
-    public func getRepository(
+    func getRepository(
         idOrName: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRepositoryResponse {
-        return try await VcrMethods.getRepository(
+        try await VcrMethods.getRepository(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -103,14 +103,14 @@ extension VcrNamespace {
     /// Schedule a repository for deletion. The repository is marked so it disappears from list/get immediately;
     /// subscriber-vcr reclaims every image (manifests, blobs, tags and rows) and finally deletes the repository row
     /// asynchronously via the VcrRepositoryRemoved event.
-    public func deleteRepository(
+    func deleteRepository(
         idOrName: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> JSONValue {
-        return try await VcrMethods.deleteRepository(
+        try await VcrMethods.deleteRepository(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -125,7 +125,7 @@ extension VcrNamespace {
     /// results.
     ///
     /// List images for a container registry repository, including their tags.
-    public func listRepositoryImages(
+    func listRepositoryImages(
         idOrName: String,
         projectId: String,
         limit: Int? = nil,
@@ -135,7 +135,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VcrImageList {
-        return try await VcrMethods.listRepositoryImages(
+        try await VcrMethods.listRepositoryImages(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -153,7 +153,7 @@ extension VcrNamespace {
     /// results.
     ///
     /// List images for a container registry repository, including their tags.
-    public func listRepositoryImagesPaginated(
+    func listRepositoryImagesPaginated(
         idOrName: String,
         projectId: String,
         limit: Int? = nil,
@@ -163,7 +163,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VcrImageListItem, Swift.Error> {
-        return VcrMethods.listRepositoryImagesPaginated(
+        VcrMethods.listRepositoryImagesPaginated(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -181,7 +181,7 @@ extension VcrNamespace {
     /// grant and its creation time.
     ///
     /// Grant a team access to a VCR repository. Sharing applies to the whole repository.
-    public func addRepositoryPermission(
+    func addRepositoryPermission(
         idOrName: String,
         projectId: String,
         teamId: String? = nil,
@@ -190,7 +190,7 @@ extension VcrNamespace {
         teamSlug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddRepositoryPermissionResponse {
-        return try await VcrMethods.addRepositoryPermission(
+        try await VcrMethods.addRepositoryPermission(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -203,13 +203,13 @@ extension VcrNamespace {
     }
 }
 
-extension VcrNamespace {
+public extension VcrNamespace {
     /// Revokes a team's access to a VCR repository. Supply the repository and project identifiers, then identify the
     /// team whose permission you want to remove. The operation removes the team's repository-wide access grant.
     ///
     /// Revoke a team's access to a VCR repository.
     @discardableResult
-    public func removeRepositoryPermission(
+    func removeRepositoryPermission(
         idOrName: String,
         projectId: String,
         teamId: String? = nil,
@@ -218,7 +218,7 @@ extension VcrNamespace {
         teamSlug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.removeRepositoryPermission(
+        try await VcrMethods.removeRepositoryPermission(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -234,7 +234,7 @@ extension VcrNamespace {
     /// identify the repository, and use `cursor` to continue through paginated results.
     ///
     /// List the teams a VCR repository is shared with.
-    public func listRepositoryPermissions(
+    func listRepositoryPermissions(
         idOrName: String,
         projectId: String,
         limit: Int? = nil,
@@ -243,7 +243,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VcrRepositoryPermissionList {
-        return try await VcrMethods.listRepositoryPermissions(
+        try await VcrMethods.listRepositoryPermissions(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -259,7 +259,7 @@ extension VcrNamespace {
     /// identify the repository, and use `cursor` to continue through paginated results.
     ///
     /// List the teams a VCR repository is shared with.
-    public func listRepositoryPermissionsPaginated(
+    func listRepositoryPermissionsPaginated(
         idOrName: String,
         projectId: String,
         limit: Int? = nil,
@@ -268,7 +268,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<VcrRepositoryPermission, Swift.Error> {
-        return VcrMethods.listRepositoryPermissionsPaginated(
+        VcrMethods.listRepositoryPermissionsPaginated(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -286,14 +286,14 @@ extension VcrNamespace {
     ///
     /// Revoke every team's access to a VCR repository. Clearing an unshared repository is a no-op.
     @discardableResult
-    public func clearRepositoryPermissions(
+    func clearRepositoryPermissions(
         idOrName: String,
         projectId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.clearRepositoryPermissions(
+        try await VcrMethods.clearRepositoryPermissions(
             config: config,
             idOrName: idOrName,
             projectId: projectId,
@@ -308,11 +308,11 @@ extension VcrNamespace {
     /// `nextCursor` when another page is available.
     ///
     /// List a repository's tags.
-    public func listRepositoryTags(
+    func listRepositoryTags(
         options: VcrMethods.ListRepositoryTagsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListRepositoryTagsResponse {
-        return try await VcrMethods.listRepositoryTags(config: config, options: options, requestOptions: requestOptions)
+        try await VcrMethods.listRepositoryTags(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists tags in a VCR repository, with optional pagination and sorting for non-pinned tags. Use `cursor` to
@@ -320,11 +320,11 @@ extension VcrNamespace {
     /// `nextCursor` when another page is available.
     ///
     /// List a repository's tags.
-    public func listRepositoryTagsPaginated(
+    func listRepositoryTagsPaginated(
         options: VcrMethods.ListRepositoryTagsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRepositoryTagsResponseTagsItem, Swift.Error> {
-        return VcrMethods.listRepositoryTagsPaginated(config: config, options: options, requestOptions: requestOptions)
+        VcrMethods.listRepositoryTagsPaginated(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves a single tag from a VCR repository, including metadata for its backing image and its VHS-readiness
@@ -332,7 +332,7 @@ extension VcrNamespace {
     /// tag and its associated image details.
     ///
     /// Fetch a single tag from a repository, including the backing image's metadata and VHS-readiness status.
-    public func getRepositoryTag(
+    func getRepositoryTag(
         idOrName: String,
         tag: String,
         projectId: String,
@@ -340,7 +340,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRepositoryTagResponse {
-        return try await VcrMethods.getRepositoryTag(
+        try await VcrMethods.getRepositoryTag(
             config: config,
             idOrName: idOrName,
             tag: tag,
@@ -358,7 +358,7 @@ extension VcrNamespace {
     /// Fetch an individual image from a repository, including its tags and Dockerfile history entries with
     /// discriminated layer details for UI rendering. The image may be addressed by its internal id (`image_...`) or by
     /// its manifest digest (`sha256:...`).
-    public func getRepositoryImage(
+    func getRepositoryImage(
         idOrName: String,
         imageIdOrDigest: String,
         projectId: String,
@@ -366,7 +366,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRepositoryImageResponse {
-        return try await VcrMethods.getRepositoryImage(
+        try await VcrMethods.getRepositoryImage(
             config: config,
             idOrName: idOrName,
             imageIdOrDigest: imageIdOrDigest,
@@ -378,14 +378,14 @@ extension VcrNamespace {
     }
 }
 
-extension VcrNamespace {
+public extension VcrNamespace {
     /// Schedules a VCR repository image for deletion. The image disappears from list and retrieve results immediately,
     /// while its manifest, blobs, tags, and database record are reclaimed asynchronously. The cleanup is performed
     /// through the `VcrManifestRemoved` event.
     ///
     /// Schedule an image for deletion. The image is marked so it disappears from list/get immediately; subscriber-vcr
     /// reclaims the manifest, blobs, tags and row asynchronously via the VcrManifestRemoved event.
-    public func deleteRepositoryImage(
+    func deleteRepositoryImage(
         idOrName: String,
         imageId: String,
         projectId: String,
@@ -393,7 +393,7 @@ extension VcrNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> JSONValue {
-        return try await VcrMethods.deleteRepositoryImage(
+        try await VcrMethods.deleteRepositoryImage(
             config: config,
             idOrName: idOrName,
             imageId: imageId,

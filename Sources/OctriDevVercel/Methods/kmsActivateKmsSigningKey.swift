@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
+public extension KmsMethods {
     /// Activates a pending signing key so the issuer begins signing with it. Optionally set `revokePreviousAfterHours`
     /// to control how long the previously active key remains in use after activation. Use the key identifier returned
     /// when the signing key was created.
@@ -22,7 +22,7 @@ extension KmsMethods {
     ///   - revokePreviousAfterHours: How many hours after activation the
     ///     previously-active key should stop being used. Defaults to a 1 hour grace
     ///     period so already-issued tokens keep verifying.
-    public static func activateKmsSigningKey(
+    static func activateKmsSigningKey(
         config: ClientConfig,
         issuerId: String,
         keyId: String,
@@ -31,7 +31,7 @@ extension KmsMethods {
         revokePreviousAfterHours: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivateKmsSigningKeyResponse {
-        if let revokePreviousAfterHours = revokePreviousAfterHours {
+        if let revokePreviousAfterHours {
             try validateRange("revokePreviousAfterHours", Double(revokePreviousAfterHours), min: 0)
         }
 
@@ -44,13 +44,14 @@ extension KmsMethods {
                 sdkPathParameter("issuerId", issuerId),
                 "/keys/",
                 sdkPathParameter("keyId", keyId),
-                "/activate"
+                "/activate",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "activateKmsSigningKey", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "activateKmsSigningKey", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -61,7 +62,7 @@ struct ActivateKmsSigningKeyRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.revokePreviousAfterHours,
+            revokePreviousAfterHours,
             forKey: SdkCodingKey("revokePreviousAfterHours")
         )
     }

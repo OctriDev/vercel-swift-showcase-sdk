@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
+public extension ConnectMethods {
     /// Connect a connector to a project, or replace the environments on an existing project connection.
     ///
     /// - Parameters:
@@ -25,7 +25,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func upsertConnectorProjectConnection(
+    static func upsertConnectorProjectConnection(
         config: ClientConfig,
         connector: String,
         projectId: String,
@@ -44,7 +44,7 @@ extension ConnectMethods {
                 "/v1/connect/connectors/",
                 sdkPathParameter("connector", connector),
                 "/projects/",
-                sdkPathParameter("projectId", projectId)
+                sdkPathParameter("projectId", projectId),
             ].joined(),
             config: config,
             query: [
@@ -61,8 +61,9 @@ extension ConnectMethods {
                 "403": ConnectError.self,
                 "404": ConnectError.self,
                 "409": ConnectError.self,
-                "410": ConnectError.self
-            ])
+                "410": ConnectError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -72,6 +73,6 @@ struct UpsertConnectorProjectConnectionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.environments, forKey: SdkCodingKey("environments"))
+        try keyedContainer.encode(environments, forKey: SdkCodingKey("environments"))
     }
 }

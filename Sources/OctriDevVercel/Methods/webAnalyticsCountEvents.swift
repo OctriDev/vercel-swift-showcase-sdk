@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WebAnalyticsMethods {
+public extension WebAnalyticsMethods {
     /// Counts custom events for a project since Web Analytics was enabled; the count covers production data only. Use
     /// `since` and `until` to select a date range, and `filter` to restrict results by supported dimensions, including
     /// `eventName` and event data. The date bounds accept timestamps in milliseconds or valid date strings.
@@ -35,7 +35,7 @@ extension WebAnalyticsMethods {
     ///     such as startswith are supported by the OData parser.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func countEvents(
+    static func countEvents(
         config: ClientConfig,
         projectId: String,
         since: CountEventsSince? = nil,
@@ -45,7 +45,7 @@ extension WebAnalyticsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CountEventsResponse {
-        if let filter = filter {
+        if let filter {
             try validateLength("filter", filter, max: 2048)
         }
 
@@ -60,7 +60,8 @@ extension WebAnalyticsMethods {
                 SdkQueryParameter("filter", value: filter),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "countEvents", options: requestOptions)
+            ], decoder: .json, operationId: "countEvents", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

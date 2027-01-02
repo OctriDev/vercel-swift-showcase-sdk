@@ -10,24 +10,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listVercelCiInvocations")
         let actual = try await client.vercelCi.listInvocations(
-                    options: VercelCiMethods.ListVercelCiInvocationsOptions(
-                        provider: example.argument("provider"),
-                        repository: "repository",
-                        branchName: "Example Name",
-                        snapshot: "snapshot",
-                        status: example.argument("status"),
-                        conclusion: example.argument("conclusion"),
-                        source: example.argument("source"),
-                        authorGitHubId: "authorGitHub-1",
-                        author: "author",
-                        createdAfter: 1,
-                        createdBefore: 1,
-                        limit: 1,
-                        cursor: "cursor",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: VercelCiMethods.ListVercelCiInvocationsOptions(
+                provider: example.argument("provider"),
+                repository: "repository",
+                branchName: "Example Name",
+                snapshot: "snapshot",
+                status: example.argument("status"),
+                conclusion: example.argument("conclusion"),
+                source: example.argument("source"),
+                authorGitHubId: "authorGitHub-1",
+                author: "author",
+                createdAfter: 1,
+                createdBefore: 1,
+                limit: 1,
+                cursor: "cursor",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -35,25 +35,25 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listVercelCiInvocations", "401")
         await example.expectError(401) {
-        try await client.vercelCi.listInvocations(
-                    options: VercelCiMethods.ListVercelCiInvocationsOptions(
-                        provider: example.argument("provider"),
-                        repository: "repository",
-                        branchName: "Example Name",
-                        snapshot: "snapshot",
-                        status: example.argument("status"),
-                        conclusion: example.argument("conclusion"),
-                        source: example.argument("source"),
-                        authorGitHubId: "authorGitHub-1",
-                        author: "author",
-                        createdAfter: 1,
-                        createdBefore: 1,
-                        limit: 1,
-                        cursor: "cursor",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
+            try await client.vercelCi.listInvocations(
+                options: VercelCiMethods.ListVercelCiInvocationsOptions(
+                    provider: example.argument("provider"),
+                    repository: "repository",
+                    branchName: "Example Name",
+                    snapshot: "snapshot",
+                    status: example.argument("status"),
+                    conclusion: example.argument("conclusion"),
+                    source: example.argument("source"),
+                    authorGitHubId: "authorGitHub-1",
+                    author: "author",
+                    createdAfter: 1,
+                    createdBefore: 1,
+                    limit: 1,
+                    cursor: "cursor",
+                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                    slug: "my-team-url-slug"
                 )
+            )
         }
     }
 }

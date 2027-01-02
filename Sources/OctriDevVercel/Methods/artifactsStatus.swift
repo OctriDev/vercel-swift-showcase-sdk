@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArtifactsMethods {
+public extension ArtifactsMethods {
     /// Retrieves the Remote Caching status for a team or user. Use `teamId` or `slug` to make the request on behalf of
     /// a team; the response indicates whether Remote Caching is enabled, disabled, or disabled due to usage limits.
     ///
@@ -17,7 +17,7 @@ extension ArtifactsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func status(
+    static func status(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -30,7 +30,8 @@ extension ArtifactsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "status", options: requestOptions)
+            ], decoder: .json, operationId: "status", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

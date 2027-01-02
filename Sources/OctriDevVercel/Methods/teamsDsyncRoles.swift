@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Updates Directory Sync role mappings for a team, associating directory groups with team roles or access groups.
     /// Identify the team with `teamId` or `slug` and provide the mappings in `roles`.
     ///
@@ -18,7 +18,7 @@ extension TeamsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - roles: Directory groups to role or access group mappings.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func postTeamDsyncRoles(
+    static func postTeamDsyncRoles(
         config: ClientConfig,
         teamId: String,
         roles: [String: PostTeamDsyncRolesRequestBodyRolesValue],
@@ -33,7 +33,8 @@ extension TeamsMethods {
             config: config,
             query: [
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "postTeamDsyncRoles", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "postTeamDsyncRoles", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -43,6 +44,6 @@ struct PostTeamDsyncRolesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roles, forKey: SdkCodingKey("roles"))
+        try keyedContainer.encode(roles, forKey: SdkCodingKey("roles"))
     }
 }

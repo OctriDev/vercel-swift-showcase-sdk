@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct UpdateProjectOptions: Codable, Sendable {
+public extension ProjectsMethods {
+    struct UpdateProjectOptions: Codable, Sendable {
         public var idOrName: String
         public var teamId: String?
         public var slug: String?
@@ -240,7 +240,7 @@ extension ProjectsMethods {
     ///   - dismissedToasts: An array of objects representing a Dismissed Toast in
     ///     regards to a Project. Objects are either merged with existing toasts (on key
     ///     match), or added to the `dimissedToasts` array.`
-    public static func updateProject(
+    static func updateProject(
         config: ClientConfig,
         options: UpdateProjectOptions,
         requestOptions: RequestOptions? = nil
@@ -310,7 +310,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateProject", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -387,150 +388,150 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.autoExposeSystemEnvs, forKey: SdkCodingKey("autoExposeSystemEnvs"))
+            try keyedContainer.encodeIfPresent(autoExposeSystemEnvs, forKey: SdkCodingKey("autoExposeSystemEnvs"))
             try keyedContainer.encodeIfPresent(
-                self.autoAssignCustomDomains,
+                autoAssignCustomDomains,
                 forKey: SdkCodingKey("autoAssignCustomDomains")
             )
             try keyedContainer.encodeIfPresent(
-                self.autoAssignCustomDomainsUpdatedBy,
+                autoAssignCustomDomainsUpdatedBy,
                 forKey: SdkCodingKey("autoAssignCustomDomainsUpdatedBy")
             )
-            try keyedContainer.encodeIfPresent(self.buildCommand, forKey: SdkCodingKey("buildCommand"))
+            try keyedContainer.encodeIfPresent(buildCommand, forKey: SdkCodingKey("buildCommand"))
             try keyedContainer.encodeIfPresent(
-                self.commandForIgnoringBuildStep,
+                commandForIgnoringBuildStep,
                 forKey: SdkCodingKey("commandForIgnoringBuildStep")
             )
             try keyedContainer.encodeIfPresent(
-                self.customerSupportCodeVisibility,
+                customerSupportCodeVisibility,
                 forKey: SdkCodingKey("customerSupportCodeVisibility")
             )
-            try keyedContainer.encodeIfPresent(self.devCommand, forKey: SdkCodingKey("devCommand"))
-            try keyedContainer.encodeIfPresent(self.directoryListing, forKey: SdkCodingKey("directoryListing"))
-            try keyedContainer.encodeIfPresent(self.framework, forKey: SdkCodingKey("framework"))
-            try keyedContainer.encodeIfPresent(self.gitForkProtection, forKey: SdkCodingKey("gitForkProtection"))
-            try keyedContainer.encodeIfPresent(self.gitLfs, forKey: SdkCodingKey("gitLFS"))
-            try keyedContainer.encodeIfPresent(self.protectedSourcemaps, forKey: SdkCodingKey("protectedSourcemaps"))
-            try keyedContainer.encodeIfPresent(self.installCommand, forKey: SdkCodingKey("installCommand"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.nodeVersion, forKey: SdkCodingKey("nodeVersion"))
-            try keyedContainer.encodeIfPresent(self.outputDirectory, forKey: SdkCodingKey("outputDirectory"))
+            try keyedContainer.encodeIfPresent(devCommand, forKey: SdkCodingKey("devCommand"))
+            try keyedContainer.encodeIfPresent(directoryListing, forKey: SdkCodingKey("directoryListing"))
+            try keyedContainer.encodeIfPresent(framework, forKey: SdkCodingKey("framework"))
+            try keyedContainer.encodeIfPresent(gitForkProtection, forKey: SdkCodingKey("gitForkProtection"))
+            try keyedContainer.encodeIfPresent(gitLfs, forKey: SdkCodingKey("gitLFS"))
+            try keyedContainer.encodeIfPresent(protectedSourcemaps, forKey: SdkCodingKey("protectedSourcemaps"))
+            try keyedContainer.encodeIfPresent(installCommand, forKey: SdkCodingKey("installCommand"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(nodeVersion, forKey: SdkCodingKey("nodeVersion"))
+            try keyedContainer.encodeIfPresent(outputDirectory, forKey: SdkCodingKey("outputDirectory"))
             try keyedContainer.encodeIfPresent(
-                self.previewDeploymentsDisabled,
+                previewDeploymentsDisabled,
                 forKey: SdkCodingKey("previewDeploymentsDisabled")
             )
             try keyedContainer.encodeIfPresent(
-                self.previewDeploymentSuffix,
+                previewDeploymentSuffix,
                 forKey: SdkCodingKey("previewDeploymentSuffix")
             )
-            try keyedContainer.encodeIfPresent(self.resourceConfig, forKey: SdkCodingKey("resourceConfig"))
-            try keyedContainer.encodeIfPresent(self.publicSource, forKey: SdkCodingKey("publicSource"))
-            try keyedContainer.encodeIfPresent(self.rootDirectory, forKey: SdkCodingKey("rootDirectory"))
+            try keyedContainer.encodeIfPresent(resourceConfig, forKey: SdkCodingKey("resourceConfig"))
+            try keyedContainer.encodeIfPresent(publicSource, forKey: SdkCodingKey("publicSource"))
+            try keyedContainer.encodeIfPresent(rootDirectory, forKey: SdkCodingKey("rootDirectory"))
             try keyedContainer.encodeIfPresent(
-                self.serverlessFunctionRegion,
+                serverlessFunctionRegion,
                 forKey: SdkCodingKey("serverlessFunctionRegion")
             )
             try keyedContainer.encodeIfPresent(
-                self.serverlessFunctionZeroConfigFailover,
+                serverlessFunctionZeroConfigFailover,
                 forKey: SdkCodingKey("serverlessFunctionZeroConfigFailover")
             )
             try keyedContainer.encodeIfPresent(
-                self.skewProtectionBoundaryAt,
+                skewProtectionBoundaryAt,
                 forKey: SdkCodingKey("skewProtectionBoundaryAt")
             )
-            try keyedContainer.encodeIfPresent(self.skewProtectionMaxAge, forKey: SdkCodingKey("skewProtectionMaxAge"))
+            try keyedContainer.encodeIfPresent(skewProtectionMaxAge, forKey: SdkCodingKey("skewProtectionMaxAge"))
             try keyedContainer.encodeIfPresent(
-                self.skewProtectionAllowedDomains,
+                skewProtectionAllowedDomains,
                 forKey: SdkCodingKey("skewProtectionAllowedDomains")
             )
             try keyedContainer.encodeIfPresent(
-                self.skipGitConnectDuringLink,
+                skipGitConnectDuringLink,
                 forKey: SdkCodingKey("skipGitConnectDuringLink")
             )
             try keyedContainer.encodeIfPresent(
-                self.sourceFilesOutsideRootDirectory,
+                sourceFilesOutsideRootDirectory,
                 forKey: SdkCodingKey("sourceFilesOutsideRootDirectory")
             )
             try keyedContainer.encodeIfPresent(
-                self.enablePreviewFeedback,
+                enablePreviewFeedback,
                 forKey: SdkCodingKey("enablePreviewFeedback")
             )
             try keyedContainer.encodeIfPresent(
-                self.enableProductionFeedback,
+                enableProductionFeedback,
                 forKey: SdkCodingKey("enableProductionFeedback")
             )
             try keyedContainer.encodeIfPresent(
-                self.enableAffectedProjectsDeployments,
+                enableAffectedProjectsDeployments,
                 forKey: SdkCodingKey("enableAffectedProjectsDeployments")
             )
             try keyedContainer.encodeIfPresent(
-                self.enableExternalRewriteCaching,
+                enableExternalRewriteCaching,
                 forKey: SdkCodingKey("enableExternalRewriteCaching")
             )
-            try keyedContainer.encodeIfPresent(self.staticIps, forKey: SdkCodingKey("staticIps"))
-            try keyedContainer.encodeIfPresent(self.tracing, forKey: SdkCodingKey("tracing"))
-            try keyedContainer.encodeIfPresent(self.oidcTokenConfig, forKey: SdkCodingKey("oidcTokenConfig"))
-            try keyedContainer.encodeIfPresent(self.passwordProtection, forKey: SdkCodingKey("passwordProtection"))
-            try keyedContainer.encodeIfPresent(self.passport, forKey: SdkCodingKey("passport"))
-            try keyedContainer.encodeIfPresent(self.sandbox, forKey: SdkCodingKey("sandbox"))
-            try keyedContainer.encodeIfPresent(self.ssoProtection, forKey: SdkCodingKey("ssoProtection"))
-            try keyedContainer.encodeIfPresent(self.trustedIps, forKey: SdkCodingKey("trustedIps"))
-            try keyedContainer.encodeIfPresent(self.trustedSources, forKey: SdkCodingKey("trustedSources"))
-            try keyedContainer.encodeIfPresent(self.deploymentPolicy, forKey: SdkCodingKey("deploymentPolicy"))
-            try keyedContainer.encodeIfPresent(self.optionsAllowlist, forKey: SdkCodingKey("optionsAllowlist"))
+            try keyedContainer.encodeIfPresent(staticIps, forKey: SdkCodingKey("staticIps"))
+            try keyedContainer.encodeIfPresent(tracing, forKey: SdkCodingKey("tracing"))
+            try keyedContainer.encodeIfPresent(oidcTokenConfig, forKey: SdkCodingKey("oidcTokenConfig"))
+            try keyedContainer.encodeIfPresent(passwordProtection, forKey: SdkCodingKey("passwordProtection"))
+            try keyedContainer.encodeIfPresent(passport, forKey: SdkCodingKey("passport"))
+            try keyedContainer.encodeIfPresent(sandbox, forKey: SdkCodingKey("sandbox"))
+            try keyedContainer.encodeIfPresent(ssoProtection, forKey: SdkCodingKey("ssoProtection"))
+            try keyedContainer.encodeIfPresent(trustedIps, forKey: SdkCodingKey("trustedIps"))
+            try keyedContainer.encodeIfPresent(trustedSources, forKey: SdkCodingKey("trustedSources"))
+            try keyedContainer.encodeIfPresent(deploymentPolicy, forKey: SdkCodingKey("deploymentPolicy"))
+            try keyedContainer.encodeIfPresent(optionsAllowlist, forKey: SdkCodingKey("optionsAllowlist"))
             try keyedContainer.encodeIfPresent(
-                self.connectConfigurations,
+                connectConfigurations,
                 forKey: SdkCodingKey("connectConfigurations")
             )
-            try keyedContainer.encodeIfPresent(self.dismissedToasts, forKey: SdkCodingKey("dismissedToasts"))
+            try keyedContainer.encodeIfPresent(dismissedToasts, forKey: SdkCodingKey("dismissedToasts"))
         }
 
         init(options: UpdateProjectOptions) {
-            self.autoExposeSystemEnvs = options.autoExposeSystemEnvs
-            self.autoAssignCustomDomains = options.autoAssignCustomDomains
-            self.autoAssignCustomDomainsUpdatedBy = options.autoAssignCustomDomainsUpdatedBy
-            self.buildCommand = options.buildCommand
-            self.commandForIgnoringBuildStep = options.commandForIgnoringBuildStep
-            self.customerSupportCodeVisibility = options.customerSupportCodeVisibility
-            self.devCommand = options.devCommand
-            self.directoryListing = options.directoryListing
-            self.framework = options.framework
-            self.gitForkProtection = options.gitForkProtection
-            self.gitLfs = options.gitLfs
-            self.protectedSourcemaps = options.protectedSourcemaps
-            self.installCommand = options.installCommand
-            self.name = options.name
-            self.nodeVersion = options.nodeVersion
-            self.outputDirectory = options.outputDirectory
-            self.previewDeploymentsDisabled = options.previewDeploymentsDisabled
-            self.previewDeploymentSuffix = options.previewDeploymentSuffix
-            self.resourceConfig = options.resourceConfig
-            self.publicSource = options.publicSource
-            self.rootDirectory = options.rootDirectory
-            self.serverlessFunctionRegion = options.serverlessFunctionRegion
-            self.serverlessFunctionZeroConfigFailover = options.serverlessFunctionZeroConfigFailover
-            self.skewProtectionBoundaryAt = options.skewProtectionBoundaryAt
-            self.skewProtectionMaxAge = options.skewProtectionMaxAge
-            self.skewProtectionAllowedDomains = options.skewProtectionAllowedDomains
-            self.skipGitConnectDuringLink = options.skipGitConnectDuringLink
-            self.sourceFilesOutsideRootDirectory = options.sourceFilesOutsideRootDirectory
-            self.enablePreviewFeedback = options.enablePreviewFeedback
-            self.enableProductionFeedback = options.enableProductionFeedback
-            self.enableAffectedProjectsDeployments = options.enableAffectedProjectsDeployments
-            self.enableExternalRewriteCaching = options.enableExternalRewriteCaching
-            self.staticIps = options.staticIps
-            self.tracing = options.tracing
-            self.oidcTokenConfig = options.oidcTokenConfig
-            self.passwordProtection = options.passwordProtection
-            self.passport = options.passport
-            self.sandbox = options.sandbox
-            self.ssoProtection = options.ssoProtection
-            self.trustedIps = options.trustedIps
-            self.trustedSources = options.trustedSources
-            self.deploymentPolicy = options.deploymentPolicy
-            self.optionsAllowlist = options.optionsAllowlist
-            self.connectConfigurations = options.connectConfigurations
-            self.dismissedToasts = options.dismissedToasts
+            autoExposeSystemEnvs = options.autoExposeSystemEnvs
+            autoAssignCustomDomains = options.autoAssignCustomDomains
+            autoAssignCustomDomainsUpdatedBy = options.autoAssignCustomDomainsUpdatedBy
+            buildCommand = options.buildCommand
+            commandForIgnoringBuildStep = options.commandForIgnoringBuildStep
+            customerSupportCodeVisibility = options.customerSupportCodeVisibility
+            devCommand = options.devCommand
+            directoryListing = options.directoryListing
+            framework = options.framework
+            gitForkProtection = options.gitForkProtection
+            gitLfs = options.gitLfs
+            protectedSourcemaps = options.protectedSourcemaps
+            installCommand = options.installCommand
+            name = options.name
+            nodeVersion = options.nodeVersion
+            outputDirectory = options.outputDirectory
+            previewDeploymentsDisabled = options.previewDeploymentsDisabled
+            previewDeploymentSuffix = options.previewDeploymentSuffix
+            resourceConfig = options.resourceConfig
+            publicSource = options.publicSource
+            rootDirectory = options.rootDirectory
+            serverlessFunctionRegion = options.serverlessFunctionRegion
+            serverlessFunctionZeroConfigFailover = options.serverlessFunctionZeroConfigFailover
+            skewProtectionBoundaryAt = options.skewProtectionBoundaryAt
+            skewProtectionMaxAge = options.skewProtectionMaxAge
+            skewProtectionAllowedDomains = options.skewProtectionAllowedDomains
+            skipGitConnectDuringLink = options.skipGitConnectDuringLink
+            sourceFilesOutsideRootDirectory = options.sourceFilesOutsideRootDirectory
+            enablePreviewFeedback = options.enablePreviewFeedback
+            enableProductionFeedback = options.enableProductionFeedback
+            enableAffectedProjectsDeployments = options.enableAffectedProjectsDeployments
+            enableExternalRewriteCaching = options.enableExternalRewriteCaching
+            staticIps = options.staticIps
+            tracing = options.tracing
+            oidcTokenConfig = options.oidcTokenConfig
+            passwordProtection = options.passwordProtection
+            passport = options.passport
+            sandbox = options.sandbox
+            ssoProtection = options.ssoProtection
+            trustedIps = options.trustedIps
+            trustedSources = options.trustedSources
+            deploymentPolicy = options.deploymentPolicy
+            optionsAllowlist = options.optionsAllowlist
+            connectConfigurations = options.connectConfigurations
+            dismissedToasts = options.dismissedToasts
         }
     }
 }

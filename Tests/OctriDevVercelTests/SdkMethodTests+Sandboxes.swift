@@ -10,28 +10,28 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSandboxesByNameForkV2")
         let actual = try await client.sandboxes.createByNameForkV2(
-                    options: SandboxesMethods.CreateSandboxesByNameForkV2Options(
-                        name: "a",
-                        projectId: "project-1",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        networkPolicy: example.argument("networkPolicy"),
-                        resources: example.argument("resources"),
-                        ports: [3000, 4000],
-                        image: "image",
-                        timeout: 300000,
-                        env: example.argument("env"),
-                        mounts: example.argument("mounts"),
-                        region: example.argument("region"),
-                        failoverRegions: example.argument("failoverRegions"),
-                        networkId: "network-1",
-                        name2: "my-sandbox-fork",
-                        persistent: false,
-                        snapshotExpiration: example.argument("snapshotExpiration"),
-                        keepLastSnapshots: example.argument("keepLastSnapshots"),
-                        tags: example.argument("tags")
-                    )
-                )
+            options: SandboxesMethods.CreateSandboxesByNameForkV2Options(
+                name: "a",
+                projectId: "project-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                networkPolicy: example.argument("networkPolicy"),
+                resources: example.argument("resources"),
+                ports: [3000, 4000],
+                image: "image",
+                timeout: 300_000,
+                env: example.argument("env"),
+                mounts: example.argument("mounts"),
+                region: example.argument("region"),
+                failoverRegions: example.argument("failoverRegions"),
+                networkId: "network-1",
+                name2: "my-sandbox-fork",
+                persistent: false,
+                snapshotExpiration: example.argument("snapshotExpiration"),
+                keepLastSnapshots: example.argument("keepLastSnapshots"),
+                tags: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -39,28 +39,28 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSandboxesByNameForkV3")
         let actual = try await client.sandboxes.createByNameForkV3(
-                    options: SandboxesMethods.CreateSandboxesByNameForkV3Options(
-                        name: "a",
-                        projectId: "project-1",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        networkPolicy: example.argument("networkPolicy"),
-                        resources: example.argument("resources"),
-                        ports: [3000, 4000],
-                        image: "image",
-                        timeout: 300000,
-                        env: example.argument("env"),
-                        mounts: example.argument("mounts"),
-                        region: example.argument("region"),
-                        failoverRegions: example.argument("failoverRegions"),
-                        networkId: "network-1",
-                        name2: "my-sandbox-fork",
-                        persistent: false,
-                        snapshotExpiration: example.argument("snapshotExpiration"),
-                        keepLastSnapshots: example.argument("keepLastSnapshots"),
-                        tags: example.argument("tags")
-                    )
-                )
+            options: SandboxesMethods.CreateSandboxesByNameForkV3Options(
+                name: "a",
+                projectId: "project-1",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                networkPolicy: example.argument("networkPolicy"),
+                resources: example.argument("resources"),
+                ports: [3000, 4000],
+                image: "image",
+                timeout: 300_000,
+                env: example.argument("env"),
+                mounts: example.argument("mounts"),
+                region: example.argument("region"),
+                failoverRegions: example.argument("failoverRegions"),
+                networkId: "network-1",
+                name2: "my-sandbox-fork",
+                persistent: false,
+                snapshotExpiration: example.argument("snapshotExpiration"),
+                keepLastSnapshots: example.argument("keepLastSnapshots"),
+                tags: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -68,11 +68,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSandboxesSessionsBySessionIdSnapshotV2")
         let actual = try await client.sandboxes.createSessionsBySessionIdSnapshotV2(
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    expiration: example.argument("expiration")
-                )
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            expiration: example.argument("expiration")
+        )
         try example.expect(actual)
     }
 
@@ -80,11 +80,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSandboxesSessionsBySessionIdSnapshotV3")
         let actual = try await client.sandboxes.createSessionsBySessionIdSnapshotV3(
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    expiration: example.argument("expiration")
-                )
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            expiration: example.argument("expiration")
+        )
         try example.expect(actual)
     }
 
@@ -92,30 +92,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSandboxesV2")
         let actual = try await client.sandboxes.createV2(
-                    options: SandboxesMethods.CreateSandboxesV2Options(
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        networkPolicy: example.argument("networkPolicy"),
-                        runtime: example.argument("runtime"),
-                        architecture: example.argument("architecture"),
-                        resources: example.argument("resources"),
-                        source: example.argument("source"),
-                        projectId: "prj_abc123",
-                        ports: [3000, 4000],
-                        image: "image",
-                        timeout: 300000,
-                        env: example.argument("env"),
-                        mounts: example.argument("mounts"),
-                        region: example.argument("region"),
-                        failoverRegions: example.argument("failoverRegions"),
-                        networkId: "network-1",
-                        name: "my-sandbox",
-                        persistent: true,
-                        snapshotExpiration: example.argument("snapshotExpiration"),
-                        keepLastSnapshots: example.argument("keepLastSnapshots"),
-                        tags: example.argument("tags")
-                    )
-                )
+            options: SandboxesMethods.CreateSandboxesV2Options(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                networkPolicy: example.argument("networkPolicy"),
+                runtime: example.argument("runtime"),
+                architecture: example.argument("architecture"),
+                resources: example.argument("resources"),
+                source: example.argument("source"),
+                projectId: "prj_abc123",
+                ports: [3000, 4000],
+                image: "image",
+                timeout: 300_000,
+                env: example.argument("env"),
+                mounts: example.argument("mounts"),
+                region: example.argument("region"),
+                failoverRegions: example.argument("failoverRegions"),
+                networkId: "network-1",
+                name: "my-sandbox",
+                persistent: true,
+                snapshotExpiration: example.argument("snapshotExpiration"),
+                keepLastSnapshots: example.argument("keepLastSnapshots"),
+                tags: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -123,29 +123,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSandboxesV3")
         let actual = try await client.sandboxes.createV3(
-                    options: SandboxesMethods.CreateSandboxesV3Options(
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        networkPolicy: example.argument("networkPolicy"),
-                        architecture: example.argument("architecture"),
-                        resources: example.argument("resources"),
-                        source: example.argument("source"),
-                        projectId: "prj_abc123",
-                        ports: [3000, 4000],
-                        image: "image",
-                        timeout: 300000,
-                        env: example.argument("env"),
-                        mounts: example.argument("mounts"),
-                        region: example.argument("region"),
-                        failoverRegions: example.argument("failoverRegions"),
-                        networkId: "network-1",
-                        name: "my-sandbox",
-                        persistent: true,
-                        snapshotExpiration: example.argument("snapshotExpiration"),
-                        keepLastSnapshots: example.argument("keepLastSnapshots"),
-                        tags: example.argument("tags")
-                    )
-                )
+            options: SandboxesMethods.CreateSandboxesV3Options(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                networkPolicy: example.argument("networkPolicy"),
+                architecture: example.argument("architecture"),
+                resources: example.argument("resources"),
+                source: example.argument("source"),
+                projectId: "prj_abc123",
+                ports: [3000, 4000],
+                image: "image",
+                timeout: 300_000,
+                env: example.argument("env"),
+                mounts: example.argument("mounts"),
+                region: example.argument("region"),
+                failoverRegions: example.argument("failoverRegions"),
+                networkId: "network-1",
+                name: "my-sandbox",
+                persistent: true,
+                snapshotExpiration: example.argument("snapshotExpiration"),
+                keepLastSnapshots: example.argument("keepLastSnapshots"),
+                tags: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -153,29 +153,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSandboxesV4")
         let actual = try await client.sandboxes.createV4(
-                    options: SandboxesMethods.CreateSandboxesV4Options(
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        networkPolicy: example.argument("networkPolicy"),
-                        architecture: example.argument("architecture"),
-                        resources: example.argument("resources"),
-                        source: example.argument("source"),
-                        projectId: "prj_abc123",
-                        ports: [3000, 4000],
-                        image: "image",
-                        timeout: 300000,
-                        env: example.argument("env"),
-                        mounts: example.argument("mounts"),
-                        region: example.argument("region"),
-                        failoverRegions: example.argument("failoverRegions"),
-                        networkId: "network-1",
-                        name: "my-sandbox",
-                        persistent: true,
-                        snapshotExpiration: example.argument("snapshotExpiration"),
-                        keepLastSnapshots: example.argument("keepLastSnapshots"),
-                        tags: example.argument("tags")
-                    )
-                )
+            options: SandboxesMethods.CreateSandboxesV4Options(
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                networkPolicy: example.argument("networkPolicy"),
+                architecture: example.argument("architecture"),
+                resources: example.argument("resources"),
+                source: example.argument("source"),
+                projectId: "prj_abc123",
+                ports: [3000, 4000],
+                image: "image",
+                timeout: 300_000,
+                env: example.argument("env"),
+                mounts: example.argument("mounts"),
+                region: example.argument("region"),
+                failoverRegions: example.argument("failoverRegions"),
+                networkId: "network-1",
+                name: "my-sandbox",
+                persistent: true,
+                snapshotExpiration: example.argument("snapshotExpiration"),
+                keepLastSnapshots: example.argument("keepLastSnapshots"),
+                tags: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -183,13 +183,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSessionDirectory")
         let actual = try await client.sandboxes.createSessionDirectory(
-                    sessionId: "sbx_abc123",
-                    path: "src/components",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    cwd: "/home/vercel-sandbox",
-                    recursive: true
-                )
+            sessionId: "sbx_abc123",
+            path: "src/components",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            cwd: "/home/vercel-sandbox",
+            recursive: true
+        )
         try example.expect(actual)
     }
 
@@ -197,11 +197,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteDrive")
         let actual = try await client.sandboxes.deleteDrive(
-                    name: "workspace",
-                    projectId: "prj_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            name: "workspace",
+            projectId: "prj_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -209,12 +209,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteSandbox")
         let actual = try await client.sandboxes.delete(
-                    name: "my-sandbox",
-                    projectId: "project-1",
-                    deleteOrphanSnapshots: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            name: "my-sandbox",
+            projectId: "project-1",
+            deleteOrphanSnapshots: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -222,10 +222,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteSessionSnapshot")
         let actual = try await client.sandboxes.deleteSessionSnapshot(
-                    snapshotId: "snap_1234567890123456789012345678",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            snapshotId: "snap_1234567890123456789012345678",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -233,11 +233,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("extendSessionTimeout")
         let actual = try await client.sandboxes.extendSessionTimeout(
-                    sessionId: "sbx_abc123",
-                    duration: 300000,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            sessionId: "sbx_abc123",
+            duration: 300_000,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -245,12 +245,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("forkDrive")
         let actual = try await client.sandboxes.forkDrive(
-                    name: "workspace",
-                    name2: "workspace-fork",
-                    projectId: "prj_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            name: "workspace",
+            name2: "workspace-fork",
+            projectId: "prj_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -258,11 +258,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDrive")
         let actual = try await client.sandboxes.getDrive(
-                    nameOrId: "workspace",
-                    projectId: "prj_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            nameOrId: "workspace",
+            projectId: "prj_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -270,12 +270,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getNamedSandbox")
         let actual = try await client.sandboxes.getNamed(
-                    name: "my-sandbox",
-                    projectId: "prj_abc123",
-                    resume: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            name: "my-sandbox",
+            projectId: "prj_abc123",
+            resume: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -283,13 +283,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOrCreateDrive")
         let actual = try await client.sandboxes.getOrCreateDrive(
-                    name: "workspace",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    projectId: "prj_abc123",
-                    maxSizeBytes: 1,
-                    region: example.argument("region")
-                )
+            name: "workspace",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            projectId: "prj_abc123",
+            maxSizeBytes: 1,
+            region: example.argument("region")
+        )
         try example.expect(actual)
     }
 
@@ -297,10 +297,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSession")
         let actual = try await client.sandboxes.getSession(
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -308,12 +308,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSessionCommand")
         let actual = try await client.sandboxes.getSessionCommand(
-                    sessionId: "sbx_abc123",
-                    cmdId: "cmd_abc123",
-                    wait: example.argument("wait"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            sessionId: "sbx_abc123",
+            cmdId: "cmd_abc123",
+            wait: example.argument("wait"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -321,11 +321,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSessionCommandLogs")
         var events = try await client.sandboxes.getSessionCommandLogs(
-                    sessionId: "sbx_abc123",
-                    cmdId: "cmd_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                ).makeAsyncIterator()
+            sessionId: "sbx_abc123",
+            cmdId: "cmd_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -335,10 +335,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSessionSnapshot")
         let actual = try await client.sandboxes.getSessionSnapshot(
-                    snapshotId: "snap_1234567890123456789012345678",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            snapshotId: "snap_1234567890123456789012345678",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -346,12 +346,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("killSessionCommand")
         let actual = try await client.sandboxes.killSessionCommand(
-                    cmdId: "cmd_abc123",
-                    sessionId: "sbx_abc123",
-                    signal: 15,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            cmdId: "cmd_abc123",
+            sessionId: "sbx_abc123",
+            signal: 15,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -359,17 +359,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDrives")
         let actual = try await client.sandboxes.listDrives(
-                    options: SandboxesMethods.ListDrivesOptions(
-                        projectId: "prj_abc123",
-                        limit: 20,
-                        cursor: "cursor",
-                        sortBy: example.argument("sortBy"),
-                        namePrefix: "Example Name",
-                        sortOrder: example.argument("sortOrder"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: SandboxesMethods.ListDrivesOptions(
+                projectId: "prj_abc123",
+                limit: 20,
+                cursor: "cursor",
+                sortBy: example.argument("sortBy"),
+                namePrefix: "Example Name",
+                sortOrder: example.argument("sortOrder"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -377,19 +377,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listNamedSandboxes")
         let actual = try await client.sandboxes.listNamed(
-                    options: SandboxesMethods.ListNamedSandboxesOptions(
-                        project: "prj_abc123",
-                        limit: 20,
-                        sortBy: example.argument("sortBy"),
-                        namePrefix: "Example Name",
-                        cursor: "cursor",
-                        sortOrder: example.argument("sortOrder"),
-                        status: example.argument("status"),
-                        tags: example.argument("tags"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: SandboxesMethods.ListNamedSandboxesOptions(
+                project: "prj_abc123",
+                limit: 20,
+                sortBy: example.argument("sortBy"),
+                namePrefix: "Example Name",
+                cursor: "cursor",
+                sortOrder: example.argument("sortOrder"),
+                status: example.argument("status"),
+                tags: example.argument("tags"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -397,10 +397,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSessionCommands")
         let actual = try await client.sandboxes.listSessionCommands(
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -408,14 +408,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSessions")
         let actual = try await client.sandboxes.listSessions(
-                    project: "prj_abc123",
-                    name: "my-sandbox",
-                    limit: 20,
-                    cursor: "cursor",
-                    sortOrder: example.argument("sortOrder"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            project: "prj_abc123",
+            name: "my-sandbox",
+            limit: 20,
+            cursor: "cursor",
+            sortOrder: example.argument("sortOrder"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -423,26 +423,26 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSessionSnapshots")
         let actual = try await client.sandboxes.listSessionSnapshots(
-                    project: "prj_abc123",
-                    name: "my-sandbox",
-                    limit: 20,
-                    cursor: "cursor",
-                    sortOrder: example.argument("sortOrder"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            project: "prj_abc123",
+            name: "my-sandbox",
+            limit: 20,
+            cursor: "cursor",
+            sortOrder: example.argument("sortOrder"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testReadSessionFile() async throws {
         let client = try mockClient()
         let actual = try await client.sandboxes.readSessionFile(
-                    sessionId: "sbx_abc123",
-                    path: "dist/agent-output.md",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    cwd: "/home/vercel-sandbox"
-                )
+            sessionId: "sbx_abc123",
+            path: "dist/agent-output.md",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            cwd: "/home/vercel-sandbox"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -450,22 +450,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("runSessionCommand")
         let actual = try await client.sandboxes.runSessionCommand(
-                    options: SandboxesMethods.RunSessionCommandOptions(
-                        sessionId: "sbx_abc123",
-                        cmdId: "cmd_abc123",
-                        command: "npm",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        args: ["install", "--save", "lodash"],
-                        cwd: "/home/vercel-sandbox",
-                        env: example.argument("env"),
-                        sudo: false,
-                        wait: false,
-                        logs: false,
-                        timeout: 30000,
-                        attachStdin: false
-                    )
-                )
+            options: SandboxesMethods.RunSessionCommandOptions(
+                sessionId: "sbx_abc123",
+                cmdId: "cmd_abc123",
+                command: "npm",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                args: ["install", "--save", "lodash"],
+                cwd: "/home/vercel-sandbox",
+                env: example.argument("env"),
+                sudo: false,
+                wait: false,
+                logs: false,
+                timeout: 30000,
+                attachStdin: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -473,22 +473,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("runSessionCommand", "runSessionCommandStream")
         var events = try await client.sandboxes.runSessionCommandStream(
-                    options: SandboxesMethods.RunSessionCommandStreamOptions(
-                        sessionId: "sbx_abc123",
-                        cmdId: "cmd_abc123",
-                        command: "npm",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        args: ["install", "--save", "lodash"],
-                        cwd: "/home/vercel-sandbox",
-                        env: example.argument("env"),
-                        sudo: false,
-                        wait: false,
-                        logs: false,
-                        timeout: 30000,
-                        attachStdin: false
-                    )
-                ).makeAsyncIterator()
+            options: SandboxesMethods.RunSessionCommandStreamOptions(
+                sessionId: "sbx_abc123",
+                cmdId: "cmd_abc123",
+                command: "npm",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                args: ["install", "--save", "lodash"],
+                cwd: "/home/vercel-sandbox",
+                env: example.argument("env"),
+                sudo: false,
+                wait: false,
+                logs: false,
+                timeout: 30000,
+                attachStdin: false
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -498,10 +498,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("stopSession")
         let actual = try await client.sandboxes.stopSession(
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -509,29 +509,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSandbox")
         let actual = try await client.sandboxes.update(
-                    options: SandboxesMethods.UpdateSandboxOptions(
-                        name: "my-sandbox",
-                        projectId: "project-1",
-                        resume: false,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        resources: example.argument("resources"),
-                        runtime: example.argument("runtime"),
-                        timeout: 300000,
-                        persistent: false,
-                        snapshotExpiration: example.argument("snapshotExpiration"),
-                        keepLastSnapshots: example.argument("keepLastSnapshots"),
-                        networkPolicy: example.argument("networkPolicy"),
-                        region: example.argument("region"),
-                        failoverRegions: example.argument("failoverRegions"),
-                        mounts: example.argument("mounts"),
-                        networkId: example.argument("networkId"),
-                        env: example.argument("env"),
-                        ports: [3000, 4000],
-                        currentSnapshotId: "currentSnapshot-1",
-                        tags: example.argument("tags")
-                    )
-                )
+            options: SandboxesMethods.UpdateSandboxOptions(
+                name: "my-sandbox",
+                projectId: "project-1",
+                resume: false,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                resources: example.argument("resources"),
+                runtime: example.argument("runtime"),
+                timeout: 300_000,
+                persistent: false,
+                snapshotExpiration: example.argument("snapshotExpiration"),
+                keepLastSnapshots: example.argument("keepLastSnapshots"),
+                networkPolicy: example.argument("networkPolicy"),
+                region: example.argument("region"),
+                failoverRegions: example.argument("failoverRegions"),
+                mounts: example.argument("mounts"),
+                networkId: example.argument("networkId"),
+                env: example.argument("env"),
+                ports: [3000, 4000],
+                currentSnapshotId: "currentSnapshot-1",
+                tags: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -539,11 +539,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSessionNetworkPolicy")
         let actual = try await client.sandboxes.updateSessionNetworkPolicy(
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    body: example.argument("body")
-                )
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -551,14 +551,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("writeSessionCommandStdin")
         let actual = try await client.sandboxes.writeSessionCommandStdin(
-                    cmdId: "cmd_abc123",
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    data: "aGVsbG8K",
-                    offset: 0,
-                    close: false
-                )
+            cmdId: "cmd_abc123",
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            data: "aGVsbG8K",
+            offset: 0,
+            close: false
+        )
         try example.expect(actual)
     }
 
@@ -566,11 +566,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("writeSessionFiles")
         let actual = try await client.sandboxes.writeSessionFiles(
-                    sessionId: "sbx_abc123",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    xCwd: "/home/vercel-sandbox"
-                )
+            sessionId: "sbx_abc123",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            xCwd: "/home/vercel-sandbox"
+        )
         try example.expect(actual)
     }
 }

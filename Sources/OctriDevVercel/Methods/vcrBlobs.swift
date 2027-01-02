@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Checks whether a blob exists in a Docker repository. Docker clients use this check before pushing a layer to
     /// avoid uploading content that is already present. Supply the repository components and the blob's
     /// content-addressable `digest`.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - digest: Content-addressable digest (algorithm:hex).
-    public static func headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+    static func headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -50,7 +50,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/blobs/",
-                sdkPathParameter("digest", digest)
+                sdkPathParameter("digest", digest),
             ].joined(),
             config: config,
             decoder: .empty,

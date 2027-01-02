@@ -9,7 +9,7 @@ import Foundation
 
 public enum TeamsMethods {}
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Retrieves information about the specified team, including its billing plan, creation details, and team
     /// configuration. Use the team identifier to select the team; you can also supply its slug as request context.
     ///
@@ -17,7 +17,7 @@ extension TeamsMethods {
     ///
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
-    public static func getTeams(
+    static func getTeams(
         config: ClientConfig,
         teamId: String,
         slug: String? = nil,
@@ -29,7 +29,8 @@ extension TeamsMethods {
             config: config,
             query: [
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getTeams", options: requestOptions)
+            ], decoder: .json, operationId: "getTeams", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

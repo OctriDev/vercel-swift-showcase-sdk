@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Extends the maximum execution time of a running session. Supply the additional duration in milliseconds; the
     /// session must be active, and the resulting timeout cannot exceed your account's maximum allowed limit.
     ///
@@ -20,7 +20,7 @@ extension SandboxesMethods {
     ///     timeout. Must be at least 1000ms (1 second).
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func extendSessionTimeout(
+    static func extendSessionTimeout(
         config: ClientConfig,
         sessionId: String,
         duration: Double,
@@ -39,7 +39,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "extendSessionTimeout", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "extendSessionTimeout", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -49,6 +50,6 @@ struct ExtendSessionTimeoutRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.duration, forKey: SdkCodingKey("duration"))
+        try keyedContainer.encode(duration, forKey: SdkCodingKey("duration"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnvironmentMethods {
+public extension EnvironmentMethods {
     /// Retrieves the decrypted value and metadata for a shared environment variable. Supply its `id` and, when needed,
     /// `teamId` or `slug` to select the team context. The response includes whether the value is decrypted and the
     /// projects and custom environments associated with it.
@@ -19,7 +19,7 @@ extension EnvironmentMethods {
     ///     value.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSharedEnvVar(
+    static func getSharedEnvVar(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension EnvironmentMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getSharedEnvVar", options: requestOptions)
+            ], decoder: .json, operationId: "getSharedEnvVar", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -48,7 +49,7 @@ extension EnvironmentMethods {
     ///     project.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func unlinkSharedEnvVariable(
+    static func unlinkSharedEnvVariable(
         config: ClientConfig,
         id: String,
         projectId: String,
@@ -63,7 +64,8 @@ extension EnvironmentMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "unlinkSharedEnvVariable", options: requestOptions)
+            ], decoder: .json, operationId: "unlinkSharedEnvVariable", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

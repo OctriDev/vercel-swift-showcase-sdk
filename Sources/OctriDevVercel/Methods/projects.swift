@@ -9,8 +9,8 @@ import Foundation
 
 public enum ProjectsMethods {}
 
-extension ProjectsMethods {
-    public struct ListProjectsOptions: Codable, Sendable {
+public extension ProjectsMethods {
+    struct ListProjectsOptions: Codable, Sendable {
         public var from: String?
         public var since: Double?
         public var until: Double?
@@ -107,7 +107,7 @@ extension ProjectsMethods {
     ///     SKIP_NAMESPACE_QUEUE includes projects without a configuration set.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listProjects(
+    static func listProjects(
         config: ClientConfig,
         options: ListProjectsOptions,
         requestOptions: RequestOptions? = nil
@@ -140,7 +140,8 @@ extension ProjectsMethods {
                 SdkQueryParameter("buildQueueConfiguration", value: options.buildQueueConfiguration),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listProjects", options: requestOptions)
+            ], decoder: .json, operationId: "listProjects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

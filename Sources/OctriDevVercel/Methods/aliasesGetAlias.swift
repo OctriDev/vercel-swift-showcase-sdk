@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AliasesMethods {
+public extension AliasesMethods {
     /// Retrieves an alias by its hostname or alias ID. Use `projectId` to restrict the result to an alias assigned to a
     /// specific project, or use `since` and `until` to filter by creation time.
     ///
@@ -23,7 +23,7 @@ extension AliasesMethods {
     ///     timestamp
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getAlias(
+    static func getAlias(
         config: ClientConfig,
         idOrAlias: String,
         from: Double? = nil,
@@ -45,7 +45,8 @@ extension AliasesMethods {
                 SdkQueryParameter("until", value: until),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getAlias", options: requestOptions)
+            ], decoder: .json, operationId: "getAlias", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

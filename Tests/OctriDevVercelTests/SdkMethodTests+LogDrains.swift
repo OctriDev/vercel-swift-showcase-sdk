@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createConfigurableLogDrain")
         let actual = try await client.logDrains.createConfigurable(
-                    options: LogDrainsMethods.CreateConfigurableLogDrainOptions(
-                        deliveryFormat: example.argument("deliveryFormat"),
-                        url: "https://example.com",
-                        sources: example.argument("sources"),
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        headers: example.argument("headers"),
-                        projectIds: ["a"],
-                        environments: example.argument("environments"),
-                        secret: "secret",
-                        samplingRate: 0.01,
-                        name: "Example Name"
-                    )
-                )
+            options: LogDrainsMethods.CreateConfigurableLogDrainOptions(
+                deliveryFormat: example.argument("deliveryFormat"),
+                url: "https://example.com",
+                sources: example.argument("sources"),
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                headers: example.argument("headers"),
+                projectIds: ["a"],
+                environments: example.argument("environments"),
+                secret: "secret",
+                samplingRate: 0.01,
+                name: "Example Name"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,48 +31,48 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createLogDrain")
         let actual = try await client.logDrains.create(
-                    options: LogDrainsMethods.CreateLogDrainOptions(
-                        name: "My first log drain",
-                        url: "https://example.com/log-drain",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug",
-                        projectIds: ["a"],
-                        secret: "a1Xsfd325fXcs",
-                        deliveryFormat: example.argument("deliveryFormat"),
-                        sources: example.argument("sources"),
-                        headers: example.argument("headers"),
-                        environments: example.argument("environments")
-                    )
-                )
+            options: LogDrainsMethods.CreateLogDrainOptions(
+                name: "My first log drain",
+                url: "https://example.com/log-drain",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug",
+                projectIds: ["a"],
+                secret: "a1Xsfd325fXcs",
+                deliveryFormat: example.argument("deliveryFormat"),
+                sources: example.argument("sources"),
+                headers: example.argument("headers"),
+                environments: example.argument("environments")
+            )
+        )
         try example.expect(actual)
     }
 
     func testDeleteConfigurableLogDrain() async throws {
         let client = try mockClient()
         _ = try await client.logDrains.deleteConfigurable(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteIntegrationLogDrain() async throws {
         let client = try mockClient()
         _ = try await client.logDrains.deleteIntegration(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testGetConfigurableLogDrain() async throws {
         let client = try mockClient()
         let example = try MethodExample("getConfigurableLogDrain")
         let actual = try await client.logDrains.getConfigurable(
-                    id: "id-1",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            id: "id-1",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -80,9 +80,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getIntegrationLogDrains")
         let actual = try await client.logDrains.getIntegration(
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -90,12 +90,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listLogDrains")
         let actual = try await client.logDrains.list(
-                    projectId: "a",
-                    projectIdOrName: "Example Name",
-                    includeMetadata: false,
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            projectId: "a",
+            projectIdOrName: "Example Name",
+            includeMetadata: false,
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

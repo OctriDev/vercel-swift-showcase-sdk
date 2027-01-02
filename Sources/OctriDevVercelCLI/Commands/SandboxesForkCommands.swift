@@ -25,7 +25,7 @@ enum SandboxesForkCommands: CommandGroup {
                 "--persistent",
                 "--snapshot-expiration",
                 "--keep-last-snapshots",
-                "--tags"
+                "--tags",
             ],
             run: runCreateSandboxesByNameForkV2
         ),
@@ -48,7 +48,7 @@ enum SandboxesForkCommands: CommandGroup {
                 "--persistent",
                 "--snapshot-expiration",
                 "--keep-last-snapshots",
-                "--tags"
+                "--tags",
             ],
             run: runCreateSandboxesByNameForkV3
         ),

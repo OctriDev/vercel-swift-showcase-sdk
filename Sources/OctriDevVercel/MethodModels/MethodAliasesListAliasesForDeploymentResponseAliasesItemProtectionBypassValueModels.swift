@@ -23,7 +23,6 @@ public indirect enum ListAliasesForDeploymentResponseAliasesItemProtectionBypass
 }
 
 extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -43,11 +42,14 @@ extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue: Coda
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink(value): try container.encode(value)
-        case let .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser(value): try container.encode(value)
+        case let .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink(value): try container
+            .encode(value)
+        case let .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser(value): try container
+            .encode(value)
         case let .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride(value):
             try container.encode(value)
-        case let .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite(value): try container.encode(value)
+        case let .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite(value): try container
+            .encode(value)
         }
     }
 }
@@ -56,19 +58,19 @@ extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink.self,
-            as: Self.listAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink
+            as: listAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink
         )
         closest.offer(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser.self,
-            as: Self.listAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser
+            as: listAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser
         )
         closest.offer(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride.self,
-            as: Self.listAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride
+            as: listAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride
         )
         closest.offer(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite.self,
-            as: Self.listAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite
+            as: listAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite
         )
     }
 }
@@ -78,22 +80,22 @@ extension ListAliasesForDeploymentResponseAliasesItemProtectionBypassValue {
         if let value = try? container.decode(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink.self
         ) {
-            return             .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink(value)
+            return .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueShareableLink(value)
         }
         if let value = try? container.decode(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser.self
         ) {
-            return             .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser(value)
+            return .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueUser(value)
         }
         if let value = try? container.decode(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride.self
         ) {
-            return             .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride(value)
+            return .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueAliasProtectionOverride(value)
         }
         if let value = try? container.decode(
             ListAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite.self
         ) {
-            return             .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite(value)
+            return .listAliasesForDeploymentResponseAliasesItemProtectionBypassValueEmailInvite(value)
         }
         return nil
     }

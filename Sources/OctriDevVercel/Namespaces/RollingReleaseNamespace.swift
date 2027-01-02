@@ -24,7 +24,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRollingReleaseBillingStatusResponse {
-        return try await RollingReleaseMethods.getRollingReleaseBillingStatus(
+        try await RollingReleaseMethods.getRollingReleaseBillingStatus(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -44,7 +44,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRollingReleaseConfigResponse {
-        return try await RollingReleaseMethods.getRollingReleaseConfig(
+        try await RollingReleaseMethods.getRollingReleaseConfig(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -67,7 +67,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteRollingReleaseConfigResponse {
-        return try await RollingReleaseMethods.deleteRollingReleaseConfig(
+        try await RollingReleaseMethods.deleteRollingReleaseConfig(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -93,7 +93,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateRollingReleaseConfigResponse {
-        return try await RollingReleaseMethods.updateRollingReleaseConfig(
+        try await RollingReleaseMethods.updateRollingReleaseConfig(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -115,7 +115,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRollingReleaseResponse {
-        return try await RollingReleaseMethods.getRollingRelease(
+        try await RollingReleaseMethods.getRollingRelease(
             config: config,
             idOrName: idOrName,
             state: state,
@@ -139,7 +139,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApproveRollingReleaseStageResponse {
-        return try await RollingReleaseMethods.approveRollingReleaseStage(
+        try await RollingReleaseMethods.approveRollingReleaseStage(
             config: config,
             idOrName: idOrName,
             nextStageIndex: nextStageIndex,
@@ -163,7 +163,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StartRollingReleaseResponse {
-        return try await RollingReleaseMethods.startRollingRelease(
+        try await RollingReleaseMethods.startRollingRelease(
             config: config,
             idOrName: idOrName,
             canaryDeploymentId: canaryDeploymentId,
@@ -185,7 +185,7 @@ public final class RollingReleaseNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompleteRollingReleaseResponse {
-        return try await RollingReleaseMethods.completeRollingRelease(
+        try await RollingReleaseMethods.completeRollingRelease(
             config: config,
             idOrName: idOrName,
             canaryDeploymentId: canaryDeploymentId,

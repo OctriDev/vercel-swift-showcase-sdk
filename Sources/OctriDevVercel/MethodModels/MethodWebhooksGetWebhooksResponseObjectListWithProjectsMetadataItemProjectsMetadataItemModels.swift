@@ -33,13 +33,13 @@ public struct GetWebhooksResponseObjectListWithItemProjectsMetadataItemProjectsM
     }
 }
 
-extension GetWebhooksResponseObjectListWithItemProjectsMetadataItemProjectsMetadataItem {
-    public init(from decoder: Decoder) throws {
+public extension GetWebhooksResponseObjectListWithItemProjectsMetadataItemProjectsMetadataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.latestDeployment = try container.sdkDecodeIfPresent(.latestDeployment)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        latestDeployment = try container.sdkDecodeIfPresent(.latestDeployment)
     }
 }
 
@@ -180,17 +180,17 @@ public struct GetWebhookResponse: Codable, Sendable {
     }
 }
 
-extension GetWebhookResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetWebhookResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
-        self.projectIds = try container.sdkDecodeIfPresent(.projectIds)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        events = try container.sdkDecodeRequired(.events)
+        id = try container.sdkDecodeRequired(.id)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
+        alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
+        projectIds = try container.sdkDecodeIfPresent(.projectIds)
     }
 }
 
@@ -377,18 +377,18 @@ public struct CreateWebhookResponse: Codable, Sendable {
     }
 }
 
-extension CreateWebhookResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateWebhookResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.events = try container.sdkDecodeRequired(.events)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.secret = try container.sdkDecodeRequired(.secret)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
-        self.projectIds = try container.sdkDecodeIfPresent(.projectIds)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        events = try container.sdkDecodeRequired(.events)
+        id = try container.sdkDecodeRequired(.id)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        secret = try container.sdkDecodeRequired(.secret)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        url = try container.sdkDecodeRequired(.url)
+        alertRuleIds = try container.sdkDecodeIfPresent(.alertRuleIds)
+        projectIds = try container.sdkDecodeIfPresent(.projectIds)
     }
 }
 

@@ -19,7 +19,6 @@ public indirect enum BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionI
 }
 
 extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfiguration: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,13 +38,21 @@ extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfig
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity(value):
+        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity(
+            value
+        ):
             try container.encode(value)
-        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity(value):
+        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity(
+            value
+        ):
             try container.encode(value)
-        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity(value):
+        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity(
+            value
+        ):
             try container.encode(value)
-        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity(value):
+        case let .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -55,19 +62,19 @@ extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfig
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity.self,
-            as: Self.buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity
+            as: buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity
         )
         closest.offer(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity.self,
-            as: Self.buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity
+            as: buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity
         )
         closest.offer(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity.self,
-            as: Self.buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity
+            as: buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity
         )
         closest.offer(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity.self,
-            as: Self.buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity
+            as: buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity
         )
     }
 }
@@ -77,22 +84,30 @@ extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfig
         if let value = try? container.decode(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity.self
         ) {
-            return             .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity(value)
+            return .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantity(
+                value
+            )
         }
         if let value = try? container.decode(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity.self
         ) {
-            return             .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity(value)
+            return .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantity(
+                value
+            )
         }
         if let value = try? container.decode(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity.self
         ) {
-            return             .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity(value)
+            return .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationDecreasePlanItemQuantity(
+                value
+            )
         }
         if let value = try? container.decode(
             BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity.self
         ) {
-            return             .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity(value)
+            return .buyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationAdjustPlanItemQuantity(
+                value
+            )
         }
         return nil
     }
@@ -111,10 +126,10 @@ public struct BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationSub
     }
 }
 
-extension BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationSubscriptionOutput {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationSubscriptionOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.planChangeId = try container.sdkDecodeIfPresent(.planChangeId)
+        planChangeId = try container.sdkDecodeIfPresent(.planChangeId)
     }
 }
 
@@ -141,12 +156,12 @@ public struct BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentCo
     }
 }
 
-extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOptions {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.productAlias = try container.sdkDecodeRequired(.productAlias)
-        self.quantity = try container.sdkDecodeRequired(.quantity)
-        self.resourceIds = try container.sdkDecodeIfPresent(.resourceIds)
+        productAlias = try container.sdkDecodeRequired(.productAlias)
+        quantity = try container.sdkDecodeRequired(.quantity)
+        resourceIds = try container.sdkDecodeIfPresent(.resourceIds)
     }
 }
 
@@ -169,11 +184,11 @@ public struct BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentOr
     }
 }
 
-extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentOrbUpdateAsync {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentOrbUpdateAsync {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.status = try container.sdkDecodeRequired(.status)
+        mode = try container.sdkDecodeRequired(.mode)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 
@@ -197,32 +212,34 @@ public struct BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrb
         self.options = options
         self.output = output
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionIntentType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionIntentType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionIntent {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionIntent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeRequired(.options)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionIntentType.allCases.map(\.rawValue)
-            )
+        options = try container.sdkDecodeRequired(.options)
+        output = try container.sdkDecodeRequired(.output)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionIntentType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
 public typealias BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesList =
     [
-    BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesItem
-]
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesItem
+    ]
 
 /// Output returned after configuring an OrbSubscriptionIntent.
 public struct BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantityOutput: Codable,
@@ -263,19 +280,19 @@ public struct BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentCo
         case referenceBillingPeriod
     }
 
-    public init(effectiveBehavior:
-            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationIncreasePlanQuantityOutputEffectiveBehavior,
-            orbPriceId: String,
-            pricingSource: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationIncreasePlanQuantityOutputPricingSource,
-            productId: String,
-            changedResources: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesList? =
-                nil,
-            customerTimezone: String? = nil,
-            metadata: [String: String]? = nil,
-            pendingSubscriptionChangeId: String? = nil,
-            referenceBillingPeriod:
-            BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputReferenceBillingPeriod? =
-                nil) {
+    public init(
+        effectiveBehavior: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationIncreasePlanQuantityOutputEffectiveBehavior,
+        orbPriceId: String,
+        pricingSource: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationIncreasePlanQuantityOutputPricingSource,
+        productId: String,
+        changedResources: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesList? =
+            nil,
+        customerTimezone: String? = nil,
+        metadata: [String: String]? = nil,
+        pendingSubscriptionChangeId: String? = nil,
+        referenceBillingPeriod: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputReferenceBillingPeriod? =
+            nil
+    ) {
         self.effectiveBehavior = effectiveBehavior
         self.orbPriceId = orbPriceId
         self.pricingSource = pricingSource
@@ -288,18 +305,18 @@ public struct BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentCo
     }
 }
 
-extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantityOutput {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationIncreasePlanItemQuantityOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effectiveBehavior = try container.sdkDecodeRequired(.effectiveBehavior)
-        self.orbPriceId = try container.sdkDecodeRequired(.orbPriceId)
-        self.pricingSource = try container.sdkDecodeRequired(.pricingSource)
-        self.productId = try container.sdkDecodeRequired(.productId)
-        self.changedResources = try container.sdkDecodeIfPresent(.changedResources)
-        self.customerTimezone = try container.sdkDecodeIfPresent(.customerTimezone)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.pendingSubscriptionChangeId = try container.sdkDecodeIfPresent(.pendingSubscriptionChangeId)
-        self.referenceBillingPeriod = try container.sdkDecodeIfPresent(.referenceBillingPeriod)
+        effectiveBehavior = try container.sdkDecodeRequired(.effectiveBehavior)
+        orbPriceId = try container.sdkDecodeRequired(.orbPriceId)
+        pricingSource = try container.sdkDecodeRequired(.pricingSource)
+        productId = try container.sdkDecodeRequired(.productId)
+        changedResources = try container.sdkDecodeIfPresent(.changedResources)
+        customerTimezone = try container.sdkDecodeIfPresent(.customerTimezone)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        pendingSubscriptionChangeId = try container.sdkDecodeIfPresent(.pendingSubscriptionChangeId)
+        referenceBillingPeriod = try container.sdkDecodeIfPresent(.referenceBillingPeriod)
     }
 }
 
@@ -323,32 +340,32 @@ public struct BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationDom
         self.options = options
         self.output = output
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationDomainNameType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationDomainNameType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationDomainName {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationDomainName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeRequired(.options)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationDomainNameType.allCases.map(\.rawValue)
-            )
+        options = try container.sdkDecodeRequired(.options)
+        output = try container.sdkDecodeIfPresent(.output)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationDomainNameType.allCases.map(\.rawValue)
+        )
     }
 }
 
 public typealias BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesList =
     [
-    BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesItem
-]
+        BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesItem
+    ]
 
 /// Output returned after configuring an OrbSubscriptionIntent.
 public struct BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOutput: Codable,
@@ -394,39 +411,38 @@ public struct BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentCo
         orbPriceId: String,
         pricingSource: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanQuantityOutputPricingSource,
         productId: String,
-        changedResources:
-                BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesList? =
-                    nil,
-                customerTimezone: String? = nil,
-                metadata: [String: String]? = nil,
-                pendingSubscriptionChangeId: String? = nil,
-                referenceBillingPeriod:
-                BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputReferenceBillingPeriod? =
-                    nil) {
-            self.effectiveBehavior = effectiveBehavior
-            self.orbPriceId = orbPriceId
-            self.pricingSource = pricingSource
-            self.productId = productId
-            self.changedResources = changedResources
-            self.customerTimezone = customerTimezone
-            self.metadata = metadata
-            self.pendingSubscriptionChangeId = pendingSubscriptionChangeId
-            self.referenceBillingPeriod = referenceBillingPeriod
-        }
+        changedResources: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputChangedResourcesList? =
+            nil,
+        customerTimezone: String? = nil,
+        metadata: [String: String]? = nil,
+        pendingSubscriptionChangeId: String? = nil,
+        referenceBillingPeriod: BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionConfigurationSetPlanQuantityOutputReferenceBillingPeriod? =
+            nil
+    ) {
+        self.effectiveBehavior = effectiveBehavior
+        self.orbPriceId = orbPriceId
+        self.pricingSource = pricingSource
+        self.productId = productId
+        self.changedResources = changedResources
+        self.customerTimezone = customerTimezone
+        self.metadata = metadata
+        self.pendingSubscriptionChangeId = pendingSubscriptionChangeId
+        self.referenceBillingPeriod = referenceBillingPeriod
+    }
 }
 
-extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOutput {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithOrbSubscriptionIntentOrbSubscriptionIntentConfigurationSetPlanItemQuantityOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effectiveBehavior = try container.sdkDecodeRequired(.effectiveBehavior)
-        self.orbPriceId = try container.sdkDecodeRequired(.orbPriceId)
-        self.pricingSource = try container.sdkDecodeRequired(.pricingSource)
-        self.productId = try container.sdkDecodeRequired(.productId)
-        self.changedResources = try container.sdkDecodeIfPresent(.changedResources)
-        self.customerTimezone = try container.sdkDecodeIfPresent(.customerTimezone)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.pendingSubscriptionChangeId = try container.sdkDecodeIfPresent(.pendingSubscriptionChangeId)
-        self.referenceBillingPeriod = try container.sdkDecodeIfPresent(.referenceBillingPeriod)
+        effectiveBehavior = try container.sdkDecodeRequired(.effectiveBehavior)
+        orbPriceId = try container.sdkDecodeRequired(.orbPriceId)
+        pricingSource = try container.sdkDecodeRequired(.pricingSource)
+        productId = try container.sdkDecodeRequired(.productId)
+        changedResources = try container.sdkDecodeIfPresent(.changedResources)
+        customerTimezone = try container.sdkDecodeIfPresent(.customerTimezone)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        pendingSubscriptionChangeId = try container.sdkDecodeIfPresent(.pendingSubscriptionChangeId)
+        referenceBillingPeriod = try container.sdkDecodeIfPresent(.referenceBillingPeriod)
     }
 }
 
@@ -442,10 +458,10 @@ public struct BuyCreditsResponseWithOrbSubscriptionIntent: Codable, Sendable {
     }
 }
 
-extension BuyCreditsResponseWithOrbSubscriptionIntent {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseWithOrbSubscriptionIntent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.orbSubscriptionIntent = try container.sdkDecodeRequired(.orbSubscriptionIntent)
+        orbSubscriptionIntent = try container.sdkDecodeRequired(.orbSubscriptionIntent)
     }
 }
 
@@ -455,7 +471,6 @@ public indirect enum BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigura
 }
 
 extension BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbPlanChangeOptionsEffectiveDate: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -530,16 +545,16 @@ public struct BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlan
     }
 }
 
-extension BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsResponseOrbSubscriptionIntentOrbSubscriptionIncreasePlanQuantityOutputChangedResourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.productAlias = try container.sdkDecodeRequired(.productAlias)
-        self.productId = try container.sdkDecodeRequired(.productId)
-        self.quantity = try container.sdkDecodeRequired(.quantity)
-        self.addedResourceIds = try container.sdkDecodeIfPresent(.addedResourceIds)
-        self.effectiveAt = try container.sdkDecodeIfPresent(.effectiveAt)
-        self.removedResourceIds = try container.sdkDecodeIfPresent(.removedResourceIds)
-        self.resourceIds = try container.sdkDecodeIfPresent(.resourceIds)
+        productAlias = try container.sdkDecodeRequired(.productAlias)
+        productId = try container.sdkDecodeRequired(.productId)
+        quantity = try container.sdkDecodeRequired(.quantity)
+        addedResourceIds = try container.sdkDecodeIfPresent(.addedResourceIds)
+        effectiveAt = try container.sdkDecodeIfPresent(.effectiveAt)
+        removedResourceIds = try container.sdkDecodeIfPresent(.removedResourceIds)
+        resourceIds = try container.sdkDecodeIfPresent(.resourceIds)
     }
 }
 
@@ -549,10 +564,10 @@ public typealias BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfiguration
 
 public typealias BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionOptionsRemovePricesList =
     [
-    BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionOptionsRemovePricesItem
-]
+        BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionOptionsRemovePricesItem
+    ]
 
 public typealias BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionOptionsReplacePricesList =
     [
-    BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionOptionsReplacePricesItem
-]
+        BuyCreditsResponseWithPurchaseIntentPurchaseIntentConfigurationOrbSubscriptionOptionsReplacePricesItem
+    ]

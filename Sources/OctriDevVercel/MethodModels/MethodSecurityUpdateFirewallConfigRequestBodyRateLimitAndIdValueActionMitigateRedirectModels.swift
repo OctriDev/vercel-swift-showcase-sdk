@@ -15,13 +15,13 @@ public indirect enum UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitA
 }
 
 extension UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirect: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
             UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject.self
         ) {
-            self = .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject(value)
+            self =
+                .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject(value)
             return
         }
         if let value = try? container.decode(String.self) {
@@ -34,7 +34,9 @@ extension UpdateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueAc
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject(value):
+        case let .updateFirewallConfigRequestBodyWithActionMitigateRateLimitAndIdValueActionMitigateRedirectObject(
+            value
+        ):
             try container.encode(value)
         case let .stringValue(value): try container.encode(value)
         }
@@ -51,7 +53,6 @@ public indirect enum GetFirewallConfigResponseRulesetsObjectMapValueLogHeaders: 
 }
 
 extension GetFirewallConfigResponseRulesetsObjectMapValueLogHeaders: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {
@@ -112,14 +113,14 @@ public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseManaged
     }
 }
 
-extension CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesTrafficSources {
-    public init(from decoder: Decoder) throws {
+public extension CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesTrafficSources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        active = try container.sdkDecodeRequired(.active)
+        action = try container.sdkDecodeIfPresent(.action)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -177,20 +178,20 @@ public struct UpdateFirewallConfigRequestBodyManagedRulesUpdateValueActionMitiga
     }
 }
 
-extension UpdateFirewallConfigRequestBodyManagedRulesUpdateValueActionMitigate {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFirewallConfigRequestBodyManagedRulesUpdateValueActionMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
-        self.bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
-        self.logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
+        action = try container.sdkDecodeRequired(.action)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        actionDuration = try container.sdkDecodeIfPresent(.actionDuration)
+        bypassSystem = try container.sdkDecodeIfPresent(.bypassSystem)
+        logHeaders = try container.sdkDecodeIfPresent(.logHeaders)
     }
 }
 
-extension UpdateFirewallConfigRequestBodyManagedRulesUpdateValueActionMitigate {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateFirewallConfigRequestBodyManagedRulesUpdateValueActionMitigate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(action, forKey: .action)
         try container.encodeIfPresent(rateLimit, forKey: .rateLimit)
@@ -269,19 +270,19 @@ public struct CreateSecurityFirewallConfigByConfigVersionActivateResponseCrs: Co
     }
 }
 
-extension CreateSecurityFirewallConfigByConfigVersionActivateResponseCrs {
-    public init(from decoder: Decoder) throws {
+public extension CreateSecurityFirewallConfigByConfigVersionActivateResponseCrs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gen = try container.sdkDecodeRequired(.gen)
-        self.java = try container.sdkDecodeRequired(.java)
-        self.lfi = try container.sdkDecodeRequired(.lfi)
-        self.ma = try container.sdkDecodeRequired(.ma)
-        self.php = try container.sdkDecodeRequired(.php)
-        self.rce = try container.sdkDecodeRequired(.rce)
-        self.rfi = try container.sdkDecodeRequired(.rfi)
-        self.sd = try container.sdkDecodeRequired(.sd)
-        self.sf = try container.sdkDecodeRequired(.sf)
-        self.sqli = try container.sdkDecodeRequired(.sqli)
-        self.xss = try container.sdkDecodeRequired(.xss)
+        gen = try container.sdkDecodeRequired(.gen)
+        java = try container.sdkDecodeRequired(.java)
+        lfi = try container.sdkDecodeRequired(.lfi)
+        ma = try container.sdkDecodeRequired(.ma)
+        php = try container.sdkDecodeRequired(.php)
+        rce = try container.sdkDecodeRequired(.rce)
+        rfi = try container.sdkDecodeRequired(.rfi)
+        sd = try container.sdkDecodeRequired(.sd)
+        sf = try container.sdkDecodeRequired(.sf)
+        sqli = try container.sdkDecodeRequired(.sqli)
+        xss = try container.sdkDecodeRequired(.xss)
     }
 }

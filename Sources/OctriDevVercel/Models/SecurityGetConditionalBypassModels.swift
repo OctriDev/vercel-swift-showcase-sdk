@@ -9,7 +9,6 @@ public indirect enum GetConditionalBypassResponse: Sendable {
 }
 
 extension GetConditionalBypassResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension GetConditionalBypassResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetConditionalBypassResponseWithOnlyResult.self,
-            as: Self.getConditionalBypassResponseWithOnlyResult
+            as: getConditionalBypassResponseWithOnlyResult
         )
         closest.offer(
             GetConditionalBypassResponseWithPagination.self,
-            as: Self.getConditionalBypassResponseWithPagination
+            as: getConditionalBypassResponseWithPagination
         )
     }
 }
@@ -53,12 +52,12 @@ extension GetConditionalBypassResponse {
         if let value = try? container.decode(
             GetConditionalBypassResponseWithOnlyResult.self
         ) {
-            return             .getConditionalBypassResponseWithOnlyResult(value)
+            return .getConditionalBypassResponseWithOnlyResult(value)
         }
         if let value = try? container.decode(
             GetConditionalBypassResponseWithPagination.self
         ) {
-            return             .getConditionalBypassResponseWithPagination(value)
+            return .getConditionalBypassResponseWithPagination(value)
         }
         return nil
     }
@@ -71,7 +70,6 @@ public indirect enum GetConditionalBypassResponseWithPaginationResultItemConditi
 }
 
 extension GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -146,14 +144,14 @@ public struct GetConditionalBypassResponseWithPaginationResultItemConditionGroup
     }
 }
 
-extension GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithPaginationResultItemConditionGroupItemConditionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.neg = try container.sdkDecodeIfPresent(.neg)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        op = try container.sdkDecodeRequired(.op)
+        type = try container.sdkDecodeRequired(.type)
+        key = try container.sdkDecodeIfPresent(.key)
+        neg = try container.sdkDecodeIfPresent(.neg)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -175,11 +173,11 @@ public struct GetConditionalBypassResponseWithPagination: Codable, Sendable {
     }
 }
 
-extension GetConditionalBypassResponseWithPagination {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
-        self.result = try container.sdkDecodeRequired(.result)
+        pagination = try container.sdkDecodeRequired(.pagination)
+        result = try container.sdkDecodeRequired(.result)
     }
 }
 
@@ -190,7 +188,6 @@ public indirect enum GetConditionalBypassResponseWithOnlyResultResultItemConditi
 }
 
 extension GetConditionalBypassResponseWithOnlyResultResultItemConditionsItemValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -247,10 +244,10 @@ public struct GetConditionalBypassResponseWithOnlyResult: Codable, Sendable {
     }
 }
 
-extension GetConditionalBypassResponseWithOnlyResult {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithOnlyResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
+        result = try container.sdkDecodeRequired(.result)
     }
 }
 
@@ -266,10 +263,10 @@ public struct GetConditionalBypassResponseWithPaginationPagination: Codable, Sen
     }
 }
 
-extension GetConditionalBypassResponseWithPaginationPagination {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithPaginationPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -303,14 +300,14 @@ public struct GetConditionalBypassResponseWithOnlyResultResultItemConditionsItem
     }
 }
 
-extension GetConditionalBypassResponseWithOnlyResultResultItemConditionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithOnlyResultResultItemConditionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.neg = try container.sdkDecodeIfPresent(.neg)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        op = try container.sdkDecodeRequired(.op)
+        type = try container.sdkDecodeRequired(.type)
+        key = try container.sdkDecodeIfPresent(.key)
+        neg = try container.sdkDecodeIfPresent(.neg)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -330,10 +327,10 @@ public struct GetConditionalBypassResponseWithOnlyResultResultItem: Codable, Sen
     }
 }
 
-extension GetConditionalBypassResponseWithOnlyResultResultItem {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithOnlyResultResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conditions = try container.sdkDecodeRequired(.conditions)
+        conditions = try container.sdkDecodeRequired(.conditions)
     }
 }
 
@@ -359,11 +356,11 @@ public struct GetConditionalBypassResponseWithPaginationResultItem: Codable, Sen
     }
 }
 
-extension GetConditionalBypassResponseWithPaginationResultItem {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithPaginationResultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
-        self.domain = try container.sdkDecodeRequired(.domain)
+        conditionGroup = try container.sdkDecodeRequired(.conditionGroup)
+        domain = try container.sdkDecodeRequired(.domain)
     }
 }
 
@@ -383,10 +380,10 @@ public struct GetConditionalBypassResponseWithPaginationResultItemConditionGroup
     }
 }
 
-extension GetConditionalBypassResponseWithPaginationResultItemConditionGroupItem {
-    public init(from decoder: Decoder) throws {
+public extension GetConditionalBypassResponseWithPaginationResultItemConditionGroupItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conditions = try container.sdkDecodeRequired(.conditions)
+        conditions = try container.sdkDecodeRequired(.conditions)
     }
 }
 

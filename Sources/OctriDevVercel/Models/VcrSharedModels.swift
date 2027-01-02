@@ -33,13 +33,13 @@ public struct VcrRepositoryPermission: Codable, Sendable {
     }
 }
 
-extension VcrRepositoryPermission {
-    public init(from decoder: Decoder) throws {
+public extension VcrRepositoryPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.teamSlug = try container.sdkDecodeRequired(.teamSlug)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        teamSlug = try container.sdkDecodeRequired(.teamSlug)
     }
 }
 
@@ -73,24 +73,24 @@ public struct VcrRepository: Codable, Sendable {
         case updatedAt
     }
 
-    public init(createdAt: String, id: String, name: String, projectId: String, `public`: Bool, updatedAt: String) {
+    public init(createdAt: String, id: String, name: String, projectId: String, public: Bool, updatedAt: String) {
         self.createdAt = createdAt
         self.id = id
         self.name = name
         self.projectId = projectId
-        self.`public` = `public`
+        self.public = `public`
         self.updatedAt = updatedAt
     }
 }
 
-extension VcrRepository {
-    public init(from decoder: Decoder) throws {
+public extension VcrRepository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        self.public = try container.sdkDecodeRequired(.public)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }

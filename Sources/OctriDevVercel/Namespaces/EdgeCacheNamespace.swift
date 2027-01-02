@@ -28,7 +28,7 @@ public final class EdgeCacheNamespace: Sendable {
         target: InvalidateByTagsRequestBodyTarget? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await EdgeCacheMethods.invalidateByTags(
+        try await EdgeCacheMethods.invalidateByTags(
             config: config,
             projectIdOrName: projectIdOrName,
             tags: tags,
@@ -58,7 +58,7 @@ public final class EdgeCacheNamespace: Sendable {
         target: DangerouslyDeleteByTagsRequestBodyTarget? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await EdgeCacheMethods.dangerouslyDeleteByTags(
+        try await EdgeCacheMethods.dangerouslyDeleteByTags(
             config: config,
             projectIdOrName: projectIdOrName,
             tags: tags,
@@ -84,7 +84,7 @@ public final class EdgeCacheNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await EdgeCacheMethods.invalidateBySrcImages(
+        try await EdgeCacheMethods.invalidateBySrcImages(
             config: config,
             projectIdOrName: projectIdOrName,
             srcImages: srcImages,
@@ -113,7 +113,7 @@ public final class EdgeCacheNamespace: Sendable {
         revalidationDeadlineSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await EdgeCacheMethods.dangerouslyDeleteBySrcImages(
+        try await EdgeCacheMethods.dangerouslyDeleteBySrcImages(
             config: config,
             projectIdOrName: projectIdOrName,
             srcImages: srcImages,

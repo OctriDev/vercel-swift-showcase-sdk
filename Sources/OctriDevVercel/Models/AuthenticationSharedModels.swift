@@ -9,7 +9,6 @@ public indirect enum AuthTokenScopesItem: Sendable {
 }
 
 extension AuthTokenScopesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,15 +36,19 @@ extension AuthTokenScopesItem: Codable {
 
 extension AuthTokenScopesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(AuthTokenScopesItemUser.self, as: Self.authTokenScopesItemUser)
-        closest.offer(AuthTokenScopesItemTeam.self, as: Self.authTokenScopesItemTeam)
+        closest.offer(AuthTokenScopesItemUser.self, as: authTokenScopesItemUser)
+        closest.offer(AuthTokenScopesItemTeam.self, as: authTokenScopesItemTeam)
     }
 }
 
 extension AuthTokenScopesItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(AuthTokenScopesItemUser.self) { return .authTokenScopesItemUser(value) }
-        if let value = try? container.decode(AuthTokenScopesItemTeam.self) { return .authTokenScopesItemTeam(value) }
+        if let value = try? container.decode(AuthTokenScopesItemUser.self) {
+            return .authTokenScopesItemUser(value)
+        }
+        if let value = try? container.decode(AuthTokenScopesItemTeam.self) {
+            return .authTokenScopesItemTeam(value)
+        }
         return nil
     }
 }
@@ -78,19 +81,19 @@ public struct AuthTokenScopesItemUser: Codable, Sendable {
         self.expiresAt = expiresAt
         self.origin = origin
         self.sudo = sudo
-            try sdkValidateRawEnum("type", self.type, AuthTokenScopesItemUserType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AuthTokenScopesItemUserType.allCases.map(\.rawValue))
     }
 }
 
-extension AuthTokenScopesItemUser {
-    public init(from decoder: Decoder) throws {
+public extension AuthTokenScopesItemUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.origin = try container.sdkDecodeIfPresent(.origin)
-        self.sudo = try container.sdkDecodeIfPresent(.sudo)
-            try sdkValidateRawEnum("type", self.type, AuthTokenScopesItemUserType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        type = try container.sdkDecodeRequired(.type)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        origin = try container.sdkDecodeIfPresent(.origin)
+        sudo = try container.sdkDecodeIfPresent(.sudo)
+        try sdkValidateRawEnum("type", type, AuthTokenScopesItemUserType.allCases.map(\.rawValue))
     }
 }
 
@@ -180,22 +183,22 @@ public struct AuthToken: Codable, Sendable {
     }
 }
 
-extension AuthToken {
-    public init(from decoder: Decoder) throws {
+public extension AuthToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeAt = try container.sdkDecodeRequired(.activeAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.leakedAt = try container.sdkDecodeIfPresent(.leakedAt)
-        self.leakedUrl = try container.sdkDecodeIfPresent(.leakedUrl)
-        self.origin = try container.sdkDecodeIfPresent(.origin)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.suffix = try container.sdkDecodeIfPresent(.suffix)
+        activeAt = try container.sdkDecodeRequired(.activeAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        leakedAt = try container.sdkDecodeIfPresent(.leakedAt)
+        leakedUrl = try container.sdkDecodeIfPresent(.leakedUrl)
+        origin = try container.sdkDecodeIfPresent(.origin)
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        suffix = try container.sdkDecodeIfPresent(.suffix)
     }
 }
 
@@ -227,19 +230,19 @@ public struct AuthTokenScopesItemTeam: Codable, Sendable {
         self.type = type
         self.expiresAt = expiresAt
         self.origin = origin
-            try sdkValidateRawEnum("type", self.type, AuthTokenScopesItemTeamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AuthTokenScopesItemTeamType.allCases.map(\.rawValue))
     }
 }
 
-extension AuthTokenScopesItemTeam {
-    public init(from decoder: Decoder) throws {
+public extension AuthTokenScopesItemTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.origin = try container.sdkDecodeIfPresent(.origin)
-            try sdkValidateRawEnum("type", self.type, AuthTokenScopesItemTeamType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        type = try container.sdkDecodeRequired(.type)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        origin = try container.sdkDecodeIfPresent(.origin)
+        try sdkValidateRawEnum("type", type, AuthTokenScopesItemTeamType.allCases.map(\.rawValue))
     }
 }
 
@@ -262,12 +265,12 @@ public struct AuthTokenScopesItemUserSudo: Codable, Sendable {
     }
 }
 
-extension AuthTokenScopesItemUserSudo {
-    public init(from decoder: Decoder) throws {
+public extension AuthTokenScopesItemUserSudo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        origin = try container.sdkDecodeRequired(.origin)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
     }
 }
 

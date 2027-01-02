@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
+public extension DeploymentsMethods {
     /// Lists the source file tree for a deployment. Use `id` to identify the deployment; a file tree is available when
     /// the deployment was created with the Vercel CLI or directly through the API using the `files` key. Each entry
     /// describes a file or directory, with child entries included for directories.
@@ -20,7 +20,7 @@ extension DeploymentsMethods {
     ///   - id: The unique deployment identifier
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listDeploymentFiles(
+    static func listDeploymentFiles(
         config: ClientConfig,
         id: String,
         teamId: String? = nil,
@@ -34,7 +34,8 @@ extension DeploymentsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listDeploymentFiles", options: requestOptions)
+            ], decoder: .json, operationId: "listDeploymentFiles", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -47,7 +48,7 @@ extension DeploymentsMethods {
     ///   - path: Path to the file to fetch (only for Git deployments)
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDeploymentFileContents(
+    static func getDeploymentFileContents(
         config: ClientConfig,
         id: String,
         fileId: String,
@@ -64,7 +65,8 @@ extension DeploymentsMethods {
                 SdkQueryParameter("path", value: path),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "getDeploymentFileContents", options: requestOptions)
+            ], decoder: .empty, operationId: "getDeploymentFileContents", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

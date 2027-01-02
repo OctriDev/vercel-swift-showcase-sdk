@@ -10,28 +10,28 @@ import Foundation
 // The body flag that switches an operation's response to a stream: the stream
 // method sends it, the plain method drops it (its decoder cannot read events).
 
-internal struct SdkStreamSelector {
+struct SdkStreamSelector {
     let name: String
     let value: JSONValue
     let streaming: Bool
 }
 
-internal let sdkStreamSelectors: [String: SdkStreamSelector] = [:]
+let sdkStreamSelectors: [String: SdkStreamSelector] = [:]
 
 // The 2xx body field that marks a failed call, per operation, and the field
 // carrying its error code.
 
-internal struct SdkErrorEnvelope {
+struct SdkErrorEnvelope {
     let field: String
     let equals: JSONValue
     let code: String
 }
 
-internal let sdkErrorEnvelopes: [String: SdkErrorEnvelope] = [:]
+let sdkErrorEnvelopes: [String: SdkErrorEnvelope] = [:]
 
 /// A 2xx JSON body decoded into `T`. An error envelope that reports a failed
 /// call is an SdkApiError, and a body that does not fit `T` an SdkResponseDecodeError.
-internal func sdkDecodeResponse<T: Decodable>(_: T.Type, _ raw: SdkRawResponse, operationId: String) throws -> T {
+func sdkDecodeResponse<T: Decodable>(_: T.Type, _ raw: SdkRawResponse, operationId: String) throws -> T {
     try sdkRaiseErrorEnvelope(raw, operationId: operationId)
     return try sdkDecodeBody(
         raw.body,
@@ -44,7 +44,7 @@ internal func sdkDecodeResponse<T: Decodable>(_: T.Type, _ raw: SdkRawResponse, 
 }
 
 /// A 2xx body in the form the operation answers with.
-internal func sdkDecodeReply<T: Decodable>(
+func sdkDecodeReply<T: Decodable>(
     _ raw: SdkRawResponse, as decoder: SdkResponseDecoder, operationId: String
 ) throws -> T {
     let reply: Any?
@@ -65,11 +65,13 @@ internal func sdkDecodeReply<T: Decodable>(
 }
 
 /// Fails a 2xx response whose error envelope reports a failed call.
-internal func sdkRaiseErrorEnvelope(_ raw: SdkRawResponse, operationId: String) throws {
+func sdkRaiseErrorEnvelope(_ raw: SdkRawResponse, operationId: String) throws {
     guard let envelope = sdkErrorEnvelopes[operationId],
           case let .object(fields)? = try? sdkJsonDecoder().decode(JSONValue.self, from: raw.body),
           fields[envelope.field] == envelope.equals
-    else { return }
+    else {
+        return
+    }
     var code: String?
     if case let .string(value)? = fields[envelope.code] {
         code = value
@@ -84,7 +86,9 @@ internal func sdkRaiseErrorEnvelope(_ raw: SdkRawResponse, operationId: String) 
 /// string that way; anything else (a JSON object such a stream often carries,
 /// or bare text) is the data exactly as sent.
 func sdkSseText(_ data: String) -> String {
-    guard data.count >= 2, data.hasPrefix("\""), data.hasSuffix("\"") else { return data }
+    guard data.count >= 2, data.hasPrefix("\""), data.hasSuffix("\"") else {
+        return data
+    }
     return (try? JSONDecoder().decode(String.self, from: Data(data.utf8))) ?? data
 }
 
@@ -114,7 +118,9 @@ func sdkDecodeBody<T>(
 func sdkWithStreamSelector(_ data: Data, operationId: String, contentType: String) throws -> Data {
     guard let selector = sdkStreamSelectors[operationId], contentType.contains("json"),
           case var .object(fields) = try sdkJsonDecoder().decode(JSONValue.self, from: data)
-    else { return data }
+    else {
+        return data
+    }
     if selector.streaming {
         fields[selector.name] = selector.value
     } else if fields[selector.name] == selector.value {
@@ -125,7 +131,9 @@ func sdkWithStreamSelector(_ data: Data, operationId: String, contentType: Strin
 
 /// The multipart form of `sdkWithStreamSelector`, over the parts a method built.
 public func sdkSelectStreamPart(_ parts: inout [SdkMultipartField], operationId: String) {
-    guard let selector = sdkStreamSelectors[operationId] else { return }
+    guard let selector = sdkStreamSelectors[operationId] else {
+        return
+    }
     let text: String = switch selector.value {
     case let .string(value): value
     case let .bool(value): String(value)

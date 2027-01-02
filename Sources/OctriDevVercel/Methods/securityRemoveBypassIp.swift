@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
-    public struct RemoveBypassIpOptions: Codable, Sendable {
+public extension SecurityMethods {
+    struct RemoveBypassIpOptions: Codable, Sendable {
         public var projectId: String
         public var teamId: String?
         public var slug: String?
@@ -47,7 +47,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func removeBypassIp(
+    static func removeBypassIp(
         config: ClientConfig,
         options: RemoveBypassIpOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,8 @@ extension SecurityMethods {
                 SdkQueryParameter("projectId", value: options.projectId),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "removeBypassIp", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "removeBypassIp", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -83,7 +84,7 @@ extension SecurityMethods {
     ///
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
-    public static func getConditionalBypass(
+    static func getConditionalBypass(
         config: ClientConfig,
         projectId: String,
         slug: String? = nil,
@@ -93,11 +94,11 @@ extension SecurityMethods {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConditionalBypassResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateLength("offset", offset, max: 512)
         }
 
@@ -112,7 +113,8 @@ extension SecurityMethods {
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("offset", value: offset),
                 SdkQueryParameter("teamId", value: teamId),
-            ], decoder: .json, operationId: "getConditionalBypass", options: requestOptions)
+            ], decoder: .json, operationId: "getConditionalBypass", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -126,18 +128,18 @@ struct RemoveBypassIpRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.domain, forKey: SdkCodingKey("domain"))
-        try keyedContainer.encodeIfPresent(self.projectScope, forKey: SdkCodingKey("projectScope"))
-        try keyedContainer.encodeIfPresent(self.sourceIp, forKey: SdkCodingKey("sourceIp"))
-        try keyedContainer.encodeIfPresent(self.allSources, forKey: SdkCodingKey("allSources"))
-        try keyedContainer.encodeIfPresent(self.note, forKey: SdkCodingKey("note"))
+        try keyedContainer.encodeIfPresent(domain, forKey: SdkCodingKey("domain"))
+        try keyedContainer.encodeIfPresent(projectScope, forKey: SdkCodingKey("projectScope"))
+        try keyedContainer.encodeIfPresent(sourceIp, forKey: SdkCodingKey("sourceIp"))
+        try keyedContainer.encodeIfPresent(allSources, forKey: SdkCodingKey("allSources"))
+        try keyedContainer.encodeIfPresent(note, forKey: SdkCodingKey("note"))
     }
 
     init(options: SecurityMethods.RemoveBypassIpOptions) {
-        self.domain = options.domain
-        self.projectScope = options.projectScope
-        self.sourceIp = options.sourceIp
-        self.allSources = options.allSources
-        self.note = options.note
+        domain = options.domain
+        projectScope = options.projectScope
+        sourceIp = options.sourceIp
+        allSources = options.allSources
+        note = options.note
     }
 }

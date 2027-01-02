@@ -42,7 +42,8 @@ extension AliasesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "assignAlias", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "assignAlias", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -56,8 +57,8 @@ extension AliasesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.alias, forKey: SdkCodingKey("alias"))
-            try keyedContainer.encodeIfPresent(self.redirect, forKey: SdkCodingKey("redirect"))
+            try keyedContainer.encodeIfPresent(alias, forKey: SdkCodingKey("alias"))
+            try keyedContainer.encodeIfPresent(redirect, forKey: SdkCodingKey("redirect"))
         }
     }
 }

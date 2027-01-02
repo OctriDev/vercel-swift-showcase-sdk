@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAccessGroup")
         let actual = try await client.accessGroups.create(
-                    name: "My access group",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    projects: example.argument("projects"),
-                    membersToAdd: ["usr_1a2b3c4d5e6f7g8h9i0j", "usr_2b3c4d5e6f7g8h9i0j1k"]
-                )
+            name: "My access group",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            projects: example.argument("projects"),
+            membersToAdd: ["usr_1a2b3c4d5e6f7g8h9i0j", "usr_2b3c4d5e6f7g8h9i0j1k"]
+        )
         try example.expect(actual)
     }
 
@@ -23,45 +23,45 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAccessGroupProject")
         let actual = try await client.accessGroups.createProject(
-                    accessGroupIdOrName: "Example Name",
-                    projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
-                    role: example.argument("role"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            accessGroupIdOrName: "Example Name",
+            projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
+            role: example.argument("role"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
     func testDeleteAccessGroup() async throws {
         let client = try mockClient()
         _ = try await client.accessGroups.delete(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testDeleteAccessGroupProject() async throws {
         let client = try mockClient()
         _ = try await client.accessGroups.deleteProject(
-                    accessGroupIdOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
-                    projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            accessGroupIdOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
+            projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
     }
 
     func testListAccessGroupMembers() async throws {
         let client = try mockClient()
         let example = try MethodExample("listAccessGroupMembers")
         let actual = try await client.accessGroups.listMembers(
-                    idOrName: "ag_pavWOn1iLObbXLRiwVvzmPrTWyTf",
-                    limit: 20,
-                    next: "next",
-                    search: "search",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "ag_pavWOn1iLObbXLRiwVvzmPrTWyTf",
+            limit: 20,
+            next: "next",
+            search: "search",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -69,12 +69,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAccessGroupProjects")
         let actual = try await client.accessGroups.listProjects(
-                    idOrName: "ag_pavWOn1iLObbXLRiwVvzmPrTWyTf",
-                    limit: 20,
-                    next: "next",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "ag_pavWOn1iLObbXLRiwVvzmPrTWyTf",
+            limit: 20,
+            next: "next",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -82,17 +82,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAccessGroups")
         let actual = try await client.accessGroups.list(
-                    options: AccessGroupsMethods.ListAccessGroupsOptions(
-                        projectId: "prj_pavWOn1iLObbx3RowVvzmPrTWyTf",
-                        search: "example",
-                        membersLimit: 20,
-                        projectsLimit: 20,
-                        limit: 20,
-                        next: "next",
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: AccessGroupsMethods.ListAccessGroupsOptions(
+                projectId: "prj_pavWOn1iLObbx3RowVvzmPrTWyTf",
+                search: "example",
+                membersLimit: 20,
+                projectsLimit: 20,
+                limit: 20,
+                next: "next",
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -100,10 +100,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("readAccessGroup")
         let actual = try await client.accessGroups.read(
-                    idOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            idOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -111,11 +111,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("readAccessGroupProject")
         let actual = try await client.accessGroups.readProject(
-                    accessGroupIdOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
-                    projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            accessGroupIdOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
+            projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 
@@ -123,14 +123,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAccessGroup")
         let actual = try await client.accessGroups.update(
-                    idOrName: "Example Name",
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug",
-                    name: "My access group",
-                    projects: example.argument("projects"),
-                    membersToAdd: ["usr_1a2b3c4d5e6f7g8h9i0j", "usr_2b3c4d5e6f7g8h9i0j1k"],
-                    membersToRemove: ["usr_1a2b3c4d5e6f7g8h9i0j", "usr_2b3c4d5e6f7g8h9i0j1k"]
-                )
+            idOrName: "Example Name",
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug",
+            name: "My access group",
+            projects: example.argument("projects"),
+            membersToAdd: ["usr_1a2b3c4d5e6f7g8h9i0j", "usr_2b3c4d5e6f7g8h9i0j1k"],
+            membersToRemove: ["usr_1a2b3c4d5e6f7g8h9i0j", "usr_2b3c4d5e6f7g8h9i0j1k"]
+        )
         try example.expect(actual)
     }
 
@@ -138,12 +138,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAccessGroupProject")
         let actual = try await client.accessGroups.updateProject(
-                    accessGroupIdOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
-                    projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
-                    role: example.argument("role"),
-                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                    slug: "my-team-url-slug"
-                )
+            accessGroupIdOrName: "ag_1a2b3c4d5e6f7g8h9i0j",
+            projectId: "prj_ndlgr43fadlPyCtREAqxxdyFK",
+            role: example.argument("role"),
+            teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+            slug: "my-team-url-slug"
+        )
         try example.expect(actual)
     }
 }

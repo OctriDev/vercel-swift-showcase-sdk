@@ -26,13 +26,13 @@ public struct AiGatewayBudgetListDefaultCoveredCounts: Codable, Sendable {
     }
 }
 
-extension AiGatewayBudgetListDefaultCoveredCounts {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayBudgetListDefaultCoveredCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKey = try container.sdkDecodeRequired(.apiKey)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.team = try container.sdkDecodeRequired(.team)
-        self.user = try container.sdkDecodeRequired(.user)
+        apiKey = try container.sdkDecodeRequired(.apiKey)
+        project = try container.sdkDecodeRequired(.project)
+        team = try container.sdkDecodeRequired(.team)
+        user = try container.sdkDecodeRequired(.user)
     }
 }
 
@@ -63,12 +63,12 @@ public struct AiGatewayBudgetList: Codable, Sendable, SdkResource {
     }
 }
 
-extension AiGatewayBudgetList {
-    public init(from decoder: Decoder) throws {
+public extension AiGatewayBudgetList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.budgets = try container.sdkDecodeRequired(.budgets)
-        self.defaultCoveredCounts = try container.sdkDecodeIfPresent(.defaultCoveredCounts)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        budgets = try container.sdkDecodeRequired(.budgets)
+        defaultCoveredCounts = try container.sdkDecodeIfPresent(.defaultCoveredCounts)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }
 

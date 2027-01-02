@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RollingReleaseMethods {
+public extension RollingReleaseMethods {
     /// Retrieves the project-level rolling release configuration template. Use this configuration to inspect the
     /// settings that will apply to future rolling releases; it does not describe an active rolling release.
     ///
@@ -18,7 +18,7 @@ extension RollingReleaseMethods {
     ///   - idOrName: Project ID or project name (URL-encoded)
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRollingReleaseConfig(
+    static func getRollingReleaseConfig(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -32,7 +32,8 @@ extension RollingReleaseMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRollingReleaseConfig", options: requestOptions)
+            ], decoder: .json, operationId: "getRollingReleaseConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension RollingReleaseMethods {
     ///   - idOrName: Project ID or project name (URL-encoded)
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteRollingReleaseConfig(
+    static func deleteRollingReleaseConfig(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -63,7 +64,8 @@ extension RollingReleaseMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteRollingReleaseConfig", options: requestOptions)
+            ], decoder: .json, operationId: "deleteRollingReleaseConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

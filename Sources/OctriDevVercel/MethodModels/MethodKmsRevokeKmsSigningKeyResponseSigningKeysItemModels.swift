@@ -83,23 +83,23 @@ public struct RevokeKmsSigningKeyResponseSigningKeysItem: Codable, Sendable {
     }
 }
 
-extension RevokeKmsSigningKeyResponseSigningKeysItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeKmsSigningKeyResponseSigningKeysItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.issuerId = try container.sdkDecodeRequired(.issuerId)
-        self.keyId = try container.sdkDecodeRequired(.keyId)
-        self.publicKeyFingerprint = try container.sdkDecodeRequired(.publicKeyFingerprint)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.activateAt = try container.sdkDecodeIfPresent(.activateAt)
-        self.activatedAt = try container.sdkDecodeIfPresent(.activatedAt)
-        self.certificatePem = try container.sdkDecodeIfPresent(.certificatePem)
-        self.importKeyId = try container.sdkDecodeIfPresent(.importKeyId)
-        self.publicKey = try container.sdkDecodeIfPresent(.publicKey)
-        self.publicKeyPem = try container.sdkDecodeIfPresent(.publicKeyPem)
-        self.revokeAt = try container.sdkDecodeIfPresent(.revokeAt)
+        algorithm = try container.sdkDecodeRequired(.algorithm)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        issuerId = try container.sdkDecodeRequired(.issuerId)
+        keyId = try container.sdkDecodeRequired(.keyId)
+        publicKeyFingerprint = try container.sdkDecodeRequired(.publicKeyFingerprint)
+        status = try container.sdkDecodeRequired(.status)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        activateAt = try container.sdkDecodeIfPresent(.activateAt)
+        activatedAt = try container.sdkDecodeIfPresent(.activatedAt)
+        certificatePem = try container.sdkDecodeIfPresent(.certificatePem)
+        importKeyId = try container.sdkDecodeIfPresent(.importKeyId)
+        publicKey = try container.sdkDecodeIfPresent(.publicKey)
+        publicKeyPem = try container.sdkDecodeIfPresent(.publicKeyPem)
+        revokeAt = try container.sdkDecodeIfPresent(.revokeAt)
     }
 }
 
@@ -119,7 +119,6 @@ public indirect enum CreateKmsSigningKeyRequestBodyRevokePreviousAt: Sendable {
 }
 
 extension CreateKmsSigningKeyRequestBodyRevokePreviousAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -196,16 +195,16 @@ public struct CreateKmsSigningKeyResponsePublicKey: Codable, Sendable {
     }
 }
 
-extension CreateKmsSigningKeyResponsePublicKey {
-    public init(from decoder: Decoder) throws {
+public extension CreateKmsSigningKeyResponsePublicKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alg = try container.sdkDecodeIfPresent(.alg)
-        self.keyOps = try container.sdkDecodeIfPresent(.keyOps)
-        self.kid = try container.sdkDecodeIfPresent(.kid)
-        self.kty = try container.sdkDecodeIfPresent(.kty)
-        self.use = try container.sdkDecodeIfPresent(.use)
-        self.x5c = try container.sdkDecodeIfPresent(.x5c)
-        self.x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
+        alg = try container.sdkDecodeIfPresent(.alg)
+        keyOps = try container.sdkDecodeIfPresent(.keyOps)
+        kid = try container.sdkDecodeIfPresent(.kid)
+        kty = try container.sdkDecodeIfPresent(.kty)
+        use = try container.sdkDecodeIfPresent(.use)
+        x5c = try container.sdkDecodeIfPresent(.x5c)
+        x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
     }
 }
 
@@ -263,20 +262,20 @@ public struct CreateKmsIssuerResponse: Codable, Sendable {
     }
 }
 
-extension CreateKmsIssuerResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateKmsIssuerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.policies = try container.sdkDecodeRequired(.policies)
-        self.signingKeys = try container.sdkDecodeRequired(.signingKeys)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.claimsSchema = try container.sdkDecodeIfPresent(.claimsSchema)
-        self.managedBy = try container.sdkDecodeIfPresent(.managedBy)
+        algorithm = try container.sdkDecodeRequired(.algorithm)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        origin = try container.sdkDecodeRequired(.origin)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        policies = try container.sdkDecodeRequired(.policies)
+        signingKeys = try container.sdkDecodeRequired(.signingKeys)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        claimsSchema = try container.sdkDecodeIfPresent(.claimsSchema)
+        managedBy = try container.sdkDecodeIfPresent(.managedBy)
     }
 }
 
@@ -359,20 +358,20 @@ public struct UpdateKmsIssuerResponse: Codable, Sendable {
     }
 }
 
-extension UpdateKmsIssuerResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateKmsIssuerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.policies = try container.sdkDecodeRequired(.policies)
-        self.signingKeys = try container.sdkDecodeRequired(.signingKeys)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.claimsSchema = try container.sdkDecodeIfPresent(.claimsSchema)
-        self.managedBy = try container.sdkDecodeIfPresent(.managedBy)
+        algorithm = try container.sdkDecodeRequired(.algorithm)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        origin = try container.sdkDecodeRequired(.origin)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        policies = try container.sdkDecodeRequired(.policies)
+        signingKeys = try container.sdkDecodeRequired(.signingKeys)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        claimsSchema = try container.sdkDecodeIfPresent(.claimsSchema)
+        managedBy = try container.sdkDecodeIfPresent(.managedBy)
     }
 }
 
@@ -477,23 +476,23 @@ public struct GetKmsIssuerResponseSigningKeysItem: Codable, Sendable {
     }
 }
 
-extension GetKmsIssuerResponseSigningKeysItem {
-    public init(from decoder: Decoder) throws {
+public extension GetKmsIssuerResponseSigningKeysItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.issuerId = try container.sdkDecodeRequired(.issuerId)
-        self.keyId = try container.sdkDecodeRequired(.keyId)
-        self.publicKeyFingerprint = try container.sdkDecodeRequired(.publicKeyFingerprint)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.activateAt = try container.sdkDecodeIfPresent(.activateAt)
-        self.activatedAt = try container.sdkDecodeIfPresent(.activatedAt)
-        self.certificatePem = try container.sdkDecodeIfPresent(.certificatePem)
-        self.importKeyId = try container.sdkDecodeIfPresent(.importKeyId)
-        self.publicKey = try container.sdkDecodeIfPresent(.publicKey)
-        self.publicKeyPem = try container.sdkDecodeIfPresent(.publicKeyPem)
-        self.revokeAt = try container.sdkDecodeIfPresent(.revokeAt)
+        algorithm = try container.sdkDecodeRequired(.algorithm)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        issuerId = try container.sdkDecodeRequired(.issuerId)
+        keyId = try container.sdkDecodeRequired(.keyId)
+        publicKeyFingerprint = try container.sdkDecodeRequired(.publicKeyFingerprint)
+        status = try container.sdkDecodeRequired(.status)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        activateAt = try container.sdkDecodeIfPresent(.activateAt)
+        activatedAt = try container.sdkDecodeIfPresent(.activatedAt)
+        certificatePem = try container.sdkDecodeIfPresent(.certificatePem)
+        importKeyId = try container.sdkDecodeIfPresent(.importKeyId)
+        publicKey = try container.sdkDecodeIfPresent(.publicKey)
+        publicKeyPem = try container.sdkDecodeIfPresent(.publicKeyPem)
+        revokeAt = try container.sdkDecodeIfPresent(.revokeAt)
     }
 }
 
@@ -583,22 +582,22 @@ public struct ActivateKmsSigningKeyResponse: Codable, Sendable {
     }
 }
 
-extension ActivateKmsSigningKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActivateKmsSigningKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.issuerId = try container.sdkDecodeRequired(.issuerId)
-        self.keyId = try container.sdkDecodeRequired(.keyId)
-        self.publicKeyFingerprint = try container.sdkDecodeRequired(.publicKeyFingerprint)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.activateAt = try container.sdkDecodeIfPresent(.activateAt)
-        self.activatedAt = try container.sdkDecodeIfPresent(.activatedAt)
-        self.certificatePem = try container.sdkDecodeIfPresent(.certificatePem)
-        self.importKeyId = try container.sdkDecodeIfPresent(.importKeyId)
-        self.publicKey = try container.sdkDecodeIfPresent(.publicKey)
-        self.publicKeyPem = try container.sdkDecodeIfPresent(.publicKeyPem)
-        self.revokeAt = try container.sdkDecodeIfPresent(.revokeAt)
+        algorithm = try container.sdkDecodeRequired(.algorithm)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        issuerId = try container.sdkDecodeRequired(.issuerId)
+        keyId = try container.sdkDecodeRequired(.keyId)
+        publicKeyFingerprint = try container.sdkDecodeRequired(.publicKeyFingerprint)
+        status = try container.sdkDecodeRequired(.status)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        activateAt = try container.sdkDecodeIfPresent(.activateAt)
+        activatedAt = try container.sdkDecodeIfPresent(.activatedAt)
+        certificatePem = try container.sdkDecodeIfPresent(.certificatePem)
+        importKeyId = try container.sdkDecodeIfPresent(.importKeyId)
+        publicKey = try container.sdkDecodeIfPresent(.publicKey)
+        publicKeyPem = try container.sdkDecodeIfPresent(.publicKeyPem)
+        revokeAt = try container.sdkDecodeIfPresent(.revokeAt)
     }
 }

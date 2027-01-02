@@ -31,13 +31,13 @@ public struct AuthUserFeatureBlocksSpeedInsightsFree: Codable, Sendable {
     }
 }
 
-extension AuthUserFeatureBlocksSpeedInsightsFree {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserFeatureBlocksSpeedInsightsFree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blockReason = try container.sdkDecodeRequired(.blockReason)
-        self.isCurrentlyBlocked = try container.sdkDecodeRequired(.isCurrentlyBlocked)
-        self.blockedFrom = try container.sdkDecodeIfPresent(.blockedFrom)
-        self.blockedUntil = try container.sdkDecodeIfPresent(.blockedUntil)
+        blockReason = try container.sdkDecodeRequired(.blockReason)
+        isCurrentlyBlocked = try container.sdkDecodeRequired(.isCurrentlyBlocked)
+        blockedFrom = try container.sdkDecodeIfPresent(.blockedFrom)
+        blockedUntil = try container.sdkDecodeIfPresent(.blockedUntil)
     }
 }
 
@@ -47,7 +47,6 @@ public indirect enum AuthUserImportFlowGitNamespaceId: Sendable {
 }
 
 extension AuthUserImportFlowGitNamespaceId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -98,11 +97,11 @@ public struct AuthUserDismissedToastsItemDismissalsItem: Codable, Sendable {
     }
 }
 
-extension AuthUserDismissedToastsItemDismissalsItem {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserDismissedToastsItemDismissalsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.scopeId = try container.sdkDecodeRequired(.scopeId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        scopeId = try container.sdkDecodeRequired(.scopeId)
     }
 }
 

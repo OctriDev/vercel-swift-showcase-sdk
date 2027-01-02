@@ -9,7 +9,6 @@ public indirect enum GetDrainResponse: Sendable {
 }
 
 extension GetDrainResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension GetDrainResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUri.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUri
+            as: getDrainResponseWithoutIntegrationConfigurationUri
         )
         closest.offer(
             GetDrainResponseWithIntegrationConfigurationUri.self,
-            as: Self.getDrainResponseWithIntegrationConfigurationUri
+            as: getDrainResponseWithIntegrationConfigurationUri
         )
     }
 }
@@ -53,12 +52,12 @@ extension GetDrainResponse {
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUri.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUri(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUri(value)
         }
         if let value = try? container.decode(
             GetDrainResponseWithIntegrationConfigurationUri.self
         ) {
-            return             .getDrainResponseWithIntegrationConfigurationUri(value)
+            return .getDrainResponseWithIntegrationConfigurationUri(value)
         }
         return nil
     }
@@ -77,10 +76,10 @@ public struct GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSec
     }
 }
 
-extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecretIntegrationSecret {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecretIntegrationSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
+        kind = try container.sdkDecodeRequired(.kind)
     }
 }
 
@@ -96,10 +95,10 @@ public struct GetDrainResponseWithIntegrationConfigurationUriDeliveryHttpSecretI
     }
 }
 
-extension GetDrainResponseWithIntegrationConfigurationUriDeliveryHttpSecretIntegrationSecret {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithIntegrationConfigurationUriDeliveryHttpSecretIntegrationSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
+        kind = try container.sdkDecodeRequired(.kind)
     }
 }
 
@@ -130,27 +129,27 @@ public struct GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttp: C
         self.headers = headers
         self.type = type
         self.secret = secret
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttp {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.headers = try container.sdkDecodeRequired(.headers)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpType.allCases.map(\.rawValue)
-            )
+        encoding = try container.sdkDecodeRequired(.encoding)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        headers = try container.sdkDecodeRequired(.headers)
+        type = try container.sdkDecodeRequired(.type)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -197,31 +196,31 @@ public struct GetDrainResponseWithIntegrationConfigurationUriDeliveryS3: Codable
         self.type = type
         self.objectAcl = objectAcl
         self.serverSideEncryption = serverSideEncryption
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithIntegrationConfigurationUriDeliveryS3Type.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainResponseWithIntegrationConfigurationUriDeliveryS3Type.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainResponseWithIntegrationConfigurationUriDeliveryS3 {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithIntegrationConfigurationUriDeliveryS3 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.compression = try container.sdkDecodeRequired(.compression)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.fileStructure = try container.sdkDecodeRequired(.fileStructure)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.roleArn = try container.sdkDecodeRequired(.roleArn)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
-        self.serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithIntegrationConfigurationUriDeliveryS3Type.allCases.map(\.rawValue)
-            )
+        compression = try container.sdkDecodeRequired(.compression)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        fileStructure = try container.sdkDecodeRequired(.fileStructure)
+        region = try container.sdkDecodeRequired(.region)
+        roleArn = try container.sdkDecodeRequired(.roleArn)
+        type = try container.sdkDecodeRequired(.type)
+        objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
+        serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainResponseWithIntegrationConfigurationUriDeliveryS3Type.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -235,7 +234,6 @@ public indirect enum GetDrainResponseWithoutIntegrationConfigurationUriSource: S
 }
 
 extension GetDrainResponseWithoutIntegrationConfigurationUriSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -256,7 +254,8 @@ extension GetDrainResponseWithoutIntegrationConfigurationUriSource: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .getDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(value): try container.encode(value)
-        case let .getDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value): try container.encode(value)
+        case let .getDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value): try container
+            .encode(value)
         }
     }
 }
@@ -265,11 +264,11 @@ extension GetDrainResponseWithoutIntegrationConfigurationUriSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed
+            as: getDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed
         )
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegration.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUriSourceIntegration
+            as: getDrainResponseWithoutIntegrationConfigurationUriSourceIntegration
         )
     }
 }
@@ -279,12 +278,12 @@ extension GetDrainResponseWithoutIntegrationConfigurationUriSource {
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUriSourceSelfServed(value)
         }
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegration.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUriSourceIntegration(value)
         }
         return nil
     }
@@ -305,24 +304,24 @@ public struct GetDrainResponseWithIntegrationConfigurationUriProjectAccessAll: C
     ) throws {
         self.access = access
         self.managedBy = managedBy
-            try sdkValidateRawEnum(
-                "access",
-                self.access,
-                GetDrainResponseWithIntegrationConfigurationUriProjectAccessAllAccess.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "access",
+            self.access,
+            GetDrainResponseWithIntegrationConfigurationUriProjectAccessAllAccess.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainResponseWithIntegrationConfigurationUriProjectAccessAll {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithIntegrationConfigurationUriProjectAccessAll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.access = try container.sdkDecodeRequired(.access)
-        self.managedBy = try container.sdkDecodeRequired(.managedBy)
-            try sdkValidateRawEnum(
-                "access",
-                self.access,
-                GetDrainResponseWithIntegrationConfigurationUriProjectAccessAllAccess.allCases.map(\.rawValue)
-            )
+        access = try container.sdkDecodeRequired(.access)
+        managedBy = try container.sdkDecodeRequired(.managedBy)
+        try sdkValidateRawEnum(
+            "access",
+            access,
+            GetDrainResponseWithIntegrationConfigurationUriProjectAccessAllAccess.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -345,7 +344,6 @@ public indirect enum GetDrainResponseWithoutIntegrationConfigurationUriDelivery:
 }
 
 extension GetDrainResponseWithoutIntegrationConfigurationUriDelivery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -367,7 +365,8 @@ extension GetDrainResponseWithoutIntegrationConfigurationUriDelivery: Codable {
         switch self {
         case let .getDrainResponseWithoutIntegrationConfigurationUriDeliveryHttp(value): try container.encode(value)
         case let .getDrainResponseWithoutIntegrationConfigurationUriDeliveryOtlphttp(value): try container.encode(value)
-        case let .getDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse(value): try container.encode(value)
+        case let .getDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse(value): try container
+            .encode(value)
         case let .getDrainResponseWithoutIntegrationConfigurationUriDeliveryS3(value): try container.encode(value)
         case let .getDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal(value): try container.encode(value)
         }
@@ -378,23 +377,23 @@ extension GetDrainResponseWithoutIntegrationConfigurationUriDelivery {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryHttp.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUriDeliveryHttp
+            as: getDrainResponseWithoutIntegrationConfigurationUriDeliveryHttp
         )
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryOtlphttp.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUriDeliveryOtlphttp
+            as: getDrainResponseWithoutIntegrationConfigurationUriDeliveryOtlphttp
         )
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse
+            as: getDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse
         )
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryS3.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUriDeliveryS3
+            as: getDrainResponseWithoutIntegrationConfigurationUriDeliveryS3
         )
         closest.offer(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal.self,
-            as: Self.getDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal
+            as: getDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal
         )
     }
 }
@@ -404,27 +403,27 @@ extension GetDrainResponseWithoutIntegrationConfigurationUriDelivery {
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryHttp.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUriDeliveryHttp(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUriDeliveryHttp(value)
         }
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryOtlphttp.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUriDeliveryOtlphttp(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUriDeliveryOtlphttp(value)
         }
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse(value)
         }
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryS3.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUriDeliveryS3(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUriDeliveryS3(value)
         }
         if let value = try? container.decode(
             GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal.self
         ) {
-            return             .getDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal(value)
+            return .getDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal(value)
         }
         return nil
     }
@@ -457,27 +456,27 @@ public struct GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegratio
         self.kind = kind
         self.externalResourceId = externalResourceId
         self.resourceId = resourceId
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegration {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKind.allCases.map(\.rawValue)
-            )
+        integrationConfigurationId = try container.sdkDecodeRequired(.integrationConfigurationId)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        kind = try container.sdkDecodeRequired(.kind)
+        externalResourceId = try container.sdkDecodeIfPresent(.externalResourceId)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            GetDrainResponseWithoutIntegrationConfigurationUriSourceIntegrationKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -500,25 +499,25 @@ public struct GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhou
         self.endpoint = endpoint
         self.table = table
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.table = try container.sdkDecodeRequired(.table)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouseType.allCases.map(\.rawValue)
-            )
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        table = try container.sdkDecodeRequired(.table)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainResponseWithoutIntegrationConfigurationUriDeliveryClickhouseType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -537,24 +536,24 @@ public struct GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal
     ) throws {
         self.target = target
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternalType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternalType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal {
-    public init(from decoder: Decoder) throws {
+public extension GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternalType.allCases.map(\.rawValue)
-            )
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetDrainResponseWithoutIntegrationConfigurationUriDeliveryInternalType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -566,7 +565,6 @@ public indirect enum GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlp
 }
 
 extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecret: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -586,7 +584,8 @@ extension GetDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecret:
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .getDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecretIntegrationSecret(value): try container.encode(value)
+        case let .getDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecretIntegrationSecret(value): try container
+            .encode(value)
         }
     }
 }

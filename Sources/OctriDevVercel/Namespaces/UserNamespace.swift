@@ -25,7 +25,7 @@ public final class UserNamespace: Sendable {
         options: UserMethods.ListUserEventsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUserEventsResponse {
-        return try await UserMethods.listUserEvents(config: config, options: options, requestOptions: requestOptions)
+        try await UserMethods.listUserEvents(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists user-facing event types and their descriptions, along with the event categories. Use `teamId` or `slug` to
@@ -38,7 +38,7 @@ public final class UserNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListEventTypesResponse {
-        return try await UserMethods.listEventTypes(
+        try await UserMethods.listEventTypes(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -51,7 +51,7 @@ public final class UserNamespace: Sendable {
     ///
     /// Retrieves information related to the currently authenticated User.
     public func getAuth(requestOptions: RequestOptions? = nil) async throws -> GetAuthUserResponse {
-        return try await UserMethods.getAuthUser(config: config, requestOptions: requestOptions)
+        try await UserMethods.getAuthUser(config: config, requestOptions: requestOptions)
     }
 
     /// Starts the authenticated user's account deletion process by sending a confirmation email. You must follow the
@@ -64,6 +64,6 @@ public final class UserNamespace: Sendable {
         reasons: [RequestDeleteRequestBodyReasonsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RequestDeleteResponse {
-        return try await UserMethods.requestDelete(config: config, reasons: reasons, requestOptions: requestOptions)
+        try await UserMethods.requestDelete(config: config, reasons: reasons, requestOptions: requestOptions)
     }
 }

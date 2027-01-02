@@ -22,7 +22,7 @@ enum VercelCiInvocationsCommands: CommandGroup {
                 "--limit",
                 "--cursor",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListVercelCiInvocations
         ),
@@ -98,7 +98,7 @@ enum VercelCiInvocationsCommands: CommandGroup {
                 "--job-definition-id",
                 "--run-attempt",
                 "--task-definition-id",
-                "--task-run-attempt"
+                "--task-run-attempt",
             ],
             optional: ["--follow", "--since", "--level", "--team-id", "--slug"],
             run: runGetVercelCiTaskRunLogs

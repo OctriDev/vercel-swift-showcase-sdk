@@ -22,11 +22,11 @@ public struct ConnectConnectorList: Codable, Sendable, SdkResource {
     }
 }
 
-extension ConnectConnectorList {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectors = try container.sdkDecodeRequired(.connectors)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
+        connectors = try container.sdkDecodeRequired(.connectors)
+        pagination = try container.sdkDecodeRequired(.pagination)
     }
 }
 

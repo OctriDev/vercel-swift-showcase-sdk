@@ -9,7 +9,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2B
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigMiddlewareMatcher: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -61,11 +60,11 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesV2RoutesIt
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHost {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveMissingItemHost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -81,10 +80,10 @@ public struct CancelDeploymentResponseRoutesItemWithCaseSensitiveTransformsItemW
     }
 }
 
-extension CancelDeploymentResponseRoutesItemWithCaseSensitiveTransformsItemWithTargetTarget {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseRoutesItemWithCaseSensitiveTransformsItemWithTargetTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
+        key = try container.sdkDecodeRequired(.key)
     }
 }
 
@@ -94,7 +93,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2H
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemHasItemHostValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -152,12 +150,12 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesBuilderCon
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunctionEntrypointsItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigScheduleFunctionEntrypointsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.entrypoint = try container.sdkDecodeRequired(.entrypoint)
-        self.scheduleNames = try container.sdkDecodeRequired(.scheduleNames)
-        self.sourceFile = try container.sdkDecodeRequired(.sourceFile)
+        entrypoint = try container.sdkDecodeRequired(.entrypoint)
+        scheduleNames = try container.sdkDecodeRequired(.scheduleNames)
+        sourceFile = try container.sdkDecodeRequired(.sourceFile)
     }
 }
 
@@ -167,7 +165,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2B
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2BuilderConfigIncludeFiles: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -204,7 +201,6 @@ public indirect enum CancelDeploymentResponseRoutesItemWithCaseSensitiveMissingI
 }
 
 extension CancelDeploymentResponseRoutesItemWithCaseSensitiveMissingItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -256,11 +252,11 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesV2RoutesIt
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveLocale {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesV2RoutesItemWithCaseSensitiveLocale {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cookie = try container.sdkDecodeIfPresent(.cookie)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        cookie = try container.sdkDecodeIfPresent(.cookie)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 
@@ -270,7 +266,6 @@ public indirect enum CancelDeploymentResponseRoutesItemWithCaseSensitiveTransfor
 }
 
 extension CancelDeploymentResponseRoutesItemWithCaseSensitiveTransformsItemWithTargetArgs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -315,23 +310,25 @@ public struct CancelDeploymentResponseServicesExperimentalServicesBuilderConfigF
         type: CancelDeploymentResponseServicesExperimentalServicesBuilderFunctionsExperimentalTriggersScheduleV1betaType
     ) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesBuilderFunctionsExperimentalTriggersScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CancelDeploymentResponseServicesExperimentalServicesBuilderFunctionsExperimentalTriggersScheduleV1betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CancelDeploymentResponseServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersScheduleV1beta {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesExperimentalServicesBuilderConfigFunctionsExperimentalTriggersScheduleV1beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesBuilderFunctionsExperimentalTriggersScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CancelDeploymentResponseServicesExperimentalServicesBuilderFunctionsExperimentalTriggersScheduleV1betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -341,7 +338,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2R
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -392,11 +388,11 @@ public struct CancelDeploymentResponseRoutesItemWithCaseSensitiveLocale: Codable
     }
 }
 
-extension CancelDeploymentResponseRoutesItemWithCaseSensitiveLocale {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseRoutesItemWithCaseSensitiveLocale {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cookie = try container.sdkDecodeIfPresent(.cookie)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        cookie = try container.sdkDecodeIfPresent(.cookie)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }
 
@@ -446,28 +442,30 @@ public struct CancelDeploymentResponseServicesExperimentalServicesV2BuilderConfi
         self.maxConcurrency = maxConcurrency
         self.maxDeliveries = maxDeliveries
         self.retryAfterSeconds = retryAfterSeconds
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV2betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV2betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CancelDeploymentResponseServicesExperimentalServicesV2BuilderConfigFunctionsExperimentalTriggersQueueV2beta {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesExperimentalServicesV2BuilderConfigFunctionsExperimentalTriggersQueueV2beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
-        self.retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV2betaType.allCases.map(\.rawValue)
-            )
+        topic = try container.sdkDecodeRequired(.topic)
+        type = try container.sdkDecodeRequired(.type)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
+        retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV2betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -521,28 +519,30 @@ public struct CancelDeploymentResponseServicesExperimentalServicesV2BuilderConfi
         self.maxConcurrency = maxConcurrency
         self.maxDeliveries = maxDeliveries
         self.retryAfterSeconds = retryAfterSeconds
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV1betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV1betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CancelDeploymentResponseServicesExperimentalServicesV2BuilderConfigFunctionsExperimentalTriggersQueueV1beta {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesExperimentalServicesV2BuilderConfigFunctionsExperimentalTriggersQueueV1beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consumer = try container.sdkDecodeRequired(.consumer)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
-        self.retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV1betaType.allCases.map(\.rawValue)
-            )
+        consumer = try container.sdkDecodeRequired(.consumer)
+        topic = try container.sdkDecodeRequired(.topic)
+        type = try container.sdkDecodeRequired(.type)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
+        retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CancelDeploymentResponseServicesExperimentalServicesV2ConfigFunctionsExperimentalTriggersQueueV1betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }

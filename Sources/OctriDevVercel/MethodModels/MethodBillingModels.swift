@@ -88,22 +88,22 @@ public struct ListContractCommitmentsResponse: Codable, Sendable {
     }
 }
 
-extension ListContractCommitmentsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListContractCommitmentsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billingCurrency = try container.sdkDecodeRequired(.billingCurrency)
-        self.contractCommitmentCategory = try container.sdkDecodeRequired(.contractCommitmentCategory)
-        self.contractCommitmentId = try container.sdkDecodeRequired(.contractCommitmentId)
-        self.contractCommitmentPeriodEnd = try container.sdkDecodeRequired(.contractCommitmentPeriodEnd)
-        self.contractCommitmentPeriodStart = try container.sdkDecodeRequired(.contractCommitmentPeriodStart)
-        self.contractCommitmentType = try container.sdkDecodeRequired(.contractCommitmentType)
-        self.contractCommitmentUnit = try container.sdkDecodeRequired(.contractCommitmentUnit)
-        self.contractId = try container.sdkDecodeRequired(.contractId)
-        self.contractPeriodEnd = try container.sdkDecodeRequired(.contractPeriodEnd)
-        self.contractPeriodStart = try container.sdkDecodeRequired(.contractPeriodStart)
-        self.contractCommitmentCost = try container.sdkDecodeIfPresent(.contractCommitmentCost)
-        self.contractCommitmentDescription = try container.sdkDecodeIfPresent(.contractCommitmentDescription)
-        self.contractCommitmentQuantity = try container.sdkDecodeIfPresent(.contractCommitmentQuantity)
+        billingCurrency = try container.sdkDecodeRequired(.billingCurrency)
+        contractCommitmentCategory = try container.sdkDecodeRequired(.contractCommitmentCategory)
+        contractCommitmentId = try container.sdkDecodeRequired(.contractCommitmentId)
+        contractCommitmentPeriodEnd = try container.sdkDecodeRequired(.contractCommitmentPeriodEnd)
+        contractCommitmentPeriodStart = try container.sdkDecodeRequired(.contractCommitmentPeriodStart)
+        contractCommitmentType = try container.sdkDecodeRequired(.contractCommitmentType)
+        contractCommitmentUnit = try container.sdkDecodeRequired(.contractCommitmentUnit)
+        contractId = try container.sdkDecodeRequired(.contractId)
+        contractPeriodEnd = try container.sdkDecodeRequired(.contractPeriodEnd)
+        contractPeriodStart = try container.sdkDecodeRequired(.contractPeriodStart)
+        contractCommitmentCost = try container.sdkDecodeIfPresent(.contractCommitmentCost)
+        contractCommitmentDescription = try container.sdkDecodeIfPresent(.contractCommitmentDescription)
+        contractCommitmentQuantity = try container.sdkDecodeIfPresent(.contractCommitmentQuantity)
     }
 }
 
@@ -140,33 +140,33 @@ public struct BuyCreditsRequestBodyItem: Codable, Sendable {
         self.type = type
         self.creditType = creditType
         self.amount = amount
-            try validateRange(
-                "amount",
-                Double(self.amount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "amount",
+            Double(self.amount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BuyCreditsRequestBodyItem {
-    public init(from decoder: Decoder) throws {
+public extension BuyCreditsRequestBodyItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.creditType = try container.sdkDecodeRequired(.creditType)
-        self.amount = try container.sdkDecodeRequired(.amount)
-            try validateRange(
-                "amount",
-                Double(self.amount),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        creditType = try container.sdkDecodeRequired(.creditType)
+        amount = try container.sdkDecodeRequired(.amount)
+        try validateRange(
+            "amount",
+            Double(amount),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -293,28 +293,28 @@ public struct ListBillingChargesResponse: Codable, Sendable {
     }
 }
 
-extension ListBillingChargesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListBillingChargesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billedCost = try container.sdkDecodeRequired(.billedCost)
-        self.billingCurrency = try container.sdkDecodeRequired(.billingCurrency)
-        self.chargeCategory = try container.sdkDecodeRequired(.chargeCategory)
-        self.chargePeriodEnd = try container.sdkDecodeRequired(.chargePeriodEnd)
-        self.chargePeriodStart = try container.sdkDecodeRequired(.chargePeriodStart)
-        self.consumedQuantity = try container.sdkDecodeIfPresent(.consumedQuantity)
-        self.consumedUnit = try container.sdkDecodeIfPresent(.consumedUnit)
-        self.effectiveCost = try container.sdkDecodeRequired(.effectiveCost)
-        self.pricingCategory = try container.sdkDecodeRequired(.pricingCategory)
-        self.pricingCurrency = try container.sdkDecodeRequired(.pricingCurrency)
-        self.pricingQuantity = try container.sdkDecodeRequired(.pricingQuantity)
-        self.pricingUnit = try container.sdkDecodeRequired(.pricingUnit)
-        self.serviceName = try container.sdkDecodeRequired(.serviceName)
-        self.serviceProviderName = try container.sdkDecodeRequired(.serviceProviderName)
-        self.skuId = try container.sdkDecodeRequired(.skuId)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.regionId = try container.sdkDecodeIfPresent(.regionId)
-        self.regionName = try container.sdkDecodeIfPresent(.regionName)
-        self.serviceCategory = try container.sdkDecodeIfPresent(.serviceCategory)
+        billedCost = try container.sdkDecodeRequired(.billedCost)
+        billingCurrency = try container.sdkDecodeRequired(.billingCurrency)
+        chargeCategory = try container.sdkDecodeRequired(.chargeCategory)
+        chargePeriodEnd = try container.sdkDecodeRequired(.chargePeriodEnd)
+        chargePeriodStart = try container.sdkDecodeRequired(.chargePeriodStart)
+        consumedQuantity = try container.sdkDecodeIfPresent(.consumedQuantity)
+        consumedUnit = try container.sdkDecodeIfPresent(.consumedUnit)
+        effectiveCost = try container.sdkDecodeRequired(.effectiveCost)
+        pricingCategory = try container.sdkDecodeRequired(.pricingCategory)
+        pricingCurrency = try container.sdkDecodeRequired(.pricingCurrency)
+        pricingQuantity = try container.sdkDecodeRequired(.pricingQuantity)
+        pricingUnit = try container.sdkDecodeRequired(.pricingUnit)
+        serviceName = try container.sdkDecodeRequired(.serviceName)
+        serviceProviderName = try container.sdkDecodeRequired(.serviceProviderName)
+        skuId = try container.sdkDecodeRequired(.skuId)
+        tags = try container.sdkDecodeRequired(.tags)
+        regionId = try container.sdkDecodeIfPresent(.regionId)
+        regionName = try container.sdkDecodeIfPresent(.regionName)
+        serviceCategory = try container.sdkDecodeIfPresent(.serviceCategory)
     }
 }
 

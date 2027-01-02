@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct UpdateMicrofrontendsOptions: Codable, Sendable {
+public extension ProjectsMethods {
+    struct UpdateMicrofrontendsOptions: Codable, Sendable {
         public var projectId: String
         public var teamId: String?
         public var slug: String?
@@ -64,7 +64,7 @@ extension ProjectsMethods {
     ///     applications.
     ///   - doNotRouteWithMicrofrontendsRouting: Whether domains in this project
     ///     should route as a microfrontend. Can only be set for child applications.
-    public static func updateMicrofrontends(
+    static func updateMicrofrontends(
         config: ClientConfig,
         options: UpdateMicrofrontendsOptions,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateMicrofrontends", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateMicrofrontends", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -93,26 +94,26 @@ struct UpdateMicrofrontendsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.microfrontendsGroupId, forKey: SdkCodingKey("microfrontendsGroupId"))
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.isDefaultApp, forKey: SdkCodingKey("isDefaultApp"))
-        try keyedContainer.encodeIfPresent(self.defaultRoute, forKey: SdkCodingKey("defaultRoute"))
+        try keyedContainer.encodeIfPresent(microfrontendsGroupId, forKey: SdkCodingKey("microfrontendsGroupId"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(isDefaultApp, forKey: SdkCodingKey("isDefaultApp"))
+        try keyedContainer.encodeIfPresent(defaultRoute, forKey: SdkCodingKey("defaultRoute"))
         try keyedContainer.encodeIfPresent(
-            self.routeObservabilityToThisProject,
+            routeObservabilityToThisProject,
             forKey: SdkCodingKey("routeObservabilityToThisProject")
         )
         try keyedContainer.encodeIfPresent(
-            self.doNotRouteWithMicrofrontendsRouting,
+            doNotRouteWithMicrofrontendsRouting,
             forKey: SdkCodingKey("doNotRouteWithMicrofrontendsRouting")
         )
     }
 
     init(options: ProjectsMethods.UpdateMicrofrontendsOptions) {
-        self.microfrontendsGroupId = options.microfrontendsGroupId
-        self.enabled = options.enabled
-        self.isDefaultApp = options.isDefaultApp
-        self.defaultRoute = options.defaultRoute
-        self.routeObservabilityToThisProject = options.routeObservabilityToThisProject
-        self.doNotRouteWithMicrofrontendsRouting = options.doNotRouteWithMicrofrontendsRouting
+        microfrontendsGroupId = options.microfrontendsGroupId
+        enabled = options.enabled
+        isDefaultApp = options.isDefaultApp
+        defaultRoute = options.defaultRoute
+        routeObservabilityToThisProject = options.routeObservabilityToThisProject
+        doNotRouteWithMicrofrontendsRouting = options.doNotRouteWithMicrofrontendsRouting
     }
 }

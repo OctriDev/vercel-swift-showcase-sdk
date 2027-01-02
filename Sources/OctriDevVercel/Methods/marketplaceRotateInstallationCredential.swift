@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Rotates an installation credential by issuing a replacement access token. Authenticate with the credential being
     /// replaced and the integration's client secret; the previous credential remains valid until you explicitly revoke
     /// it, so store the replacement before completing that step.
@@ -18,7 +18,7 @@ extension MarketplaceMethods {
     /// attacker take over the installation and lock the partner out. The previous credential intentionally stays valid
     /// so in-flight requests keep working. Retiring it is a separate, explicit operation — a partner is never left
     /// mid-rotation without a working credential.
-    public static func rotateInstallationCredential(
+    static func rotateInstallationCredential(
         config: ClientConfig,
         integrationConfigurationId: String,
         clientSecret: String,
@@ -34,7 +34,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/credentials/rotate"
+                "/credentials/rotate",
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,7 +56,7 @@ extension MarketplaceMethods {
     /// replacement, then authenticate with the replacement and revoke the old one. Refuses to retire an installation's
     /// last live credential. Rotation exists so remediation is not customer-visible; revoking the only credential would
     /// undo that and leave the install needing a reinstall.
-    public static func revokeInstallationCredential(
+    static func revokeInstallationCredential(
         config: ClientConfig,
         integrationConfigurationId: String,
         token: String,
@@ -79,7 +79,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/credentials/revoke"
+                "/credentials/revoke",
             ].joined(),
             config: config,
             body: requestBody,
@@ -102,7 +102,7 @@ extension MarketplaceMethods {
     /// `resource.updated` event to notify Vercel to update the resource in Vercel’s datastores. - A resource has been
     /// suspended due to a lack of use. The partner should dispatch a `resource.updated` event to notify Vercel to
     /// update the resource's status in Vercel's datastores.
-    public static func createEvent(
+    static func createEvent(
         config: ClientConfig,
         integrationConfigurationId: String,
         event: CreateEventRequestEvent,
@@ -115,7 +115,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/events"
+                "/events",
             ].joined(),
             config: config,
             body: requestBody,
@@ -133,8 +133,8 @@ struct RotateInstallationCredentialRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.clientSecret, forKey: SdkCodingKey("client_secret"))
-        try keyedContainer.encodeIfPresent(self.clientId, forKey: SdkCodingKey("client_id"))
+        try keyedContainer.encode(clientSecret, forKey: SdkCodingKey("client_secret"))
+        try keyedContainer.encodeIfPresent(clientId, forKey: SdkCodingKey("client_id"))
     }
 }
 
@@ -145,9 +145,9 @@ struct RevokeInstallationCredentialRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.token, forKey: SdkCodingKey("token"))
-        try keyedContainer.encode(self.clientSecret, forKey: SdkCodingKey("client_secret"))
-        try keyedContainer.encodeIfPresent(self.clientId, forKey: SdkCodingKey("client_id"))
+        try keyedContainer.encode(token, forKey: SdkCodingKey("token"))
+        try keyedContainer.encode(clientSecret, forKey: SdkCodingKey("client_secret"))
+        try keyedContainer.encodeIfPresent(clientId, forKey: SdkCodingKey("client_id"))
     }
 }
 
@@ -156,6 +156,6 @@ struct CreateEventRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.event, forKey: SdkCodingKey("event"))
+        try keyedContainer.encode(event, forKey: SdkCodingKey("event"))
     }
 }

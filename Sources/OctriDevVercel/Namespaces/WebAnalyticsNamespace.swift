@@ -23,7 +23,7 @@ public final class WebAnalyticsNamespace: Sendable {
         options: WebAnalyticsMethods.AggregatePageviewsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AggregatePageviewsResponse {
-        return try await WebAnalyticsMethods.aggregatePageviews(
+        try await WebAnalyticsMethods.aggregatePageviews(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -40,7 +40,7 @@ public final class WebAnalyticsNamespace: Sendable {
         options: WebAnalyticsMethods.AggregateEventsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AggregateEventsResponse {
-        return try await WebAnalyticsMethods.aggregateEvents(
+        try await WebAnalyticsMethods.aggregateEvents(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -62,7 +62,7 @@ public final class WebAnalyticsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CountPageviewsResponse {
-        return try await WebAnalyticsMethods.countPageviews(
+        try await WebAnalyticsMethods.countPageviews(
             config: config,
             projectId: projectId,
             since: since,
@@ -89,7 +89,7 @@ public final class WebAnalyticsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CountEventsResponse {
-        return try await WebAnalyticsMethods.countEvents(
+        try await WebAnalyticsMethods.countEvents(
             config: config,
             projectId: projectId,
             since: since,

@@ -9,7 +9,7 @@ import Foundation
 
 public enum MicrofrontendsMethods {}
 
-extension MicrofrontendsMethods {
+public extension MicrofrontendsMethods {
     /// Lists the microfrontends group IDs for a team. Use `teamId` or `slug` to specify which team's groups to
     /// retrieve.
     ///
@@ -18,7 +18,7 @@ extension MicrofrontendsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getMicrofrontendsGroups(
+    static func getMicrofrontendsGroups(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -31,7 +31,8 @@ extension MicrofrontendsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getMicrofrontendsGroups", options: requestOptions)
+            ], decoder: .json, operationId: "getMicrofrontendsGroups", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -43,7 +44,7 @@ extension MicrofrontendsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getMicrofrontendsInGroup(
+    static func getMicrofrontendsInGroup(
         config: ClientConfig,
         groupId: String,
         teamId: String? = nil,
@@ -57,7 +58,8 @@ extension MicrofrontendsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getMicrofrontendsInGroup", options: requestOptions)
+            ], decoder: .json, operationId: "getMicrofrontendsInGroup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

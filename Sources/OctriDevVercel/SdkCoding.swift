@@ -20,7 +20,7 @@ public func sdkJsonEncoder() -> JSONEncoder {
     return encoder
 }
 
-internal let sdkJsonSequenceMediaTypes: Set<String> = [
+let sdkJsonSequenceMediaTypes: Set<String> = [
     "application/x-ndjson",
     "application/ndjson",
     "application/jsonl",
@@ -32,12 +32,12 @@ internal let sdkJsonSequenceMediaTypes: Set<String> = [
 /// Encodes a request body for its media type: one JSON record per line under a
 /// JSON sequence type, each also starting with RS under a JSON text sequence;
 /// any other body as one JSON value.
-func sdkEncodeBody<B: Encodable>(_ body: B, contentType: String, bracketFields: Set<String> = []) throws -> Data {
+func sdkEncodeBody(_ body: some Encodable, contentType: String, bracketFields: Set<String> = []) throws -> Data {
     let mediaType = contentType.split(separator: ";", maxSplits: 1).first?
         .trimmingCharacters(in: .whitespaces).lowercased() ?? ""
     if mediaType == "application/x-www-form-urlencoded",
        let fields = try JSONSerialization.jsonObject(with: sdkJsonEncoder().encode(body)) as? [String: Any] {
-        return Data(try sdkEncodeForm(fields, brackets: bracketFields).utf8)
+        return try Data(sdkEncodeForm(fields, brackets: bracketFields).utf8)
     }
     guard sdkJsonSequenceMediaTypes.contains(mediaType) else {
         return try sdkJsonEncoder().encode(body)
@@ -46,7 +46,7 @@ func sdkEncodeBody<B: Encodable>(_ body: B, contentType: String, bracketFields: 
     var data = Data()
     for record in body as? [any Encodable] ?? [body] {
         data.append(separator)
-        data.append(try sdkJsonEncoder().encode(record))
+        try data.append(sdkJsonEncoder().encode(record))
         data.append(0x0A)
     }
     return data
@@ -57,7 +57,7 @@ protocol SdkClearableBody: Encodable {
     static var clearableFields: Set<String> { get }
 }
 
-internal struct SdkBodyWithNulls<Body: Encodable>: Encodable {
+struct SdkBodyWithNulls<Body: Encodable>: Encodable {
     let body: Body
     let names: Set<String>
 
@@ -93,7 +93,9 @@ func sdkCallBody<B: Encodable>(
 
 /// Refuses a name in `RequestOptions.nullFields` that would clear nothing.
 func sdkCheckNullFields(_ names: Set<String>, clearable: Set<String>) throws {
-    guard let name = names.subtracting(clearable).min() else { return }
+    guard let name = names.subtracting(clearable).min() else {
+        return
+    }
     throw SdkValidationError(
         field: name, code: "nullFields",
         message: "RequestOptions.nullFields names '\(name)', which is no optional body field left out of this call"
@@ -103,8 +105,8 @@ func sdkCheckNullFields(_ names: Set<String>, clearable: Set<String>) throws {
 /// Encodes a structured request body for its media type: multipart form data as
 /// a part per field under a fresh boundary, any other type as `sdkEncodeBody`.
 /// A model writes its `files` fields as base64 text, sent as their bytes.
-func sdkEncodeStructuredBody<B: Encodable>(
-    _ body: B,
+func sdkEncodeStructuredBody(
+    _ body: some Encodable,
     contentType: String,
     files: Set<String> = [],
     bracketFields: Set<String> = []
@@ -113,7 +115,7 @@ func sdkEncodeStructuredBody<B: Encodable>(
         .trimmingCharacters(in: .whitespaces).lowercased() ?? ""
     guard mediaType == "multipart/form-data",
           let fields = try JSONSerialization.jsonObject(with: sdkJsonEncoder().encode(body)) as? [String: Any] else {
-        return (try sdkEncodeBody(body, contentType: contentType, bracketFields: bracketFields), contentType)
+        return try (sdkEncodeBody(body, contentType: contentType, bracketFields: bracketFields), contentType)
     }
     var parts: [SdkMultipartField] = []
     for (name, value) in fields.sorted(by: { $0.key < $1.key }) {
@@ -139,12 +141,12 @@ func sdkEncodeStructuredBody<B: Encodable>(
     return (multipart.data, multipart.contentType)
 }
 
-internal let sdkFormUnreserved = CharacterSet(
+let sdkFormUnreserved = CharacterSet(
     charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
 )
 
 /// A repeated field repeats its name; a structured value is sent as JSON.
-internal func sdkEncodeForm(_ fields: [String: Any], brackets: Set<String>) throws -> String {
+func sdkEncodeForm(_ fields: [String: Any], brackets: Set<String>) throws -> String {
     func escape(_ text: String) -> String {
         text.addingPercentEncoding(withAllowedCharacters: sdkFormUnreserved) ?? text
     }

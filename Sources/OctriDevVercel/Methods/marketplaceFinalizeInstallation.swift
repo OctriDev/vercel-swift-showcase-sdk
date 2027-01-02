@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
+public extension MarketplaceMethods {
     /// Finalizes an installation after a customer requests uninstall and you have submitted any remaining invoices.
     /// Finalization indicates that you will submit no further invoices and allows uninstall to proceed after
     /// outstanding invoices are paid. Authorize the request with the installation's `credentials.access_token`.
@@ -16,7 +16,7 @@ extension MarketplaceMethods {
     /// invoices for the installation. Use this after a customer has requested uninstall and you have sent any remaining
     /// invoices. This will allow the uninstall process to proceed immediately after all invoices have been paid. Use
     /// the `credentials.access_token` we provided in the Upsert Installation body to authorize this request.
-    public static func finalizeInstallation(
+    static func finalizeInstallation(
         config: ClientConfig,
         integrationConfigurationId: String,
         requestOptions: RequestOptions? = nil
@@ -26,7 +26,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
-                "/billing/finalize"
+                "/billing/finalize",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -42,7 +42,7 @@ extension MarketplaceMethods {
     ///
     /// Get Invoice details and status for a given invoice ID. See Billing Events with Webhooks documentation on how to
     /// receive invoice events. This endpoint is used to retrieve the invoice details.
-    public static func getInvoice(
+    static func getInvoice(
         config: ClientConfig,
         integrationConfigurationId: String,
         invoiceId: String,
@@ -54,7 +54,7 @@ extension MarketplaceMethods {
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/billing/invoices/",
-                sdkPathParameter("invoiceId", invoiceId)
+                sdkPathParameter("invoiceId", invoiceId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -74,7 +74,7 @@ extension MarketplaceMethods {
     ///   - reason: Refund reason.
     ///   - total: The total amount to be refunded. Must be less than or equal to the
     ///     total amount of the invoice.
-    public static func updateInvoice(
+    static func updateInvoice(
         config: ClientConfig,
         integrationConfigurationId: String,
         invoiceId: String,
@@ -94,7 +94,7 @@ extension MarketplaceMethods {
                 sdkPathParameter("integrationConfigurationId", integrationConfigurationId),
                 "/billing/invoices/",
                 sdkPathParameter("invoiceId", invoiceId),
-                "/actions"
+                "/actions",
             ].joined(),
             config: config,
             body: requestBody,
@@ -121,8 +121,8 @@ struct UpdateInvoiceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
-        try keyedContainer.encode(self.reason, forKey: SdkCodingKey("reason"))
-        try keyedContainer.encode(self.total, forKey: SdkCodingKey("total"))
+        try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
+        try keyedContainer.encode(reason, forKey: SdkCodingKey("reason"))
+        try keyedContainer.encode(total, forKey: SdkCodingKey("total"))
     }
 }

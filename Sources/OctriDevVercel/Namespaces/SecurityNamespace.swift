@@ -24,7 +24,7 @@ public final class SecurityNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateAttackChallengeModeResponse {
-        return try await SecurityMethods.updateAttackChallengeMode(
+        try await SecurityMethods.updateAttackChallengeMode(
             config: config,
             body: body,
             teamId: teamId,
@@ -40,7 +40,7 @@ public final class SecurityNamespace: Sendable {
     /// Lists WAF configs for a project
     public func getFirewallConfig(requestOptions: RequestOptions? = nil) async
         throws -> GetSecurityFirewallConfigResponse {
-        return try await SecurityMethods.getSecurityFirewallConfig(config: config, requestOptions: requestOptions)
+        try await SecurityMethods.getSecurityFirewallConfig(config: config, requestOptions: requestOptions)
     }
 
     /// Replaces the firewall configuration for a project, creating a configuration if one does not already exist.
@@ -53,7 +53,7 @@ public final class SecurityNamespace: Sendable {
         options: SecurityMethods.PutFirewallConfigOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PutFirewallConfigResponse {
-        return try await SecurityMethods.putFirewallConfig(
+        try await SecurityMethods.putFirewallConfig(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -71,7 +71,7 @@ public final class SecurityNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await SecurityMethods.updateFirewallConfig(
+        try await SecurityMethods.updateFirewallConfig(
             config: config,
             projectId: projectId,
             body: body,
@@ -92,7 +92,7 @@ public final class SecurityNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetFirewallConfigResponse {
-        return try await SecurityMethods.getFirewallConfig(
+        try await SecurityMethods.getFirewallConfig(
             config: config,
             configVersion: configVersion,
             projectId: projectId,
@@ -111,7 +111,7 @@ public final class SecurityNamespace: Sendable {
         configVersion: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SecurityMethods.deleteSecurityFirewallConfigByConfigVersion(
+        try await SecurityMethods.deleteSecurityFirewallConfigByConfigVersion(
             config: config,
             configVersion: configVersion,
             requestOptions: requestOptions
@@ -126,7 +126,7 @@ public final class SecurityNamespace: Sendable {
         configVersion: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSecurityFirewallConfigByConfigVersionActivateResponse {
-        return try await SecurityMethods.createSecurityFirewallConfigByConfigVersionActivate(
+        try await SecurityMethods.createSecurityFirewallConfigByConfigVersionActivate(
             config: config,
             configVersion: configVersion,
             requestOptions: requestOptions
@@ -144,7 +144,7 @@ public final class SecurityNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetActiveAttackStatusResponse {
-        return try await SecurityMethods.getActiveAttackStatus(
+        try await SecurityMethods.getActiveAttackStatus(
             config: config,
             projectId: projectId,
             since: since,
@@ -155,38 +155,38 @@ public final class SecurityNamespace: Sendable {
     }
 }
 
-extension SecurityNamespace {
+public extension SecurityNamespace {
     /// Lists system bypass rules configured for a project. Filter the results with `sourceIp`, `domain`, or
     /// `projectScope`, and use `offset` and `limit` to page through matching rules.
     ///
     /// Retrieve the system bypass rules configured for the specified project
-    public func getBypassIp(
+    func getBypassIp(
         options: SecurityMethods.GetBypassIpOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetBypassIpResponse {
-        return try await SecurityMethods.getBypassIp(config: config, options: options, requestOptions: requestOptions)
+        try await SecurityMethods.getBypassIp(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Creates a system bypass rule for a project. Supply either `domain` to scope the rule to a domain or
     /// `projectScope` to apply it across project domains; you can also set a source IP, expiry, and note.
     ///
     /// Create new system bypass rules
-    public func addBypassIp(
+    func addBypassIp(
         options: SecurityMethods.AddBypassIpOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddBypassIpResponse {
-        return try await SecurityMethods.addBypassIp(config: config, options: options, requestOptions: requestOptions)
+        try await SecurityMethods.addBypassIp(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes system bypass rules for a project. Specify either `domain` or `projectScope` to identify the scope of
     /// the rules to remove, and optionally narrow the selection with source details.
     ///
     /// Remove system bypass rules
-    public func removeBypassIp(
+    func removeBypassIp(
         options: SecurityMethods.RemoveBypassIpOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveBypassIpResponse {
-        return try await SecurityMethods.removeBypassIp(
+        try await SecurityMethods.removeBypassIp(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -198,7 +198,7 @@ extension SecurityNamespace {
     /// and may include pagination metadata.
     ///
     /// Retrieve conditional firewall bypass rules for a project.
-    public func getConditionalBypass(
+    func getConditionalBypass(
         projectId: String,
         slug: String? = nil,
         domain: String? = nil,
@@ -207,7 +207,7 @@ extension SecurityNamespace {
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConditionalBypassResponse {
-        return try await SecurityMethods.getConditionalBypass(
+        try await SecurityMethods.getConditionalBypass(
             config: config,
             projectId: projectId,
             slug: slug,
@@ -224,7 +224,7 @@ extension SecurityNamespace {
     /// rule.
     ///
     /// Create a conditional firewall bypass rule for a project domain.
-    public func createConditionalBypass(
+    func createConditionalBypass(
         projectId: String,
         domain: String,
         conditionGroup: [CreateConditionalBypassRequestBodyConditionGroupItem],
@@ -233,7 +233,7 @@ extension SecurityNamespace {
         note: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateConditionalBypassResponse {
-        return try await SecurityMethods.createConditionalBypass(
+        try await SecurityMethods.createConditionalBypass(
             config: config,
             projectId: projectId,
             domain: domain,
@@ -249,14 +249,14 @@ extension SecurityNamespace {
     /// rule's domain with `domain`. You can use `slug` or `teamId` to perform the request in a team context.
     ///
     /// Delete a conditional firewall bypass rule from a project domain.
-    public func deleteConditionalBypass(
+    func deleteConditionalBypass(
         projectId: String,
         domain: String,
         slug: String? = nil,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteConditionalBypassResponse {
-        return try await SecurityMethods.deleteConditionalBypass(
+        try await SecurityMethods.deleteConditionalBypass(
             config: config,
             projectId: projectId,
             domain: domain,
@@ -279,11 +279,11 @@ extension SecurityNamespace {
     /// before `limit`/`cursor`, so pages only count matching policies. A policy with no matching requests yields no
     /// action row, so a page can hold fewer than `limit` actions; only `pagination.next` signals the end. A `cursor` is
     /// only valid with the filters it was issued for.
-    public func getFirewallEvents(
+    func getFirewallEvents(
         options: SecurityMethods.GetSecurityFirewallEventsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSecurityFirewallEventsResponse {
-        return try await SecurityMethods.getSecurityFirewallEvents(
+        try await SecurityMethods.getSecurityFirewallEvents(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -303,11 +303,11 @@ extension SecurityNamespace {
     /// before `limit`/`cursor`, so pages only count matching policies. A policy with no matching requests yields no
     /// action row, so a page can hold fewer than `limit` actions; only `pagination.next` signals the end. A `cursor` is
     /// only valid with the filters it was issued for.
-    public func getFirewallEventsPaginated(
+    func getFirewallEventsPaginated(
         options: SecurityMethods.GetSecurityFirewallEventsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetSecurityFirewallEventsResponseActionsItem, Swift.Error> {
-        return SecurityMethods.getSecurityFirewallEventsPaginated(
+        SecurityMethods.getSecurityFirewallEventsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -315,18 +315,18 @@ extension SecurityNamespace {
     }
 }
 
-extension SecurityNamespace {
+public extension SecurityNamespace {
     /// Returns aggregate counts for firewall actions matching the specified project and filters, without returning
     /// individual action rows. The counts represent policies, including policies that matched no requests. Use the same
     /// filter parameters as the firewall actions listing to scope the summary.
     ///
     /// Aggregate counts over the firewall actions matched by the same filters as `GET /v1/security/firewall/events`,
     /// without fetching any rows. Counts are of policies (mitigations), including ones that matched no requests.
-    public func getFirewallEventsSummary(
+    func getFirewallEventsSummary(
         options: SecurityMethods.GetSecurityFirewallEventsSummaryOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSecurityFirewallEventsSummaryResponse {
-        return try await SecurityMethods.getSecurityFirewallEventsSummary(
+        try await SecurityMethods.getSecurityFirewallEventsSummary(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -337,13 +337,13 @@ extension SecurityNamespace {
     /// `projectId`, `teamId`, or `slug` to scope the request, then inspect the returned `rule` or `error`.
     ///
     /// Generate a firewall rule from a natural language description.
-    public func generateFirewallRule(
+    func generateFirewallRule(
         projectId: String? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GenerateFirewallRuleResponse {
-        return try await SecurityMethods.generateFirewallRule(
+        try await SecurityMethods.generateFirewallRule(
             config: config,
             projectId: projectId,
             teamId: teamId,

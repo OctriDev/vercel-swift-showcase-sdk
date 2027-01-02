@@ -31,7 +31,7 @@ enum ChecksV2Commands: CommandGroup {
                 "--requires",
                 "--targets",
                 "--blocks",
-                "--timeout"
+                "--timeout",
             ],
             run: runUpdateProjectCheck
         ),
@@ -71,7 +71,7 @@ enum ChecksV2Commands: CommandGroup {
                 "--output",
                 "--completed-at",
                 "--conclusion",
-                "--conclusion-text"
+                "--conclusion-text",
             ],
             run: runUpdateDeploymentCheckRun
         ),

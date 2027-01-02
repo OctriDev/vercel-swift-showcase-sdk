@@ -20,11 +20,11 @@ public struct ListEventTypesResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListEventTypesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListEventTypesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.categories = try container.sdkDecodeRequired(.categories)
-        self.types = try container.sdkDecodeRequired(.types)
+        categories = try container.sdkDecodeRequired(.categories)
+        types = try container.sdkDecodeRequired(.types)
     }
 }
 
@@ -66,14 +66,14 @@ public struct ListEventType: Codable, Sendable {
     }
 }
 
-extension ListEventType {
-    public init(from decoder: Decoder) throws {
+public extension ListEventType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.categories = try container.sdkDecodeRequired(.categories)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.deprecated = try container.sdkDecodeIfPresent(.deprecated)
-        self.replacedBy = try container.sdkDecodeIfPresent(.replacedBy)
+        categories = try container.sdkDecodeRequired(.categories)
+        description = try container.sdkDecodeRequired(.description)
+        name = try container.sdkDecodeRequired(.name)
+        deprecated = try container.sdkDecodeIfPresent(.deprecated)
+        replacedBy = try container.sdkDecodeIfPresent(.replacedBy)
     }
 }
 
@@ -92,11 +92,11 @@ public struct ListEventTypesResponseCategoriesItem: Codable, Sendable {
     }
 }
 
-extension ListEventTypesResponseCategoriesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListEventTypesResponseCategoriesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.name = try container.sdkDecodeRequired(.name)
+        label = try container.sdkDecodeRequired(.label)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 

@@ -27,7 +27,7 @@ public final class ProjectMembersNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectMembersResponse {
-        return try await ProjectMembersMethods.getProjectMembers(
+        try await ProjectMembersMethods.getProjectMembers(
             config: config,
             idOrName: idOrName,
             limit: limit,
@@ -54,7 +54,7 @@ public final class ProjectMembersNamespace: Sendable {
         email: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddProjectMemberResponse {
-        return try await ProjectMembersMethods.addProjectMember(
+        try await ProjectMembersMethods.addProjectMember(
             config: config,
             idOrName: idOrName,
             role: role,
@@ -78,7 +78,7 @@ public final class ProjectMembersNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RemoveProjectMemberResponse {
-        return try await ProjectMembersMethods.removeProjectMember(
+        try await ProjectMembersMethods.removeProjectMember(
             config: config,
             idOrName: idOrName,
             uid: uid,

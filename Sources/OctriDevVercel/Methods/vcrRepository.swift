@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Creates a container registry repository for a project. Supply `projectId` and `name` in the request body; the
     /// name must follow the allowed lowercase repository-name format. The `teamId` or `slug` query parameter selects
     /// the team to act on behalf of.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///   - name: Single Docker repository name component.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createRepository(
+    static func createRepository(
         config: ClientConfig,
         projectId: String,
         name: String,
@@ -40,7 +40,8 @@ extension VcrMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createRepository", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createRepository", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -51,7 +52,7 @@ struct CreateRepositoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

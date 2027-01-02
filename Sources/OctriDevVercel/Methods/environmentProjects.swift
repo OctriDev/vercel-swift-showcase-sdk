@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnvironmentMethods {
+public extension EnvironmentMethods {
     /// Creates a custom environment for a project. Provide a `slug` and, if needed, a `description`, branch-matching
     /// configuration, or source for copied environment variables. The environment cannot be named Production or
     /// Preview.
@@ -24,7 +24,7 @@ extension EnvironmentMethods {
     ///     optional.
     ///   - copyEnvVarsFrom: Where to copy environment variables from. This is
     ///     optional.
-    public static func createCustomEnvironment(
+    static func createCustomEnvironment(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -35,11 +35,11 @@ extension EnvironmentMethods {
         copyEnvVarsFrom: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateCustomEnvironmentResponse {
-        if let slug2 = slug2 {
+        if let slug2 {
             try validateLength("slug", slug2, max: 32)
         }
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 256)
         }
 
@@ -57,7 +57,8 @@ extension EnvironmentMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createCustomEnvironment", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createCustomEnvironment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -70,9 +71,9 @@ struct CreateCustomEnvironmentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.slug2, forKey: SdkCodingKey("slug"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.branchMatcher, forKey: SdkCodingKey("branchMatcher"))
-        try keyedContainer.encodeIfPresent(self.copyEnvVarsFrom, forKey: SdkCodingKey("copyEnvVarsFrom"))
+        try keyedContainer.encodeIfPresent(slug2, forKey: SdkCodingKey("slug"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(branchMatcher, forKey: SdkCodingKey("branchMatcher"))
+        try keyedContainer.encodeIfPresent(copyEnvVarsFrom, forKey: SdkCodingKey("copyEnvVarsFrom"))
     }
 }

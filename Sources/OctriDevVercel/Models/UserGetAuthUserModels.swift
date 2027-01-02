@@ -9,7 +9,6 @@ public indirect enum GetAuthUserResponseUser: Sendable {
 }
 
 extension GetAuthUserResponseUser: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,15 +36,19 @@ extension GetAuthUserResponseUser: Codable {
 
 extension GetAuthUserResponseUser {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(AuthUser.self, as: Self.authUser)
-        closest.offer(AuthUserLimited.self, as: Self.authUserLimited)
+        closest.offer(AuthUser.self, as: authUser)
+        closest.offer(AuthUserLimited.self, as: authUserLimited)
     }
 }
 
 extension GetAuthUserResponseUser {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(AuthUser.self) { return .authUser(value) }
-        if let value = try? container.decode(AuthUserLimited.self) { return .authUserLimited(value) }
+        if let value = try? container.decode(AuthUser.self) {
+            return .authUser(value)
+        }
+        if let value = try? container.decode(AuthUserLimited.self) {
+            return .authUserLimited(value)
+        }
         return nil
     }
 }
@@ -68,12 +71,12 @@ public struct AuthUserAccountUpdateContextOrganization: Codable, Sendable {
     }
 }
 
-extension AuthUserAccountUpdateContextOrganization {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserAccountUpdateContextOrganization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
     }
 }
 
@@ -93,10 +96,10 @@ public struct AuthUserResourceConfigBuildQueue: Codable, Sendable {
     }
 }
 
-extension AuthUserResourceConfigBuildQueue {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserResourceConfigBuildQueue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -160,17 +163,17 @@ public struct AuthUserResourceConfigSecurity: Codable, Sendable {
     }
 }
 
-extension AuthUserResourceConfigSecurity {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserResourceConfigSecurity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customRules = try container.sdkDecodeIfPresent(.customRules)
-        self.ipBlocks = try container.sdkDecodeIfPresent(.ipBlocks)
-        self.ipBypass = try container.sdkDecodeIfPresent(.ipBypass)
-        self.rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
-        self.securityLists = try container.sdkDecodeIfPresent(.securityLists)
-        self.teamLevelConditions = try container.sdkDecodeIfPresent(.teamLevelConditions)
-        self.teamLevelRules = try container.sdkDecodeIfPresent(.teamLevelRules)
-        self.teamLevelRulesets = try container.sdkDecodeIfPresent(.teamLevelRulesets)
+        customRules = try container.sdkDecodeIfPresent(.customRules)
+        ipBlocks = try container.sdkDecodeIfPresent(.ipBlocks)
+        ipBypass = try container.sdkDecodeIfPresent(.ipBypass)
+        rateLimit = try container.sdkDecodeIfPresent(.rateLimit)
+        securityLists = try container.sdkDecodeIfPresent(.securityLists)
+        teamLevelConditions = try container.sdkDecodeIfPresent(.teamLevelConditions)
+        teamLevelRules = try container.sdkDecodeIfPresent(.teamLevelRules)
+        teamLevelRulesets = try container.sdkDecodeIfPresent(.teamLevelRulesets)
     }
 }
 
@@ -195,11 +198,11 @@ public struct AuthUserFeatureBlocks: Codable, Sendable {
     }
 }
 
-extension AuthUserFeatureBlocks {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserFeatureBlocks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.speedInsightsFree = try container.sdkDecodeIfPresent(.speedInsightsFree)
-        self.webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
+        speedInsightsFree = try container.sdkDecodeIfPresent(.speedInsightsFree)
+        webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
     }
 }
 
@@ -219,11 +222,11 @@ public struct AuthUserFavoriteProjectsAndSpacesItem: Codable, Sendable {
     }
 }
 
-extension AuthUserFavoriteProjectsAndSpacesItem {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserFavoriteProjectsAndSpacesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        teamId = try container.sdkDecodeRequired(.teamId)
     }
 }
 
@@ -243,11 +246,11 @@ public struct AuthUserDismissedToastsItem: Codable, Sendable {
     }
 }
 
-extension AuthUserDismissedToastsItem {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserDismissedToastsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dismissals = try container.sdkDecodeRequired(.dismissals)
-        self.name = try container.sdkDecodeRequired(.name)
+        dismissals = try container.sdkDecodeRequired(.dismissals)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -275,14 +278,14 @@ public struct AuthUserAccountUpdateContextManagedTeamsItem: Codable, Sendable {
     }
 }
 
-extension AuthUserAccountUpdateContextManagedTeamsItem {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserAccountUpdateContextManagedTeamsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.workEmail = try container.sdkDecodeRequired(.workEmail)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        workEmail = try container.sdkDecodeRequired(.workEmail)
     }
 }
 
@@ -299,10 +302,10 @@ public struct AuthUserRemoteCaching: Codable, Sendable {
     }
 }
 
-extension AuthUserRemoteCaching {
-    public init(from decoder: Decoder) throws {
+public extension AuthUserRemoteCaching {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -454,34 +457,34 @@ public struct AuthUser: Codable, Sendable {
     }
 }
 
-extension AuthUser {
-    public init(from decoder: Decoder) throws {
+public extension AuthUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.billing = try container.sdkDecodeIfPresent(.billing)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.defaultTeamId = try container.sdkDecodeIfPresent(.defaultTeamId)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.hasTrialAvailable = try container.sdkDecodeRequired(.hasTrialAvailable)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.resourceConfig = try container.sdkDecodeRequired(.resourceConfig)
-        self.softBlock = try container.sdkDecodeIfPresent(.softBlock)
-        self.stagingPrefix = try container.sdkDecodeRequired(.stagingPrefix)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.accountUpdateContext = try container.sdkDecodeIfPresent(.accountUpdateContext)
-        self.activeDashboardViews = try container.sdkDecodeIfPresent(.activeDashboardViews)
-        self.dataCache = try container.sdkDecodeIfPresent(.dataCache)
-        self.dismissedToasts = try container.sdkDecodeIfPresent(.dismissedToasts)
-        self.favoriteProjectsAndSpaces = try container.sdkDecodeIfPresent(.favoriteProjectsAndSpaces)
-        self.featureBlocks = try container.sdkDecodeIfPresent(.featureBlocks)
-        self.importFlowGitNamespace = try container.sdkDecodeIfPresent(.importFlowGitNamespace)
-        self.importFlowGitNamespaceId = try container.sdkDecodeIfPresent(.importFlowGitNamespaceId)
-        self.importFlowGitProvider = try container.sdkDecodeIfPresent(.importFlowGitProvider)
-        self.isAccountUpdateRequired = try container.sdkDecodeIfPresent(.isAccountUpdateRequired)
-        self.isEnterpriseManaged = try container.sdkDecodeIfPresent(.isEnterpriseManaged)
-        self.preferredScopesAndGitNamespaces = try container.sdkDecodeIfPresent(.preferredScopesAndGitNamespaces)
-        self.remoteCaching = try container.sdkDecodeIfPresent(.remoteCaching)
-        self.shouldShowEnterpriseManagedWelcome = try container.sdkDecodeIfPresent(.shouldShowEnterpriseManagedWelcome)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        billing = try container.sdkDecodeIfPresent(.billing)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        defaultTeamId = try container.sdkDecodeIfPresent(.defaultTeamId)
+        email = try container.sdkDecodeRequired(.email)
+        hasTrialAvailable = try container.sdkDecodeRequired(.hasTrialAvailable)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        resourceConfig = try container.sdkDecodeRequired(.resourceConfig)
+        softBlock = try container.sdkDecodeIfPresent(.softBlock)
+        stagingPrefix = try container.sdkDecodeRequired(.stagingPrefix)
+        username = try container.sdkDecodeRequired(.username)
+        accountUpdateContext = try container.sdkDecodeIfPresent(.accountUpdateContext)
+        activeDashboardViews = try container.sdkDecodeIfPresent(.activeDashboardViews)
+        dataCache = try container.sdkDecodeIfPresent(.dataCache)
+        dismissedToasts = try container.sdkDecodeIfPresent(.dismissedToasts)
+        favoriteProjectsAndSpaces = try container.sdkDecodeIfPresent(.favoriteProjectsAndSpaces)
+        featureBlocks = try container.sdkDecodeIfPresent(.featureBlocks)
+        importFlowGitNamespace = try container.sdkDecodeIfPresent(.importFlowGitNamespace)
+        importFlowGitNamespaceId = try container.sdkDecodeIfPresent(.importFlowGitNamespaceId)
+        importFlowGitProvider = try container.sdkDecodeIfPresent(.importFlowGitProvider)
+        isAccountUpdateRequired = try container.sdkDecodeIfPresent(.isAccountUpdateRequired)
+        isEnterpriseManaged = try container.sdkDecodeIfPresent(.isEnterpriseManaged)
+        preferredScopesAndGitNamespaces = try container.sdkDecodeIfPresent(.preferredScopesAndGitNamespaces)
+        remoteCaching = try container.sdkDecodeIfPresent(.remoteCaching)
+        shouldShowEnterpriseManagedWelcome = try container.sdkDecodeIfPresent(.shouldShowEnterpriseManagedWelcome)
     }
 }

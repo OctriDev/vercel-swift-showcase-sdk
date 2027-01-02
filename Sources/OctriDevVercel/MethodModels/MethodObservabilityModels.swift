@@ -41,15 +41,15 @@ public struct GetObservabilitySchemaByMetricIdResponseItem: Codable, Sendable {
     }
 }
 
-extension GetObservabilitySchemaByMetricIdResponseItem {
-    public init(from decoder: Decoder) throws {
+public extension GetObservabilitySchemaByMetricIdResponseItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aggregations = try container.sdkDecodeRequired(.aggregations)
-        self.defaultAggregation = try container.sdkDecodeRequired(.defaultAggregation)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.dimensions = try container.sdkDecodeRequired(.dimensions)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.unit = try container.sdkDecodeRequired(.unit)
+        aggregations = try container.sdkDecodeRequired(.aggregations)
+        defaultAggregation = try container.sdkDecodeRequired(.defaultAggregation)
+        description = try container.sdkDecodeRequired(.description)
+        dimensions = try container.sdkDecodeRequired(.dimensions)
+        id = try container.sdkDecodeRequired(.id)
+        unit = try container.sdkDecodeRequired(.unit)
     }
 }
 
@@ -71,12 +71,12 @@ public struct GetObservabilitySchemaByMetricIdResponseItemDimensionsItem: Codabl
     }
 }
 
-extension GetObservabilitySchemaByMetricIdResponseItemDimensionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetObservabilitySchemaByMetricIdResponseItemDimensionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        label = try container.sdkDecodeRequired(.label)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -95,11 +95,11 @@ public struct GetObservabilitySchemaResponseMetricsItem: Codable, Sendable {
     }
 }
 
-extension GetObservabilitySchemaResponseMetricsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetObservabilitySchemaResponseMetricsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.id = try container.sdkDecodeRequired(.id)
+        description = try container.sdkDecodeRequired(.description)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -118,11 +118,11 @@ public struct UpdateObservabilityConfigurationProjectResponse: Codable, Sendable
     }
 }
 
-extension UpdateObservabilityConfigurationProjectResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateObservabilityConfigurationProjectResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        id = try container.sdkDecodeRequired(.id)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
     }
 }
 
@@ -144,12 +144,12 @@ public struct GetObservabilityConfigurationProjectsResponseDisabledProjectsItem:
     }
 }
 
-extension GetObservabilityConfigurationProjectsResponseDisabledProjectsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetObservabilityConfigurationProjectsResponseDisabledProjectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.disabledAt = try container.sdkDecodeRequired(.disabledAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        disabledAt = try container.sdkDecodeRequired(.disabledAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -165,10 +165,10 @@ public struct GetObservabilitySchemaResponse: Codable, Sendable {
     }
 }
 
-extension GetObservabilitySchemaResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetObservabilitySchemaResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metrics = try container.sdkDecodeRequired(.metrics)
+        metrics = try container.sdkDecodeRequired(.metrics)
     }
 }
 
@@ -188,9 +188,9 @@ public struct GetObservabilityConfigurationProjectsResponse: Codable, Sendable {
     }
 }
 
-extension GetObservabilityConfigurationProjectsResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetObservabilityConfigurationProjectsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.disabledProjects = try container.sdkDecodeRequired(.disabledProjects)
+        disabledProjects = try container.sdkDecodeRequired(.disabledProjects)
     }
 }

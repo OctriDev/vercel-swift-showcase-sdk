@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KmsMethods {
-    public struct CreateKmsSigningKeyOptions: Codable, Sendable {
+public extension KmsMethods {
+    struct CreateKmsSigningKeyOptions: Codable, Sendable {
         public var issuerId: String
         public var teamId: String?
         public var slug: String?
@@ -63,7 +63,7 @@ extension KmsMethods {
     ///   - importKeyId: The key id to use as the imported key's JWT/JWKS `kid`. Only
     ///     allowed when `importKey` is provided. Not required to be unique; the
     ///     addressable key id is the server-minted `keyId` returned in the response.
-    public static func createKmsSigningKey(
+    static func createKmsSigningKey(
         config: ClientConfig,
         options: CreateKmsSigningKeyOptions,
         requestOptions: RequestOptions? = nil
@@ -86,7 +86,8 @@ extension KmsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createKmsSigningKey", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createKmsSigningKey", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -111,21 +112,21 @@ struct CreateKmsSigningKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.activation, forKey: SdkCodingKey("activation"))
+        try keyedContainer.encodeIfPresent(activation, forKey: SdkCodingKey("activation"))
         try keyedContainer.encodeIfPresent(
-            self.revokePreviousAfterHours,
+            revokePreviousAfterHours,
             forKey: SdkCodingKey("revokePreviousAfterHours")
         )
-        try keyedContainer.encodeIfPresent(self.revokePreviousAt, forKey: SdkCodingKey("revokePreviousAt"))
-        try keyedContainer.encodeIfPresent(self.importKey, forKey: SdkCodingKey("importKey"))
-        try keyedContainer.encodeIfPresent(self.importKeyId, forKey: SdkCodingKey("importKeyId"))
+        try keyedContainer.encodeIfPresent(revokePreviousAt, forKey: SdkCodingKey("revokePreviousAt"))
+        try keyedContainer.encodeIfPresent(importKey, forKey: SdkCodingKey("importKey"))
+        try keyedContainer.encodeIfPresent(importKeyId, forKey: SdkCodingKey("importKeyId"))
     }
 
     init(options: KmsMethods.CreateKmsSigningKeyOptions) {
-        self.activation = options.activation
-        self.revokePreviousAfterHours = options.revokePreviousAfterHours
-        self.revokePreviousAt = options.revokePreviousAt
-        self.importKey = options.importKey
-        self.importKeyId = options.importKeyId
+        activation = options.activation
+        revokePreviousAfterHours = options.revokePreviousAfterHours
+        revokePreviousAt = options.revokePreviousAt
+        importKey = options.importKey
+        importKeyId = options.importKeyId
     }
 }

@@ -15,7 +15,6 @@ public indirect enum GetRoutesResponseWithLimitRoutesItemRouteHasItemHostValue: 
 }
 
 extension GetRoutesResponseWithLimitRoutesItemRouteHasItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -61,11 +60,11 @@ public struct GetRoutesResponseWithOnlyRoutesAndVersion: Codable, Sendable {
     }
 }
 
-extension GetRoutesResponseWithOnlyRoutesAndVersion {
-    public init(from decoder: Decoder) throws {
+public extension GetRoutesResponseWithOnlyRoutesAndVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.routes = try container.sdkDecodeRequired(.routes)
-        self.version = try container.sdkDecodeRequired(.version)
+        routes = try container.sdkDecodeRequired(.routes)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -99,14 +98,14 @@ public struct GenerateRouteRequestBodyCurrentRouteActionsItem: Codable, Sendable
     }
 }
 
-extension GenerateRouteRequestBodyCurrentRouteActionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GenerateRouteRequestBodyCurrentRouteActionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.subType = try container.sdkDecodeIfPresent(.subType)
-        self.dest = try container.sdkDecodeIfPresent(.dest)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
+        type = try container.sdkDecodeIfPresent(.type)
+        subType = try container.sdkDecodeIfPresent(.subType)
+        dest = try container.sdkDecodeIfPresent(.dest)
+        status = try container.sdkDecodeIfPresent(.status)
+        headers = try container.sdkDecodeIfPresent(.headers)
     }
 }
 
@@ -161,16 +160,16 @@ public struct GetRoutesResponseWithLimitVersion: Codable, Sendable {
     }
 }
 
-extension GetRoutesResponseWithLimitVersion {
-    public init(from decoder: Decoder) throws {
+public extension GetRoutesResponseWithLimitVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.s3Key = try container.sdkDecodeRequired(.s3Key)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.ruleCount = try container.sdkDecodeIfPresent(.ruleCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        s3Key = try container.sdkDecodeRequired(.s3Key)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        ruleCount = try container.sdkDecodeIfPresent(.ruleCount)
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
-    public struct AddProjectDomainOptions: Codable, Sendable {
+public extension ProjectsMethods {
+    struct AddProjectDomainOptions: Codable, Sendable {
         public var idOrName: String
         public var name: String
         public var teamId: String?
@@ -59,7 +59,7 @@ extension ProjectsMethods {
     ///     project
     ///   - redirect: Target destination domain for redirect
     ///   - redirectStatusCode: Status code for domain redirect
-    public static func addProjectDomain(
+    static func addProjectDomain(
         config: ClientConfig,
         options: AddProjectDomainOptions,
         requestOptions: RequestOptions? = nil
@@ -77,7 +77,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "addProjectDomain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "addProjectDomain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -96,19 +97,19 @@ extension ProjectsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.gitBranch, forKey: SdkCodingKey("gitBranch"))
-            try keyedContainer.encodeIfPresent(self.customEnvironmentId, forKey: SdkCodingKey("customEnvironmentId"))
-            try keyedContainer.encodeIfPresent(self.redirect, forKey: SdkCodingKey("redirect"))
-            try keyedContainer.encodeIfPresent(self.redirectStatusCode, forKey: SdkCodingKey("redirectStatusCode"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(gitBranch, forKey: SdkCodingKey("gitBranch"))
+            try keyedContainer.encodeIfPresent(customEnvironmentId, forKey: SdkCodingKey("customEnvironmentId"))
+            try keyedContainer.encodeIfPresent(redirect, forKey: SdkCodingKey("redirect"))
+            try keyedContainer.encodeIfPresent(redirectStatusCode, forKey: SdkCodingKey("redirectStatusCode"))
         }
 
         init(options: AddProjectDomainOptions) {
-            self.name = options.name
-            self.gitBranch = options.gitBranch
-            self.customEnvironmentId = options.customEnvironmentId
-            self.redirect = options.redirect
-            self.redirectStatusCode = options.redirectStatusCode
+            name = options.name
+            gitBranch = options.gitBranch
+            customEnvironmentId = options.customEnvironmentId
+            redirect = options.redirect
+            redirectStatusCode = options.redirectStatusCode
         }
     }
 }

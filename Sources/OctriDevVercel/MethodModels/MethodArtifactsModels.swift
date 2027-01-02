@@ -19,10 +19,10 @@ public struct UploadArtifactResponse: Codable, Sendable {
     }
 }
 
-extension UploadArtifactResponse {
-    public init(from decoder: Decoder) throws {
+public extension UploadArtifactResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.urls = try container.sdkDecodeRequired(.urls)
+        urls = try container.sdkDecodeRequired(.urls)
     }
 }
 
@@ -65,14 +65,14 @@ public struct RecordEventsRequestBodyItem: Codable, Sendable {
     }
 }
 
-extension RecordEventsRequestBodyItem {
-    public init(from decoder: Decoder) throws {
+public extension RecordEventsRequestBodyItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.event = try container.sdkDecodeRequired(.event)
-        self.hash = try container.sdkDecodeRequired(.hash)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        source = try container.sdkDecodeRequired(.source)
+        event = try container.sdkDecodeRequired(.event)
+        hash = try container.sdkDecodeRequired(.hash)
+        duration = try container.sdkDecodeIfPresent(.duration)
     }
 }
 
@@ -110,10 +110,10 @@ public struct DeleteAllArtifactsResponse: Codable, Sendable {
     }
 }
 
-extension DeleteAllArtifactsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteAllArtifactsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deletedCount = try container.sdkDecodeRequired(.deletedCount)
+        deletedCount = try container.sdkDecodeRequired(.deletedCount)
     }
 }
 
@@ -123,7 +123,6 @@ public indirect enum ArtifactQueryResponseValue: Sendable {
 }
 
 extension ArtifactQueryResponseValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -151,8 +150,8 @@ extension ArtifactQueryResponseValue: Codable {
 
 extension ArtifactQueryResponseValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ArtifactQueryResponseValueWithSize.self, as: Self.artifactQueryResponseValueWithSize)
-        closest.offer(ArtifactQueryResponseValueWithError.self, as: Self.artifactQueryResponseValueWithError)
+        closest.offer(ArtifactQueryResponseValueWithSize.self, as: artifactQueryResponseValueWithSize)
+        closest.offer(ArtifactQueryResponseValueWithError.self, as: artifactQueryResponseValueWithError)
     }
 }
 
@@ -164,7 +163,7 @@ extension ArtifactQueryResponseValue {
         if let value = try? container.decode(
             ArtifactQueryResponseValueWithError.self
         ) {
-            return             .artifactQueryResponseValueWithError(value)
+            return .artifactQueryResponseValueWithError(value)
         }
         return nil
     }
@@ -200,14 +199,14 @@ public struct ArtifactQueryResponseValueWithSize: Codable, Sendable {
     }
 }
 
-extension ArtifactQueryResponseValueWithSize {
-    public init(from decoder: Decoder) throws {
+public extension ArtifactQueryResponseValueWithSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.taskDurationMs = try container.sdkDecodeRequired(.taskDurationMs)
-        self.dirtyHash = try container.sdkDecodeIfPresent(.dirtyHash)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        size = try container.sdkDecodeRequired(.size)
+        taskDurationMs = try container.sdkDecodeRequired(.taskDurationMs)
+        dirtyHash = try container.sdkDecodeIfPresent(.dirtyHash)
+        sha = try container.sdkDecodeIfPresent(.sha)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
@@ -223,8 +222,8 @@ public struct ArtifactQueryResponseValueWithError: Codable, Sendable {
     }
 }
 
-extension ArtifactQueryResponseValueWithError {
-    public init(from decoder: Decoder) throws {
+public extension ArtifactQueryResponseValueWithError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -242,9 +241,9 @@ public struct ArtifactQueryResponseValueWithErrorError: Codable, Sendable {
     }
 }
 
-extension ArtifactQueryResponseValueWithErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ArtifactQueryResponseValueWithErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
+        message = try container.sdkDecodeRequired(.message)
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum WebhooksMethods {}
 
-extension WebhooksMethods {
+public extension WebhooksMethods {
     /// Creates a webhook that sends selected events to a URL. Provide an HTTP or HTTPS `url` and at least one event in
     /// `events`; you can optionally associate the webhook with 1 to 50 `projectIds`. The response includes the webhook
     /// ID and secret used to sign payloads.
@@ -19,7 +19,7 @@ extension WebhooksMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createWebhook(
+    static func createWebhook(
         config: ClientConfig,
         url: String,
         events: [CreateWebhookRequestBodyEventsItem],
@@ -33,7 +33,7 @@ extension WebhooksMethods {
 
         try validateItems("events", events, min: 1)
 
-        if let projectIds = projectIds {
+        if let projectIds {
             try validateItems("projectIds", projectIds, min: 1, max: 50)
         }
 
@@ -46,7 +46,8 @@ extension WebhooksMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createWebhook", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createWebhook", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -59,14 +60,14 @@ extension WebhooksMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getWebhooks(
+    static func getWebhooks(
         config: ClientConfig,
         projectId: String? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetWebhooksResponse {
-        if let projectId = projectId {
+        if let projectId {
             try sdkValidatePattern("projectId", projectId, #"^[a-zA-z0-9_]+$"#)
         }
 
@@ -78,7 +79,8 @@ extension WebhooksMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getWebhooks", options: requestOptions)
+            ], decoder: .json, operationId: "getWebhooks", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -211,8 +213,8 @@ struct CreateWebhookRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encode(self.events, forKey: SdkCodingKey("events"))
-        try keyedContainer.encodeIfPresent(self.projectIds, forKey: SdkCodingKey("projectIds"))
+        try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encode(events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encodeIfPresent(projectIds, forKey: SdkCodingKey("projectIds"))
     }
 }

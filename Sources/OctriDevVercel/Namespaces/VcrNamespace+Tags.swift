@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrNamespace {
+public extension VcrNamespace {
     /// Lists image tags in a Docker repository. Use `teamSlug`, `projectSlug`, and `repositoryName` to identify the
     /// repository, and `n` to control the page size. Pass the opaque cursor from a previous response's `Link` header in
     /// `last` to continue listing.
@@ -15,7 +15,7 @@ extension VcrNamespace {
     /// GET /v2/:teamSlug/:projectSlug/:repositoryName/tags/list List the tags in a repository. The `last` parameter
     /// accepts the opaque cursor from a previous response's `Link` header. Unparseable cursors return HTTP 400 with
     /// code `invalid_cursor`.
-    public func getByTeamSlugByProjectSlugByRepositoryNameTagsList(
+    func getByTeamSlugByProjectSlugByRepositoryNameTagsList(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
@@ -23,7 +23,7 @@ extension VcrNamespace {
         last: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse {
-        return try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameTagsList(
+        try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameTagsList(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,

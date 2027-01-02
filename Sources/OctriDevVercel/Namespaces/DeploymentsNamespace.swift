@@ -23,7 +23,7 @@ public final class DeploymentsNamespace: Sendable {
         options: DeploymentsMethods.GetDeploymentEventsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GetDeploymentEventsResponseItem?] {
-        return try await DeploymentsMethods.getDeploymentEvents(
+        try await DeploymentsMethods.getDeploymentEvents(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -40,7 +40,7 @@ public final class DeploymentsNamespace: Sendable {
         options: DeploymentsMethods.UpdateIntegrationDeploymentActionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DeploymentsMethods.updateIntegrationDeploymentAction(
+        try await DeploymentsMethods.updateIntegrationDeploymentAction(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -60,7 +60,7 @@ public final class DeploymentsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDeploymentResponse {
-        return try await DeploymentsMethods.getDeployment(
+        try await DeploymentsMethods.getDeployment(
             config: config,
             idOrUrl: idOrUrl,
             withGitRepoInfo: withGitRepoInfo,
@@ -84,7 +84,7 @@ public final class DeploymentsNamespace: Sendable {
         options: DeploymentsMethods.CreateDeploymentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateDeploymentResponse {
-        return try await DeploymentsMethods.createDeployment(
+        try await DeploymentsMethods.createDeployment(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -106,7 +106,7 @@ public final class DeploymentsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CancelDeploymentResponse {
-        return try await DeploymentsMethods.cancelDeployment(
+        try await DeploymentsMethods.cancelDeployment(
             config: config,
             id: id,
             teamId: teamId,
@@ -131,7 +131,7 @@ public final class DeploymentsNamespace: Sendable {
         body: Data? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UploadFileResponse {
-        return try await DeploymentsMethods.uploadFile(
+        try await DeploymentsMethods.uploadFile(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -156,7 +156,7 @@ public final class DeploymentsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [FileTree] {
-        return try await DeploymentsMethods.listDeploymentFiles(
+        try await DeploymentsMethods.listDeploymentFiles(
             config: config,
             id: id,
             teamId: teamId,
@@ -176,7 +176,7 @@ public final class DeploymentsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DeploymentsMethods.getDeploymentFileContents(
+        try await DeploymentsMethods.getDeploymentFileContents(
             config: config,
             id: id,
             fileId: fileId,
@@ -188,18 +188,18 @@ public final class DeploymentsNamespace: Sendable {
     }
 }
 
-extension DeploymentsNamespace {
+public extension DeploymentsNamespace {
     /// Lists deployments for the authenticated user or team. Use filters such as `projectId`, `state`, `branch`, or
     /// `target` to narrow the results, and use `limit` to set the maximum number returned. Incomplete deployments have
     /// a `url` value of `null`.
     ///
     /// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is
     /// incomplete), the `url` property will have a value of `null`.
-    public func getDeployments(
+    func getDeployments(
         options: DeploymentsMethods.GetDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetDeploymentsResponse {
-        return try await DeploymentsMethods.getDeployments(
+        try await DeploymentsMethods.getDeployments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -212,11 +212,11 @@ extension DeploymentsNamespace {
     ///
     /// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is
     /// incomplete), the `url` property will have a value of `null`.
-    public func getDeploymentsPaginated(
+    func getDeploymentsPaginated(
         options: DeploymentsMethods.GetDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GetDeploymentsResponseDeploymentsItem, Swift.Error> {
-        return DeploymentsMethods.getDeploymentsPaginated(
+        DeploymentsMethods.getDeploymentsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -228,14 +228,14 @@ extension DeploymentsNamespace {
     ///
     /// This API allows you to delete a deployment, either by supplying its `id` in the URL or the `url` of the
     /// deployment as a query parameter. You can obtain the ID, for example, by listing all deployments.
-    public func delete(
+    func delete(
         id: String,
         url: String? = nil,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteDeploymentResponse {
-        return try await DeploymentsMethods.deleteDeployment(
+        try await DeploymentsMethods.deleteDeployment(
             config: config,
             id: id,
             url: url,

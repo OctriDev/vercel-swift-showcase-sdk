@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// Retrieves recent active attack data for a project. Use `since` to set the lookback period in days; it defaults
     /// to one day when omitted.
     ///
@@ -16,7 +16,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getActiveAttackStatus(
+    static func getActiveAttackStatus(
         config: ClientConfig,
         projectId: String,
         since: Double? = nil,
@@ -24,7 +24,7 @@ extension SecurityMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetActiveAttackStatusResponse {
-        if let since = since {
+        if let since {
             try validateRange("since", Double(since), min: 1)
         }
 
@@ -37,7 +37,8 @@ extension SecurityMethods {
                 SdkQueryParameter("since", value: since),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getActiveAttackStatus", options: requestOptions)
+            ], decoder: .json, operationId: "getActiveAttackStatus", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

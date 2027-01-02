@@ -12,7 +12,6 @@ public indirect enum GetDeploymentResponseLambdasGitRepo: Sendable {
 }
 
 extension GetDeploymentResponseLambdasGitRepo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -45,23 +44,23 @@ extension GetDeploymentResponseLambdasGitRepo {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetDeploymentResponseLambdasGitRepoGitlab.self,
-            as: Self.getDeploymentResponseLambdasGitRepoGitlab
+            as: getDeploymentResponseLambdasGitRepoGitlab
         )
         closest.offer(
             GetDeploymentResponseLambdasGitRepoGithub.self,
-            as: Self.getDeploymentResponseLambdasGitRepoGithub
+            as: getDeploymentResponseLambdasGitRepoGithub
         )
         closest.offer(
             GetDeploymentResponseLambdasGitRepoBitbucket.self,
-            as: Self.getDeploymentResponseLambdasGitRepoBitbucket
+            as: getDeploymentResponseLambdasGitRepoBitbucket
         )
         closest.offer(
             GetDeploymentResponseLambdasGitRepoVercel.self,
-            as: Self.getDeploymentResponseLambdasGitRepoVercel
+            as: getDeploymentResponseLambdasGitRepoVercel
         )
         closest.offer(
             GetDeploymentResponseLambdasGitRepoCursorOrigin.self,
-            as: Self.getDeploymentResponseLambdasGitRepoCursorOrigin
+            as: getDeploymentResponseLambdasGitRepoCursorOrigin
         )
     }
 }
@@ -71,27 +70,27 @@ extension GetDeploymentResponseLambdasGitRepo {
         if let value = try? container.decode(
             GetDeploymentResponseLambdasGitRepoGitlab.self
         ) {
-            return             .getDeploymentResponseLambdasGitRepoGitlab(value)
+            return .getDeploymentResponseLambdasGitRepoGitlab(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasGitRepoGithub.self
         ) {
-            return             .getDeploymentResponseLambdasGitRepoGithub(value)
+            return .getDeploymentResponseLambdasGitRepoGithub(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasGitRepoBitbucket.self
         ) {
-            return             .getDeploymentResponseLambdasGitRepoBitbucket(value)
+            return .getDeploymentResponseLambdasGitRepoBitbucket(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasGitRepoVercel.self
         ) {
-            return             .getDeploymentResponseLambdasGitRepoVercel(value)
+            return .getDeploymentResponseLambdasGitRepoVercel(value)
         }
         if let value = try? container.decode(
             GetDeploymentResponseLambdasGitRepoCursorOrigin.self
         ) {
-            return             .getDeploymentResponseLambdasGitRepoCursorOrigin(value)
+            return .getDeploymentResponseLambdasGitRepoCursorOrigin(value)
         }
         return nil
     }
@@ -162,20 +161,20 @@ public struct GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsI
     }
 }
 
-extension GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apexName = try container.sdkDecodeRequired(.apexName)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
+        apexName = try container.sdkDecodeRequired(.apexName)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        verified = try container.sdkDecodeRequired(.verified)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
     }
 }
 
@@ -201,12 +200,12 @@ public struct GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemWith
     }
 }
 
-extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemWithKey {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemWithKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -216,7 +215,6 @@ public indirect enum GetDeploymentResponseLambdasAliasAssignedAt: Sendable {
 }
 
 extension GetDeploymentResponseLambdasAliasAssignedAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -275,12 +273,12 @@ public struct GetDeploymentResponseLambdasConfigResourceConfig: Codable, Sendabl
     }
 }
 
-extension GetDeploymentResponseLambdasConfigResourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasConfigResourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
-        self.elasticConcurrency = try container.sdkDecodeIfPresent(.elasticConcurrency)
-        self.buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
+        buildQueue = try container.sdkDecodeIfPresent(.buildQueue)
+        elasticConcurrency = try container.sdkDecodeIfPresent(.elasticConcurrency)
+        buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
     }
 }
 
@@ -300,10 +298,10 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilde
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequests {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesBuilderConfigDaemonResourcesRequests {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.memory = try container.sdkDecodeRequired(.memory)
+        memory = try container.sdkDecodeRequired(.memory)
     }
 }
 
@@ -329,12 +327,12 @@ public struct GetDeploymentResponseLambdasAttributionVercelUser: Codable, Sendab
     }
 }
 
-extension GetDeploymentResponseLambdasAttributionVercelUser {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasAttributionVercelUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
+        id = try container.sdkDecodeRequired(.id)
+        username = try container.sdkDecodeRequired(.username)
+        teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
     }
 }
 
@@ -395,20 +393,20 @@ public struct GetDeploymentResponseLambdasServicesItemExperimentalServicesV2Redi
     }
 }
 
-extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -487,7 +485,7 @@ public struct GetDeploymentResponseLambdasRoutesItemWithCaseSensitive: Codable, 
         src: String,
         caseSensitive: Bool? = nil,
         check: Bool? = nil,
-        `continue`: Bool? = nil,
+        continue: Bool? = nil,
         dest: String? = nil,
         destination: GetDeploymentResponseLambdasRoutesItemWithCaseSensitiveDestination? = nil,
         env: [String]? = nil,
@@ -511,7 +509,7 @@ public struct GetDeploymentResponseLambdasRoutesItemWithCaseSensitive: Codable, 
         self.src = src
         self.caseSensitive = caseSensitive
         self.check = check
-        self.`continue` = `continue`
+        self.continue = `continue`
         self.dest = dest
         self.destination = destination
         self.env = env
@@ -534,31 +532,31 @@ public struct GetDeploymentResponseLambdasRoutesItemWithCaseSensitive: Codable, 
     }
 }
 
-extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitive {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentResponseLambdasRoutesItemWithCaseSensitive {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.src = try container.sdkDecodeRequired(.src)
-        self.caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
-        self.check = try container.sdkDecodeIfPresent(.check)
-        self.`continue` = try container.sdkDecodeIfPresent(.`continue`)
-        self.dest = try container.sdkDecodeIfPresent(.dest)
-        self.destination = try container.sdkDecodeIfPresent(.destination)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.has = try container.sdkDecodeIfPresent(.has)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.important = try container.sdkDecodeIfPresent(.important)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.methods = try container.sdkDecodeIfPresent(.methods)
-        self.middleware = try container.sdkDecodeIfPresent(.middleware)
-        self.middlewarePath = try container.sdkDecodeIfPresent(.middlewarePath)
-        self.middlewareRawSrc = try container.sdkDecodeIfPresent(.middlewareRawSrc)
-        self.missing = try container.sdkDecodeIfPresent(.missing)
-        self.mitigate = try container.sdkDecodeIfPresent(.mitigate)
-        self.override = try container.sdkDecodeIfPresent(.override)
-        self.respectOriginCacheControl = try container.sdkDecodeIfPresent(.respectOriginCacheControl)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.transforms = try container.sdkDecodeIfPresent(.transforms)
+        src = try container.sdkDecodeRequired(.src)
+        caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
+        check = try container.sdkDecodeIfPresent(.check)
+        self.continue = try container.sdkDecodeIfPresent(.continue)
+        dest = try container.sdkDecodeIfPresent(.dest)
+        destination = try container.sdkDecodeIfPresent(.destination)
+        env = try container.sdkDecodeIfPresent(.env)
+        has = try container.sdkDecodeIfPresent(.has)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        important = try container.sdkDecodeIfPresent(.important)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        methods = try container.sdkDecodeIfPresent(.methods)
+        middleware = try container.sdkDecodeIfPresent(.middleware)
+        middlewarePath = try container.sdkDecodeIfPresent(.middlewarePath)
+        middlewareRawSrc = try container.sdkDecodeIfPresent(.middlewareRawSrc)
+        missing = try container.sdkDecodeIfPresent(.missing)
+        mitigate = try container.sdkDecodeIfPresent(.mitigate)
+        override = try container.sdkDecodeIfPresent(.override)
+        respectOriginCacheControl = try container.sdkDecodeIfPresent(.respectOriginCacheControl)
+        source = try container.sdkDecodeIfPresent(.source)
+        status = try container.sdkDecodeIfPresent(.status)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        transforms = try container.sdkDecodeIfPresent(.transforms)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Requests a rollback that points production traffic to a previous production deployment. Use `projectId` to
     /// identify the project and `deploymentId` to select the deployment to roll back to; optionally provide
     /// `description` to record the reason. A successful response confirms that the rollback request was created.
@@ -19,7 +19,7 @@ extension ProjectsMethods {
     ///   - description: The reason for the rollback
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func requestRollback(
+    static func requestRollback(
         config: ClientConfig,
         projectId: String,
         deploymentId: String,
@@ -34,14 +34,15 @@ extension ProjectsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectId", projectId),
                 "/rollback/",
-                sdkPathParameter("deploymentId", deploymentId)
+                sdkPathParameter("deploymentId", deploymentId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("description", value: description),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "requestRollback", options: requestOptions)
+            ], decoder: .empty, operationId: "requestRollback", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -52,7 +53,7 @@ extension ProjectsMethods {
     ///
     /// - Parameters:
     ///   - description: The reason for the rollback
-    public static func updateProjectsRollbackDescription(
+    static func updateProjectsRollbackDescription(
         config: ClientConfig,
         projectId: String,
         deploymentId: String,
@@ -68,7 +69,7 @@ extension ProjectsMethods {
                 sdkPathParameter("projectId", projectId),
                 "/rollback/",
                 sdkPathParameter("deploymentId", deploymentId),
-                "/update-description"
+                "/update-description",
             ].joined(),
             config: config,
             body: requestBody,
@@ -85,6 +86,6 @@ struct UpdateProjectsRollbackDescriptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 }

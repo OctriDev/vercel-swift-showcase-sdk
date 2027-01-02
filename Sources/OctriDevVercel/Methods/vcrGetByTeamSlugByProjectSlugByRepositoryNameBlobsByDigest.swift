@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Downloads a blob from a Docker Registry repository by its content-addressable digest. Supply the team, project,
     /// repository, and digest as path components to identify the blob. The digest must use an algorithm followed by a
     /// colon and hexadecimal value.
@@ -19,7 +19,7 @@ extension VcrMethods {
     ///   - projectSlug: Single Docker repository project slug component.
     ///   - repositoryName: Single Docker repository name component.
     ///   - digest: Content-addressable digest (algorithm:hex).
-    public static func getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
+    static func getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(
         config: ClientConfig,
         teamSlug: String,
         projectSlug: String,
@@ -49,7 +49,7 @@ extension VcrMethods {
                 "/",
                 sdkPathParameter("repositoryName", repositoryName),
                 "/blobs/",
-                sdkPathParameter("digest", digest)
+                sdkPathParameter("digest", digest),
             ].joined(),
             config: config,
             decoder: .empty,

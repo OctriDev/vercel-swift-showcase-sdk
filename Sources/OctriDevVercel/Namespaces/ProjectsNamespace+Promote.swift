@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Triggers a production promotion for a deployment in a project. Identify the project and deployment in the path,
     /// and use `teamId` or `slug` to select the team context when needed. Promotion does not rebuild the deployment;
     /// use the deployment creation operation when a rebuild is required.
@@ -15,14 +15,14 @@ extension ProjectsNamespace {
     /// Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need
     /// that, then call create-deployments endpoint.
     @discardableResult
-    public func requestPromote(
+    func requestPromote(
         projectId: String,
         deploymentId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectsMethods.requestPromote(
+        try await ProjectsMethods.requestPromote(
             config: config,
             projectId: projectId,
             deploymentId: deploymentId,
@@ -37,7 +37,7 @@ extension ProjectsNamespace {
     /// requested deployment. Use `limit` to cap the number of aliases returned.
     ///
     /// Get a list of aliases related to the last promote request with their mapping status
-    public func listPromoteAliases(
+    func listPromoteAliases(
         projectId: String,
         limit: Double? = nil,
         since: Double? = nil,
@@ -47,7 +47,7 @@ extension ProjectsNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListPromoteAliasesResponse {
-        return try await ProjectsMethods.listPromoteAliases(
+        try await ProjectsMethods.listPromoteAliases(
             config: config,
             projectId: projectId,
             limit: limit,

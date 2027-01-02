@@ -107,32 +107,32 @@ public struct CreateDeploymentCheckRunResponseWithoutCheckId: Codable, Sendable 
     }
 }
 
-extension CreateDeploymentCheckRunResponseWithoutCheckId {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentCheckRunResponseWithoutCheckId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.blocks = try container.sdkDecodeIfPresent(.blocks)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.conclusionText = try container.sdkDecodeIfPresent(.conclusionText)
-        self.expectationRef = try container.sdkDecodeIfPresent(.expectationRef)
-        self.expectationRevision = try container.sdkDecodeIfPresent(.expectationRevision)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.requires = try container.sdkDecodeIfPresent(.requires)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.targets = try container.sdkDecodeIfPresent(.targets)
-        self.taskSummary = try container.sdkDecodeIfPresent(.taskSummary)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        status = try container.sdkDecodeRequired(.status)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        source = try container.sdkDecodeRequired(.source)
+        blocks = try container.sdkDecodeIfPresent(.blocks)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        conclusionText = try container.sdkDecodeIfPresent(.conclusionText)
+        expectationRef = try container.sdkDecodeIfPresent(.expectationRef)
+        expectationRevision = try container.sdkDecodeIfPresent(.expectationRevision)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
+        output = try container.sdkDecodeIfPresent(.output)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        requires = try container.sdkDecodeIfPresent(.requires)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        targets = try container.sdkDecodeIfPresent(.targets)
+        taskSummary = try container.sdkDecodeIfPresent(.taskSummary)
     }
 }
 
@@ -157,13 +157,13 @@ public struct CreateDeploymentCheckRunResponseWithCheckIdTaskSummary: Codable, S
     }
 }
 
-extension CreateDeploymentCheckRunResponseWithCheckIdTaskSummary {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentCheckRunResponseWithCheckIdTaskSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.failed = try container.sdkDecodeRequired(.failed)
-        self.pending = try container.sdkDecodeRequired(.pending)
-        self.succeeded = try container.sdkDecodeRequired(.succeeded)
-        self.total = try container.sdkDecodeRequired(.total)
+        failed = try container.sdkDecodeRequired(.failed)
+        pending = try container.sdkDecodeRequired(.pending)
+        succeeded = try container.sdkDecodeRequired(.succeeded)
+        total = try container.sdkDecodeRequired(.total)
     }
 }
 
@@ -190,12 +190,12 @@ public struct CreateDeploymentCheckRunResponseWithCheckIdSourceApi: Codable, Sen
     }
 }
 
-extension CreateDeploymentCheckRunResponseWithCheckIdSourceApi {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentCheckRunResponseWithCheckIdSourceApi {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.selection = try container.sdkDecodeRequired(.selection)
-        self.subKind = try container.sdkDecodeRequired(.subKind)
+        origin = try container.sdkDecodeRequired(.origin)
+        selection = try container.sdkDecodeRequired(.selection)
+        subKind = try container.sdkDecodeRequired(.subKind)
     }
 }
 
@@ -307,33 +307,33 @@ public struct CreateDeploymentCheckRunResponseWithCheckId: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentCheckRunResponseWithCheckId {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentCheckRunResponseWithCheckId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.timeout = try container.sdkDecodeRequired(.timeout)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.checkId = try container.sdkDecodeRequired(.checkId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.blocks = try container.sdkDecodeIfPresent(.blocks)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.conclusion = try container.sdkDecodeIfPresent(.conclusion)
-        self.conclusionText = try container.sdkDecodeIfPresent(.conclusionText)
-        self.expectationRef = try container.sdkDecodeIfPresent(.expectationRef)
-        self.expectationRevision = try container.sdkDecodeIfPresent(.expectationRevision)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.requires = try container.sdkDecodeIfPresent(.requires)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.targets = try container.sdkDecodeIfPresent(.targets)
-        self.taskSummary = try container.sdkDecodeIfPresent(.taskSummary)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        status = try container.sdkDecodeRequired(.status)
+        timeout = try container.sdkDecodeRequired(.timeout)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        checkId = try container.sdkDecodeRequired(.checkId)
+        source = try container.sdkDecodeRequired(.source)
+        blocks = try container.sdkDecodeIfPresent(.blocks)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        conclusion = try container.sdkDecodeIfPresent(.conclusion)
+        conclusionText = try container.sdkDecodeIfPresent(.conclusionText)
+        expectationRef = try container.sdkDecodeIfPresent(.expectationRef)
+        expectationRevision = try container.sdkDecodeIfPresent(.expectationRevision)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        externalUrl = try container.sdkDecodeIfPresent(.externalUrl)
+        output = try container.sdkDecodeIfPresent(.output)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        requires = try container.sdkDecodeIfPresent(.requires)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        targets = try container.sdkDecodeIfPresent(.targets)
+        taskSummary = try container.sdkDecodeIfPresent(.taskSummary)
     }
 }
 
@@ -353,24 +353,24 @@ public struct CreateDeploymentCheckRunResponseWithoutCheckIdSourcePlatform: Coda
     ) throws {
         self.origin = origin
         self.subKind = subKind
-            try sdkValidateRawEnum(
-                "origin",
-                self.origin,
-                CreateDeploymentCheckRunResponseWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "origin",
+            self.origin,
+            CreateDeploymentCheckRunResponseWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateDeploymentCheckRunResponseWithoutCheckIdSourcePlatform {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentCheckRunResponseWithoutCheckIdSourcePlatform {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.subKind = try container.sdkDecodeRequired(.subKind)
-            try sdkValidateRawEnum(
-                "origin",
-                self.origin,
-                CreateDeploymentCheckRunResponseWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
-            )
+        origin = try container.sdkDecodeRequired(.origin)
+        subKind = try container.sdkDecodeRequired(.subKind)
+        try sdkValidateRawEnum(
+            "origin",
+            origin,
+            CreateDeploymentCheckRunResponseWithoutCheckIdSourcePlatformOrigin.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -391,7 +391,6 @@ public indirect enum CreateDeploymentCheckRunResponseWithCheckIdSource: Sendable
 }
 
 extension CreateDeploymentCheckRunResponseWithCheckIdSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -424,23 +423,23 @@ extension CreateDeploymentCheckRunResponseWithCheckIdSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateDeploymentCheckRunResponseWithCheckIdSourceIntegration.self,
-            as: Self.createDeploymentCheckRunResponseWithCheckIdSourceIntegration
+            as: createDeploymentCheckRunResponseWithCheckIdSourceIntegration
         )
         closest.offer(
             CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook.self,
-            as: Self.createDeploymentCheckRunResponseWithCheckIdSourceWebhook
+            as: createDeploymentCheckRunResponseWithCheckIdSourceWebhook
         )
         closest.offer(
             CreateDeploymentCheckRunResponseWithCheckIdSourceGitProvider.self,
-            as: Self.createDeploymentCheckRunResponseWithCheckIdSourceGitProvider
+            as: createDeploymentCheckRunResponseWithCheckIdSourceGitProvider
         )
         closest.offer(
             CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck.self,
-            as: Self.createDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck
+            as: createDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck
         )
         closest.offer(
             CreateDeploymentCheckRunResponseWithCheckIdSourceApi.self,
-            as: Self.createDeploymentCheckRunResponseWithCheckIdSourceApi
+            as: createDeploymentCheckRunResponseWithCheckIdSourceApi
         )
     }
 }
@@ -450,27 +449,27 @@ extension CreateDeploymentCheckRunResponseWithCheckIdSource {
         if let value = try? container.decode(
             CreateDeploymentCheckRunResponseWithCheckIdSourceIntegration.self
         ) {
-            return             .createDeploymentCheckRunResponseWithCheckIdSourceIntegration(value)
+            return .createDeploymentCheckRunResponseWithCheckIdSourceIntegration(value)
         }
         if let value = try? container.decode(
             CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook.self
         ) {
-            return             .createDeploymentCheckRunResponseWithCheckIdSourceWebhook(value)
+            return .createDeploymentCheckRunResponseWithCheckIdSourceWebhook(value)
         }
         if let value = try? container.decode(
             CreateDeploymentCheckRunResponseWithCheckIdSourceGitProvider.self
         ) {
-            return             .createDeploymentCheckRunResponseWithCheckIdSourceGitProvider(value)
+            return .createDeploymentCheckRunResponseWithCheckIdSourceGitProvider(value)
         }
         if let value = try? container.decode(
             CreateDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck.self
         ) {
-            return             .createDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck(value)
+            return .createDeploymentCheckRunResponseWithCheckIdSourceVercelNativeCheck(value)
         }
         if let value = try? container.decode(
             CreateDeploymentCheckRunResponseWithCheckIdSourceApi.self
         ) {
-            return             .createDeploymentCheckRunResponseWithCheckIdSourceApi(value)
+            return .createDeploymentCheckRunResponseWithCheckIdSourceApi(value)
         }
         return nil
     }
@@ -491,11 +490,11 @@ public struct CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook: Codable,
     }
 }
 
-extension CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentCheckRunResponseWithCheckIdSourceWebhook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.webhookId = try container.sdkDecodeIfPresent(.webhookId)
+        kind = try container.sdkDecodeRequired(.kind)
+        webhookId = try container.sdkDecodeIfPresent(.webhookId)
     }
 }
 

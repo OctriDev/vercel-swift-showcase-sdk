@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccessGroupsMethods {
+public extension AccessGroupsMethods {
     /// Deletes an access group. Use `idOrName` to identify the group and `teamId` or `slug` to select the team for the
     /// request.
     ///
@@ -16,7 +16,7 @@ extension AccessGroupsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteAccessGroup(
+    static func deleteAccessGroup(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension AccessGroupsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteAccessGroup", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteAccessGroup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

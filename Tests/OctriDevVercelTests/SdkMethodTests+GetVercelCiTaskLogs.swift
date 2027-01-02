@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getVercelCiTaskLogs")
         let actual = try await client.vercelCi.getTaskLogs(
-                    options: VercelCiMethods.GetVercelCiTaskLogsOptions(
-                        invocationId: "invocation-1",
-                        attempt: "attempt",
-                        task: ["task"],
-                        conclusion: example.argument("conclusion"),
-                        level: example.argument("level"),
-                        search: "search",
-                        limit: 1,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
-                )
+            options: VercelCiMethods.GetVercelCiTaskLogsOptions(
+                invocationId: "invocation-1",
+                attempt: "attempt",
+                task: ["task"],
+                conclusion: example.argument("conclusion"),
+                level: example.argument("level"),
+                search: "search",
+                limit: 1,
+                teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                slug: "my-team-url-slug"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getVercelCiTaskLogs", "401")
         await example.expectError(401) {
-        try await client.vercelCi.getTaskLogs(
-                    options: VercelCiMethods.GetVercelCiTaskLogsOptions(
-                        invocationId: "invocation-1",
-                        attempt: "attempt",
-                        task: ["task"],
-                        conclusion: example.argument("conclusion"),
-                        level: example.argument("level"),
-                        search: "search",
-                        limit: 1,
-                        teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
-                        slug: "my-team-url-slug"
-                    )
+            try await client.vercelCi.getTaskLogs(
+                options: VercelCiMethods.GetVercelCiTaskLogsOptions(
+                    invocationId: "invocation-1",
+                    attempt: "attempt",
+                    task: ["task"],
+                    conclusion: example.argument("conclusion"),
+                    level: example.argument("level"),
+                    search: "search",
+                    limit: 1,
+                    teamId: "team_1a2b3c4d5e6f7g8h9i0j1k2l",
+                    slug: "my-team-url-slug"
                 )
+            )
         }
     }
 }

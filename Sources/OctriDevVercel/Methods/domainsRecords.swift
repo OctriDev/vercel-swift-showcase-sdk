@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Replaces the DNS records associated with a domain. Use this operation when you need to stage a replacement set
     /// of records rather than update one record individually. The response returns the identifiers of the records
     /// involved.
     ///
     /// - Parameters:
     ///   - domain: The domain name
-    public static func replaceDomainsByDomainRecords(
+    static func replaceDomainsByDomainRecords(
         config: ClientConfig,
         domain: String,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - recordId: The unique ID of the DNS record
-    public static func getDomainsRecordsByRecordId(
+    static func getDomainsRecordsByRecordId(
         config: ClientConfig,
         recordId: String,
         requestOptions: RequestOptions? = nil

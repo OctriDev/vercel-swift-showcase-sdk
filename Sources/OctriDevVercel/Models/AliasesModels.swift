@@ -9,7 +9,6 @@ public indirect enum ListAliasesDomain: Sendable {
 }
 
 extension ListAliasesDomain: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String].self) {

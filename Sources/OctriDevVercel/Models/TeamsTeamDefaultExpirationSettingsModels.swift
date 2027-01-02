@@ -40,14 +40,14 @@ public struct TeamDefaultExpirationSettings: Codable, Sendable {
     }
 }
 
-extension TeamDefaultExpirationSettings {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultExpirationSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentsToKeep = try container.sdkDecodeIfPresent(.deploymentsToKeep)
-        self.expirationDays = try container.sdkDecodeIfPresent(.expirationDays)
-        self.expirationDaysCanceled = try container.sdkDecodeIfPresent(.expirationDaysCanceled)
-        self.expirationDaysErrored = try container.sdkDecodeIfPresent(.expirationDaysErrored)
-        self.expirationDaysProduction = try container.sdkDecodeIfPresent(.expirationDaysProduction)
+        deploymentsToKeep = try container.sdkDecodeIfPresent(.deploymentsToKeep)
+        expirationDays = try container.sdkDecodeIfPresent(.expirationDays)
+        expirationDaysCanceled = try container.sdkDecodeIfPresent(.expirationDaysCanceled)
+        expirationDaysErrored = try container.sdkDecodeIfPresent(.expirationDaysErrored)
+        expirationDaysProduction = try container.sdkDecodeIfPresent(.expirationDaysProduction)
     }
 }
 
@@ -64,10 +64,10 @@ public struct TeamBilling: Codable, Sendable {
     }
 }
 
-extension TeamBilling {
-    public init(from decoder: Decoder) throws {
+public extension TeamBilling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.plan = try container.sdkDecodeRequired(.plan)
+        plan = try container.sdkDecodeRequired(.plan)
     }
 }
 
@@ -90,11 +90,11 @@ public struct TeamDefaultRoles: Codable, Sendable {
     }
 }
 
-extension TeamDefaultRoles {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultRoles {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
-        self.teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
+        teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
+        teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
     }
 }
 
@@ -119,11 +119,11 @@ public struct TeamSamlRolesValueWithTeamRoles: Codable, Sendable {
     }
 }
 
-extension TeamSamlRolesValueWithTeamRoles {
-    public init(from decoder: Decoder) throws {
+public extension TeamSamlRolesValueWithTeamRoles {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teamRoles = try container.sdkDecodeRequired(.teamRoles)
-        self.teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
+        teamRoles = try container.sdkDecodeRequired(.teamRoles)
+        teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
     }
 }
 
@@ -337,69 +337,69 @@ extension Team {
     }
 }
 
-extension Team {
+public extension Team {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeIfPresent(.avatar),
-            billing: try container.sdkDecodeIfPresent(.billing),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            creatorId: try container.sdkDecodeRequired(.creatorId),
-            description: try container.sdkDecodeIfPresent(.description),
-            id: try container.sdkDecodeRequired(.id),
-            limited: try container.sdkDecodeRequired(.limited),
-            name: try container.sdkDecodeIfPresent(.name),
-            slug: try container.sdkDecodeRequired(.slug),
-            stagingPrefix: try container.sdkDecodeRequired(.stagingPrefix),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeIfPresent(.avatar),
+            billing: container.sdkDecodeIfPresent(.billing),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            creatorId: container.sdkDecodeRequired(.creatorId),
+            description: container.sdkDecodeIfPresent(.description),
+            id: container.sdkDecodeRequired(.id),
+            limited: container.sdkDecodeRequired(.limited),
+            name: container.sdkDecodeIfPresent(.name),
+            slug: container.sdkDecodeRequired(.slug),
+            stagingPrefix: container.sdkDecodeRequired(.stagingPrefix),
+            updatedAt: container.sdkDecodeRequired(.updatedAt)
         )
-        self.apiKeysInvalidatedAt = try container.sdkDecodeIfPresent(.apiKeysInvalidatedAt)
-        self.appTokensInvalidatedAt = try container.sdkDecodeIfPresent(.appTokensInvalidatedAt)
-        self.connect = try container.sdkDecodeIfPresent(.connect)
-        self.defaultContinuousUsageKind = try container.sdkDecodeIfPresent(.defaultContinuousUsageKind)
-        self.defaultDeploymentProtection = try container.sdkDecodeIfPresent(.defaultDeploymentProtection)
-        self.defaultExpirationSettings = try container.sdkDecodeIfPresent(.defaultExpirationSettings)
-        self.defaultPassport = try container.sdkDecodeIfPresent(.defaultPassport)
-        self.defaultProjectJobs = try container.sdkDecodeIfPresent(.defaultProjectJobs)
-        self.defaultRoles = try container.sdkDecodeIfPresent(.defaultRoles)
-        self.deploymentPolicy = try container.sdkDecodeIfPresent(.deploymentPolicy)
-        self.deploymentStorageRollout = try container.sdkDecodeIfPresent(.deploymentStorageRollout)
-        self.disableHardAutoBlocks = try container.sdkDecodeIfPresent(.disableHardAutoBlocks)
-        self.disableRepositoryDispatchEvents = try container.sdkDecodeIfPresent(.disableRepositoryDispatchEvents)
-        self.disjunctiveProductionSecretPolicy = try container.sdkDecodeIfPresent(.disjunctiveProductionSecretPolicy)
-        self.dpAccessRequestsMode = try container.sdkDecodeIfPresent(.dpAccessRequestsMode)
-        self.emailDomain = try container.sdkDecodeIfPresent(.emailDomain)
-        self.enablePreviewFeedback = try container.sdkDecodeIfPresent(.enablePreviewFeedback)
-        self.enableProductionFeedback = try container.sdkDecodeIfPresent(.enableProductionFeedback)
-        self.hideIpAddresses = try container.sdkDecodeIfPresent(.hideIpAddresses)
-        self.hideIpAddressesInLogDrains = try container.sdkDecodeIfPresent(.hideIpAddressesInLogDrains)
-        self.integrationTokensInvalidatedAt = try container.sdkDecodeIfPresent(.integrationTokensInvalidatedAt)
-        self.inviteCode = try container.sdkDecodeIfPresent(.inviteCode)
-        self.ipBuckets = try container.sdkDecodeIfPresent(.ipBuckets)
-        self.membership = try container.sdkDecodeIfPresent(.membership)
-        self.nsnbConfig = try container.sdkDecodeIfPresent(.nsnbConfig)
-        self.orgRootTeamId = try container.sdkDecodeIfPresent(.orgRootTeamId)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.personalAccessTokensInvalidatedAt = try container.sdkDecodeIfPresent(.personalAccessTokensInvalidatedAt)
-        self.platform = try container.sdkDecodeIfPresent(.platform)
-        self.previewDeploymentSuffix = try container.sdkDecodeIfPresent(.previewDeploymentSuffix)
-        self.remoteCaching = try container.sdkDecodeIfPresent(.remoteCaching)
-        self.requireVerifiedCommits = try container.sdkDecodeIfPresent(.requireVerifiedCommits)
-        self.resourceConfig = try container.sdkDecodeIfPresent(.resourceConfig)
-        self.saml = try container.sdkDecodeIfPresent(.saml)
-        self.sensitiveEnvironmentVariablePolicy = try container.sdkDecodeIfPresent(.sensitiveEnvironmentVariablePolicy)
-        self.strictConnectors = try container.sdkDecodeIfPresent(.strictConnectors)
-        self.strictDeploymentProtectionSettings = try container.sdkDecodeIfPresent(.strictDeploymentProtectionSettings)
-        self.strictPasswordProtectionSettings = try container.sdkDecodeIfPresent(.strictPasswordProtectionSettings)
-        self.strictShareableLinks = try container.sdkDecodeIfPresent(.strictShareableLinks)
+        apiKeysInvalidatedAt = try container.sdkDecodeIfPresent(.apiKeysInvalidatedAt)
+        appTokensInvalidatedAt = try container.sdkDecodeIfPresent(.appTokensInvalidatedAt)
+        connect = try container.sdkDecodeIfPresent(.connect)
+        defaultContinuousUsageKind = try container.sdkDecodeIfPresent(.defaultContinuousUsageKind)
+        defaultDeploymentProtection = try container.sdkDecodeIfPresent(.defaultDeploymentProtection)
+        defaultExpirationSettings = try container.sdkDecodeIfPresent(.defaultExpirationSettings)
+        defaultPassport = try container.sdkDecodeIfPresent(.defaultPassport)
+        defaultProjectJobs = try container.sdkDecodeIfPresent(.defaultProjectJobs)
+        defaultRoles = try container.sdkDecodeIfPresent(.defaultRoles)
+        deploymentPolicy = try container.sdkDecodeIfPresent(.deploymentPolicy)
+        deploymentStorageRollout = try container.sdkDecodeIfPresent(.deploymentStorageRollout)
+        disableHardAutoBlocks = try container.sdkDecodeIfPresent(.disableHardAutoBlocks)
+        disableRepositoryDispatchEvents = try container.sdkDecodeIfPresent(.disableRepositoryDispatchEvents)
+        disjunctiveProductionSecretPolicy = try container.sdkDecodeIfPresent(.disjunctiveProductionSecretPolicy)
+        dpAccessRequestsMode = try container.sdkDecodeIfPresent(.dpAccessRequestsMode)
+        emailDomain = try container.sdkDecodeIfPresent(.emailDomain)
+        enablePreviewFeedback = try container.sdkDecodeIfPresent(.enablePreviewFeedback)
+        enableProductionFeedback = try container.sdkDecodeIfPresent(.enableProductionFeedback)
+        hideIpAddresses = try container.sdkDecodeIfPresent(.hideIpAddresses)
+        hideIpAddressesInLogDrains = try container.sdkDecodeIfPresent(.hideIpAddressesInLogDrains)
+        integrationTokensInvalidatedAt = try container.sdkDecodeIfPresent(.integrationTokensInvalidatedAt)
+        inviteCode = try container.sdkDecodeIfPresent(.inviteCode)
+        ipBuckets = try container.sdkDecodeIfPresent(.ipBuckets)
+        membership = try container.sdkDecodeIfPresent(.membership)
+        nsnbConfig = try container.sdkDecodeIfPresent(.nsnbConfig)
+        orgRootTeamId = try container.sdkDecodeIfPresent(.orgRootTeamId)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        personalAccessTokensInvalidatedAt = try container.sdkDecodeIfPresent(.personalAccessTokensInvalidatedAt)
+        platform = try container.sdkDecodeIfPresent(.platform)
+        previewDeploymentSuffix = try container.sdkDecodeIfPresent(.previewDeploymentSuffix)
+        remoteCaching = try container.sdkDecodeIfPresent(.remoteCaching)
+        requireVerifiedCommits = try container.sdkDecodeIfPresent(.requireVerifiedCommits)
+        resourceConfig = try container.sdkDecodeIfPresent(.resourceConfig)
+        saml = try container.sdkDecodeIfPresent(.saml)
+        sensitiveEnvironmentVariablePolicy = try container.sdkDecodeIfPresent(.sensitiveEnvironmentVariablePolicy)
+        strictConnectors = try container.sdkDecodeIfPresent(.strictConnectors)
+        strictDeploymentProtectionSettings = try container.sdkDecodeIfPresent(.strictDeploymentProtectionSettings)
+        strictPasswordProtectionSettings = try container.sdkDecodeIfPresent(.strictPasswordProtectionSettings)
+        strictShareableLinks = try container.sdkDecodeIfPresent(.strictShareableLinks)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension Team {
+public extension Team {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         avatar: String?,
         billing: TeamBilling?,
         createdAt: Double,
@@ -506,8 +506,8 @@ extension Team {
     }
 }
 
-extension Team {
-    public func encode(to encoder: Encoder) throws {
+public extension Team {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(avatar, forKey: .avatar)
@@ -575,10 +575,10 @@ public struct TeamResourceConfigBuildEntitlements: Codable, Sendable {
     }
 }
 
-extension TeamResourceConfigBuildEntitlements {
-    public init(from decoder: Decoder) throws {
+public extension TeamResourceConfigBuildEntitlements {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enhancedBuilds = try container.sdkDecodeIfPresent(.enhancedBuilds)
+        enhancedBuilds = try container.sdkDecodeIfPresent(.enhancedBuilds)
     }
 }
 
@@ -594,9 +594,9 @@ public struct TeamDefaultDeploymentProtectionSsoProtection: Codable, Sendable {
     }
 }
 
-extension TeamDefaultDeploymentProtectionSsoProtection {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultDeploymentProtectionSsoProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }

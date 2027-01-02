@@ -356,14 +356,14 @@ extension ListEventTypeName {
 extension ListEventTypeName: CaseIterable {
     public static var allCases: [ListEventTypeName] {
         allCasesFromAccessGroupCreated
-        +         allCasesFromAliasChown
-        +         allCasesFromDeploymentCheckCreated
-        +         allCasesFromEnvVariableRotated
-        +         allCasesFromMarketplaceBillingCollectionUpdated
-        +         allCasesFromPreviewDeploymentSuffixUpdate
-        +         allCasesFromProjectName
-        +         allCasesFromSharedEnvVariableRepoLink
-        +         allCasesFromTeamMfaEnforcementUpdated
-        +         allCasesFromWebAnalyticsTierUpdated
+            + allCasesFromAliasChown
+            + allCasesFromDeploymentCheckCreated
+            + allCasesFromEnvVariableRotated
+            + allCasesFromMarketplaceBillingCollectionUpdated
+            + allCasesFromPreviewDeploymentSuffixUpdate
+            + allCasesFromProjectName
+            + allCasesFromSharedEnvVariableRepoLink
+            + allCasesFromTeamMfaEnforcementUpdated
+            + allCasesFromWebAnalyticsTierUpdated
     }
 }

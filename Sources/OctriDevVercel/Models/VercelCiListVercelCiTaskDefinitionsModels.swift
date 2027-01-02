@@ -13,7 +13,6 @@ public indirect enum ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOpera
 }
 
 extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -33,8 +32,10 @@ extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation: Codab
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand(value): try container.encode(value)
-        case let .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment(value): try container.encode(value)
+        case let .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand(value): try container
+            .encode(value)
+        case let .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment(value): try container
+            .encode(value)
         }
     }
 }
@@ -43,11 +44,11 @@ extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand.self,
-            as: Self.listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand
+            as: listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand
         )
         closest.offer(
             ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment.self,
-            as: Self.listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment
+            as: listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment
         )
     }
 }
@@ -57,12 +58,12 @@ extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation {
         if let value = try? container.decode(
             ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand.self
         ) {
-            return             .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand(value)
+            return .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand(value)
         }
         if let value = try? container.decode(
             ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment.self
         ) {
-            return             .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment(value)
+            return .listVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment(value)
         }
         return nil
     }
@@ -80,8 +81,8 @@ public struct ListVercelCiTaskDefinitionsInternalServerError: Codable, Sendable 
     }
 }
 
-extension ListVercelCiTaskDefinitionsInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -99,8 +100,8 @@ public struct ListVercelCiTaskDefinitionsPermissionDeniedError: Codable, Sendabl
     }
 }
 
-extension ListVercelCiTaskDefinitionsPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -121,11 +122,11 @@ public struct ListVercelCiTaskDefinitionsUnauthorizedErrorError: Codable, Sendab
     }
 }
 
-extension ListVercelCiTaskDefinitionsUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -141,8 +142,8 @@ public struct ListVercelCiTaskDefinitionsRateLimitError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiTaskDefinitionsRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -169,13 +170,13 @@ public struct ListVercelCiTaskDefinitionsRateLimitErrorError: Codable, Sendable 
     }
 }
 
-extension ListVercelCiTaskDefinitionsRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -194,24 +195,24 @@ public struct ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCom
     ) throws {
         self.kind = kind
         self.command = command
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommandKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommandKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.command = try container.sdkDecodeRequired(.command)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommandKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        command = try container.sdkDecodeRequired(.command)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCommandKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -230,11 +231,11 @@ public struct ListVercelCiTaskDefinitionsInternalServerErrorError: Codable, Send
     }
 }
 
-extension ListVercelCiTaskDefinitionsInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -253,11 +254,11 @@ public struct ListVercelCiTaskDefinitionsPermissionDeniedErrorError: Codable, Se
     }
 }
 
-extension ListVercelCiTaskDefinitionsPermissionDeniedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsPermissionDeniedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -273,8 +274,8 @@ public struct ListVercelCiTaskDefinitionsUnauthorizedError: Codable, Sendable {
     }
 }
 
-extension ListVercelCiTaskDefinitionsUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -299,25 +300,25 @@ public struct ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDep
         self.kind = kind
         self.projectId = projectId
         self.target = target
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment {
-    public init(from decoder: Decoder) throws {
+public extension ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.target = try container.sdkDecodeRequired(.target)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        target = try container.sdkDecodeRequired(.target)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationDeploymentKind.allCases.map(\.rawValue)
+        )
     }
 }
 

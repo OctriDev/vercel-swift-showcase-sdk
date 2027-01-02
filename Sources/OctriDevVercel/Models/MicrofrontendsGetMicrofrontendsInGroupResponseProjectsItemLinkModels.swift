@@ -23,7 +23,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemLink: Sendable 
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemLink: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -59,35 +58,35 @@ extension GetMicrofrontendsInGroupResponseProjectsItemLink {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGithub.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkGithub
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkGithub
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGithubLimited.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkGithubLimited
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkGithubLimited
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGithubCustomHost.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkGithubCustomHost
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkGithubCustomHost
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGitlab.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkGitlab
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkGitlab
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkBitbucket.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkBitbucket
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkBitbucket
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkVercel.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkVercel
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkVercel
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkV0.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkV0
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkV0
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemLinkCursorOrigin.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemLinkCursorOrigin
+            as: getMicrofrontendsInGroupResponseProjectsItemLinkCursorOrigin
         )
     }
 }
@@ -97,42 +96,42 @@ extension GetMicrofrontendsInGroupResponseProjectsItemLink {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGithub.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkGithub(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkGithub(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGithubLimited.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkGithubLimited(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkGithubLimited(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGithubCustomHost.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkGithubCustomHost(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkGithubCustomHost(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkGitlab.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkGitlab(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkGitlab(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkBitbucket.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkBitbucket(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkBitbucket(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkVercel.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkVercel(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkVercel(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkV0.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkV0(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkV0(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemLinkCursorOrigin.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemLinkCursorOrigin(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemLinkCursorOrigin(value)
         }
         return nil
     }
@@ -151,7 +150,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends:
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -171,10 +169,14 @@ extension GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp(value): try container.encode(value)
-        case let .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value):
+        case let .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp(value): try container
+            .encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(
+            value
+        ):
             try container.encode(value)
-        case let .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse(value): try container.encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse(value): try container
+            .encode(value)
         }
     }
 }
@@ -183,15 +185,15 @@ extension GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp
+            as: getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
+            as: getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse
+            as: getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse
         )
     }
 }
@@ -201,17 +203,19 @@ extension GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithIsDefaultApp(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithDoNotRouteWithMicrofrontendsRouting(
+                value
+            )
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse(value)
         }
         return nil
     }
@@ -227,7 +231,6 @@ public indirect enum GetMicrofrontendsInGroupResponseProjectsItemTrustedIps: Sen
 }
 
 extension GetMicrofrontendsInGroupResponseProjectsItemTrustedIps: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -247,8 +250,10 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedIps: Codable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses(value): try container.encode(value)
-        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType(value): try container.encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses(value): try container
+            .encode(value)
+        case let .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType(value): try container
+            .encode(value)
         }
     }
 }
@@ -257,11 +262,11 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedIps {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses
         )
         closest.offer(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType.self,
-            as: Self.getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType
+            as: getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType
         )
     }
 }
@@ -271,12 +276,12 @@ extension GetMicrofrontendsInGroupResponseProjectsItemTrustedIps {
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithAddresses(value)
         }
         if let value = try? container.decode(
             GetMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType.self
         ) {
-            return             .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType(value)
+            return .getMicrofrontendsInGroupResponseProjectsItemTrustedIpsWithOnlyDeploymentType(value)
         }
         return nil
     }
@@ -297,24 +302,24 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPost
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresPrismaUrlType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -341,18 +346,18 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnab
         self.groupIds = groupIds
         self.updatedAt = updatedAt
         self.freeProjectForLegacyLimits = freeProjectForLegacyLimits
-            try validateItems("groupIds", self.groupIds, min: 0, max: 0)
+        try validateItems("groupIds", self.groupIds, min: 0, max: 0)
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemMicrofrontendsWithEnabledFalse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.groupIds = try container.sdkDecodeRequired(.groupIds)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.freeProjectForLegacyLimits = try container.sdkDecodeIfPresent(.freeProjectForLegacyLimits)
-            try validateItems("groupIds", self.groupIds, min: 0, max: 0)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        groupIds = try container.sdkDecodeRequired(.groupIds)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        freeProjectForLegacyLimits = try container.sdkDecodeIfPresent(.freeProjectForLegacyLimits)
+        try validateItems("groupIds", groupIds, min: 0, max: 0)
     }
 }
 
@@ -371,24 +376,24 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPost
     ) throws {
         self.storeId = storeId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSsl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storeId = try container.sdkDecodeRequired(.storeId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
-            )
+        storeId = try container.sdkDecodeRequired(.storeId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintPostgresUrlNoSslType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -410,24 +415,26 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSou
     ) throws {
         self.target = target
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItemSystem {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItemSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -446,24 +453,26 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlag
     ) throws {
         self.projectId = projectId
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionStringType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionStringType.allCases.map(\.rawValue)
-            )
+        projectId = try container.sdkDecodeRequired(.projectId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHintFlagsConnectionStringType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -485,11 +494,11 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemCreatorAppApp: Codable
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemCreatorAppApp {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemCreatorAppApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
     }
 }
 
@@ -508,24 +517,24 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemCreatorApp: Codable, S
     ) throws {
         self.app = app
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemCreatorAppType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetMicrofrontendsInGroupResponseProjectsItemCreatorAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemCreatorApp {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemCreatorApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.app = try container.sdkDecodeRequired(.app)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemCreatorAppType.allCases.map(\.rawValue)
-            )
+        app = try container.sdkDecodeRequired(.app)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetMicrofrontendsInGroupResponseProjectsItemCreatorAppType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -548,24 +557,26 @@ public struct GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWith
         self.key = key
         self.type = type
         self.value = value
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHasHasItemHeaderType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHasHasItemHeaderType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHasHasItemHeader {
-    public init(from decoder: Decoder) throws {
+public extension GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHasHasItemHeader {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHasHasItemHeaderType.allCases.map(\.rawValue)
-            )
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItemWithHasHasItemHeaderType.allCases
+                .map(\.rawValue)
+        )
     }
 }

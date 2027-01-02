@@ -79,25 +79,25 @@ public struct ConnectConnectorUpdateDataRequestTypeSlack: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSlack {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSlack {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.appName = try container.sdkDecodeIfPresent(.appName)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.slackTeam = try container.sdkDecodeIfPresent(.slackTeam)
-        self.signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
-        self.verificationToken = try container.sdkDecodeIfPresent(.verificationToken)
-        self.botScopes = try container.sdkDecodeIfPresent(.botScopes)
-        self.userScopes = try container.sdkDecodeIfPresent(.userScopes)
-        self.slashCommands = try container.sdkDecodeIfPresent(.slashCommands)
-        self.shortcuts = try container.sdkDecodeIfPresent(.shortcuts)
-        self.extras = try container.sdkDecodeIfPresent(.extras)
-        if let value = self.slashCommands {
+        appId = try container.sdkDecodeIfPresent(.appId)
+        appName = try container.sdkDecodeIfPresent(.appName)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        slackTeam = try container.sdkDecodeIfPresent(.slackTeam)
+        signingSecret = try container.sdkDecodeIfPresent(.signingSecret)
+        verificationToken = try container.sdkDecodeIfPresent(.verificationToken)
+        botScopes = try container.sdkDecodeIfPresent(.botScopes)
+        userScopes = try container.sdkDecodeIfPresent(.userScopes)
+        slashCommands = try container.sdkDecodeIfPresent(.slashCommands)
+        shortcuts = try container.sdkDecodeIfPresent(.shortcuts)
+        extras = try container.sdkDecodeIfPresent(.extras)
+        if let value = slashCommands {
             try validateItems("slashCommands", value, min: nil, max: 50)
         }
-        if let value = self.shortcuts {
+        if let value = shortcuts {
             try validateItems("shortcuts", value, min: nil, max: 10)
         }
     }
@@ -108,7 +108,6 @@ public indirect enum ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItemScop
 }
 
 extension ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItemScope: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -136,7 +135,6 @@ public indirect enum ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItemExpi
 }
 
 extension ConnectConnectorUpdateDataRequestTypeApiKeyToUpdateItemExpiresAt: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -197,12 +195,12 @@ public struct ConnectConnectorUpdateDataRequestTypeSalesforce: Codable, Sendable
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSalesforce {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSalesforce {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consumerKey = try container.sdkDecodeIfPresent(.consumerKey)
-        self.consumerSecret = try container.sdkDecodeIfPresent(.consumerSecret)
-        self.loginHost = try container.sdkDecodeIfPresent(.loginHost)
+        consumerKey = try container.sdkDecodeIfPresent(.consumerKey)
+        consumerSecret = try container.sdkDecodeIfPresent(.consumerSecret)
+        loginHost = try container.sdkDecodeIfPresent(.loginHost)
     }
 }
 
@@ -228,12 +226,12 @@ public struct ConnectServiceSyncError: Codable, Sendable {
     }
 }
 
-extension ConnectServiceSyncError {
-    public init(from decoder: Decoder) throws {
+public extension ConnectServiceSyncError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.fields = try container.sdkDecodeIfPresent(.fields)
-        self.vendor = try container.sdkDecodeIfPresent(.vendor)
+        message = try container.sdkDecodeRequired(.message)
+        fields = try container.sdkDecodeIfPresent(.fields)
+        vendor = try container.sdkDecodeIfPresent(.vendor)
     }
 }
 
@@ -259,12 +257,12 @@ public struct ConnectConnectorUpdateDataRequestTypeSlackSlackTeam: Codable, Send
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSlackSlackTeam {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSlackSlackTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        domain = try container.sdkDecodeIfPresent(.domain)
     }
 }
 
@@ -289,12 +287,12 @@ public struct ConnectConnectorUpdateDataRequestTypePhoton: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypePhoton {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypePhoton {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectSecret = try container.sdkDecodeIfPresent(.projectSecret)
-        self.webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
-        self.repairWebhook = try container.sdkDecodeIfPresent(.repairWebhook)
+        projectSecret = try container.sdkDecodeIfPresent(.projectSecret)
+        webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
+        repairWebhook = try container.sdkDecodeIfPresent(.repairWebhook)
     }
 }
 
@@ -311,10 +309,10 @@ public struct ConnectConnectorUpdateDataRequestTypeSnowflakeWif: Codable, Sendab
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSnowflakeWif {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSnowflakeWif {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountIdentifier = try container.sdkDecodeIfPresent(.accountIdentifier)
+        accountIdentifier = try container.sdkDecodeIfPresent(.accountIdentifier)
     }
 }
 
@@ -340,26 +338,26 @@ public struct ConnectConnectorUpdateDataRequestTypeSlackSlashCommandsItem: Codab
         self.description = description
         self.usageHint = usageHint
         self.shouldEscape = shouldEscape
-            try validateLength("command", self.command, min: nil, max: 32)
-            try sdkValidatePattern("command", self.command, #"^\\/"#)
-            try validateLength("description", self.description, min: nil, max: 2000)
+        try validateLength("command", self.command, min: nil, max: 32)
+        try sdkValidatePattern("command", self.command, #"^\\/"#)
+        try validateLength("description", self.description, min: nil, max: 2000)
         if let value = self.usageHint {
             try validateLength("usageHint", value, min: nil, max: 1000)
         }
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSlackSlashCommandsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSlackSlashCommandsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.usageHint = try container.sdkDecodeIfPresent(.usageHint)
-        self.shouldEscape = try container.sdkDecodeIfPresent(.shouldEscape)
-            try validateLength("command", self.command, min: nil, max: 32)
-            try sdkValidatePattern("command", self.command, #"^\\/"#)
-            try validateLength("description", self.description, min: nil, max: 2000)
-        if let value = self.usageHint {
+        command = try container.sdkDecodeRequired(.command)
+        description = try container.sdkDecodeRequired(.description)
+        usageHint = try container.sdkDecodeIfPresent(.usageHint)
+        shouldEscape = try container.sdkDecodeIfPresent(.shouldEscape)
+        try validateLength("command", command, min: nil, max: 32)
+        try sdkValidatePattern("command", command, #"^\\/"#)
+        try validateLength("description", description, min: nil, max: 2000)
+        if let value = usageHint {
             try validateLength("usageHint", value, min: nil, max: 1000)
         }
     }
@@ -382,11 +380,11 @@ public struct ConnectConnectorUpdateDataRequestTypeSnowflake: Codable, Sendable 
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSnowflake {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSnowflake {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountIdentifier = try container.sdkDecodeIfPresent(.accountIdentifier)
-        self.defaultSessionRole = try container.sdkDecodeIfPresent(.defaultSessionRole)
+        accountIdentifier = try container.sdkDecodeIfPresent(.accountIdentifier)
+        defaultSessionRole = try container.sdkDecodeIfPresent(.defaultSessionRole)
     }
 }
 
@@ -450,19 +448,19 @@ public struct ConnectConnectorUpdateDataRequestTypeLinear: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeLinear {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeLinear {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.appName = try container.sdkDecodeIfPresent(.appName)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
-        self.appScopes = try container.sdkDecodeIfPresent(.appScopes)
-        self.userScopes = try container.sdkDecodeIfPresent(.userScopes)
-        self.ownerOrganization = try container.sdkDecodeIfPresent(.ownerOrganization)
-        self.application = try container.sdkDecodeIfPresent(.application)
-        self.extras = try container.sdkDecodeIfPresent(.extras)
+        appId = try container.sdkDecodeIfPresent(.appId)
+        appName = try container.sdkDecodeIfPresent(.appName)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
+        appScopes = try container.sdkDecodeIfPresent(.appScopes)
+        userScopes = try container.sdkDecodeIfPresent(.userScopes)
+        ownerOrganization = try container.sdkDecodeIfPresent(.ownerOrganization)
+        application = try container.sdkDecodeIfPresent(.application)
+        extras = try container.sdkDecodeIfPresent(.extras)
     }
 }
 
@@ -489,12 +487,12 @@ public struct ConnectConnectorUpdateDataRequestTypeSendblue: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorUpdateDataRequestTypeSendblue {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataRequestTypeSendblue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.apiSecretKey = try container.sdkDecodeIfPresent(.apiSecretKey)
-        self.phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        apiSecretKey = try container.sdkDecodeIfPresent(.apiSecretKey)
+        phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
     }
 }
 

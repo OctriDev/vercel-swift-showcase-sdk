@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Creates a Secure Compute network. Supply `cidr`, `name`, and `region`; optionally provide two AWS availability
     /// zone IDs for the network. A 201 response returns the created network while it is being provisioned.
     ///
@@ -19,7 +19,7 @@ extension NetworkingMethods {
     ///   - region: The region where the network will be created
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createNetwork(
+    static func createNetwork(
         config: ClientConfig,
         cidr: String,
         name: String,
@@ -31,7 +31,7 @@ extension NetworkingMethods {
     ) async throws -> Network {
         try validateLength("name", name, max: 255)
 
-        if let awsAvailabilityZoneIds = awsAvailabilityZoneIds {
+        if let awsAvailabilityZoneIds {
             try validateItems("awsAvailabilityZoneIds", awsAvailabilityZoneIds, min: 2, max: 2)
         }
 
@@ -49,7 +49,8 @@ extension NetworkingMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createNetwork", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createNetwork", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension NetworkingMethods {
     ///   - networkId: The ID of the network to delete
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteNetwork(
+    static func deleteNetwork(
         config: ClientConfig,
         networkId: String,
         teamId: String? = nil,
@@ -77,7 +78,8 @@ extension NetworkingMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteNetwork", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteNetwork", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -90,9 +92,9 @@ struct CreateNetworkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.cidr, forKey: SdkCodingKey("cidr"))
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.awsAvailabilityZoneIds, forKey: SdkCodingKey("awsAvailabilityZoneIds"))
+        try keyedContainer.encode(cidr, forKey: SdkCodingKey("cidr"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(awsAvailabilityZoneIds, forKey: SdkCodingKey("awsAvailabilityZoneIds"))
     }
 }

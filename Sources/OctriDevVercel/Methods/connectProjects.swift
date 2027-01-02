@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
+public extension ConnectMethods {
     /// List the connectors connected to a project and the environments where each connection is available.
     ///
     /// - Parameters:
@@ -22,7 +22,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func listProjectConnectorConnections(
+    static func listProjectConnectorConnections(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -31,7 +31,7 @@ extension ConnectMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectProjectConnectorConnectionList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -53,8 +53,9 @@ extension ConnectMethods {
                 "401": ConnectError.self,
                 "403": ConnectError.self,
                 "404": ConnectError.self,
-                "410": ConnectError.self
-            ])
+                "410": ConnectError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -72,7 +73,7 @@ extension ConnectMethods {
     ///     If both are omitted, Vercel uses the team associated with the token or the
     ///     authenticated user's default team. The request returns 401 if no team can be
     ///     selected.
-    public static func listProjectConnectorConnectionsPaginated(
+    static func listProjectConnectorConnectionsPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -94,13 +95,13 @@ extension ConnectMethods {
         ) { $0.items }
     }
 
-    public struct ListProjectConnectorConnectionsPage: Sendable {
+    struct ListProjectConnectorConnectionsPage: Sendable {
         public let data: ConnectProjectConnectorConnectionList
         public let items: [ConnectProjectConnection]
         public let hasMore: Bool
     }
 
-    public static func listProjectConnectorConnectionsPages(
+    static func listProjectConnectorConnectionsPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -109,7 +110,7 @@ extension ConnectMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListProjectConnectorConnectionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listProjectConnectorConnections(
@@ -122,13 +123,19 @@ extension ConnectMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.connectors
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.pagination.next ?? "").isEmpty
                 pageContinuation.yield(
                     ListProjectConnectorConnectionsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

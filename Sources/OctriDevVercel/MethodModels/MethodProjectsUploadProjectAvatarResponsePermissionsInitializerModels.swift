@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UploadProjectAvatarResponsePermissions {
+public extension UploadProjectAvatarResponsePermissions {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         accessGroup: [ACLAction]? = nil,
         agent: [ACLAction]? = nil,
         aiGatewayApiKey: [ACLAction]? = nil,
@@ -605,10 +605,10 @@ public struct UploadProjectAvatarResponseDefaultResourceConfigBuildQueue: Codabl
     }
 }
 
-extension UploadProjectAvatarResponseDefaultResourceConfigBuildQueue {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseDefaultResourceConfigBuildQueue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configuration = try container.sdkDecodeIfPresent(.configuration)
+        configuration = try container.sdkDecodeIfPresent(.configuration)
     }
 }
 
@@ -623,5 +623,5 @@ public struct UploadProjectAvatarResponseDefaultResourceConfigBuildQueueConfigur
 
 public typealias ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedDeployHooksList =
     [
-    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedDeployHooksItem
-]
+        ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemLinkGithubLimitedDeployHooksItem
+    ]

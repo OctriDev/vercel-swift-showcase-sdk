@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksV2Methods {
+public extension ChecksV2Methods {
     /// Lists all runs associated with a project check. Use the project and check identifiers to select the check whose
     /// run history you need. The response groups the results in a `runs` array.
     ///
@@ -17,7 +17,7 @@ extension ChecksV2Methods {
     ///   - checkId: The ID of the resource that will be updated.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listCheckRuns(
+    static func listCheckRuns(
         config: ClientConfig,
         projectIdOrName: String,
         checkId: String,
@@ -32,13 +32,14 @@ extension ChecksV2Methods {
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/checks/",
                 sdkPathParameter("checkId", checkId),
-                "/runs"
+                "/runs",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listCheckRuns", options: requestOptions)
+            ], decoder: .json, operationId: "listCheckRuns", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -33,14 +33,14 @@ public struct CancelDeploymentResponseGitSourceGithub: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseGitSourceGithub {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseGitSourceGithub {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.prId = try container.sdkDecodeIfPresent(.prId)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        type = try container.sdkDecodeRequired(.type)
+        prId = try container.sdkDecodeIfPresent(.prId)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 
@@ -101,20 +101,20 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesV2Redirect
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -164,28 +164,30 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesV2Function
         self.maxConcurrency = maxConcurrency
         self.maxDeliveries = maxDeliveries
         self.retryAfterSeconds = retryAfterSeconds
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CancelDeploymentResponseServicesExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
-        self.retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseServicesExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2betaType.allCases.map(\.rawValue)
-            )
+        topic = try container.sdkDecodeRequired(.topic)
+        type = try container.sdkDecodeRequired(.type)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
+        retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CancelDeploymentResponseServicesExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2betaType
+                .allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -207,12 +209,12 @@ public struct CancelDeploymentResponseGitSourceVercelWithOrgCommitMetadataCommit
     }
 }
 
-extension CancelDeploymentResponseGitSourceVercelWithOrgCommitMetadataCommitter {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseGitSourceVercelWithOrgCommitMetadataCommitter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -229,7 +231,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2F
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -249,11 +250,17 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsVal
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta(value):
+        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta(
+            value
+        ):
             try container.encode(value)
-        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta(value):
+        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta(
+            value
+        ):
             try container.encode(value)
-        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta(value):
+        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -262,16 +269,19 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsVal
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
-            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta.self,
-            as: Self.cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta
+            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta
+                .self,
+            as: cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta
         )
         closest.offer(
-            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta.self,
-            as: Self.cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta
+            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta
+                .self,
+            as: cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta
         )
         closest.offer(
-            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta.self,
-            as: Self.cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta
+            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta
+                .self,
+            as: cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta
         )
     }
 }
@@ -279,19 +289,28 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsVal
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
         if let value = try? container.decode(
-            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta.self
+            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta
+                .self
         ) {
-            return             .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta(value)
+            return .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV1beta(
+                value
+            )
         }
         if let value = try? container.decode(
-            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta.self
+            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta
+                .self
         ) {
-            return             .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta(value)
+            return .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemQueueV2beta(
+                value
+            )
         }
         if let value = try? container.decode(
-            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta.self
+            CancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta
+                .self
         ) {
-            return             .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta(value)
+            return .cancelDeploymentResponseServicesItemExperimentalServicesV2FunctionsValueExperimentalTriggersItemScheduleV1beta(
+                value
+            )
         }
         return nil
     }
@@ -331,15 +350,15 @@ public struct CancelDeploymentResponseGitSourceBitbucketWithOwner: Codable, Send
     }
 }
 
-extension CancelDeploymentResponseGitSourceBitbucketWithOwner {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseGitSourceBitbucketWithOwner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.owner = try container.sdkDecodeRequired(.owner)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.prId = try container.sdkDecodeIfPresent(.prId)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        owner = try container.sdkDecodeRequired(.owner)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
+        prId = try container.sdkDecodeIfPresent(.prId)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 
@@ -368,12 +387,12 @@ public struct CancelDeploymentResponseRoutesItemWithCaseSensitiveDestinationServ
     }
 }
 
-extension CancelDeploymentResponseRoutesItemWithCaseSensitiveDestinationService {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseRoutesItemWithCaseSensitiveDestinationService {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.service = try container.sdkDecodeRequired(.service)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        service = try container.sdkDecodeRequired(.service)
+        path = try container.sdkDecodeIfPresent(.path)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -422,17 +441,17 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesBuilderCon
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemon {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesBuilderConfigDaemon {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.entrypoint = try container.sdkDecodeRequired(.entrypoint)
-        self.root = try container.sdkDecodeRequired(.root)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.command = try container.sdkDecodeIfPresent(.command)
-        self.instances = try container.sdkDecodeIfPresent(.instances)
-        self.replicas = try container.sdkDecodeIfPresent(.replicas)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.terminationGracePeriodSeconds = try container.sdkDecodeIfPresent(.terminationGracePeriodSeconds)
+        entrypoint = try container.sdkDecodeRequired(.entrypoint)
+        root = try container.sdkDecodeRequired(.root)
+        name = try container.sdkDecodeRequired(.name)
+        command = try container.sdkDecodeIfPresent(.command)
+        instances = try container.sdkDecodeIfPresent(.instances)
+        replicas = try container.sdkDecodeIfPresent(.replicas)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        terminationGracePeriodSeconds = try container.sdkDecodeIfPresent(.terminationGracePeriodSeconds)
     }
 }
 
@@ -444,7 +463,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2R
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemHostValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -482,7 +500,6 @@ public indirect enum CancelDeploymentResponseRoutesItemWithCaseSensitiveDestinat
 }
 
 extension CancelDeploymentResponseRoutesItemWithCaseSensitiveDestination: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -502,7 +519,8 @@ extension CancelDeploymentResponseRoutesItemWithCaseSensitiveDestination: Codabl
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .cancelDeploymentResponseRoutesItemWithCaseSensitiveDestinationService(value): try container.encode(value)
+        case let .cancelDeploymentResponseRoutesItemWithCaseSensitiveDestinationService(value): try container
+            .encode(value)
         }
     }
 }

@@ -23,7 +23,7 @@ public final class CertsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetCertByIdResponse {
-        return try await CertsMethods.getCertById(
+        try await CertsMethods.getCertById(
             config: config,
             id: id,
             teamId: teamId,
@@ -42,7 +42,7 @@ public final class CertsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await CertsMethods.removeCert(
+        try await CertsMethods.removeCert(
             config: config,
             id: id,
             teamId: teamId,
@@ -60,7 +60,7 @@ public final class CertsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetCertsResponse {
-        return try await CertsMethods.getCerts(
+        try await CertsMethods.getCerts(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -79,7 +79,7 @@ public final class CertsNamespace: Sendable {
         cns: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> IssueCertResponse {
-        return try await CertsMethods.issueCert(
+        try await CertsMethods.issueCert(
             config: config,
             teamId: teamId,
             slug: slug,
@@ -102,7 +102,7 @@ public final class CertsNamespace: Sendable {
         skipValidation: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UploadCertResponse {
-        return try await CertsMethods.uploadCert(
+        try await CertsMethods.uploadCert(
             config: config,
             ca: ca,
             key: key,

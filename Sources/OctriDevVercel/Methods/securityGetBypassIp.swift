@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
-    public struct GetBypassIpOptions: Codable, Sendable {
+public extension SecurityMethods {
+    struct GetBypassIpOptions: Codable, Sendable {
         public var projectId: String
         public var limit: Double?
         public var sourceIp: String?
@@ -51,7 +51,7 @@ extension SecurityMethods {
     ///   - offset: Used for pagination. Retrieves results after the provided id
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getBypassIp(
+    static func getBypassIp(
         config: ClientConfig,
         options: GetBypassIpOptions,
         requestOptions: RequestOptions? = nil
@@ -86,7 +86,8 @@ extension SecurityMethods {
                 SdkQueryParameter("offset", value: options.offset),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "getBypassIp", options: requestOptions)
+            ], decoder: .json, operationId: "getBypassIp", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
-    public struct GetDeploymentsOptions: Codable, Sendable {
+public extension DeploymentsMethods {
+    struct GetDeploymentsOptions: Codable, Sendable {
         public var app: String?
         public var from: Double?
         public var limit: Double?
@@ -92,7 +92,7 @@ extension DeploymentsMethods {
     ///   - sha: Filter deployments based on the SHA
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDeployments(
+    static func getDeployments(
         config: ClientConfig,
         options: GetDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -122,7 +122,8 @@ extension DeploymentsMethods {
                 SdkQueryParameter("sha", value: options.sha),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "getDeployments", options: requestOptions)
+            ], decoder: .json, operationId: "getDeployments", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -155,7 +156,7 @@ extension DeploymentsMethods {
     ///   - sha: Filter deployments based on the SHA
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDeploymentsPaginated(
+    static func getDeploymentsPaginated(
         config: ClientConfig,
         options: GetDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -163,13 +164,13 @@ extension DeploymentsMethods {
         sdkItems(getDeploymentsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct GetDeploymentsPage: Sendable {
+    struct GetDeploymentsPage: Sendable {
         public let data: GetDeploymentsResponse
         public let items: [GetDeploymentsResponseDeploymentsItem]
         public let hasMore: Bool
     }
 
-    public static func getDeploymentsPages(
+    static func getDeploymentsPages(
         config: ClientConfig,
         options: GetDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -186,11 +187,17 @@ extension DeploymentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.deployments
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.pagination.next != nil
                 pageContinuation.yield(GetDeploymentsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

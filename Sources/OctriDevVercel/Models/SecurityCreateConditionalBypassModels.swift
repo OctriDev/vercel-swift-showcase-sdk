@@ -19,7 +19,6 @@ public indirect enum CreateConditionalBypassRequestConditionGroupItemConditionsI
 }
 
 extension CreateConditionalBypassRequestConditionGroupItemConditionsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,10 +38,13 @@ extension CreateConditionalBypassRequestConditionGroupItemConditionsItem: Codabl
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createConditionalBypassRequestConditionGroupItemConditionsItemUserAgent(value): try container.encode(value)
+        case let .createConditionalBypassRequestConditionGroupItemConditionsItemUserAgent(value): try container
+            .encode(value)
         case let .createConditionalBypassRequestConditionGroupItemConditionsItemPath(value): try container.encode(value)
-        case let .createConditionalBypassRequestConditionGroupItemConditionsItemHeader(value): try container.encode(value)
-        case let .createConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx(value): try container.encode(value)
+        case let .createConditionalBypassRequestConditionGroupItemConditionsItemHeader(value): try container
+            .encode(value)
+        case let .createConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx(value): try container
+            .encode(value)
         }
     }
 }
@@ -51,19 +53,19 @@ extension CreateConditionalBypassRequestConditionGroupItemConditionsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgent.self,
-            as: Self.createConditionalBypassRequestConditionGroupItemConditionsItemUserAgent
+            as: createConditionalBypassRequestConditionGroupItemConditionsItemUserAgent
         )
         closest.offer(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemPath.self,
-            as: Self.createConditionalBypassRequestConditionGroupItemConditionsItemPath
+            as: createConditionalBypassRequestConditionGroupItemConditionsItemPath
         )
         closest.offer(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemHeader.self,
-            as: Self.createConditionalBypassRequestConditionGroupItemConditionsItemHeader
+            as: createConditionalBypassRequestConditionGroupItemConditionsItemHeader
         )
         closest.offer(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx.self,
-            as: Self.createConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx
+            as: createConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx
         )
     }
 }
@@ -73,22 +75,22 @@ extension CreateConditionalBypassRequestConditionGroupItemConditionsItem {
         if let value = try? container.decode(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgent.self
         ) {
-            return             .createConditionalBypassRequestConditionGroupItemConditionsItemUserAgent(value)
+            return .createConditionalBypassRequestConditionGroupItemConditionsItemUserAgent(value)
         }
         if let value = try? container.decode(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemPath.self
         ) {
-            return             .createConditionalBypassRequestConditionGroupItemConditionsItemPath(value)
+            return .createConditionalBypassRequestConditionGroupItemConditionsItemPath(value)
         }
         if let value = try? container.decode(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemHeader.self
         ) {
-            return             .createConditionalBypassRequestConditionGroupItemConditionsItemHeader(value)
+            return .createConditionalBypassRequestConditionGroupItemConditionsItemHeader(value)
         }
         if let value = try? container.decode(
             CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx.self
         ) {
-            return             .createConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx(value)
+            return .createConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx(value)
         }
         return nil
     }
@@ -117,22 +119,22 @@ public struct CreateConditionalBypassRequestConditionGroupItemConditionsItemHead
         self.op = op
         self.key = key
         self.value = value
-            try validateLength("key", self.key, min: nil, max: 128)
-            try sdkValidatePattern("key", self.key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
-            try validateLength("value", self.value, min: nil, max: 500)
+        try validateLength("key", self.key, min: nil, max: 128)
+        try sdkValidatePattern("key", self.key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
+        try validateLength("value", self.value, min: nil, max: 500)
     }
 }
 
-extension CreateConditionalBypassRequestConditionGroupItemConditionsItemHeader {
-    public init(from decoder: Decoder) throws {
+public extension CreateConditionalBypassRequestConditionGroupItemConditionsItemHeader {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
-            try validateLength("key", self.key, min: nil, max: 128)
-            try sdkValidatePattern("key", self.key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
-            try validateLength("value", self.value, min: nil, max: 500)
+        type = try container.sdkDecodeRequired(.type)
+        op = try container.sdkDecodeRequired(.op)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
+        try validateLength("key", key, min: nil, max: 128)
+        try sdkValidatePattern("key", key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
+        try validateLength("value", value, min: nil, max: 500)
     }
 }
 
@@ -155,17 +157,17 @@ public struct CreateConditionalBypassRequestConditionGroupItemConditionsItemPath
         self.type = type
         self.op = op
         self.value = value
-            try validateLength("value", self.value, min: nil, max: 500)
+        try validateLength("value", self.value, min: nil, max: 500)
     }
 }
 
-extension CreateConditionalBypassRequestConditionGroupItemConditionsItemPath {
-    public init(from decoder: Decoder) throws {
+public extension CreateConditionalBypassRequestConditionGroupItemConditionsItemPath {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.value = try container.sdkDecodeRequired(.value)
-            try validateLength("value", self.value, min: nil, max: 500)
+        type = try container.sdkDecodeRequired(.type)
+        op = try container.sdkDecodeRequired(.op)
+        value = try container.sdkDecodeRequired(.value)
+        try validateLength("value", value, min: nil, max: 500)
     }
 }
 
@@ -188,19 +190,19 @@ public struct CreateConditionalBypassRequestConditionGroupItemConditionsItemHead
         self.type = type
         self.op = op
         self.key = key
-            try validateLength("key", self.key, min: nil, max: 128)
-            try sdkValidatePattern("key", self.key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
+        try validateLength("key", self.key, min: nil, max: 128)
+        try sdkValidatePattern("key", self.key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
     }
 }
 
-extension CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx {
-    public init(from decoder: Decoder) throws {
+public extension CreateConditionalBypassRequestConditionGroupItemConditionsItemHeaderWithOpEx {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.key = try container.sdkDecodeRequired(.key)
-            try validateLength("key", self.key, min: nil, max: 128)
-            try sdkValidatePattern("key", self.key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
+        type = try container.sdkDecodeRequired(.type)
+        op = try container.sdkDecodeRequired(.op)
+        key = try container.sdkDecodeRequired(.key)
+        try validateLength("key", key, min: nil, max: 128)
+        try sdkValidatePattern("key", key, #"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$"#)
     }
 }
 
@@ -227,18 +229,18 @@ public struct CreateConditionalBypassRequestConditionGroupItemConditionsItemUser
         self.op = op
         self.value = value
         self.key = key
-            try validateLength("value", self.value, min: nil, max: 500)
+        try validateLength("value", self.value, min: nil, max: 500)
     }
 }
 
-extension CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgent {
-    public init(from decoder: Decoder) throws {
+public extension CreateConditionalBypassRequestConditionGroupItemConditionsItemUserAgent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.op = try container.sdkDecodeRequired(.op)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.key = try container.sdkDecodeIfPresent(.key)
-            try validateLength("value", self.value, min: nil, max: 500)
+        type = try container.sdkDecodeRequired(.type)
+        op = try container.sdkDecodeRequired(.op)
+        value = try container.sdkDecodeRequired(.value)
+        key = try container.sdkDecodeIfPresent(.key)
+        try validateLength("value", value, min: nil, max: 500)
     }
 }
 

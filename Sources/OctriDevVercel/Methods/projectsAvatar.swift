@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Uploads an image to use as the avatar for a project identified by its ID or name. Send the raw image bytes and
     /// declare the image type with the `Content-Type` header; accepted formats are JPG, PNG, and SVG. SVG images are
     /// sanitized and optimized before storage, and the response returns the updated project.
@@ -22,7 +22,7 @@ extension ProjectsMethods {
     ///   - idOrName: The unique project identifier or the project name.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func uploadProjectAvatar(
+    static func uploadProjectAvatar(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -42,7 +42,8 @@ extension ProjectsMethods {
             contentType: "application/octet-stream",
             decoder: .json,
             operationId: "uploadProjectAvatar",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -57,7 +58,7 @@ extension ProjectsMethods {
     ///   - idOrName: The unique project identifier or the project name.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteProjectAvatar(
+    static func deleteProjectAvatar(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -71,7 +72,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteProjectAvatar", options: requestOptions)
+            ], decoder: .json, operationId: "deleteProjectAvatar", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

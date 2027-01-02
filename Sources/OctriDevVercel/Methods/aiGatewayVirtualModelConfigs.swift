@@ -9,7 +9,7 @@ import Foundation
 
 public enum AiGatewayMethods {}
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Creates a virtual model configuration (VMC) for a team. Use `teamId` or `slug` to select the team on whose
     /// behalf to make the request. A 201 response returns the created VMC.
     ///
@@ -18,7 +18,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createAiGatewayVirtualModelConfig(
+    static func createAiGatewayVirtualModelConfig(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -31,7 +31,8 @@ extension AiGatewayMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "createAiGatewayVirtualModelConfig", options: requestOptions)
+            ], decoder: .json, operationId: "createAiGatewayVirtualModelConfig", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -44,7 +45,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getAiGatewayVirtualModelConfig(
+    static func getAiGatewayVirtualModelConfig(
         config: ClientConfig,
         ownerId: String? = nil,
         virtualModelSlug: String? = nil,
@@ -54,7 +55,7 @@ extension AiGatewayMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetAiGatewayVirtualModelConfigResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1)
         }
 
@@ -69,7 +70,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("cursor", value: cursor),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getAiGatewayVirtualModelConfig", options: requestOptions)
+            ], decoder: .json, operationId: "getAiGatewayVirtualModelConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -11,7 +11,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2R
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -21,7 +20,10 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsIte
         if let value = try? container.decode(
             CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject.self
         ) {
-            self = .cancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject(value)
+            self =
+                .cancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -31,7 +33,9 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsIte
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject(value):
+        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemMissingItemWithKeyValueObject(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -59,12 +63,12 @@ public struct CancelDeploymentResponseGitSourceVercelCommitMetadataAuthor: Codab
     }
 }
 
-extension CancelDeploymentResponseGitSourceVercelCommitMetadataAuthor {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseGitSourceVercelCommitMetadataAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeRequired(.name)
+        date = try container.sdkDecodeRequired(.date)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -78,7 +82,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2H
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -98,7 +101,8 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemM
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost(value): try container.encode(value)
+        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost(value): try container
+            .encode(value)
         case let .cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey(value):
             try container.encode(value)
         }
@@ -109,11 +113,11 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemM
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost.self,
-            as: Self.cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost
+            as: cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost
         )
         closest.offer(
             CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey.self,
-            as: Self.cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey
+            as: cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey
         )
     }
 }
@@ -123,12 +127,12 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemM
         if let value = try? container.decode(
             CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost.self
         ) {
-            return             .cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost(value)
+            return .cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemHost(value)
         }
         if let value = try? container.decode(
             CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey.self
         ) {
-            return             .cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey(value)
+            return .cancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKey(value)
         }
         return nil
     }
@@ -223,42 +227,42 @@ public struct CancelDeploymentResponseServicesItemExperimentalServices: Codable,
         self.subdomain = subdomain
         self.topics = topics
         self.trigger = trigger
-            try sdkValidateRawEnum(
-                "schema",
-                self.schema,
-                CancelDeploymentResponseServicesItemExperimentalServicesSchema.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "schema",
+            self.schema,
+            CancelDeploymentResponseServicesItemExperimentalServicesSchema.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServices {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServices {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.builder = try container.sdkDecodeRequired(.builder)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.schema = try container.sdkDecodeRequired(.schema)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspace = try container.sdkDecodeRequired(.workspace)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.group = try container.sdkDecodeIfPresent(.group)
-        self.handlerFunction = try container.sdkDecodeIfPresent(.handlerFunction)
-        self.installCommand = try container.sdkDecodeIfPresent(.installCommand)
-        self.preDeployCommand = try container.sdkDecodeIfPresent(.preDeployCommand)
-        self.routePrefix = try container.sdkDecodeIfPresent(.routePrefix)
-        self.routePrefixSource = try container.sdkDecodeIfPresent(.routePrefixSource)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.schedule = try container.sdkDecodeIfPresent(.schedule)
-        self.subdomain = try container.sdkDecodeIfPresent(.subdomain)
-        self.topics = try container.sdkDecodeIfPresent(.topics)
-        self.trigger = try container.sdkDecodeIfPresent(.trigger)
-            try sdkValidateRawEnum(
-                "schema",
-                self.schema,
-                CancelDeploymentResponseServicesItemExperimentalServicesSchema.allCases.map(\.rawValue)
-            )
+        builder = try container.sdkDecodeRequired(.builder)
+        name = try container.sdkDecodeRequired(.name)
+        schema = try container.sdkDecodeRequired(.schema)
+        type = try container.sdkDecodeRequired(.type)
+        workspace = try container.sdkDecodeRequired(.workspace)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
+        env = try container.sdkDecodeIfPresent(.env)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        group = try container.sdkDecodeIfPresent(.group)
+        handlerFunction = try container.sdkDecodeIfPresent(.handlerFunction)
+        installCommand = try container.sdkDecodeIfPresent(.installCommand)
+        preDeployCommand = try container.sdkDecodeIfPresent(.preDeployCommand)
+        routePrefix = try container.sdkDecodeIfPresent(.routePrefix)
+        routePrefixSource = try container.sdkDecodeIfPresent(.routePrefixSource)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        schedule = try container.sdkDecodeIfPresent(.schedule)
+        subdomain = try container.sdkDecodeIfPresent(.subdomain)
+        topics = try container.sdkDecodeIfPresent(.topics)
+        trigger = try container.sdkDecodeIfPresent(.trigger)
+        try sdkValidateRawEnum(
+            "schema",
+            schema,
+            CancelDeploymentResponseServicesItemExperimentalServicesSchema.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -268,7 +272,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2R
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2RedirectsItemHasItemWithKeyValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -310,7 +313,6 @@ public indirect enum CancelDeploymentResponseRoutesItemWithCaseSensitiveHasItemH
 }
 
 extension CancelDeploymentResponseRoutesItemWithCaseSensitiveHasItemHostValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -354,7 +356,6 @@ public indirect enum CancelDeploymentResponseServicesItemExperimentalServicesV2R
 }
 
 extension CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -364,7 +365,10 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItem
         if let value = try? container.decode(
             CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValueObject.self
         ) {
-            self = .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValueObject(value)
+            self =
+                .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValueObject(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -374,7 +378,9 @@ extension CancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItem
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValueObject(value):
+        case let .cancelDeploymentResponseServicesItemExperimentalServicesV2RewritesItemMissingItemWithKeyValueObject(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -439,20 +445,20 @@ public struct CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersI
     }
 }
 
-extension CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObject {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseServicesItemExperimentalServicesV2HeadersItemMissingItemWithKeyValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eq = try container.sdkDecodeIfPresent(.eq)
-        self.gt = try container.sdkDecodeIfPresent(.gt)
-        self.gte = try container.sdkDecodeIfPresent(.gte)
-        self.inc = try container.sdkDecodeIfPresent(.inc)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lte = try container.sdkDecodeIfPresent(.lte)
-        self.neq = try container.sdkDecodeIfPresent(.neq)
-        self.ninc = try container.sdkDecodeIfPresent(.ninc)
-        self.pre = try container.sdkDecodeIfPresent(.pre)
-        self.re = try container.sdkDecodeIfPresent(.re)
-        self.suf = try container.sdkDecodeIfPresent(.suf)
+        eq = try container.sdkDecodeIfPresent(.eq)
+        gt = try container.sdkDecodeIfPresent(.gt)
+        gte = try container.sdkDecodeIfPresent(.gte)
+        inc = try container.sdkDecodeIfPresent(.inc)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lte = try container.sdkDecodeIfPresent(.lte)
+        neq = try container.sdkDecodeIfPresent(.neq)
+        ninc = try container.sdkDecodeIfPresent(.ninc)
+        pre = try container.sdkDecodeIfPresent(.pre)
+        re = try container.sdkDecodeIfPresent(.re)
+        suf = try container.sdkDecodeIfPresent(.suf)
     }
 }
 
@@ -521,19 +527,19 @@ public struct CancelDeploymentResponseCustomEnvironmentWithCreatedAtDomainsItem:
     }
 }
 
-extension CancelDeploymentResponseCustomEnvironmentWithCreatedAtDomainsItem {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseCustomEnvironmentWithCreatedAtDomainsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apexName = try container.sdkDecodeRequired(.apexName)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
-        self.gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
-        self.redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
+        apexName = try container.sdkDecodeRequired(.apexName)
+        name = try container.sdkDecodeRequired(.name)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        verified = try container.sdkDecodeRequired(.verified)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customEnvironmentId = try container.sdkDecodeIfPresent(.customEnvironmentId)
+        gitBranch = try container.sdkDecodeIfPresent(.gitBranch)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
+        redirectStatusCode = try container.sdkDecodeIfPresent(.redirectStatusCode)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
     }
 }

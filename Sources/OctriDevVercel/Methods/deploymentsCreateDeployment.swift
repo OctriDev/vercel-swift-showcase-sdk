@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DeploymentsMethods {
-    public struct CreateDeploymentOptions: Codable, Sendable {
+public extension DeploymentsMethods {
+    struct CreateDeploymentOptions: Codable, Sendable {
         public var name: String
         public var forceNew: CreateDeploymentForceNew?
         public var skipAutoDetectionConfirmation: CreateDeploymentSkipAutoDetectionConfirmation?
@@ -135,7 +135,7 @@ extension DeploymentsMethods {
     ///   - withLatestCommit: When `true` and `deploymentId` is passed in, the sha
     ///     from the previous deployment's `gitSource` is removed forcing the latest
     ///     commit to be used.
-    public static func createDeployment(
+    static func createDeployment(
         config: ClientConfig,
         options: CreateDeploymentOptions,
         requestOptions: RequestOptions? = nil
@@ -155,7 +155,8 @@ extension DeploymentsMethods {
                 SdkQueryParameter("skipAutoDetectionConfirmation", value: options.skipAutoDetectionConfirmation),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "createDeployment", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createDeployment", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -181,40 +182,40 @@ extension DeploymentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.buildMachine, forKey: SdkCodingKey("buildMachine"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(buildMachine, forKey: SdkCodingKey("buildMachine"))
             try keyedContainer.encodeIfPresent(
-                self.customEnvironmentSlugOrId,
+                customEnvironmentSlugOrId,
                 forKey: SdkCodingKey("customEnvironmentSlugOrId")
             )
-            try keyedContainer.encodeIfPresent(self.deploymentId, forKey: SdkCodingKey("deploymentId"))
-            try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
-            try keyedContainer.encodeIfPresent(self.gitAccessToken, forKey: SdkCodingKey("gitAccessToken"))
-            try keyedContainer.encodeIfPresent(self.gitMetadata, forKey: SdkCodingKey("gitMetadata"))
-            try keyedContainer.encodeIfPresent(self.gitSource, forKey: SdkCodingKey("gitSource"))
-            try keyedContainer.encodeIfPresent(self.meta, forKey: SdkCodingKey("meta"))
-            try keyedContainer.encodeIfPresent(self.monorepoManager, forKey: SdkCodingKey("monorepoManager"))
-            try keyedContainer.encodeIfPresent(self.project, forKey: SdkCodingKey("project"))
-            try keyedContainer.encodeIfPresent(self.projectSettings, forKey: SdkCodingKey("projectSettings"))
-            try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
-            try keyedContainer.encodeIfPresent(self.withLatestCommit, forKey: SdkCodingKey("withLatestCommit"))
+            try keyedContainer.encodeIfPresent(deploymentId, forKey: SdkCodingKey("deploymentId"))
+            try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
+            try keyedContainer.encodeIfPresent(gitAccessToken, forKey: SdkCodingKey("gitAccessToken"))
+            try keyedContainer.encodeIfPresent(gitMetadata, forKey: SdkCodingKey("gitMetadata"))
+            try keyedContainer.encodeIfPresent(gitSource, forKey: SdkCodingKey("gitSource"))
+            try keyedContainer.encodeIfPresent(meta, forKey: SdkCodingKey("meta"))
+            try keyedContainer.encodeIfPresent(monorepoManager, forKey: SdkCodingKey("monorepoManager"))
+            try keyedContainer.encodeIfPresent(project, forKey: SdkCodingKey("project"))
+            try keyedContainer.encodeIfPresent(projectSettings, forKey: SdkCodingKey("projectSettings"))
+            try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
+            try keyedContainer.encodeIfPresent(withLatestCommit, forKey: SdkCodingKey("withLatestCommit"))
         }
 
         init(options: CreateDeploymentOptions) {
-            self.name = options.name
-            self.buildMachine = options.buildMachine
-            self.customEnvironmentSlugOrId = options.customEnvironmentSlugOrId
-            self.deploymentId = options.deploymentId
-            self.files = options.files
-            self.gitAccessToken = options.gitAccessToken
-            self.gitMetadata = options.gitMetadata
-            self.gitSource = options.gitSource
-            self.meta = options.meta
-            self.monorepoManager = options.monorepoManager
-            self.project = options.project
-            self.projectSettings = options.projectSettings
-            self.target = options.target
-            self.withLatestCommit = options.withLatestCommit
+            name = options.name
+            buildMachine = options.buildMachine
+            customEnvironmentSlugOrId = options.customEnvironmentSlugOrId
+            deploymentId = options.deploymentId
+            files = options.files
+            gitAccessToken = options.gitAccessToken
+            gitMetadata = options.gitMetadata
+            gitSource = options.gitSource
+            meta = options.meta
+            monorepoManager = options.monorepoManager
+            project = options.project
+            projectSettings = options.projectSettings
+            target = options.target
+            withLatestCommit = options.withLatestCommit
         }
     }
 }

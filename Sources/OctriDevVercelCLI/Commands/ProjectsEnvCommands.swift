@@ -15,7 +15,7 @@ enum ProjectsEnvCommands: CommandGroup {
                 "--custom-environment-id",
                 "--custom-environment-slug",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runFilterProjectEnvs
         ),
@@ -45,7 +45,7 @@ enum ProjectsEnvCommands: CommandGroup {
                 "--type",
                 "--value",
                 "--custom-environment-ids",
-                "--comment"
+                "--comment",
             ],
             run: runEditProjectEnv
         ),

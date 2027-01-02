@@ -48,15 +48,15 @@ public struct UpdateKmsIssuerResponseSigningKeysItemPublicKey: Codable, Sendable
     }
 }
 
-extension UpdateKmsIssuerResponseSigningKeysItemPublicKey {
-    public init(from decoder: Decoder) throws {
+public extension UpdateKmsIssuerResponseSigningKeysItemPublicKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alg = try container.sdkDecodeIfPresent(.alg)
-        self.keyOps = try container.sdkDecodeIfPresent(.keyOps)
-        self.kid = try container.sdkDecodeIfPresent(.kid)
-        self.kty = try container.sdkDecodeIfPresent(.kty)
-        self.use = try container.sdkDecodeIfPresent(.use)
-        self.x5c = try container.sdkDecodeIfPresent(.x5c)
-        self.x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
+        alg = try container.sdkDecodeIfPresent(.alg)
+        keyOps = try container.sdkDecodeIfPresent(.keyOps)
+        kid = try container.sdkDecodeIfPresent(.kid)
+        kty = try container.sdkDecodeIfPresent(.kty)
+        use = try container.sdkDecodeIfPresent(.use)
+        x5c = try container.sdkDecodeIfPresent(.x5c)
+        x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
     }
 }

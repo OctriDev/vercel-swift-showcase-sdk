@@ -9,8 +9,8 @@ import Foundation
 
 public enum FeatureFlagsMethods {}
 
-extension FeatureFlagsMethods {
-    public struct ListFlagsV2Options: Codable, Sendable {
+public extension FeatureFlagsMethods {
+    struct ListFlagsV2Options: Codable, Sendable {
         public var projectIdOrName: String
         public var state: ListFlagsV2State?
         public var limit: Int?
@@ -72,7 +72,7 @@ extension FeatureFlagsMethods {
     ///     items in the paginated response. Defaults to false.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listFlagsV2(
+    static func listFlagsV2(
         config: ClientConfig,
         options: ListFlagsV2Options,
         requestOptions: RequestOptions? = nil
@@ -98,7 +98,7 @@ extension FeatureFlagsMethods {
             [
                 "/v2/projects/",
                 sdkPathParameter("projectIdOrName", options.projectIdOrName),
-                "/feature-flags/flags"
+                "/feature-flags/flags",
             ].joined(),
             config: config,
             query: [
@@ -112,7 +112,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("includeMarketplaceFlags", value: options.includeMarketplaceFlags),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listFlagsV2", options: requestOptions)
+            ], decoder: .json, operationId: "listFlagsV2", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -138,7 +139,7 @@ extension FeatureFlagsMethods {
     ///     items in the paginated response. Defaults to false.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listFlagsV2Paginated(
+    static func listFlagsV2Paginated(
         config: ClientConfig,
         options: ListFlagsV2Options,
         requestOptions: RequestOptions? = nil
@@ -146,13 +147,13 @@ extension FeatureFlagsMethods {
         sdkItems(listFlagsV2Pages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListFlagsV2Page: Sendable {
+    struct ListFlagsV2Page: Sendable {
         public let data: ListFlagsV2Response
         public let items: [ListFlagsV2ResponseDataItem]
         public let hasMore: Bool
     }
 
-    public static func listFlagsV2Pages(
+    static func listFlagsV2Pages(
         config: ClientConfig,
         options: ListFlagsV2Options,
         requestOptions: RequestOptions? = nil
@@ -169,11 +170,17 @@ extension FeatureFlagsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.pagination.next ?? "").isEmpty
                 pageContinuation.yield(ListFlagsV2Page(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

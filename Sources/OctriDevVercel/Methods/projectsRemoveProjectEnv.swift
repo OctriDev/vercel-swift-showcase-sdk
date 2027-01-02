@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Deletes a specific environment variable from a project. Identify the project and variable in the path, and use
     /// `customEnvironmentId` when the removal applies to a particular custom environment.
     ///
@@ -21,7 +21,7 @@ extension ProjectsMethods {
     ///     project
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func removeProjectEnv(
+    static func removeProjectEnv(
         config: ClientConfig,
         idOrName: String,
         id: String,
@@ -38,7 +38,8 @@ extension ProjectsMethods {
                 SdkQueryParameter("customEnvironmentId", value: customEnvironmentId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "removeProjectEnv", options: requestOptions)
+            ], decoder: .json, operationId: "removeProjectEnv", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

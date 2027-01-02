@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ChecksMethods {
     /// Triggers another run of a selected check that has failed. Use `deploymentId` and `checkId` to identify the
     /// deployment and check, and set `autoUpdate` to mark the check as running. This operation is closing down and will
     /// be removed on a date not specified in the API definition.
@@ -22,8 +23,7 @@ extension ChecksMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func rerequestCheck(
+    static func rerequestCheck(
         config: ClientConfig,
         deploymentId: String,
         checkId: String,
@@ -39,14 +39,15 @@ extension ChecksMethods {
                 sdkPathParameter("deploymentId", deploymentId),
                 "/checks/",
                 sdkPathParameter("checkId", checkId),
-                "/rerequest"
+                "/rerequest",
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("autoUpdate", value: autoUpdate),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "rerequestCheck", options: requestOptions)
+            ], decoder: .json, operationId: "rerequestCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Retrieves a container registry repository for a project by its identifier or name. Supply `projectId` to select
     /// the project; IDs take precedence over names when identifying the project.
     ///
@@ -18,7 +18,7 @@ extension VcrMethods {
     ///     take precedence over names. Missing or empty values return HTTP 400.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRepository(
+    static func getRepository(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -36,7 +36,8 @@ extension VcrMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRepository", options: requestOptions)
+            ], decoder: .json, operationId: "getRepository", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -52,7 +53,7 @@ extension VcrMethods {
     ///     take precedence over names. Missing or empty values return HTTP 400.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteRepository(
+    static func deleteRepository(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -70,7 +71,8 @@ extension VcrMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteRepository", options: requestOptions)
+            ], decoder: .json, operationId: "deleteRepository", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

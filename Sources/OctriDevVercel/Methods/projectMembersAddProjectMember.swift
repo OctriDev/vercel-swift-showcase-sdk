@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMembersMethods {
+public extension ProjectMembersMethods {
     /// Adds a member to a project with a specified project role. Identify the member by `uid`, `username`, or `email`,
     /// and choose one of the supported roles.
     ///
@@ -22,7 +22,7 @@ extension ProjectMembersMethods {
     ///   - username: The username of the team member that should be added to this
     ///     project.
     ///   - email: The email of the team member that should be added to this project.
-    public static func addProjectMember(
+    static func addProjectMember(
         config: ClientConfig,
         idOrName: String,
         role: AddProjectMemberRequestBodyRole,
@@ -33,15 +33,15 @@ extension ProjectMembersMethods {
         email: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddProjectMemberResponse {
-        if let uid = uid {
+        if let uid {
             try validateLength("uid", uid, max: 256)
         }
 
-        if let username = username {
+        if let username {
             try validateLength("username", username, max: 256)
         }
 
-        if let email = email {
+        if let email {
             try sdkValidateEmail("email", email)
         }
 
@@ -54,7 +54,8 @@ extension ProjectMembersMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "addProjectMember", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "addProjectMember", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -78,9 +79,9 @@ struct AddProjectMemberRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
-        try keyedContainer.encodeIfPresent(self.uid, forKey: SdkCodingKey("uid"))
-        try keyedContainer.encodeIfPresent(self.username, forKey: SdkCodingKey("username"))
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(uid, forKey: SdkCodingKey("uid"))
+        try keyedContainer.encodeIfPresent(username, forKey: SdkCodingKey("username"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
     }
 }

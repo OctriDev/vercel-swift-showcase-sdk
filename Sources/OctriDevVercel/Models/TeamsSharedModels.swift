@@ -13,7 +13,6 @@ public indirect enum TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: 
 }
 
 extension TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -43,11 +42,11 @@ extension TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self,
-            as: Self.teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
+            as: teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self,
-            as: Self.teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
+            as: teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -57,12 +56,12 @@ extension TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem {
         if let value = try? container.decode(
             TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
+            return .teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
+            return .teamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -78,7 +77,6 @@ public indirect enum TeamDeploymentPolicyGitSourcesItemEnvironmentsItem: Sendabl
 }
 
 extension TeamDeploymentPolicyGitSourcesItemEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -108,11 +106,11 @@ extension TeamDeploymentPolicyGitSourcesItemEnvironmentsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self,
-            as: Self.teamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
+            as: teamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem
         )
         closest.offer(
             TeamDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self,
-            as: Self.teamDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
+            as: teamDeploymentPolicyGitSourcesItemEnvironmentsItemCustom
         )
     }
 }
@@ -122,12 +120,12 @@ extension TeamDeploymentPolicyGitSourcesItemEnvironmentsItem {
         if let value = try? container.decode(
             TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem.self
         ) {
-            return             .teamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
+            return .teamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem(value)
         }
         if let value = try? container.decode(
             TeamDeploymentPolicyGitSourcesItemEnvironmentsItemCustom.self
         ) {
-            return             .teamDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
+            return .teamDeploymentPolicyGitSourcesItemEnvironmentsItemCustom(value)
         }
         return nil
     }
@@ -139,7 +137,6 @@ public indirect enum TeamDeploymentPolicyGitSourcesItemSourcesItem: Sendable {
 }
 
 extension TeamDeploymentPolicyGitSourcesItemSourcesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -169,11 +166,11 @@ extension TeamDeploymentPolicyGitSourcesItemSourcesItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             TeamDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self,
-            as: Self.teamDeploymentPolicyGitSourcesItemSourcesItemWithOrg
+            as: teamDeploymentPolicyGitSourcesItemSourcesItemWithOrg
         )
         closest.offer(
             TeamDeploymentPolicyGitSourcesItemSourcesItemGitlab.self,
-            as: Self.teamDeploymentPolicyGitSourcesItemSourcesItemGitlab
+            as: teamDeploymentPolicyGitSourcesItemSourcesItemGitlab
         )
     }
 }
@@ -183,12 +180,12 @@ extension TeamDeploymentPolicyGitSourcesItemSourcesItem {
         if let value = try? container.decode(
             TeamDeploymentPolicyGitSourcesItemSourcesItemWithOrg.self
         ) {
-            return             .teamDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
+            return .teamDeploymentPolicyGitSourcesItemSourcesItemWithOrg(value)
         }
         if let value = try? container.decode(
             TeamDeploymentPolicyGitSourcesItemSourcesItemGitlab.self
         ) {
-            return             .teamDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
+            return .teamDeploymentPolicyGitSourcesItemSourcesItemGitlab(value)
         }
         return nil
     }
@@ -258,20 +255,20 @@ public struct TeamResourceConfig: Codable, Sendable {
     }
 }
 
-extension TeamResourceConfig {
-    public init(from decoder: Decoder) throws {
+public extension TeamResourceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.blobStores = try container.sdkDecodeIfPresent(.blobStores)
-        self.buildEntitlements = try container.sdkDecodeIfPresent(.buildEntitlements)
-        self.buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
-        self.concurrentBuilds = try container.sdkDecodeIfPresent(.concurrentBuilds)
-        self.customEnvironmentsPerProject = try container.sdkDecodeIfPresent(.customEnvironmentsPerProject)
-        self.edgeConfigs = try container.sdkDecodeIfPresent(.edgeConfigs)
-        self.edgeConfigSize = try container.sdkDecodeIfPresent(.edgeConfigSize)
-        self.elasticConcurrencyEnabled = try container.sdkDecodeIfPresent(.elasticConcurrencyEnabled)
-        self.kvDatabases = try container.sdkDecodeIfPresent(.kvDatabases)
-        self.postgresDatabases = try container.sdkDecodeIfPresent(.postgresDatabases)
-        self.serverlessFunctionMaxMemorySize = try container.sdkDecodeIfPresent(.serverlessFunctionMaxMemorySize)
+        blobStores = try container.sdkDecodeIfPresent(.blobStores)
+        buildEntitlements = try container.sdkDecodeIfPresent(.buildEntitlements)
+        buildMachine = try container.sdkDecodeIfPresent(.buildMachine)
+        concurrentBuilds = try container.sdkDecodeIfPresent(.concurrentBuilds)
+        customEnvironmentsPerProject = try container.sdkDecodeIfPresent(.customEnvironmentsPerProject)
+        edgeConfigs = try container.sdkDecodeIfPresent(.edgeConfigs)
+        edgeConfigSize = try container.sdkDecodeIfPresent(.edgeConfigSize)
+        elasticConcurrencyEnabled = try container.sdkDecodeIfPresent(.elasticConcurrencyEnabled)
+        kvDatabases = try container.sdkDecodeIfPresent(.kvDatabases)
+        postgresDatabases = try container.sdkDecodeIfPresent(.postgresDatabases)
+        serverlessFunctionMaxMemorySize = try container.sdkDecodeIfPresent(.serverlessFunctionMaxMemorySize)
     }
 }
 
@@ -291,11 +288,11 @@ public struct TeamStrictPasswordProtectionSettings: Codable, Sendable {
     }
 }
 
-extension TeamStrictPasswordProtectionSettings {
-    public init(from decoder: Decoder) throws {
+public extension TeamStrictPasswordProtectionSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -311,10 +308,10 @@ public struct TeamDefaultDeploymentProtectionPasswordProtection: Codable, Sendab
     }
 }
 
-extension TeamDefaultDeploymentProtectionPasswordProtection {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultDeploymentProtectionPasswordProtection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentType = try container.sdkDecodeRequired(.deploymentType)
+        deploymentType = try container.sdkDecodeRequired(.deploymentType)
     }
 }
 
@@ -333,10 +330,10 @@ public struct TeamSamlRolesValueWithAccessGroupId: Codable, Sendable {
     }
 }
 
-extension TeamSamlRolesValueWithAccessGroupId {
-    public init(from decoder: Decoder) throws {
+public extension TeamSamlRolesValueWithAccessGroupId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
+        accessGroupId = try container.sdkDecodeRequired(.accessGroupId)
     }
 }
 
@@ -363,12 +360,12 @@ public struct TeamDeploymentPolicyDeploymentSourcesItem: Codable, Sendable {
     }
 }
 
-extension TeamDeploymentPolicyDeploymentSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension TeamDeploymentPolicyDeploymentSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.environments = try container.sdkDecodeRequired(.environments)
-        self.sources = try container.sdkDecodeRequired(.sources)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        environments = try container.sdkDecodeRequired(.environments)
+        sources = try container.sdkDecodeRequired(.sources)
     }
 }
 
@@ -387,24 +384,24 @@ public struct TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem: Codable,
     ) throws {
         self.target = target
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem {
-    public init(from decoder: Decoder) throws {
+public extension TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
-            )
+        target = try container.sdkDecodeRequired(.target)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            TeamDeploymentPolicyGitSourcesItemEnvironmentsItemSystemType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -422,10 +419,10 @@ public struct TeamDefaultProjectJobsFlagDefinitionsPresent: Codable, Sendable {
     }
 }
 
-extension TeamDefaultProjectJobsFlagDefinitionsPresent {
-    public init(from decoder: Decoder) throws {
+public extension TeamDefaultProjectJobsFlagDefinitionsPresent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targets = try container.sdkDecodeRequired(.targets)
+        targets = try container.sdkDecodeRequired(.targets)
     }
 }
 
@@ -492,22 +489,22 @@ public struct TeamMembership: Codable, Sendable {
     }
 }
 
-extension TeamMembership {
-    public init(from decoder: Decoder) throws {
+public extension TeamMembership {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.confirmed = try container.sdkDecodeRequired(.confirmed)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.accessRequestedAt = try container.sdkDecodeIfPresent(.accessRequestedAt)
-        self.entitlements = try container.sdkDecodeIfPresent(.entitlements)
-        self.isOrgBackingTeamMembership = try container.sdkDecodeIfPresent(.isOrgBackingTeamMembership)
-        self.joinedFrom = try container.sdkDecodeIfPresent(.joinedFrom)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
-        self.teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
-        self.uid = try container.sdkDecodeIfPresent(.uid)
+        confirmed = try container.sdkDecodeRequired(.confirmed)
+        created = try container.sdkDecodeRequired(.created)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        role = try container.sdkDecodeRequired(.role)
+        accessRequestedAt = try container.sdkDecodeIfPresent(.accessRequestedAt)
+        entitlements = try container.sdkDecodeIfPresent(.entitlements)
+        isOrgBackingTeamMembership = try container.sdkDecodeIfPresent(.isOrgBackingTeamMembership)
+        joinedFrom = try container.sdkDecodeIfPresent(.joinedFrom)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
+        teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
+        uid = try container.sdkDecodeIfPresent(.uid)
     }
 }
 
@@ -517,7 +514,6 @@ public indirect enum TeamDisableHardAutoBlocks: Sendable {
 }
 
 extension TeamDisableHardAutoBlocks: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -565,10 +561,10 @@ public struct TeamStrictConnectors: Codable, Sendable {
     }
 }
 
-extension TeamStrictConnectors {
-    public init(from decoder: Decoder) throws {
+public extension TeamStrictConnectors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }

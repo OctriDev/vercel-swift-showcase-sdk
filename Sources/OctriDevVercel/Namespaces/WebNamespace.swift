@@ -20,7 +20,7 @@ public final class WebNamespace: Sendable {
         value: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateWebInsightsToggleResponse {
-        return try await WebMethods.createWebInsightsToggle(
+        try await WebMethods.createWebInsightsToggle(
             config: config,
             projectId: projectId,
             value: value,

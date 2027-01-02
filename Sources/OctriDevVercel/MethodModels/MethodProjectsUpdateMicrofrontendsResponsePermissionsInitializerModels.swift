@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UpdateMicrofrontendsResponsePermissions {
+public extension UpdateMicrofrontendsResponsePermissions {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         accessGroup: [ACLAction]? = nil,
         agent: [ACLAction]? = nil,
         aiGatewayApiKey: [ACLAction]? = nil,
@@ -605,9 +605,9 @@ public struct UploadProjectAvatarResponseOptionsAllowlistPathsItem: Codable, Sen
     }
 }
 
-extension UploadProjectAvatarResponseOptionsAllowlistPathsItem {
-    public init(from decoder: Decoder) throws {
+public extension UploadProjectAvatarResponseOptionsAllowlistPathsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
+        value = try container.sdkDecodeRequired(.value)
     }
 }

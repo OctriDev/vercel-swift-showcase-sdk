@@ -62,21 +62,21 @@ public struct UserEventPayloadWithNextAllowUnsafeScriptSrcKeywordsPrevious: Coda
     }
 }
 
-extension UserEventPayloadWithNextAllowUnsafeScriptSrcKeywordsPrevious {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNextAllowUnsafeScriptSrcKeywordsPrevious {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowUnsafeScriptSrcKeywords = try container.sdkDecodeRequired(.allowUnsafeScriptSrcKeywords)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.enforcePercentage = try container.sdkDecodeRequired(.enforcePercentage)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.newResourceBlockingPolicy = try container.sdkDecodeRequired(.newResourceBlockingPolicy)
-        self.computedConnectSrc = try container.sdkDecodeIfPresent(.computedConnectSrc)
-        self.computedConnectSrcPreview = try container.sdkDecodeIfPresent(.computedConnectSrcPreview)
-        self.computedScriptSrc = try container.sdkDecodeIfPresent(.computedScriptSrc)
-        self.computedScriptSrcPreview = try container.sdkDecodeIfPresent(.computedScriptSrcPreview)
-        self.connectSrcNotificationsEnabled = try container.sdkDecodeIfPresent(.connectSrcNotificationsEnabled)
-        self.enforcementScope = try container.sdkDecodeIfPresent(.enforcementScope)
-        self.omitScriptNonce = try container.sdkDecodeIfPresent(.omitScriptNonce)
+        allowUnsafeScriptSrcKeywords = try container.sdkDecodeRequired(.allowUnsafeScriptSrcKeywords)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        enforcePercentage = try container.sdkDecodeRequired(.enforcePercentage)
+        mode = try container.sdkDecodeRequired(.mode)
+        newResourceBlockingPolicy = try container.sdkDecodeRequired(.newResourceBlockingPolicy)
+        computedConnectSrc = try container.sdkDecodeIfPresent(.computedConnectSrc)
+        computedConnectSrcPreview = try container.sdkDecodeIfPresent(.computedConnectSrcPreview)
+        computedScriptSrc = try container.sdkDecodeIfPresent(.computedScriptSrc)
+        computedScriptSrcPreview = try container.sdkDecodeIfPresent(.computedScriptSrcPreview)
+        connectSrcNotificationsEnabled = try container.sdkDecodeIfPresent(.connectSrcNotificationsEnabled)
+        enforcementScope = try container.sdkDecodeIfPresent(.enforcementScope)
+        omitScriptNonce = try container.sdkDecodeIfPresent(.omitScriptNonce)
     }
 }
 
@@ -95,16 +95,16 @@ public struct UserEventPayloadWithMetricName: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithMetricName {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithMetricName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricName = try container.sdkDecodeRequired(.metricName)
+        metricName = try container.sdkDecodeRequired(.metricName)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension UserEventPayloadWithMetricName {
-    public func encode(to encoder: Encoder) throws {
+public extension UserEventPayloadWithMetricName {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(metricName, forKey: .metricName)
@@ -138,13 +138,13 @@ public struct UserEventPayloadWithConsumerProjectId: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithConsumerProjectId {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithConsumerProjectId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consumerProjectId = try container.sdkDecodeRequired(.consumerProjectId)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.consumerProjectName = try container.sdkDecodeIfPresent(.consumerProjectName)
-        self.projectName = try container.sdkDecodeIfPresent(.projectName)
+        consumerProjectId = try container.sdkDecodeRequired(.consumerProjectId)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        consumerProjectName = try container.sdkDecodeIfPresent(.consumerProjectName)
+        projectName = try container.sdkDecodeIfPresent(.projectName)
     }
 }
 
@@ -160,10 +160,10 @@ public struct UserEventPayloadWithPrevProjectPrev: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithPrevProjectPrev {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithPrevProjectPrev {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
+        project = try container.sdkDecodeRequired(.project)
     }
 }
 
@@ -186,12 +186,12 @@ public struct UserEventPayloadWithOptionalUserIdAndAliasWithoutAliasId: Codable,
     }
 }
 
-extension UserEventPayloadWithOptionalUserIdAndAliasWithoutAliasId {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOptionalUserIdAndAliasWithoutAliasId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -211,11 +211,11 @@ public struct UserEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProj
     }
 }
 
-extension UserEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOnlyProjectIdAndProjectNameAndProjectIdAndProjectName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
     }
 }
 
@@ -262,17 +262,17 @@ public struct UserEventPayloadWithRequestedTeamName: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithRequestedTeamName {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithRequestedTeamName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requestedTeamName = try container.sdkDecodeRequired(.requestedTeamName)
-        self.bitbucketUsername = try container.sdkDecodeIfPresent(.bitbucketUsername)
-        self.githubUsername = try container.sdkDecodeIfPresent(.githubUsername)
-        self.gitlabUsername = try container.sdkDecodeIfPresent(.gitlabUsername)
-        self.gitUsername = try container.sdkDecodeIfPresent(.gitUsername)
-        self.requestedTeamSlug = try container.sdkDecodeIfPresent(.requestedTeamSlug)
-        self.requestedUserName = try container.sdkDecodeIfPresent(.requestedUserName)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        requestedTeamName = try container.sdkDecodeRequired(.requestedTeamName)
+        bitbucketUsername = try container.sdkDecodeIfPresent(.bitbucketUsername)
+        githubUsername = try container.sdkDecodeIfPresent(.githubUsername)
+        gitlabUsername = try container.sdkDecodeIfPresent(.gitlabUsername)
+        gitUsername = try container.sdkDecodeIfPresent(.gitUsername)
+        requestedTeamSlug = try container.sdkDecodeIfPresent(.requestedTeamSlug)
+        requestedUserName = try container.sdkDecodeIfPresent(.requestedUserName)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 
@@ -292,11 +292,11 @@ public struct UserEventPayloadWithLogin: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithLogin {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithLogin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.provider = try container.sdkDecodeRequired(.provider)
+        login = try container.sdkDecodeRequired(.login)
+        provider = try container.sdkDecodeRequired(.provider)
     }
 }
 
@@ -322,13 +322,13 @@ public struct UserEventPayloadWithFields: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithFields {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithFields {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.boardId = try container.sdkDecodeRequired(.boardId)
-        self.fields = try container.sdkDecodeRequired(.fields)
-        self.operationId = try container.sdkDecodeRequired(.operationId)
-        self.spaceId = try container.sdkDecodeRequired(.spaceId)
+        boardId = try container.sdkDecodeRequired(.boardId)
+        fields = try container.sdkDecodeRequired(.fields)
+        operationId = try container.sdkDecodeRequired(.operationId)
+        spaceId = try container.sdkDecodeRequired(.spaceId)
     }
 }
 
@@ -347,11 +347,11 @@ public struct UserEventPayloadWithOnlyStoreAndOwnerIdStore: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithOnlyStoreAndOwnerIdStore {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOnlyStoreAndOwnerIdStore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -374,11 +374,11 @@ public struct UserEventPayloadWithNullableProjectMembership: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithNullableProjectMembership {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithNullableProjectMembership {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.projectMembership = try container.sdkDecodeIfPresent(.projectMembership)
+        project = try container.sdkDecodeRequired(.project)
+        projectMembership = try container.sdkDecodeIfPresent(.projectMembership)
     }
 }
 
@@ -409,13 +409,13 @@ public struct UserEventPayloadAdminWithKeyIdWithoutSigningEnabled: Codable, Send
     }
 }
 
-extension UserEventPayloadAdminWithKeyIdWithoutSigningEnabled {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadAdminWithKeyIdWithoutSigningEnabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectionId = try container.sdkDecodeRequired(.connectionId)
-        self.actorType = try container.sdkDecodeRequired(.actorType)
-        self.keyId = try container.sdkDecodeRequired(.keyId)
-        self.actorName = try container.sdkDecodeIfPresent(.actorName)
+        connectionId = try container.sdkDecodeRequired(.connectionId)
+        actorType = try container.sdkDecodeRequired(.actorType)
+        keyId = try container.sdkDecodeRequired(.keyId)
+        actorName = try container.sdkDecodeIfPresent(.actorName)
     }
 }
 
@@ -431,10 +431,10 @@ public struct UserEventPayloadWithChoiceFactorsGeolocationMostSpecificSubdivisio
     }
 }
 
-extension UserEventPayloadWithChoiceFactorsGeolocationMostSpecificSubdivision {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithChoiceFactorsGeolocationMostSpecificSubdivision {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.names = try container.sdkDecodeRequired(.names)
+        names = try container.sdkDecodeRequired(.names)
     }
 }
 
@@ -469,14 +469,14 @@ public struct UserEventPayloadWithCaseNumber: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithCaseNumber {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithCaseNumber {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.actorType = try container.sdkDecodeIfPresent(.actorType)
-        self.caseNumber = try container.sdkDecodeIfPresent(.caseNumber)
-        self.client = try container.sdkDecodeIfPresent(.client)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        actorType = try container.sdkDecodeIfPresent(.actorType)
+        caseNumber = try container.sdkDecodeIfPresent(.caseNumber)
+        client = try container.sdkDecodeIfPresent(.client)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
@@ -495,11 +495,11 @@ public struct UserEventPayloadWithPreviousRoleUpdatedUser: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithPreviousRoleUpdatedUser {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithPreviousRoleUpdatedUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.username = try container.sdkDecodeRequired(.username)
+        email = try container.sdkDecodeRequired(.email)
+        username = try container.sdkDecodeRequired(.username)
     }
 }
 
@@ -530,13 +530,13 @@ public struct UserEventPayloadWithMapPrevProjectAnalytics: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithMapPrevProjectAnalytics {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithMapPrevProjectAnalytics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.prevProjectAnalytics = try container.sdkDecodeIfPresent(.prevProjectAnalytics)
-        self.projectAnalytics = try container.sdkDecodeIfPresent(.projectAnalytics)
-        self.projectName = try container.sdkDecodeIfPresent(.projectName)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        prevProjectAnalytics = try container.sdkDecodeIfPresent(.prevProjectAnalytics)
+        projectAnalytics = try container.sdkDecodeIfPresent(.projectAnalytics)
+        projectName = try container.sdkDecodeIfPresent(.projectName)
     }
 }
 
@@ -555,11 +555,11 @@ public struct UserEventPayloadWithAfterAfterClaimsItemValuesItem: Codable, Senda
     }
 }
 
-extension UserEventPayloadWithAfterAfterClaimsItemValuesItem {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithAfterAfterClaimsItemValuesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.wildcards = try container.sdkDecodeRequired(.wildcards)
+        value = try container.sdkDecodeRequired(.value)
+        wildcards = try container.sdkDecodeRequired(.wildcards)
     }
 }
 
@@ -575,10 +575,10 @@ public struct UserEventPayloadWithOldOptionsAllowlistOptionsAllowlistPathsItem: 
     }
 }
 
-extension UserEventPayloadWithOldOptionsAllowlistOptionsAllowlistPathsItem {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithOldOptionsAllowlistOptionsAllowlistPathsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -601,11 +601,11 @@ public struct UserEventPayloadWithProtectedProjectCount: Codable, Sendable {
     }
 }
 
-extension UserEventPayloadWithProtectedProjectCount {
-    public init(from decoder: Decoder) throws {
+public extension UserEventPayloadWithProtectedProjectCount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.protectedProjectCount = try container.sdkDecodeRequired(.protectedProjectCount)
-        self.protectionEnabled = try container.sdkDecodeRequired(.protectionEnabled)
-        self.vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
+        protectedProjectCount = try container.sdkDecodeRequired(.protectedProjectCount)
+        protectionEnabled = try container.sdkDecodeRequired(.protectionEnabled)
+        vulnerabilities = try container.sdkDecodeRequired(.vulnerabilities)
     }
 }

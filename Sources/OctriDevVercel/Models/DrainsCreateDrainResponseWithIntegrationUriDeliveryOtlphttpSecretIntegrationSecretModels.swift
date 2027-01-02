@@ -16,10 +16,10 @@ public struct CreateDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttp
     }
 }
 
-extension CreateDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecretIntegrationSecret {
-    public init(from decoder: Decoder) throws {
+public extension CreateDrainResponseWithIntegrationConfigurationUriDeliveryOtlphttpSecretIntegrationSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
+        kind = try container.sdkDecodeRequired(.kind)
     }
 }
 
@@ -41,11 +41,11 @@ public struct CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2: Cod
     }
 }
 
-extension CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2 {
-    public init(from decoder: Decoder) throws {
+public extension CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filter = try container.sdkDecodeRequired(.filter)
-        self.version = try container.sdkDecodeRequired(.version)
+        filter = try container.sdkDecodeRequired(.filter)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -69,10 +69,10 @@ public struct CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2Filte
     }
 }
 
-extension CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterBasicDeployment {
-    public init(from decoder: Decoder) throws {
+public extension CreateDrainResponseWithoutIntegrationConfigurationUriFilterV2FilterBasicDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environments = try container.sdkDecodeIfPresent(.environments)
+        environments = try container.sdkDecodeIfPresent(.environments)
     }
 }
 
@@ -260,7 +260,7 @@ public enum CreateDrainResponseWithIntegrationConfigurationUriDeliveryInternalTy
     CaseIterable,
     Codable,
     Sendable {
-    case `internal` = "internal"
+    case `internal`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

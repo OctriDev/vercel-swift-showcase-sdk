@@ -12,7 +12,6 @@ public indirect enum GetConfigurationResponse: Sendable {
 }
 
 extension GetConfigurationResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,14 +40,14 @@ extension GetConfigurationResponse: Codable {
 
 extension GetConfigurationResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(GetConfigurationResponseWithNotification.self, as: Self.getConfigurationResponseWithNotification)
+        closest.offer(GetConfigurationResponseWithNotification.self, as: getConfigurationResponseWithNotification)
         closest.offer(
             GetConfigurationResponseWithCreatedAtWithoutNotification.self,
-            as: Self.getConfigurationResponseWithCreatedAtWithoutNotification
+            as: getConfigurationResponseWithCreatedAtWithoutNotification
         )
         closest.offer(
             GetConfigurationResponseWithOptionalCreatedAt.self,
-            as: Self.getConfigurationResponseWithOptionalCreatedAt
+            as: getConfigurationResponseWithOptionalCreatedAt
         )
     }
 }
@@ -58,17 +57,17 @@ extension GetConfigurationResponse {
         if let value = try? container.decode(
             GetConfigurationResponseWithNotification.self
         ) {
-            return             .getConfigurationResponseWithNotification(value)
+            return .getConfigurationResponseWithNotification(value)
         }
         if let value = try? container.decode(
             GetConfigurationResponseWithCreatedAtWithoutNotification.self
         ) {
-            return             .getConfigurationResponseWithCreatedAtWithoutNotification(value)
+            return .getConfigurationResponseWithCreatedAtWithoutNotification(value)
         }
         if let value = try? container.decode(
             GetConfigurationResponseWithOptionalCreatedAt.self
         ) {
-            return             .getConfigurationResponseWithOptionalCreatedAt(value)
+            return .getConfigurationResponseWithOptionalCreatedAt(value)
         }
         return nil
     }
@@ -100,13 +99,13 @@ public struct GetConfigurationResponseWithNotificationNotification: Codable, Sen
     }
 }
 
-extension GetConfigurationResponseWithNotificationNotification {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationResponseWithNotificationNotification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.level = try container.sdkDecodeRequired(.level)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.href = try container.sdkDecodeIfPresent(.href)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        level = try container.sdkDecodeRequired(.level)
+        title = try container.sdkDecodeRequired(.title)
+        href = try container.sdkDecodeIfPresent(.href)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -253,33 +252,33 @@ public struct GetConfigurationResponseWithOptionalCreatedAt: Codable, Sendable {
     }
 }
 
-extension GetConfigurationResponseWithOptionalCreatedAt {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationResponseWithOptionalCreatedAt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.acceptedPoliciesInheritedFromInstallationId = try container.sdkDecodeIfPresent(
+        acceptedPoliciesInheritedFromInstallationId = try container.sdkDecodeIfPresent(
             .acceptedPoliciesInheritedFromInstallationId
         )
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.customerDeleteRequestedAt = try container.sdkDecodeIfPresent(.customerDeleteRequestedAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.deleteRequestedAt = try container.sdkDecodeIfPresent(.deleteRequestedAt)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.disabledReason = try container.sdkDecodeIfPresent(.disabledReason)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.installationType = try container.sdkDecodeIfPresent(.installationType)
-        self.integrationId = try container.sdkDecodeIfPresent(.integrationId)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.projects = try container.sdkDecodeIfPresent(.projects)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        customerDeleteRequestedAt = try container.sdkDecodeIfPresent(.customerDeleteRequestedAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        deleteRequestedAt = try container.sdkDecodeIfPresent(.deleteRequestedAt)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        disabledReason = try container.sdkDecodeIfPresent(.disabledReason)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        id = try container.sdkDecodeIfPresent(.id)
+        installationType = try container.sdkDecodeIfPresent(.installationType)
+        integrationId = try container.sdkDecodeIfPresent(.integrationId)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        projects = try container.sdkDecodeIfPresent(.projects)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        source = try container.sdkDecodeIfPresent(.source)
+        status = try container.sdkDecodeIfPresent(.status)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        type = try container.sdkDecodeIfPresent(.type)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -442,37 +441,37 @@ public struct GetConfigurationResponseWithNotification: Codable, Sendable {
     }
 }
 
-extension GetConfigurationResponseWithNotification {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationResponseWithNotification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.integrationId = try container.sdkDecodeRequired(.integrationId)
-        self.notification = try container.sdkDecodeRequired(.notification)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.projectSelection = try container.sdkDecodeRequired(.projectSelection)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.transferRequest = try container.sdkDecodeRequired(.transferRequest)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.acceptedPoliciesInheritedFromInstallationId = try container.sdkDecodeIfPresent(
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        integrationId = try container.sdkDecodeRequired(.integrationId)
+        notification = try container.sdkDecodeRequired(.notification)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        projectSelection = try container.sdkDecodeRequired(.projectSelection)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        slug = try container.sdkDecodeRequired(.slug)
+        transferRequest = try container.sdkDecodeRequired(.transferRequest)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        userId = try container.sdkDecodeRequired(.userId)
+        acceptedPoliciesInheritedFromInstallationId = try container.sdkDecodeIfPresent(
             .acceptedPoliciesInheritedFromInstallationId
         )
-        self.canConfigureOpenTelemetry = try container.sdkDecodeIfPresent(.canConfigureOpenTelemetry)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.customerDeleteRequestedAt = try container.sdkDecodeIfPresent(.customerDeleteRequestedAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.deleteRequestedAt = try container.sdkDecodeIfPresent(.deleteRequestedAt)
-        self.disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
-        self.disabledReason = try container.sdkDecodeIfPresent(.disabledReason)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.installationType = try container.sdkDecodeIfPresent(.installationType)
-        self.projects = try container.sdkDecodeIfPresent(.projects)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
+        canConfigureOpenTelemetry = try container.sdkDecodeIfPresent(.canConfigureOpenTelemetry)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        customerDeleteRequestedAt = try container.sdkDecodeIfPresent(.customerDeleteRequestedAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        deleteRequestedAt = try container.sdkDecodeIfPresent(.deleteRequestedAt)
+        disabledAt = try container.sdkDecodeIfPresent(.disabledAt)
+        disabledReason = try container.sdkDecodeIfPresent(.disabledReason)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        installationType = try container.sdkDecodeIfPresent(.installationType)
+        projects = try container.sdkDecodeIfPresent(.projects)
+        source = try container.sdkDecodeIfPresent(.source)
+        status = try container.sdkDecodeIfPresent(.status)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
     }
 }
 
@@ -535,35 +534,35 @@ public struct GetConfigurationResponseWithNotificationTransferRequestTransferToM
         self.discardedAt = discardedAt
         self.discardedBy = discardedBy
         self.metadata = metadata
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplace {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.requester = try container.sdkDecodeRequired(.requester)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.transferId = try container.sdkDecodeRequired(.transferId)
-        self.approvedAt = try container.sdkDecodeIfPresent(.approvedAt)
-        self.approvedBy = try container.sdkDecodeIfPresent(.approvedBy)
-        self.authorizationId = try container.sdkDecodeIfPresent(.authorizationId)
-        self.billingPlan = try container.sdkDecodeIfPresent(.billingPlan)
-        self.discardedAt = try container.sdkDecodeIfPresent(.discardedAt)
-        self.discardedBy = try container.sdkDecodeIfPresent(.discardedBy)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceKind.allCases.map(\.rawValue)
-            )
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        kind = try container.sdkDecodeRequired(.kind)
+        requester = try container.sdkDecodeRequired(.requester)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        transferId = try container.sdkDecodeRequired(.transferId)
+        approvedAt = try container.sdkDecodeIfPresent(.approvedAt)
+        approvedBy = try container.sdkDecodeIfPresent(.approvedBy)
+        authorizationId = try container.sdkDecodeIfPresent(.authorizationId)
+        billingPlan = try container.sdkDecodeIfPresent(.billingPlan)
+        discardedAt = try container.sdkDecodeIfPresent(.discardedAt)
+        discardedBy = try container.sdkDecodeIfPresent(.discardedBy)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            GetConfigurationResponseWithNotificationTransferRequestTransferToMarketplaceKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -583,10 +582,10 @@ public struct GetConfigurationResponseWithNotificationTransferRequestTransferFro
     }
 }
 
-extension GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceRequester {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationResponseWithNotificationTransferRequestTransferFromMarketplaceRequester {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }

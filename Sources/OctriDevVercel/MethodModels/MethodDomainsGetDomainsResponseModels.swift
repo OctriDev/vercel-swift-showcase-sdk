@@ -19,10 +19,10 @@ public struct GetDomainsResponse: Codable, Sendable {
     }
 }
 
-extension GetDomainsResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetDomainsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
+        domain = try container.sdkDecodeRequired(.domain)
     }
 }
 
@@ -55,13 +55,13 @@ public struct CreateOrTransferDomainRequestBodyWithCdnEnabled: Codable, Sendable
     }
 }
 
-extension CreateOrTransferDomainRequestBodyWithCdnEnabled {
-    public init(from decoder: Decoder) throws {
+public extension CreateOrTransferDomainRequestBodyWithCdnEnabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.cdnEnabled = try container.sdkDecodeIfPresent(.cdnEnabled)
-        self.zone = try container.sdkDecodeIfPresent(.zone)
-        self.method = try container.sdkDecodeIfPresent(.method)
+        name = try container.sdkDecodeRequired(.name)
+        cdnEnabled = try container.sdkDecodeIfPresent(.cdnEnabled)
+        zone = try container.sdkDecodeIfPresent(.zone)
+        method = try container.sdkDecodeIfPresent(.method)
     }
 }
 
@@ -77,10 +77,10 @@ public struct ClaimDomainOwnershipResponse: Codable, Sendable {
     }
 }
 
-extension ClaimDomainOwnershipResponse {
-    public init(from decoder: Decoder) throws {
+public extension ClaimDomainOwnershipResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
+        domain = try container.sdkDecodeRequired(.domain)
     }
 }
 
@@ -124,15 +124,15 @@ public struct UpdateDomainsRequestBodyWithRenew: Codable, Sendable {
     }
 }
 
-extension UpdateDomainsRequestBodyWithRenew {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDomainsRequestBodyWithRenew {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.op = try container.sdkDecodeIfPresent(.op)
-        self.renew = try container.sdkDecodeIfPresent(.renew)
-        self.customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
-        self.zone = try container.sdkDecodeIfPresent(.zone)
-        self.echMode = try container.sdkDecodeIfPresent(.echMode)
-        if let value = self.customNameservers {
+        op = try container.sdkDecodeIfPresent(.op)
+        renew = try container.sdkDecodeIfPresent(.renew)
+        customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
+        zone = try container.sdkDecodeIfPresent(.zone)
+        echMode = try container.sdkDecodeIfPresent(.echMode)
+        if let value = customNameservers {
             try validateItems("customNameservers", value, min: 0, max: 4)
         }
     }
@@ -263,27 +263,27 @@ public struct GetDomainsResponseDomain: Codable, Sendable {
     }
 }
 
-extension GetDomainsResponseDomain {
-    public init(from decoder: Decoder) throws {
+public extension GetDomainsResponseDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.boughtAt = try container.sdkDecodeIfPresent(.boughtAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.creator = try container.sdkDecodeRequired(.creator)
-        self.echMode = try container.sdkDecodeRequired(.echMode)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.intendedNameservers = try container.sdkDecodeRequired(.intendedNameservers)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nameservers = try container.sdkDecodeRequired(.nameservers)
-        self.serviceType = try container.sdkDecodeRequired(.serviceType)
-        self.suffix = try container.sdkDecodeRequired(.suffix)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
-        self.renew = try container.sdkDecodeIfPresent(.renew)
-        self.transferredAt = try container.sdkDecodeIfPresent(.transferredAt)
-        self.transferStartedAt = try container.sdkDecodeIfPresent(.transferStartedAt)
+        boughtAt = try container.sdkDecodeIfPresent(.boughtAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        creator = try container.sdkDecodeRequired(.creator)
+        echMode = try container.sdkDecodeRequired(.echMode)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        intendedNameservers = try container.sdkDecodeRequired(.intendedNameservers)
+        name = try container.sdkDecodeRequired(.name)
+        nameservers = try container.sdkDecodeRequired(.nameservers)
+        serviceType = try container.sdkDecodeRequired(.serviceType)
+        suffix = try container.sdkDecodeRequired(.suffix)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        userId = try container.sdkDecodeRequired(.userId)
+        verified = try container.sdkDecodeRequired(.verified)
+        customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
+        renew = try container.sdkDecodeIfPresent(.renew)
+        transferredAt = try container.sdkDecodeIfPresent(.transferredAt)
+        transferStartedAt = try container.sdkDecodeIfPresent(.transferStartedAt)
     }
 }
 
@@ -323,10 +323,10 @@ public struct DeleteDomainResponse: Codable, Sendable {
     }
 }
 
-extension DeleteDomainResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteDomainResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uid = try container.sdkDecodeRequired(.uid)
+        uid = try container.sdkDecodeRequired(.uid)
     }
 }
 
@@ -355,13 +355,13 @@ public struct GetDomainProjectDomainsResponseProjectDomainsItemVerificationItem:
     }
 }
 
-extension GetDomainProjectDomainsResponseProjectDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension GetDomainProjectDomainsResponseProjectDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -380,11 +380,11 @@ public struct GetDomainVerificationRecordResponse: Codable, Sendable {
     }
 }
 
-extension GetDomainVerificationRecordResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetDomainVerificationRecordResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.txtRecord = try container.sdkDecodeRequired(.txtRecord)
-        self.verificationDomain = try container.sdkDecodeRequired(.verificationDomain)
+        txtRecord = try container.sdkDecodeRequired(.txtRecord)
+        verificationDomain = try container.sdkDecodeRequired(.verificationDomain)
     }
 }
 
@@ -498,26 +498,26 @@ public struct ClaimDomainOwnershipResponseDomain: Codable, Sendable {
     }
 }
 
-extension ClaimDomainOwnershipResponseDomain {
-    public init(from decoder: Decoder) throws {
+public extension ClaimDomainOwnershipResponseDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.boughtAt = try container.sdkDecodeIfPresent(.boughtAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.creator = try container.sdkDecodeRequired(.creator)
-        self.echMode = try container.sdkDecodeRequired(.echMode)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.intendedNameservers = try container.sdkDecodeRequired(.intendedNameservers)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.nameservers = try container.sdkDecodeRequired(.nameservers)
-        self.serviceType = try container.sdkDecodeRequired(.serviceType)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.verified = try container.sdkDecodeRequired(.verified)
-        self.customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
-        self.renew = try container.sdkDecodeIfPresent(.renew)
-        self.transferredAt = try container.sdkDecodeIfPresent(.transferredAt)
-        self.transferStartedAt = try container.sdkDecodeIfPresent(.transferStartedAt)
+        boughtAt = try container.sdkDecodeIfPresent(.boughtAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        creator = try container.sdkDecodeRequired(.creator)
+        echMode = try container.sdkDecodeRequired(.echMode)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        intendedNameservers = try container.sdkDecodeRequired(.intendedNameservers)
+        name = try container.sdkDecodeRequired(.name)
+        nameservers = try container.sdkDecodeRequired(.nameservers)
+        serviceType = try container.sdkDecodeRequired(.serviceType)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        userId = try container.sdkDecodeRequired(.userId)
+        verified = try container.sdkDecodeRequired(.verified)
+        customNameservers = try container.sdkDecodeIfPresent(.customNameservers)
+        renew = try container.sdkDecodeIfPresent(.renew)
+        transferredAt = try container.sdkDecodeIfPresent(.transferredAt)
+        transferStartedAt = try container.sdkDecodeIfPresent(.transferStartedAt)
     }
 }
 
@@ -570,11 +570,11 @@ public struct CreateOrTransferDomainRequestBodyWithToken: Codable, Sendable {
     }
 }
 
-extension CreateOrTransferDomainRequestBodyWithToken {
-    public init(from decoder: Decoder) throws {
+public extension CreateOrTransferDomainRequestBodyWithToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.method = try container.sdkDecodeRequired(.method)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        name = try container.sdkDecodeRequired(.name)
+        method = try container.sdkDecodeRequired(.method)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }

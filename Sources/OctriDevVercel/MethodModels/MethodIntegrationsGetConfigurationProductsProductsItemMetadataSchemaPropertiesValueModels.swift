@@ -47,12 +47,17 @@ public indirect enum GetConfigurationProductsResponseProductsItemMetadataSchemaP
 }
 
 extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
-            Self.offerMembersFromGetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString(to: &closest)
-            Self.offerMembersFromGetConfigurationProductsResponseProductsValueArrayWithUiControlMultiVercelRegion(to: &closest)
+            Self
+                .offerMembersFromGetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString(
+                    to: &closest
+                )
+            Self
+                .offerMembersFromGetConfigurationProductsResponseProductsValueArrayWithUiControlMultiVercelRegion(
+                    to: &closest
+                )
             if let member = closest.member {
                 self = member
                 return
@@ -68,23 +73,41 @@ extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesVa
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString(value): try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber(value): try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean(value): try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray(value): try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect(value):
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString(value): try container
+            .encode(value)
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber(value): try container
+            .encode(value)
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean(value): try container
+            .encode(value)
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray(value): try container
+            .encode(value)
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect(
+            value
+        ):
             try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton(value):
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton(
+            value
+        ):
             try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect(value):
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect(
+            value
+        ):
             try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion(value):
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion(
+            value
+        ):
             try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion(value):
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion(
+            value
+        ):
             try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry(value):
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry(
+            value
+        ):
             try container.encode(value)
-        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain(value):
+        case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain(
+            value
+        ):
             try container.encode(value)
         case let .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProviders(value):
             try container.encode(value)
@@ -98,35 +121,37 @@ extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesVa
     ) {
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString
         )
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber
         )
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean
         )
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray
         )
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect
         )
         closest.offer(
-            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton
+                .self,
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton
         )
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect
         )
         closest.offer(
-            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion
+                .self,
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion
         )
     }
 }
@@ -136,20 +161,22 @@ extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesVa
         to closest: inout SdkClosestMember<Self>
     ) {
         closest.offer(
-            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion
+                .self,
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion
         )
         closest.offer(
-            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry
+                .self,
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry
         )
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain
         )
         closest.offer(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProviders.self,
-            as: Self.getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProviders
+            as: getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProviders
         )
     }
 }
@@ -159,62 +186,81 @@ extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesVa
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueString(value)
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueNumber(value)
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBoolean(value)
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArray(value)
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlSelect(
+                value
+            )
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlRadioButton(
+                value
+            )
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiSelect(
+                value
+            )
         }
         if let value = try? container.decode(
-            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion.self
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion
+                .self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelRegion(
+                value
+            )
         }
         if let value = try? container.decode(
-            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion.self
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion
+                .self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueArrayWithUiControlMultiVercelRegion(
+                value
+            )
         }
         if let value = try? container.decode(
-            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry.self
+            GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry
+                .self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlVercelCountry(
+                value
+            )
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithUiControlDomain(
+                value
+            )
         }
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProviders.self
         ) {
-            return             .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProviders(value)
+            return .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringWithGitProviders(
+                value
+            )
         }
         return nil
     }
@@ -235,11 +281,11 @@ public struct GetBillingPlansResponsePlansItemHighlightedDetailsItem: Codable, S
     }
 }
 
-extension GetBillingPlansResponsePlansItemHighlightedDetailsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetBillingPlansResponsePlansItemHighlightedDetailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        label = try container.sdkDecodeRequired(.label)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -256,10 +302,10 @@ public struct GetConfigurationProductsResponseProductsItemMetadataValueStringWit
     }
 }
 
-extension GetConfigurationProductsResponseProductsItemMetadataValueStringWithUiControlSelectUiOptionsItemDisabledObject {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationProductsResponseProductsItemMetadataValueStringWithUiControlSelectUiOptionsItemDisabledObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expr = try container.sdkDecodeRequired(.expr)
+        expr = try container.sdkDecodeRequired(.expr)
     }
 }
 
@@ -271,7 +317,6 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreProductMetadataSch
 }
 
 extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescription: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -281,7 +326,10 @@ extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaProperti
         if let value = try? container.decode(
             CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescriptionObject.self
         ) {
-            self = .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescriptionObject(value)
+            self =
+                .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescriptionObject(
+                    value
+                )
             return
         }
         throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
@@ -291,7 +339,9 @@ extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaProperti
         var container = encoder.singleValueContainer()
         switch self {
         case let .stringValue(value): try container.encode(value)
-        case let .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescriptionObject(value):
+        case let .createIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiDescriptionObject(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -314,10 +364,10 @@ public struct GetConfigurationProductsResponseProductsItemMetadataSchemaProperti
     }
 }
 
-extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiDescriptionObject {
-    public init(from decoder: Decoder) throws {
+public extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueBooleanUiDescriptionObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expr = try container.sdkDecodeRequired(.expr)
+        expr = try container.sdkDecodeRequired(.expr)
     }
 }
 
@@ -334,10 +384,10 @@ public struct CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaProp
     }
 }
 
-extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiHiddenObject {
-    public init(from decoder: Decoder) throws {
+public extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueNumberUiHiddenObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expr = try container.sdkDecodeRequired(.expr)
+        expr = try container.sdkDecodeRequired(.expr)
     }
 }
 
@@ -347,7 +397,6 @@ public indirect enum GitNamespacesResponseItemId: Sendable {
 }
 
 extension GitNamespacesResponseItemId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -392,13 +441,16 @@ public indirect enum CreateIntegrationStoreDirectResponseStoreProductMetadataSch
 }
 
 extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStringWithUiControlVercelCountryUiHidden: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
-            CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiHiddenObject.self
+            CreateIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiHiddenObject
+                .self
         ) {
-            self = .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiHiddenObject(value)
+            self =
+                .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiHiddenObject(
+                    value
+                )
             return
         }
         if let value = try? container.decode(Bool.self) {
@@ -415,7 +467,9 @@ extension CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaValueStr
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiHiddenObject(value):
+        case let .createIntegrationStoreDirectResponseStoreProductMetadataValueStringWithUiControlVercelCountryUiHiddenObject(
+            value
+        ):
             try container.encode(value)
         case let .boolValue(value): try container.encode(value)
         case let .stringValue(value): try container.encode(value)
@@ -436,13 +490,13 @@ public indirect enum GetConfigurationProductsResponseProductsItemMetadataSchemaP
 }
 
 extension GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnly: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(
             GetConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnlyObject.self
         ) {
-            self = .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnlyObject(value)
+            self =
+                .getConfigurationProductsResponseProductsItemMetadataSchemaPropertiesValueStringUiReadOnlyObject(value)
             return
         }
         if let value = try? container.decode(Bool.self) {

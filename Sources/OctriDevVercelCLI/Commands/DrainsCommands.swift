@@ -16,7 +16,7 @@ enum DrainsCommands: CommandGroup {
                 "--delivery",
                 "--sampling",
                 "--transforms",
-                "--source"
+                "--source",
             ],
             run: runCreateDrain
         ),
@@ -40,7 +40,7 @@ enum DrainsCommands: CommandGroup {
                 "--sampling",
                 "--transforms",
                 "--status",
-                "--source"
+                "--source",
             ],
             run: runUpdateDrain
         ),

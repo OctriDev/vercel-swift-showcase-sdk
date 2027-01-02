@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Retrieves the feature flags associated with a deployment. Use `deploymentId` to identify the deployment whose
     /// flags you need. The response includes the flags and status information for the deployment.
     ///
@@ -16,7 +16,7 @@ extension FeatureFlagsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getDeploymentFeatureFlags(
+    static func getDeploymentFeatureFlags(
         config: ClientConfig,
         deploymentId: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension FeatureFlagsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getDeploymentFeatureFlags", options: requestOptions)
+            ], decoder: .json, operationId: "getDeploymentFeatureFlags", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -47,7 +47,8 @@ extension SandboxesMethods {
             body: requestBody,
             decoder: .json,
             operationId: "createSandboxesSessionsBySessionIdSnapshotV3",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -60,7 +61,7 @@ extension SandboxesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.expiration, forKey: SdkCodingKey("expiration"))
+            try keyedContainer.encodeIfPresent(expiration, forKey: SdkCodingKey("expiration"))
         }
     }
 }

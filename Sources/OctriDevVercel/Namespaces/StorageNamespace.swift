@@ -21,7 +21,7 @@ public final class StorageNamespace: Sendable {
         includeGuides: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetStorageStoresByIdResponse {
-        return try await StorageMethods.getStorageStoresById(
+        try await StorageMethods.getStorageStoresById(
             config: config,
             id: id,
             skipMetadata: skipMetadata,
@@ -40,7 +40,7 @@ public final class StorageNamespace: Sendable {
         projectId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateStorageStoresBlobResponse {
-        return try await StorageMethods.createStorageStoresBlob(
+        try await StorageMethods.createStorageStoresBlob(
             config: config,
             name: name,
             region: region,
@@ -56,7 +56,7 @@ public final class StorageNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteStorageStoresBlobByIdResponse {
-        return try await StorageMethods.deleteStorageStoresBlobById(
+        try await StorageMethods.deleteStorageStoresBlobById(
             config: config,
             id: id,
             requestOptions: requestOptions

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Retrieves the contact information schema for a domain's TLD. Use the schema to identify any TLD-specific contact
     /// fields you need to supply when registering a domain. The required fields can differ between TLDs.
     ///
     /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific
     /// contact information for a domain.
-    public static func getContactInfoSchema(
+    static func getContactInfoSchema(
         config: ClientConfig,
         domain: DomainName,
         teamId: String? = nil,
@@ -34,8 +34,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

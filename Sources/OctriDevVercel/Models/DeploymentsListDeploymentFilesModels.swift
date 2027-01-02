@@ -49,15 +49,15 @@ public struct FileTree: Codable, Sendable, SdkResource {
     }
 }
 
-extension FileTree {
-    public init(from decoder: Decoder) throws {
+public extension FileTree {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.children = try container.sdkDecodeIfPresent(.children)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.uid = try container.sdkDecodeIfPresent(.uid)
+        mode = try container.sdkDecodeRequired(.mode)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        children = try container.sdkDecodeIfPresent(.children)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        uid = try container.sdkDecodeIfPresent(.uid)
     }
 }
 

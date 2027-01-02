@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Retrieves a named sandbox, its current session, and its exposed routes. Set `resume` to true to create a new
     /// sandbox instance from the most recent snapshot when the named sandbox is stopped; it defaults to false. The
     /// response indicates whether the sandbox resumed and includes sandbox and session details.
@@ -24,7 +24,7 @@ extension SandboxesMethods {
     ///     creating a new instance from its snapshot. Defaults to false.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getNamedSandbox(
+    static func getNamedSandbox(
         config: ClientConfig,
         name: String,
         projectId: String? = nil,
@@ -45,7 +45,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("resume", value: resume),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getNamedSandbox", options: requestOptions)
+            ], decoder: .json, operationId: "getNamedSandbox", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

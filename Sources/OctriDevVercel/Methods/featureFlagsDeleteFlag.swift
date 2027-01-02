@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Deletes a feature flag from a project permanently. Use this operation only when you no longer need the flag,
     /// because deletion cannot be undone; archive the flag instead if you may need it later. A 204 response has no
     /// response body.
@@ -23,7 +23,7 @@ extension FeatureFlagsMethods {
     ///   - withMetadata: Whether to include metadata in the response
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteFlag(
+    static func deleteFlag(
         config: ClientConfig,
         projectIdOrName: String,
         flagIdOrSlug: String,
@@ -39,7 +39,7 @@ extension FeatureFlagsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/feature-flags/flags/",
-                sdkPathParameter("flagIdOrSlug", flagIdOrSlug)
+                sdkPathParameter("flagIdOrSlug", flagIdOrSlug),
             ].joined(),
             config: config,
             query: [
@@ -47,7 +47,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("withMetadata", value: withMetadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteFlag", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteFlag", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

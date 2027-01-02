@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Revokes every team's access to a VCR repository. Use this operation to clear all repository permissions at once;
     /// clearing a repository with no shared access has no effect. The operation requires the repository and project
     /// identifiers.
@@ -19,7 +19,7 @@ extension VcrMethods {
     ///     take precedence over names. Missing or empty values return HTTP 400.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func clearRepositoryPermissions(
+    static func clearRepositoryPermissions(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -37,7 +37,8 @@ extension VcrMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "clearRepositoryPermissions", options: requestOptions)
+            ], decoder: .empty, operationId: "clearRepositoryPermissions", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

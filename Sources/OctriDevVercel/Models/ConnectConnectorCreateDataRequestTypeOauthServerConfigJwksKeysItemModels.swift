@@ -40,20 +40,20 @@ public struct ConnectConnectorCreateDataRequestTypeOauthServerConfigJwksKeysItem
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeOauthServerConfigJwksKeysItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeOauthServerConfigJwksKeysItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kty = try container.sdkDecodeRequired(.kty)
-        self.kid = try container.sdkDecodeIfPresent(.kid)
-        self.use = try container.sdkDecodeIfPresent(.use)
-        self.keyOps = try container.sdkDecodeIfPresent(.keyOps)
-        self.alg = try container.sdkDecodeIfPresent(.alg)
+        kty = try container.sdkDecodeRequired(.kty)
+        kid = try container.sdkDecodeIfPresent(.kid)
+        use = try container.sdkDecodeIfPresent(.use)
+        keyOps = try container.sdkDecodeIfPresent(.keyOps)
+        alg = try container.sdkDecodeIfPresent(.alg)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeOauthServerConfigJwksKeysItem {
-    public func encode(to encoder: Encoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeOauthServerConfigJwksKeysItem {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(kty, forKey: .kty)
@@ -82,7 +82,7 @@ public struct ConnectCreateConnectorRequestTriggerDestinationBranch: Codable, Se
         self.branch = branch
         self.projectId = projectId
         self.path = path
-            try validateLength("branch", self.branch, min: 1, max: 250)
+        try validateLength("branch", self.branch, min: 1, max: 250)
         if let value = self.projectId {
             try validateLength("projectId", value, min: 1, max: nil)
         }
@@ -92,17 +92,17 @@ public struct ConnectCreateConnectorRequestTriggerDestinationBranch: Codable, Se
     }
 }
 
-extension ConnectCreateConnectorRequestTriggerDestinationBranch {
-    public init(from decoder: Decoder) throws {
+public extension ConnectCreateConnectorRequestTriggerDestinationBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.path = try container.sdkDecodeIfPresent(.path)
-            try validateLength("branch", self.branch, min: 1, max: 250)
-        if let value = self.projectId {
+        branch = try container.sdkDecodeRequired(.branch)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        path = try container.sdkDecodeIfPresent(.path)
+        try validateLength("branch", branch, min: 1, max: 250)
+        if let value = projectId {
             try validateLength("projectId", value, min: 1, max: nil)
         }
-        if let value = self.path {
+        if let value = path {
             try validateLength("path", value, min: 1, max: 2048)
         }
     }
@@ -124,11 +124,11 @@ public struct ConnectConnectorCreateDataRequestTypeLinq: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorCreateDataRequestTypeLinq {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateDataRequestTypeLinq {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiToken = try container.sdkDecodeRequired(.apiToken)
-        self.phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
+        apiToken = try container.sdkDecodeRequired(.apiToken)
+        phoneNumbers = try container.sdkDecodeIfPresent(.phoneNumbers)
     }
 }
 
@@ -185,17 +185,17 @@ public struct ConnectConnectorCreateResultAppTokens: Codable, Sendable {
     }
 }
 
-extension ConnectConnectorCreateResultAppTokens {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorCreateResultAppTokens {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.crossInstallation = try container.sdkDecodeRequired(.crossInstallation)
-        self.isStaticCredential = try container.sdkDecodeRequired(.isStaticCredential)
-        self.supportsRefinement = try container.sdkDecodeRequired(.supportsRefinement)
-        self.permissionsUrl = try container.sdkDecodeIfPresent(.permissionsUrl)
-        self.requiresReinstallation = try container.sdkDecodeIfPresent(.requiresReinstallation)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.supportedAuthorizationDetails = try container.sdkDecodeIfPresent(.supportedAuthorizationDetails)
-        self.supportsResources = try container.sdkDecodeIfPresent(.supportsResources)
+        crossInstallation = try container.sdkDecodeRequired(.crossInstallation)
+        isStaticCredential = try container.sdkDecodeRequired(.isStaticCredential)
+        supportsRefinement = try container.sdkDecodeRequired(.supportsRefinement)
+        permissionsUrl = try container.sdkDecodeIfPresent(.permissionsUrl)
+        requiresReinstallation = try container.sdkDecodeIfPresent(.requiresReinstallation)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        supportedAuthorizationDetails = try container.sdkDecodeIfPresent(.supportedAuthorizationDetails)
+        supportsResources = try container.sdkDecodeIfPresent(.supportsResources)
     }
 }
 

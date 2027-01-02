@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Updates a routing rule's enabled state, action, or description for the authenticated team. Use `teamId` or
     /// `slug` to select the team context when needed. A 200 response returns the updated rule and its current
     /// configuration.
@@ -17,7 +17,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateAiGatewayRule(
+    static func updateAiGatewayRule(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -30,7 +30,8 @@ extension AiGatewayMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "updateAiGatewayRule", options: requestOptions)
+            ], decoder: .json, operationId: "updateAiGatewayRule", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteAiGatewayRule(
+    static func deleteAiGatewayRule(
         config: ClientConfig,
         ruleId: String,
         teamId: String? = nil,
@@ -58,7 +59,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("ruleId", value: ruleId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteAiGatewayRule", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteAiGatewayRule", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

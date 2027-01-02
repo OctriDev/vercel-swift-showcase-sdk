@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Updates the nameservers assigned to a domain. Provide `nameservers` as an array of valid nameserver values, or
     /// pass an empty array to use Vercel's default nameservers. A 204 response confirms the change and contains no
     /// response body.
     ///
     /// Update the nameservers for a domain. Pass an empty array to use Vercel's default nameservers.
-    public static func updateDomainNameservers(
+    static func updateDomainNameservers(
         config: ClientConfig,
         domain: DomainName,
         nameservers: [Nameserver],
@@ -39,8 +39,9 @@ extension DomainsRegistrarMethods {
                 "403": UpdateDomainNameserversPermissionDeniedError.self,
                 "404": DomainNotFound.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -50,6 +51,6 @@ struct UpdateDomainNameserversRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.nameservers, forKey: SdkCodingKey("nameservers"))
+        try keyedContainer.encode(nameservers, forKey: SdkCodingKey("nameservers"))
     }
 }

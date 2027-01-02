@@ -25,7 +25,7 @@ enum KmsCommands: CommandGroup {
                 "--claims-schema",
                 "--policy",
                 "--import-key",
-                "--import-key-id"
+                "--import-key-id",
             ],
             run: runCreateKmsIssuer
         ),
@@ -38,7 +38,7 @@ enum KmsCommands: CommandGroup {
                 "--revoke-previous-after-hours",
                 "--revoke-previous-at",
                 "--import-key",
-                "--import-key-id"
+                "--import-key-id",
             ],
             run: runCreateKmsSigningKey
         ),

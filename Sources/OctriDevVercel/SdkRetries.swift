@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-internal let idempotentMethods: Set<String> = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS"]
-internal let alwaysRetryableStatuses: Set<Int> = [429, 503]
-internal let idempotencyKeyOperations: Set<String> = []
+let idempotentMethods: Set<String> = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS"]
+let alwaysRetryableStatuses: Set<Int> = [429, 503]
+let idempotencyKeyOperations: Set<String> = []
 
 /// An explicit per-call key always wins and an empty one sends none; otherwise
 /// a key is generated for the methods the idempotency config covers.
-internal func resolveIdempotencyKey(_ explicitKey: String?, idem: IdempotencyConfig, method: String) -> String? {
+func resolveIdempotencyKey(_ explicitKey: String?, idem: IdempotencyConfig, method: String) -> String? {
     if let explicitKey {
         return explicitKey.isEmpty ? nil : explicitKey
     }
@@ -23,27 +23,31 @@ internal func resolveIdempotencyKey(_ explicitKey: String?, idem: IdempotencyCon
 /// An attempt that failed or got no response may already have been applied, so a
 /// non-idempotent method is repeated only with a key sent to an operation
 /// that declares the server deduplicates on it.
-internal func mayRepeatRequest(_ method: String, _ operationId: String, _ idempotencyKey: String?) -> Bool {
-    if idempotentMethods.contains(method) { return true }
+func mayRepeatRequest(_ method: String, _ operationId: String, _ idempotencyKey: String?) -> Bool {
+    if idempotentMethods.contains(method) {
+        return true
+    }
     return idempotencyKey != nil && idempotencyKeyOperations.contains(operationId)
 }
 
 /// The longest wait a server can ask for, unless the longest backoff is longer.
-internal let maxRetryAfter: TimeInterval = 60
+let maxRetryAfter: TimeInterval = 60
 
 /// The wait before the next attempt: as long as the server asks for. Nil when
 /// that is more than the SDK waits, since an earlier attempt would fail too.
-internal func retryDelay(_ retry: RetryConfig, attempt: Int, asked: TimeInterval?) -> TimeInterval? {
-    guard let asked, asked > 0 else { return backoff(retry, attempt: attempt) }
+func retryDelay(_ retry: RetryConfig, attempt: Int, asked: TimeInterval?) -> TimeInterval? {
+    guard let asked, asked > 0 else {
+        return backoff(retry, attempt: attempt)
+    }
     return asked <= max(retry.maxBackoff, maxRetryAfter) ? asked : nil
 }
 
-internal func backoff(_ retry: RetryConfig, attempt: Int) -> TimeInterval {
+func backoff(_ retry: RetryConfig, attempt: Int) -> TimeInterval {
     let exponential = retry.backoff * pow(2.0, Double(attempt - 1))
     return min(exponential + Double.random(in: 0 ..< retry.backoff), retry.maxBackoff)
 }
 
 /// Waits, and ends at once with the task that waits.
-internal func pause(_ seconds: TimeInterval) async throws {
+func pause(_ seconds: TimeInterval) async throws {
     try await _Concurrency.Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
 }

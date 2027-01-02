@@ -17,7 +17,6 @@ public indirect enum ListProjectsResponseWithProjectsDefaultResourceConfigProjec
 }
 
 extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesEnvironmentsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,9 +36,13 @@ extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymen
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem(value):
+        case let .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem(
+            value
+        ):
             try container.encode(value)
-        case let .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom(value):
+        case let .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -48,12 +51,14 @@ extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymen
 extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesEnvironmentsItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
-            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem.self,
-            as: Self.listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem
+            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem
+                .self,
+            as: listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem
         )
         closest.offer(
-            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom.self,
-            as: Self.listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom
+            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom
+                .self,
+            as: listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom
         )
     }
 }
@@ -61,14 +66,20 @@ extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymen
 extension ListProjectsResponseWithProjectsDefaultResourceConfigProjectsDeploymentPolicyDeploymentSourcesEnvironmentsItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
         if let value = try? container.decode(
-            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem.self
+            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem
+                .self
         ) {
-            return             .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem(value)
+            return .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemSystem(
+                value
+            )
         }
         if let value = try? container.decode(
-            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom.self
+            ListProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom
+                .self
         ) {
-            return             .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom(value)
+            return .listProjectsResponseProjectsDefaultResourceConfigDeploymentPolicyDeploymentSourcesEnvironmentsItemCustom(
+                value
+            )
         }
         return nil
     }
@@ -84,7 +95,6 @@ public indirect enum ListProjectsResponseItemTrustedSourcesProjectsValueCustomAl
 }
 
 extension ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFrom: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -104,8 +114,10 @@ extension ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFrom
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value): try container.encode(value)
-        case let .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value): try container.encode(value)
+        case let .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value): try container
+            .encode(value)
+        case let .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value): try container
+            .encode(value)
         }
     }
 }
@@ -114,11 +126,11 @@ extension ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFrom
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs.self,
-            as: Self.listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs
+            as: listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs
         )
         closest.offer(
             ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset.self,
-            as: Self.listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset
+            as: listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset
         )
     }
 }
@@ -128,12 +140,12 @@ extension ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFrom
         if let value = try? container.decode(
             ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs.self
         ) {
-            return             .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value)
+            return .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithSlugs(value)
         }
         if let value = try? container.decode(
             ListProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset.self
         ) {
-            return             .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value)
+            return .listProjectsResponseItemTrustedSourcesProjectsValueCustomAllowItemFromWithPreset(value)
         }
         return nil
     }

@@ -39,7 +39,9 @@ final class SdkBehaviorTests: XCTestCase {
     /// a generated method would pass rather than reimplementing style/explode. The
     /// pairs of a `deepObject` value have names of their own, so the SDK writes them.
     private func queryParameter(_ parameter: [String: Any]) throws -> SdkQueryParameter? {
-        guard let name = parameter["name"] as? String else { return nil }
+        guard let name = parameter["name"] as? String else {
+            return nil
+        }
         if parameter["style"] as? String == "deepObject", let value = parameter["value"], !(value is NSNull) {
             let data = try JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed])
             let wire = try JSONDecoder().decode(JSONValue.self, from: data)
@@ -57,7 +59,9 @@ final class SdkBehaviorTests: XCTestCase {
     }
 
     private func normalizeQuery(_ query: String?) -> String {
-        guard let query, !query.isEmpty else { return "" }
+        guard let query, !query.isEmpty else {
+            return ""
+        }
         // Characters Foundation leaves unescaped in a query (a Vercel filter's
         // quotes) compare equal to their percent-encoded spelling.
         var text = query.replacingOccurrences(of: "%20", with: "+")
@@ -73,21 +77,23 @@ final class SdkBehaviorTests: XCTestCase {
 
     private func decoder(for kind: String) -> SdkResponseDecoder {
         switch kind {
-        case "text": return .text
-        case "bytes": return .bytes
-        case "empty": return .empty
-        default: return .json
+        case "text": .text
+        case "bytes": .bytes
+        case "empty": .empty
+        default: .json
         }
     }
 
     /// The `SdkHttpErrorKind` case the fixture expects; a status without one is `.other`.
     private func expectedErrorKind(_ responseSpec: [String: Any]) -> String {
-        guard let kind = responseSpec["errorKind"] as? String else { return "other" }
+        guard let kind = responseSpec["errorKind"] as? String else {
+            return "other"
+        }
         return kind.prefix(1).lowercased() + kind.dropFirst()
     }
 
-    // Compared by Foundation equality, which is structural: the description of a
-    // one-element array carries its address, so two equal values printed unequal.
+    /// Compared by Foundation equality, which is structural: the description of a
+    /// one-element array carries its address, so two equal values printed unequal.
     private func canonicalJson(_ data: Data) -> NSObject? {
         (try? JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])) as? NSObject
     }
@@ -234,9 +240,13 @@ final class SdkBehaviorTests: XCTestCase {
             let captured = SdkRequestBox()
             let fakeTransport: Middleware = { request, _ in
                 await captured.store(request)
-                if lost { throw URLError(.networkConnectionLost) }
+                if lost {
+                    throw URLError(.networkConnectionLost)
+                }
                 var headers: [String: String] = [:]
-                if let mediaType { headers["content-type"] = mediaType }
+                if let mediaType {
+                    headers["content-type"] = mediaType
+                }
                 return SdkRawResponse(
                     statusCode: status,
                     statusText: "",
@@ -315,7 +325,9 @@ final class SdkBehaviorTests: XCTestCase {
                 XCTAssertTrue(kind != "json" && !lost, "\(id) unexpected failure: \(error)")
             }
 
-            guard requestSpec != nil, !lost, let expectation = item["expect"] as? [String: Any] else { continue }
+            guard requestSpec != nil, !lost, let expectation = item["expect"] as? [String: Any] else {
+                continue
+            }
             guard let sent = await captured.value else {
                 XCTFail("\(id) middleware never saw a request")
                 continue
@@ -343,7 +355,9 @@ private func scalarString(_ value: Any) -> String {
     switch value {
     case let text as String: return text
     case let number as NSNumber:
-        if String(cString: number.objCType) == "c" { return number.boolValue ? "true" : "false" }
+        if String(cString: number.objCType) == "c" {
+            return number.boolValue ? "true" : "false"
+        }
         if number.doubleValue == number.doubleValue.rounded() {
             return String(number.intValue)
         }

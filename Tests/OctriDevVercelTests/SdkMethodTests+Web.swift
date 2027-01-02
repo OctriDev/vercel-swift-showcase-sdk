@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createWebInsightsToggle")
         let actual = try await client.web.createInsightsToggle(
-                    projectId: "project-1",
-                    value: false
-                )
+            projectId: "project-1",
+            value: false
+        )
         try example.expect(actual)
     }
 }

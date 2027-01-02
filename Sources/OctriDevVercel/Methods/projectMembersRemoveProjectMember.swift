@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMembersMethods {
+public extension ProjectMembersMethods {
     /// Removes a member from a specific project. Use `idOrName` to identify the project and `uid` to identify the
     /// member to remove. The response includes the project identifier.
     ///
@@ -18,7 +18,7 @@ extension ProjectMembersMethods {
     ///   - uid: The user ID of the member.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func removeProjectMember(
+    static func removeProjectMember(
         config: ClientConfig,
         idOrName: String,
         uid: String,
@@ -32,13 +32,14 @@ extension ProjectMembersMethods {
                 "/v1/projects/",
                 sdkPathParameter("idOrName", idOrName),
                 "/members/",
-                sdkPathParameter("uid", uid)
+                sdkPathParameter("uid", uid),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "removeProjectMember", options: requestOptions)
+            ], decoder: .json, operationId: "removeProjectMember", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

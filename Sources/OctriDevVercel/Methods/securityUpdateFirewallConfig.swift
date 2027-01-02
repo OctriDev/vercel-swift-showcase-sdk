@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// Updates an existing firewall configuration by applying configuration changes. Supply the appropriate action and
     /// values for each change; the accepted body uses action-specific shapes for firewall settings and rulesets.
     ///
@@ -16,7 +16,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateFirewallConfig(
+    static func updateFirewallConfig(
         config: ClientConfig,
         projectId: String,
         body: UpdateFirewallConfigRequestBody,
@@ -33,10 +33,11 @@ extension SecurityMethods {
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "updateFirewallConfig",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension SecurityMethods {
     ///   - configVersion: The deployed configVersion for the firewall configuration
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getFirewallConfig(
+    static func getFirewallConfig(
         config: ClientConfig,
         configVersion: String,
         projectId: String,
@@ -65,7 +66,8 @@ extension SecurityMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getFirewallConfig", options: requestOptions)
+            ], decoder: .json, operationId: "getFirewallConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

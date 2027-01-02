@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Retrieves an image from a VCR repository, including its tags and resolved Dockerfile layer history. Identify the
     /// image by its internal ID or manifest digest to inspect its metadata and layer details. The image identifier may
     /// use the `image_` ID form or the `sha256:` digest form.
@@ -23,7 +23,7 @@ extension VcrMethods {
     ///     take precedence over names. Missing or empty values return HTTP 400.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getRepositoryImage(
+    static func getRepositoryImage(
         config: ClientConfig,
         idOrName: String,
         imageIdOrDigest: String,
@@ -42,14 +42,15 @@ extension VcrMethods {
                 "/v1/vcr/repository/",
                 sdkPathParameter("idOrName", idOrName),
                 "/images/",
-                sdkPathParameter("imageIdOrDigest", imageIdOrDigest)
+                sdkPathParameter("imageIdOrDigest", imageIdOrDigest),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getRepositoryImage", options: requestOptions)
+            ], decoder: .json, operationId: "getRepositoryImage", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

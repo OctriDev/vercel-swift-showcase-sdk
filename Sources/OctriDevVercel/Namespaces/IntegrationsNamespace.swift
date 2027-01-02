@@ -25,7 +25,7 @@ public final class IntegrationsNamespace: Sendable {
         viewerMetadata: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [GitNamespacesResponseItem] {
-        return try await IntegrationsMethods.gitNamespaces(
+        try await IntegrationsMethods.gitNamespaces(
             config: config,
             host: host,
             provider: provider,
@@ -51,7 +51,7 @@ public final class IntegrationsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchRepoResponse {
-        return try await IntegrationsMethods.searchRepo(
+        try await IntegrationsMethods.searchRepo(
             config: config,
             query: query,
             namespaceId: namespaceId,
@@ -79,7 +79,7 @@ public final class IntegrationsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetBillingPlansResponse {
-        return try await IntegrationsMethods.getBillingPlans(
+        try await IntegrationsMethods.getBillingPlans(
             config: config,
             integrationIdOrSlug: integrationIdOrSlug,
             productIdOrSlug: productIdOrSlug,
@@ -110,7 +110,7 @@ public final class IntegrationsNamespace: Sendable {
         makeEnvVarsSensitive: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IntegrationsMethods.connectIntegrationResourceToProject(
+        try await IntegrationsMethods.connectIntegrationResourceToProject(
             config: config,
             integrationConfigurationId: integrationConfigurationId,
             resourceId: resourceId,
@@ -137,7 +137,7 @@ public final class IntegrationsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConfigurationsResponse {
-        return try await IntegrationsMethods.getConfigurations(
+        try await IntegrationsMethods.getConfigurations(
             config: config,
             view: view,
             installationType: installationType,
@@ -159,7 +159,7 @@ public final class IntegrationsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConfigurationResponse {
-        return try await IntegrationsMethods.getConfiguration(
+        try await IntegrationsMethods.getConfiguration(
             config: config,
             id: id,
             teamId: teamId,
@@ -181,7 +181,7 @@ public final class IntegrationsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await IntegrationsMethods.deleteConfiguration(
+        try await IntegrationsMethods.deleteConfiguration(
             config: config,
             id: id,
             teamId: teamId,
@@ -202,7 +202,7 @@ public final class IntegrationsNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConfigurationProductsResponse {
-        return try await IntegrationsMethods.getConfigurationProducts(
+        try await IntegrationsMethods.getConfigurationProducts(
             config: config,
             id: id,
             teamId: teamId,
@@ -212,7 +212,7 @@ public final class IntegrationsNamespace: Sendable {
     }
 }
 
-extension IntegrationsNamespace {
+public extension IntegrationsNamespace {
     /// Creates an integration store and handles free or paid billing plans. Supply `name`,
     /// `integrationConfigurationId`, and `integrationProductIdOrSlug`; omit `billingPlanId` to discover a free plan or
     /// provide one for a paid resource. Use `paymentMethodId` when you need to select a payment method other than the
@@ -220,11 +220,11 @@ extension IntegrationsNamespace {
     ///
     /// Creates an integration store with automatic billing plan handling. For free resources, omit `billingPlanId` to
     /// auto-discover free plans. For paid resources, provide a `billingPlanId` from the billing plans endpoint.
-    public func createStoreDirect(
+    func createStoreDirect(
         options: IntegrationsMethods.CreateIntegrationStoreDirectOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateIntegrationStoreDirectResponse {
-        return try await IntegrationsMethods.createIntegrationStoreDirect(
+        try await IntegrationsMethods.createIntegrationStoreDirect(
             config: config,
             options: options,
             requestOptions: requestOptions

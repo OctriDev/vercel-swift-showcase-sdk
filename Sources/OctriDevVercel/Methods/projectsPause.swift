@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Pauses a project identified by its project ID. Use `teamId` or `slug` to select the team context when needed.
     /// When the project disables automatic assignment of custom production domains, pausing also blocks its active
     /// production deployment.
@@ -20,7 +20,7 @@ extension ProjectsMethods {
     ///   - projectId: The unique project identifier
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func pauseProject(
+    static func pauseProject(
         config: ClientConfig,
         projectId: String,
         teamId: String? = nil,
@@ -34,7 +34,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "pauseProject", options: requestOptions)
+            ], decoder: .empty, operationId: "pauseProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

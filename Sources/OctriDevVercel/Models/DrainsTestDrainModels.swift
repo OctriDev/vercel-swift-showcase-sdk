@@ -10,7 +10,6 @@ public indirect enum TestDrainRequestDelivery: Sendable {
 }
 
 extension TestDrainRequestDelivery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,13 +40,13 @@ extension TestDrainRequestDelivery {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             TestDrainRequestDeliveryWithCompressionGzip.self,
-            as: Self.testDrainRequestDeliveryWithCompressionGzip
+            as: testDrainRequestDeliveryWithCompressionGzip
         )
         closest.offer(
             TestDrainRequestDeliveryWithEncodingProto.self,
-            as: Self.testDrainRequestDeliveryWithEncodingProto
+            as: testDrainRequestDeliveryWithEncodingProto
         )
-        closest.offer(TestDrainRequestDeliveryNone.self, as: Self.testDrainRequestDeliveryNone)
+        closest.offer(TestDrainRequestDeliveryNone.self, as: testDrainRequestDeliveryNone)
     }
 }
 
@@ -56,12 +55,12 @@ extension TestDrainRequestDelivery {
         if let value = try? container.decode(
             TestDrainRequestDeliveryWithCompressionGzip.self
         ) {
-            return             .testDrainRequestDeliveryWithCompressionGzip(value)
+            return .testDrainRequestDeliveryWithCompressionGzip(value)
         }
         if let value = try? container.decode(
             TestDrainRequestDeliveryWithEncodingProto.self
         ) {
-            return             .testDrainRequestDeliveryWithEncodingProto(value)
+            return .testDrainRequestDeliveryWithEncodingProto(value)
         }
         if let value = try? container.decode(TestDrainRequestDeliveryNone.self) {
             return .testDrainRequestDeliveryNone(value)
@@ -82,10 +81,10 @@ public struct TestDrainRequestDeliveryWithEncodingProtoEndpoint: Codable, Sendab
     }
 }
 
-extension TestDrainRequestDeliveryWithEncodingProtoEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension TestDrainRequestDeliveryWithEncodingProtoEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.traces = try container.sdkDecodeRequired(.traces)
+        traces = try container.sdkDecodeRequired(.traces)
     }
 }
 
@@ -135,18 +134,18 @@ public struct TestDrainRequestDeliveryNone: Codable, Sendable {
     }
 }
 
-extension TestDrainRequestDeliveryNone {
-    public init(from decoder: Decoder) throws {
+public extension TestDrainRequestDeliveryNone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.compression = try container.sdkDecodeRequired(.compression)
-        self.fileStructure = try container.sdkDecodeRequired(.fileStructure)
-        self.roleArn = try container.sdkDecodeRequired(.roleArn)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
-        self.objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
+        type = try container.sdkDecodeRequired(.type)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        compression = try container.sdkDecodeRequired(.compression)
+        fileStructure = try container.sdkDecodeRequired(.fileStructure)
+        roleArn = try container.sdkDecodeRequired(.roleArn)
+        region = try container.sdkDecodeRequired(.region)
+        serverSideEncryption = try container.sdkDecodeIfPresent(.serverSideEncryption)
+        objectAcl = try container.sdkDecodeIfPresent(.objectAcl)
     }
 }
 
@@ -180,14 +179,14 @@ public struct TestDrainRequestDeliveryWithEncodingProto: Codable, Sendable {
     }
 }
 
-extension TestDrainRequestDeliveryWithEncodingProto {
-    public init(from decoder: Decoder) throws {
+public extension TestDrainRequestDeliveryWithEncodingProto {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.headers = try container.sdkDecodeRequired(.headers)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
+        type = try container.sdkDecodeRequired(.type)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        headers = try container.sdkDecodeRequired(.headers)
+        secret = try container.sdkDecodeIfPresent(.secret)
     }
 }
 
@@ -225,15 +224,15 @@ public struct TestDrainRequestDeliveryWithCompressionGzip: Codable, Sendable {
     }
 }
 
-extension TestDrainRequestDeliveryWithCompressionGzip {
-    public init(from decoder: Decoder) throws {
+public extension TestDrainRequestDeliveryWithCompressionGzip {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.encoding = try container.sdkDecodeRequired(.encoding)
-        self.headers = try container.sdkDecodeRequired(.headers)
-        self.compression = try container.sdkDecodeIfPresent(.compression)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
+        type = try container.sdkDecodeRequired(.type)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        encoding = try container.sdkDecodeRequired(.encoding)
+        headers = try container.sdkDecodeRequired(.headers)
+        compression = try container.sdkDecodeIfPresent(.compression)
+        secret = try container.sdkDecodeIfPresent(.secret)
     }
 }
 

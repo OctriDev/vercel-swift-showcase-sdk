@@ -19,9 +19,9 @@ public struct CreateSpeedInsightsToggleResponse: Codable, Sendable {
     }
 }
 
-extension CreateSpeedInsightsToggleResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateSpeedInsightsToggleResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
+        value = try container.sdkDecodeRequired(.value)
     }
 }

@@ -27,7 +27,7 @@ enum ObservabilityCommands: CommandGroup {
                 "--granularity",
                 "--start-time",
                 "--end-time",
-                "--bucket-timezone"
+                "--bucket-timezone",
             ],
             run: runCreateObservabilityQuery
         ),
@@ -91,7 +91,7 @@ enum ObservabilityCommands: CommandGroup {
         )
     }
 
-    private static func runGetObservabilitySchema(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runGetObservabilitySchema(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(ObservabilityMethods.getObservabilitySchema(config: config))
     }
 

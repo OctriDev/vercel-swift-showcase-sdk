@@ -13,7 +13,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesItemExperimentalServ
 }
 
 extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -45,11 +44,11 @@ extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2Heade
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHost.self,
-            as: Self.createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHost
+            as: createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHost
         )
         closest.offer(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemWithKey.self,
-            as: Self.createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemWithKey
+            as: createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemWithKey
         )
     }
 }
@@ -59,12 +58,12 @@ extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2Heade
         if let value = try? container.decode(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHost.self
         ) {
-            return             .createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHost(value)
+            return .createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemHost(value)
         }
         if let value = try? container.decode(
             CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemWithKey.self
         ) {
-            return             .createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemWithKey(value)
+            return .createDeploymentResponseLambdasServicesItemExperimentalServicesV2HeadersItemHasItemWithKey(value)
         }
         return nil
     }
@@ -96,13 +95,13 @@ public struct CreateDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomai
     }
 }
 
-extension CreateDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItemVerificationItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasCustomEnvironmentWithCreatedAtDomainsItemVerificationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        domain = try container.sdkDecodeRequired(.domain)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -128,12 +127,12 @@ public struct CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemW
     }
 }
 
-extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemWithKey {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasRoutesItemWithCaseSensitiveHasItemWithKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        key = try container.sdkDecodeRequired(.key)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -183,15 +182,15 @@ public struct CreateDeploymentRequestGitSourceCursorOrigin: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentRequestGitSourceCursorOrigin {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentRequestGitSourceCursorOrigin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeRequired(.ref)
-        self.repoId = try container.sdkDecodeRequired(.repoId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.owner = try container.sdkDecodeIfPresent(.owner)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
-        self.sha = try container.sdkDecodeIfPresent(.sha)
+        ref = try container.sdkDecodeRequired(.ref)
+        repoId = try container.sdkDecodeRequired(.repoId)
+        type = try container.sdkDecodeRequired(.type)
+        owner = try container.sdkDecodeIfPresent(.owner)
+        repo = try container.sdkDecodeIfPresent(.repo)
+        sha = try container.sdkDecodeIfPresent(.sha)
     }
 }
 
@@ -205,23 +204,25 @@ public struct CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersI
 
     public init(type: CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1beta {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CreateDeploymentResponseLambdasFunctionsValueExperimentalTriggersItemScheduleV1betaType.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -271,18 +272,18 @@ public struct CreateDeploymentResponseLambdasProjectSettings: Codable, Sendable 
     }
 }
 
-extension CreateDeploymentResponseLambdasProjectSettings {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasProjectSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
-        self.devCommand = try container.sdkDecodeIfPresent(.devCommand)
-        self.framework = try container.sdkDecodeIfPresent(.framework)
-        self.installCommand = try container.sdkDecodeIfPresent(.installCommand)
-        self.nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
-        self.outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
-        self.speedInsights = try container.sdkDecodeIfPresent(.speedInsights)
-        self.webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        commandForIgnoringBuildStep = try container.sdkDecodeIfPresent(.commandForIgnoringBuildStep)
+        devCommand = try container.sdkDecodeIfPresent(.devCommand)
+        framework = try container.sdkDecodeIfPresent(.framework)
+        installCommand = try container.sdkDecodeIfPresent(.installCommand)
+        nodeVersion = try container.sdkDecodeIfPresent(.nodeVersion)
+        outputDirectory = try container.sdkDecodeIfPresent(.outputDirectory)
+        speedInsights = try container.sdkDecodeIfPresent(.speedInsights)
+        webAnalytics = try container.sdkDecodeIfPresent(.webAnalytics)
     }
 }
 
@@ -299,7 +300,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesExperimentalServices
 }
 
 extension CreateDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -319,11 +319,17 @@ extension CreateDeploymentResponseLambdasServicesExperimentalServicesBuilderConf
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta(value):
+        case let .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta(
+            value
+        ):
             try container.encode(value)
-        case let .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta(value):
+        case let .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta(
+            value
+        ):
             try container.encode(value)
-        case let .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta(value):
+        case let .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta(
+            value
+        ):
             try container.encode(value)
         }
     }
@@ -332,16 +338,19 @@ extension CreateDeploymentResponseLambdasServicesExperimentalServicesBuilderConf
 extension CreateDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
-            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta.self,
-            as: Self.createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta
+                .self,
+            as: createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta
         )
         closest.offer(
-            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta.self,
-            as: Self.createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta
+                .self,
+            as: createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta
         )
         closest.offer(
-            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta.self,
-            as: Self.createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta
+                .self,
+            as: createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta
         )
     }
 }
@@ -349,19 +358,28 @@ extension CreateDeploymentResponseLambdasServicesExperimentalServicesBuilderConf
 extension CreateDeploymentResponseLambdasServicesExperimentalServicesBuilderConfigFunctionsValueExperimentalTriggersItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
         if let value = try? container.decode(
-            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta.self
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta
+                .self
         ) {
-            return             .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta(value)
+            return .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV1beta(
+                value
+            )
         }
         if let value = try? container.decode(
-            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta.self
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta
+                .self
         ) {
-            return             .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta(value)
+            return .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersQueueV2beta(
+                value
+            )
         }
         if let value = try? container.decode(
-            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta.self
+            CreateDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta
+                .self
         ) {
-            return             .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta(value)
+            return .createDeploymentResponseLambdasServicesExperimentalServicesConfigFunctionsExperimentalTriggersScheduleV1beta(
+                value
+            )
         }
         return nil
     }
@@ -377,7 +395,6 @@ public indirect enum CreateDeploymentResponseLambdasCustomEnvironment: Sendable 
 }
 
 extension CreateDeploymentResponseLambdasCustomEnvironment: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -407,11 +424,11 @@ extension CreateDeploymentResponseLambdasCustomEnvironment {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             CreateDeploymentResponseLambdasCustomEnvironmentWithCreatedAt.self,
-            as: Self.createDeploymentResponseLambdasCustomEnvironmentWithCreatedAt
+            as: createDeploymentResponseLambdasCustomEnvironmentWithCreatedAt
         )
         closest.offer(
             CreateDeploymentResponseLambdasCustomEnvironmentWithOnlyId.self,
-            as: Self.createDeploymentResponseLambdasCustomEnvironmentWithOnlyId
+            as: createDeploymentResponseLambdasCustomEnvironmentWithOnlyId
         )
     }
 }
@@ -421,12 +438,12 @@ extension CreateDeploymentResponseLambdasCustomEnvironment {
         if let value = try? container.decode(
             CreateDeploymentResponseLambdasCustomEnvironmentWithCreatedAt.self
         ) {
-            return             .createDeploymentResponseLambdasCustomEnvironmentWithCreatedAt(value)
+            return .createDeploymentResponseLambdasCustomEnvironmentWithCreatedAt(value)
         }
         if let value = try? container.decode(
             CreateDeploymentResponseLambdasCustomEnvironmentWithOnlyId.self
         ) {
-            return             .createDeploymentResponseLambdasCustomEnvironmentWithOnlyId(value)
+            return .createDeploymentResponseLambdasCustomEnvironmentWithOnlyId(value)
         }
         return nil
     }
@@ -438,7 +455,6 @@ public indirect enum CreateDeploymentResponseLambdasServicesItemExperimentalServ
 }
 
 extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesSchedule: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -502,13 +518,13 @@ public struct CreateDeploymentResponseLambdasCreator: Codable, Sendable {
     }
 }
 
-extension CreateDeploymentResponseLambdasCreator {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        uid = try container.sdkDecodeRequired(.uid)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        type = try container.sdkDecodeIfPresent(.type)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -528,9 +544,9 @@ public struct CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2B
     }
 }
 
-extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResources {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeploymentResponseLambdasServicesItemExperimentalServicesV2BuilderConfigDaemonResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requests = try container.sdkDecodeRequired(.requests)
+        requests = try container.sdkDecodeRequired(.requests)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Lists snapshots for a project, with results paginated by an opaque cursor. Filter by project and sandbox name,
     /// and use `limit` and `cursor` to control pagination. Results are sorted by creation time in the selected
     /// direction.
@@ -25,7 +25,7 @@ extension SandboxesMethods {
     ///   - sortOrder: Sort direction for results by creation time.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listSessionSnapshots(
+    static func listSessionSnapshots(
         config: ClientConfig,
         project: String? = nil,
         name: String? = nil,
@@ -36,12 +36,12 @@ extension SandboxesMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionSnapshotsResponse {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 128)
             try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
         }
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 50)
         }
 
@@ -57,7 +57,8 @@ extension SandboxesMethods {
                 SdkQueryParameter("sortOrder", value: sortOrder),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listSessionSnapshots", options: requestOptions)
+            ], decoder: .json, operationId: "listSessionSnapshots", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

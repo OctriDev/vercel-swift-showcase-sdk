@@ -23,7 +23,7 @@ enum SecurityCommands: CommandGroup {
                 "--rulesets",
                 "--ips",
                 "--bot-id-enabled",
-                "--log-headers"
+                "--log-headers",
             ],
             run: runPutFirewallConfig
         ),
@@ -65,7 +65,7 @@ enum SecurityCommands: CommandGroup {
                 "--source-ip",
                 "--all-sources",
                 "--ttl",
-                "--note"
+                "--note",
             ],
             run: runAddBypassIp
         ),
@@ -105,7 +105,7 @@ enum SecurityCommands: CommandGroup {
                 "--rule-kind",
                 "--rule-id",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runGetSecurityFirewallEvents
         ),
@@ -122,7 +122,7 @@ enum SecurityCommands: CommandGroup {
                 "--rule-kind",
                 "--rule-id",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runGetSecurityFirewallEventsSummary
         ),
@@ -143,7 +143,7 @@ enum SecurityCommands: CommandGroup {
         )
     }
 
-    private static func runGetSecurityFirewallConfig(_ arguments: CLIArguments, config: ClientConfig) async throws {
+    private static func runGetSecurityFirewallConfig(_: CLIArguments, config: ClientConfig) async throws {
         try await printAnswer(SecurityMethods.getSecurityFirewallConfig(config: config))
     }
 

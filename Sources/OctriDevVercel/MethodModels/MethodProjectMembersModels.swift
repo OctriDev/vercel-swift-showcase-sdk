@@ -34,13 +34,13 @@ public struct GetProjectMembersResponseObjectPagination: Codable, Sendable {
     }
 }
 
-extension GetProjectMembersResponseObjectPagination {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectMembersResponseObjectPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.hasNext = try container.sdkDecodeRequired(.hasNext)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
+        count = try container.sdkDecodeRequired(.count)
+        hasNext = try container.sdkDecodeRequired(.hasNext)
+        next = try container.sdkDecodeIfPresent(.next)
+        prev = try container.sdkDecodeIfPresent(.prev)
     }
 }
 
@@ -50,7 +50,6 @@ public indirect enum GetProjectMembersResponse: Sendable {
 }
 
 extension GetProjectMembersResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -137,18 +136,18 @@ public struct GetProjectMembersResponseObjectMembersItem: Codable, Sendable {
     }
 }
 
-extension GetProjectMembersResponseObjectMembersItem {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectMembersResponseObjectMembersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.computedProjectRole = try container.sdkDecodeRequired(.computedProjectRole)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.teamRole = try container.sdkDecodeRequired(.teamRole)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        computedProjectRole = try container.sdkDecodeRequired(.computedProjectRole)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        email = try container.sdkDecodeRequired(.email)
+        role = try container.sdkDecodeRequired(.role)
+        teamRole = try container.sdkDecodeRequired(.teamRole)
+        uid = try container.sdkDecodeRequired(.uid)
+        username = try container.sdkDecodeRequired(.username)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -211,11 +210,11 @@ public struct GetProjectMembersResponseObject: Codable, Sendable {
     }
 }
 
-extension GetProjectMembersResponseObject {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectMembersResponseObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.members = try container.sdkDecodeRequired(.members)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
+        members = try container.sdkDecodeRequired(.members)
+        pagination = try container.sdkDecodeRequired(.pagination)
     }
 }
 
@@ -232,10 +231,10 @@ public struct AddProjectMemberResponse: Codable, Sendable {
     }
 }
 
-extension AddProjectMemberResponse {
-    public init(from decoder: Decoder) throws {
+public extension AddProjectMemberResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -251,9 +250,9 @@ public struct RemoveProjectMemberResponse: Codable, Sendable {
     }
 }
 
-extension RemoveProjectMemberResponse {
-    public init(from decoder: Decoder) throws {
+public extension RemoveProjectMemberResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }

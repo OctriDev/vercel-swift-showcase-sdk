@@ -53,7 +53,7 @@ public enum ApiKeysMethods {
                 "401": CreateApiKeysUnauthorizedError.self,
                 "403": CreateApiKeysPermissionDeniedError.self,
                 "429": CreateApiKeysRateLimitError.self,
-                "500": CreateApiKeysInternalServerError.self
+                "500": CreateApiKeysInternalServerError.self,
             ]
         )
         return responseEnvelope.data
@@ -70,11 +70,11 @@ struct CreateApiKeysRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.purpose, forKey: SdkCodingKey("purpose"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.expiresAt, forKey: SdkCodingKey("expiresAt"))
-        try keyedContainer.encodeIfPresent(self.aiGatewayQuota, forKey: SdkCodingKey("aiGatewayQuota"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(purpose, forKey: SdkCodingKey("purpose"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(expiresAt, forKey: SdkCodingKey("expiresAt"))
+        try keyedContainer.encodeIfPresent(aiGatewayQuota, forKey: SdkCodingKey("aiGatewayQuota"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

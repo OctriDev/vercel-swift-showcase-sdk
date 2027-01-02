@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// Creates an OIDC token for a project identified by its ID or name. Provide the project identifier and optionally
     /// specify a `source` to identify what is calling the endpoint. The response contains the generated token.
     ///
@@ -18,7 +18,7 @@ extension ProjectsMethods {
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - source: The source that is calling the endpoint.
-    public static func getProjectToken(
+    static func getProjectToken(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -28,7 +28,7 @@ extension ProjectsMethods {
     ) async throws -> GetProjectTokenResponse {
         try validateLength("idOrName", idOrName, max: 150)
 
-        if let source = source {
+        if let source {
             try validateLength("source", source, max: 150)
         }
 
@@ -41,7 +41,8 @@ extension ProjectsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "getProjectToken", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "getProjectToken", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -51,6 +52,6 @@ struct GetProjectTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
     }
 }

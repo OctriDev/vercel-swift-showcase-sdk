@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksV2Methods {
+public extension ChecksV2Methods {
     /// Lists all check runs associated with a deployment. Use `deploymentId` to select the deployment whose check runs
     /// you want to inspect. The response groups the results in a `runs` array.
     ///
@@ -16,7 +16,7 @@ extension ChecksV2Methods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listDeploymentCheckRuns(
+    static func listDeploymentCheckRuns(
         config: ClientConfig,
         deploymentId: String,
         teamId: String? = nil,
@@ -30,7 +30,8 @@ extension ChecksV2Methods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listDeploymentCheckRuns", options: requestOptions)
+            ], decoder: .json, operationId: "listDeploymentCheckRuns", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -43,7 +44,7 @@ extension ChecksV2Methods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createDeploymentCheckRun(
+    static func createDeploymentCheckRun(
         config: ClientConfig,
         deploymentId: String,
         checkId: String,
@@ -60,7 +61,8 @@ extension ChecksV2Methods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createDeploymentCheckRun", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createDeploymentCheckRun", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -70,6 +72,6 @@ struct CreateDeploymentCheckRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.checkId, forKey: SdkCodingKey("checkId"))
+        try keyedContainer.encode(checkId, forKey: SdkCodingKey("checkId"))
     }
 }

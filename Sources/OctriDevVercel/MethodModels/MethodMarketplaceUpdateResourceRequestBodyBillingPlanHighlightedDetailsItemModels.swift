@@ -22,11 +22,11 @@ public struct UpdateResourceRequestBodyBillingPlanHighlightedDetailsItem: Codabl
     }
 }
 
-extension UpdateResourceRequestBodyBillingPlanHighlightedDetailsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateResourceRequestBodyBillingPlanHighlightedDetailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        label = try container.sdkDecodeRequired(.label)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -87,8 +87,8 @@ public struct SubmitBillingDataRequestBodyBillingObjectItemsItem: Codable, Senda
         self.start = start
         self.end = end
         self.details = details
-            try sdkValidatePattern("price", self.price, #"^[0-9]+(\.[0-9]+)?$"#)
-            try sdkValidatePattern("total", self.total, #"^[0-9]+(\.[0-9]+)?$"#)
+        try sdkValidatePattern("price", self.price, #"^[0-9]+(\.[0-9]+)?$"#)
+        try sdkValidatePattern("total", self.total, #"^[0-9]+(\.[0-9]+)?$"#)
         if let value = self.start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
@@ -98,25 +98,25 @@ public struct SubmitBillingDataRequestBodyBillingObjectItemsItem: Codable, Senda
     }
 }
 
-extension SubmitBillingDataRequestBodyBillingObjectItemsItem {
-    public init(from decoder: Decoder) throws {
+public extension SubmitBillingDataRequestBodyBillingObjectItemsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.price = try container.sdkDecodeRequired(.price)
-        self.quantity = try container.sdkDecodeRequired(.quantity)
-        self.units = try container.sdkDecodeRequired(.units)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.details = try container.sdkDecodeIfPresent(.details)
-            try sdkValidatePattern("price", self.price, #"^[0-9]+(\.[0-9]+)?$"#)
-            try sdkValidatePattern("total", self.total, #"^[0-9]+(\.[0-9]+)?$"#)
-        if let value = self.start {
+        billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
+        name = try container.sdkDecodeRequired(.name)
+        price = try container.sdkDecodeRequired(.price)
+        quantity = try container.sdkDecodeRequired(.quantity)
+        units = try container.sdkDecodeRequired(.units)
+        total = try container.sdkDecodeRequired(.total)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        start = try container.sdkDecodeIfPresent(.start)
+        end = try container.sdkDecodeIfPresent(.end)
+        details = try container.sdkDecodeIfPresent(.details)
+        try sdkValidatePattern("price", price, #"^[0-9]+(\.[0-9]+)?$"#)
+        try sdkValidatePattern("total", total, #"^[0-9]+(\.[0-9]+)?$"#)
+        if let value = start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
-        if let value = self.end {
+        if let value = end {
             try sdkValidateDateTime("end", sdkWireString(value))
         }
     }
@@ -162,7 +162,7 @@ public struct SubmitInvoiceRequestBodyDiscountsItem: Codable, Sendable {
         self.start = start
         self.end = end
         self.details = details
-            try sdkValidatePattern("amount", self.amount, #"^[0-9]+(\.[0-9]+)?$"#)
+        try sdkValidatePattern("amount", self.amount, #"^[0-9]+(\.[0-9]+)?$"#)
         if let value = self.start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
@@ -172,21 +172,21 @@ public struct SubmitInvoiceRequestBodyDiscountsItem: Codable, Sendable {
     }
 }
 
-extension SubmitInvoiceRequestBodyDiscountsItem {
-    public init(from decoder: Decoder) throws {
+public extension SubmitInvoiceRequestBodyDiscountsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        self.details = try container.sdkDecodeIfPresent(.details)
-            try sdkValidatePattern("amount", self.amount, #"^[0-9]+(\.[0-9]+)?$"#)
-        if let value = self.start {
+        billingPlanId = try container.sdkDecodeRequired(.billingPlanId)
+        name = try container.sdkDecodeRequired(.name)
+        amount = try container.sdkDecodeRequired(.amount)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        start = try container.sdkDecodeIfPresent(.start)
+        end = try container.sdkDecodeIfPresent(.end)
+        details = try container.sdkDecodeIfPresent(.details)
+        try sdkValidatePattern("amount", amount, #"^[0-9]+(\.[0-9]+)?$"#)
+        if let value = start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
-        if let value = self.end {
+        if let value = end {
             try sdkValidateDateTime("end", sdkWireString(value))
         }
     }
@@ -244,24 +244,24 @@ public struct UpdateInstallationRequestBodyBillingPlan: Codable, Sendable {
     }
 }
 
-extension UpdateInstallationRequestBodyBillingPlan {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInstallationRequestBodyBillingPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.paymentMethodRequired = try container.sdkDecodeIfPresent(.paymentMethodRequired)
-        self.cost = try container.sdkDecodeIfPresent(.cost)
-        self.details = try container.sdkDecodeIfPresent(.details)
-        self.highlightedDetails = try container.sdkDecodeIfPresent(.highlightedDetails)
-        self.effectiveDate = try container.sdkDecodeIfPresent(.effectiveDate)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        paymentMethodRequired = try container.sdkDecodeIfPresent(.paymentMethodRequired)
+        cost = try container.sdkDecodeIfPresent(.cost)
+        details = try container.sdkDecodeIfPresent(.details)
+        highlightedDetails = try container.sdkDecodeIfPresent(.highlightedDetails)
+        effectiveDate = try container.sdkDecodeIfPresent(.effectiveDate)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension UpdateInstallationRequestBodyBillingPlan {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateInstallationRequestBodyBillingPlan {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
@@ -314,13 +314,13 @@ public struct ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourc
     }
 }
 
-extension ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.digest = try container.sdkDecodeRequired(.digest)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.purpose = try container.sdkDecodeIfPresent(.purpose)
+        digest = try container.sdkDecodeRequired(.digest)
+        items = try container.sdkDecodeRequired(.items)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        purpose = try container.sdkDecodeIfPresent(.purpose)
     }
 }
 
@@ -428,26 +428,26 @@ public struct GetInvoiceResponse: Codable, Sendable {
     }
 }
 
-extension GetInvoiceResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetInvoiceResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.invoiceDate = try container.sdkDecodeRequired(.invoiceDate)
-        self.invoiceId = try container.sdkDecodeRequired(.invoiceId)
-        self.items = try container.sdkDecodeRequired(.items)
-        self.period = try container.sdkDecodeRequired(.period)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.total = try container.sdkDecodeRequired(.total)
-        self.updated = try container.sdkDecodeRequired(.updated)
-        self.discounts = try container.sdkDecodeIfPresent(.discounts)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.invoiceNumber = try container.sdkDecodeIfPresent(.invoiceNumber)
-        self.memo = try container.sdkDecodeIfPresent(.memo)
-        self.paidAt = try container.sdkDecodeIfPresent(.paidAt)
-        self.refundedAt = try container.sdkDecodeIfPresent(.refundedAt)
-        self.refundReason = try container.sdkDecodeIfPresent(.refundReason)
-        self.refundTotal = try container.sdkDecodeIfPresent(.refundTotal)
-        self.test = try container.sdkDecodeIfPresent(.test)
+        created = try container.sdkDecodeRequired(.created)
+        invoiceDate = try container.sdkDecodeRequired(.invoiceDate)
+        invoiceId = try container.sdkDecodeRequired(.invoiceId)
+        items = try container.sdkDecodeRequired(.items)
+        period = try container.sdkDecodeRequired(.period)
+        state = try container.sdkDecodeRequired(.state)
+        total = try container.sdkDecodeRequired(.total)
+        updated = try container.sdkDecodeRequired(.updated)
+        discounts = try container.sdkDecodeIfPresent(.discounts)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        invoiceNumber = try container.sdkDecodeIfPresent(.invoiceNumber)
+        memo = try container.sdkDecodeIfPresent(.memo)
+        paidAt = try container.sdkDecodeIfPresent(.paidAt)
+        refundedAt = try container.sdkDecodeIfPresent(.refundedAt)
+        refundReason = try container.sdkDecodeIfPresent(.refundReason)
+        refundTotal = try container.sdkDecodeIfPresent(.refundTotal)
+        test = try container.sdkDecodeIfPresent(.test)
     }
 }
 
@@ -483,11 +483,11 @@ public struct ImportResourceRequestBodyBillingPlanDetailsItem: Codable, Sendable
     }
 }
 
-extension ImportResourceRequestBodyBillingPlanDetailsItem {
-    public init(from decoder: Decoder) throws {
+public extension ImportResourceRequestBodyBillingPlanDetailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        label = try container.sdkDecodeRequired(.label)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -506,10 +506,10 @@ public struct UpdateInstallationRequestBodyBillingPlanDetailsItem: Codable, Send
     }
 }
 
-extension UpdateInstallationRequestBodyBillingPlanDetailsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateInstallationRequestBodyBillingPlanDetailsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        label = try container.sdkDecodeRequired(.label)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }

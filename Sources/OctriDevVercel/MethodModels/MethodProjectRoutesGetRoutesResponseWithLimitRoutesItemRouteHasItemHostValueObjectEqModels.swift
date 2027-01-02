@@ -13,7 +13,6 @@ public indirect enum GetRoutesResponseWithLimitRoutesItemRouteHasItemHostValueOb
 }
 
 extension GetRoutesResponseWithLimitRoutesItemRouteHasItemHostValueObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -61,10 +60,10 @@ public struct EditRouteResponseRouteRouteMitigate: Codable, Sendable {
     }
 }
 
-extension EditRouteResponseRouteRouteMitigate {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteResponseRouteRouteMitigate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
+        action = try container.sdkDecodeRequired(.action)
     }
 }
 
@@ -87,7 +86,6 @@ public indirect enum GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHas
 }
 
 extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -107,8 +105,10 @@ extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItem: Codab
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost(value): try container.encode(value)
-        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey(value): try container.encode(value)
+        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost(value): try container
+            .encode(value)
+        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey(value): try container
+            .encode(value)
         }
     }
 }
@@ -117,11 +117,11 @@ extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItem {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost.self,
-            as: Self.getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost
+            as: getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost
         )
         closest.offer(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey.self,
-            as: Self.getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey
+            as: getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey
         )
     }
 }
@@ -131,12 +131,12 @@ extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItem {
         if let value = try? container.decode(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost.self
         ) {
-            return             .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost(value)
+            return .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemHost(value)
         }
         if let value = try? container.decode(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey.self
         ) {
-            return             .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey(value)
+            return .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteHasItemWithKey(value)
         }
         return nil
     }
@@ -148,7 +148,6 @@ public indirect enum GetRoutesResponseWithLimitRoutesItemRouteTransformsItemWith
 }
 
 extension GetRoutesResponseWithLimitRoutesItemRouteTransformsItemWithTargetTargetKeyObjectEq: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -248,7 +247,7 @@ public struct GetRoutesResponseWithLimitRoutesItemRoute: Codable, Sendable {
         src: String,
         caseSensitive: Bool? = nil,
         check: Bool? = nil,
-        `continue`: Bool? = nil,
+        continue: Bool? = nil,
         dest: String? = nil,
         destination: GetRoutesResponseWithLimitRoutesItemRouteDestination? = nil,
         env: [String]? = nil,
@@ -272,7 +271,7 @@ public struct GetRoutesResponseWithLimitRoutesItemRoute: Codable, Sendable {
         self.src = src
         self.caseSensitive = caseSensitive
         self.check = check
-        self.`continue` = `continue`
+        self.continue = `continue`
         self.dest = dest
         self.destination = destination
         self.env = env
@@ -295,32 +294,32 @@ public struct GetRoutesResponseWithLimitRoutesItemRoute: Codable, Sendable {
     }
 }
 
-extension GetRoutesResponseWithLimitRoutesItemRoute {
-    public init(from decoder: Decoder) throws {
+public extension GetRoutesResponseWithLimitRoutesItemRoute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.src = try container.sdkDecodeRequired(.src)
-        self.caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
-        self.check = try container.sdkDecodeIfPresent(.check)
-        self.`continue` = try container.sdkDecodeIfPresent(.`continue`)
-        self.dest = try container.sdkDecodeIfPresent(.dest)
-        self.destination = try container.sdkDecodeIfPresent(.destination)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.has = try container.sdkDecodeIfPresent(.has)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.important = try container.sdkDecodeIfPresent(.important)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.methods = try container.sdkDecodeIfPresent(.methods)
-        self.middleware = try container.sdkDecodeIfPresent(.middleware)
-        self.middlewarePath = try container.sdkDecodeIfPresent(.middlewarePath)
-        self.middlewareRawSrc = try container.sdkDecodeIfPresent(.middlewareRawSrc)
-        self.missing = try container.sdkDecodeIfPresent(.missing)
-        self.mitigate = try container.sdkDecodeIfPresent(.mitigate)
-        self.override = try container.sdkDecodeIfPresent(.override)
-        self.respectOriginCacheControl = try container.sdkDecodeIfPresent(.respectOriginCacheControl)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.transforms = try container.sdkDecodeIfPresent(.transforms)
+        src = try container.sdkDecodeRequired(.src)
+        caseSensitive = try container.sdkDecodeIfPresent(.caseSensitive)
+        check = try container.sdkDecodeIfPresent(.check)
+        self.continue = try container.sdkDecodeIfPresent(.continue)
+        dest = try container.sdkDecodeIfPresent(.dest)
+        destination = try container.sdkDecodeIfPresent(.destination)
+        env = try container.sdkDecodeIfPresent(.env)
+        has = try container.sdkDecodeIfPresent(.has)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        important = try container.sdkDecodeIfPresent(.important)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        methods = try container.sdkDecodeIfPresent(.methods)
+        middleware = try container.sdkDecodeIfPresent(.middleware)
+        middlewarePath = try container.sdkDecodeIfPresent(.middlewarePath)
+        middlewareRawSrc = try container.sdkDecodeIfPresent(.middlewareRawSrc)
+        missing = try container.sdkDecodeIfPresent(.missing)
+        mitigate = try container.sdkDecodeIfPresent(.mitigate)
+        override = try container.sdkDecodeIfPresent(.override)
+        respectOriginCacheControl = try container.sdkDecodeIfPresent(.respectOriginCacheControl)
+        source = try container.sdkDecodeIfPresent(.source)
+        status = try container.sdkDecodeIfPresent(.status)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        transforms = try container.sdkDecodeIfPresent(.transforms)
     }
 }
 
@@ -334,7 +333,6 @@ public indirect enum GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTra
 }
 
 extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -354,8 +352,10 @@ extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItem
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget(value): try container.encode(value)
-        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath(value): try container.encode(value)
+        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget(value): try container
+            .encode(value)
+        case let .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath(value): try container
+            .encode(value)
         }
     }
 }
@@ -364,11 +364,11 @@ extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItem
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget.self,
-            as: Self.getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget
+            as: getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget
         )
         closest.offer(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath.self,
-            as: Self.getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath
+            as: getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath
         )
     }
 }
@@ -378,12 +378,12 @@ extension GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItem
         if let value = try? container.decode(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget.self
         ) {
-            return             .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget(value)
+            return .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemWithTarget(value)
         }
         if let value = try? container.decode(
             GetRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath.self
         ) {
-            return             .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath(value)
+            return .getRoutesResponseWithOnlyRoutesAndVersionRoutesItemRouteTransformsItemRequestPath(value)
         }
         return nil
     }
@@ -407,12 +407,12 @@ public struct EditRouteRequestBodyRouteRouteMissingItem: Codable, Sendable {
     }
 }
 
-extension EditRouteRequestBodyRouteRouteMissingItem {
-    public init(from decoder: Decoder) throws {
+public extension EditRouteRequestBodyRouteRouteMissingItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        type = try container.sdkDecodeIfPresent(.type)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -442,11 +442,11 @@ public struct GenerateRouteResponseRoutePathCondition: Codable, Sendable {
     }
 }
 
-extension GenerateRouteResponseRoutePathCondition {
-    public init(from decoder: Decoder) throws {
+public extension GenerateRouteResponseRoutePathCondition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.syntax = try container.sdkDecodeRequired(.syntax)
-        self.value = try container.sdkDecodeRequired(.value)
+        syntax = try container.sdkDecodeRequired(.syntax)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -487,25 +487,25 @@ public struct StageRoutesRequestBodyRoutesItem: Codable, Sendable {
         self.route = route
         self.description = description
         self.enabled = enabled
-            try validateLength("id", self.id, min: nil, max: 256)
-            try validateLength("name", self.name, min: nil, max: 256)
+        try validateLength("id", self.id, min: nil, max: 256)
+        try validateLength("name", self.name, min: nil, max: 256)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
 }
 
-extension StageRoutesRequestBodyRoutesItem {
-    public init(from decoder: Decoder) throws {
+public extension StageRoutesRequestBodyRoutesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.route = try container.sdkDecodeRequired(.route)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try validateLength("id", self.id, min: nil, max: 256)
-            try validateLength("name", self.name, min: nil, max: 256)
-        if let value = self.description {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        route = try container.sdkDecodeRequired(.route)
+        description = try container.sdkDecodeIfPresent(.description)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try validateLength("id", id, min: nil, max: 256)
+        try validateLength("name", name, min: nil, max: 256)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
@@ -536,12 +536,12 @@ public struct GetRoutesResponseWithLimitRoutesItemRouteDestinationService: Codab
     }
 }
 
-extension GetRoutesResponseWithLimitRoutesItemRouteDestinationService {
-    public init(from decoder: Decoder) throws {
+public extension GetRoutesResponseWithLimitRoutesItemRouteDestinationService {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.service = try container.sdkDecodeRequired(.service)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        service = try container.sdkDecodeRequired(.service)
+        path = try container.sdkDecodeIfPresent(.path)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -572,26 +572,26 @@ public struct GenerateRouteRequestBodyCurrentRouteConditionsItem: Codable, Senda
 
     public init(
         field: String? = nil,
-        `operator`: String? = nil,
+        operator: String? = nil,
         key: String? = nil,
         value: String? = nil,
         missing: Bool? = nil
     ) {
         self.field = field
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.key = key
         self.value = value
         self.missing = missing
     }
 }
 
-extension GenerateRouteRequestBodyCurrentRouteConditionsItem {
-    public init(from decoder: Decoder) throws {
+public extension GenerateRouteRequestBodyCurrentRouteConditionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.`operator` = try container.sdkDecodeIfPresent(.`operator`)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.missing = try container.sdkDecodeIfPresent(.missing)
+        field = try container.sdkDecodeIfPresent(.field)
+        self.operator = try container.sdkDecodeIfPresent(.operator)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
+        missing = try container.sdkDecodeIfPresent(.missing)
     }
 }

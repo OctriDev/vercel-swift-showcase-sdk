@@ -36,7 +36,7 @@ extension KmsMethods {
         tokenClaims: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateKmsIssuerPolicyResponse {
-        if let environments = environments {
+        if let environments {
             try validateItems("environments", environments, min: 1)
         }
 
@@ -50,13 +50,14 @@ extension KmsMethods {
                 "/policies/",
                 sdkPathParameter("kind", kind),
                 "/",
-                sdkPathParameter("policyKey", policyKey)
+                sdkPathParameter("policyKey", policyKey),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateKmsIssuerPolicy", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateKmsIssuerPolicy", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -70,8 +71,8 @@ extension KmsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.environments, forKey: SdkCodingKey("environments"))
-            try keyedContainer.encodeIfPresent(self.tokenClaims, forKey: SdkCodingKey("tokenClaims"))
+            try keyedContainer.encodeIfPresent(environments, forKey: SdkCodingKey("environments"))
+            try keyedContainer.encodeIfPresent(tokenClaims, forKey: SdkCodingKey("tokenClaims"))
         }
     }
 }

@@ -26,7 +26,7 @@ enum ProjectsCommands: CommandGroup {
                 "--build-machine-types",
                 "--build-queue-configuration",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListProjects
         ),
@@ -56,7 +56,7 @@ enum ProjectsCommands: CommandGroup {
                 "--serverless-function-zero-config-failover",
                 "--oidc-token-config",
                 "--enable-affected-projects-deployments",
-                "--resource-config"
+                "--resource-config",
             ],
             run: runCreateProject
         ),
@@ -114,7 +114,7 @@ enum ProjectsCommands: CommandGroup {
                 "--deployment-policy",
                 "--options-allowlist",
                 "--connect-configurations",
-                "--dismissed-toasts"
+                "--dismissed-toasts",
             ],
             run: runUpdateProject
         ),
@@ -133,7 +133,7 @@ enum ProjectsCommands: CommandGroup {
                 "--is-default-app",
                 "--default-route",
                 "--route-observability-to-this-project",
-                "--do-not-route-with-microfrontends-routing"
+                "--do-not-route-with-microfrontends-routing",
             ],
             run: runUpdateMicrofrontends
         ),

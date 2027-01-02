@@ -9,7 +9,7 @@ import Foundation
 
 public enum AccessGroupsMethods {}
 
-extension AccessGroupsMethods {
+public extension AccessGroupsMethods {
     /// Retrieves an access group by its ID or name. Use `idOrName` to identify the group and `teamId` or `slug` to
     /// select the team for the request.
     ///
@@ -18,7 +18,7 @@ extension AccessGroupsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func readAccessGroup(
+    static func readAccessGroup(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -32,7 +32,8 @@ extension AccessGroupsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "readAccessGroup", options: requestOptions)
+            ], decoder: .json, operationId: "readAccessGroup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -47,7 +48,7 @@ extension AccessGroupsMethods {
     ///   - name: The name of the access group
     ///   - membersToAdd: List of members to add to the access group.
     ///   - membersToRemove: List of members to remove from the access group.
-    public static func updateAccessGroup(
+    static func updateAccessGroup(
         config: ClientConfig,
         idOrName: String,
         teamId: String? = nil,
@@ -58,7 +59,7 @@ extension AccessGroupsMethods {
         membersToRemove: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateAccessGroupResponse {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 50)
             try sdkValidatePattern("name", name, #"^[A-z0-9_ -]+$"#)
         }
@@ -77,7 +78,8 @@ extension AccessGroupsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "updateAccessGroup", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateAccessGroup", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -90,9 +92,9 @@ struct UpdateAccessGroupRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.projects, forKey: SdkCodingKey("projects"))
-        try keyedContainer.encodeIfPresent(self.membersToAdd, forKey: SdkCodingKey("membersToAdd"))
-        try keyedContainer.encodeIfPresent(self.membersToRemove, forKey: SdkCodingKey("membersToRemove"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(projects, forKey: SdkCodingKey("projects"))
+        try keyedContainer.encodeIfPresent(membersToAdd, forKey: SdkCodingKey("membersToAdd"))
+        try keyedContainer.encodeIfPresent(membersToRemove, forKey: SdkCodingKey("membersToRemove"))
     }
 }

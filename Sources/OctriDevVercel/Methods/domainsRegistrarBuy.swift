@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Purchases a domain using the supplied registration term, renewal preference, expected price, and contact
     /// information. Provide `contactInformation` with the required registrant details and use the TLD contact schema to
     /// determine whether additional fields are needed. For a punycode domain, include `languageCode`.
@@ -25,7 +25,7 @@ extension DomainsRegistrarMethods {
     ///   - languageCode: The language code for the domain. For punycode domains, this
     ///     must be provided. The list of supported language codes for a TLD can be
     ///     retrieved from the Get TLD endpoint.
-    public static func buySingleDomain(
+    static func buySingleDomain(
         config: ClientConfig,
         domain: DomainName,
         autoRenew: Bool,
@@ -62,8 +62,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": BuySingleDomainPermissionDeniedError.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -77,10 +78,10 @@ struct BuySingleDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.autoRenew, forKey: SdkCodingKey("autoRenew"))
-        try keyedContainer.encode(self.years, forKey: SdkCodingKey("years"))
-        try keyedContainer.encode(self.expectedPrice, forKey: SdkCodingKey("expectedPrice"))
-        try keyedContainer.encode(self.contactInformation, forKey: SdkCodingKey("contactInformation"))
-        try keyedContainer.encodeIfPresent(self.languageCode, forKey: SdkCodingKey("languageCode"))
+        try keyedContainer.encode(autoRenew, forKey: SdkCodingKey("autoRenew"))
+        try keyedContainer.encode(years, forKey: SdkCodingKey("years"))
+        try keyedContainer.encode(expectedPrice, forKey: SdkCodingKey("expectedPrice"))
+        try keyedContainer.encode(contactInformation, forKey: SdkCodingKey("contactInformation"))
+        try keyedContainer.encodeIfPresent(languageCode, forKey: SdkCodingKey("languageCode"))
     }
 }

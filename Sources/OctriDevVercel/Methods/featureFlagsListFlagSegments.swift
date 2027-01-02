@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
+public extension FeatureFlagsMethods {
     /// Lists feature flag segments defined for a project. Use `withMetadata` to control whether metadata is included in
     /// the segment records.
     ///
@@ -18,7 +18,7 @@ extension FeatureFlagsMethods {
     ///   - withMetadata: Whether to include metadata
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listFlagSegments(
+    static func listFlagSegments(
         config: ClientConfig,
         projectIdOrName: String,
         withMetadata: Bool? = nil,
@@ -34,7 +34,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("withMetadata", value: withMetadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listFlagSegments", options: requestOptions)
+            ], decoder: .json, operationId: "listFlagSegments", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -49,7 +50,7 @@ extension FeatureFlagsMethods {
     ///   - withMetadata: Whether to include metadata
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getFlagSegment(
+    static func getFlagSegment(
         config: ClientConfig,
         projectIdOrName: String,
         segmentIdOrSlug: String,
@@ -64,14 +65,15 @@ extension FeatureFlagsMethods {
                 "/v1/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/feature-flags/segments/",
-                sdkPathParameter("segmentIdOrSlug", segmentIdOrSlug)
+                sdkPathParameter("segmentIdOrSlug", segmentIdOrSlug),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("withMetadata", value: withMetadata),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getFlagSegment", options: requestOptions)
+            ], decoder: .json, operationId: "getFlagSegment", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MarketplaceMethods {
-    public struct SubmitInvoiceOptions: Codable, Sendable {
+public extension MarketplaceMethods {
+    struct SubmitInvoiceOptions: Codable, Sendable {
         public var integrationConfigurationId: String
         public var invoiceDate: Date
         public var period: SubmitInvoiceRequestBodyPeriod
@@ -65,7 +65,7 @@ extension MarketplaceMethods {
     ///   - final: Set this to `true` if this is the final invoice for the
     ///     installation. Can only be set when the installation is pending deletion.
     ///   - test: Test mode
-    public static func submitInvoice(
+    static func submitInvoice(
         config: ClientConfig,
         options: SubmitInvoiceOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension MarketplaceMethods {
             [
                 "/v1/installations/",
                 sdkPathParameter("integrationConfigurationId", options.integrationConfigurationId),
-                "/billing/invoices"
+                "/billing/invoices",
             ].joined(),
             config: config,
             body: requestBody,
@@ -103,24 +103,24 @@ struct SubmitInvoiceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.invoiceDate, forKey: SdkCodingKey("invoiceDate"))
-        try keyedContainer.encode(self.period, forKey: SdkCodingKey("period"))
-        try keyedContainer.encode(self.items, forKey: SdkCodingKey("items"))
-        try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("externalId"))
-        try keyedContainer.encodeIfPresent(self.memo, forKey: SdkCodingKey("memo"))
-        try keyedContainer.encodeIfPresent(self.discounts, forKey: SdkCodingKey("discounts"))
-        try keyedContainer.encodeIfPresent(self.final, forKey: SdkCodingKey("final"))
-        try keyedContainer.encodeIfPresent(self.test, forKey: SdkCodingKey("test"))
+        try keyedContainer.encode(invoiceDate, forKey: SdkCodingKey("invoiceDate"))
+        try keyedContainer.encode(period, forKey: SdkCodingKey("period"))
+        try keyedContainer.encode(items, forKey: SdkCodingKey("items"))
+        try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("externalId"))
+        try keyedContainer.encodeIfPresent(memo, forKey: SdkCodingKey("memo"))
+        try keyedContainer.encodeIfPresent(discounts, forKey: SdkCodingKey("discounts"))
+        try keyedContainer.encodeIfPresent(final, forKey: SdkCodingKey("final"))
+        try keyedContainer.encodeIfPresent(test, forKey: SdkCodingKey("test"))
     }
 
     init(options: MarketplaceMethods.SubmitInvoiceOptions) {
-        self.invoiceDate = options.invoiceDate
-        self.period = options.period
-        self.items = options.items
-        self.externalId = options.externalId
-        self.memo = options.memo
-        self.discounts = options.discounts
-        self.final = options.final
-        self.test = options.test
+        invoiceDate = options.invoiceDate
+        period = options.period
+        items = options.items
+        externalId = options.externalId
+        memo = options.memo
+        discounts = options.discounts
+        final = options.final
+        test = options.test
     }
 }

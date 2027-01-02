@@ -7,21 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrNamespace {
+public extension VcrNamespace {
     /// Uploads an image manifest to a Docker repository and associates it with the specified tag or digest reference.
     /// Use this operation to push a manifest after uploading its referenced blobs. The server computes the manifest
     /// digest and returns it in the `Docker-Content-Digest` header.
     ///
     /// PUT /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Upload an image manifest. The digest is
     /// computed from the body and returned in the Docker-Content-Digest header.
-    public func replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    func replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         reference: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> JSONValue {
-        return try await VcrMethods.replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+        try await VcrMethods.replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -38,14 +38,14 @@ extension VcrNamespace {
     /// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Check whether a manifest exists. Used by
     /// Docker client during push to determine if a manifest (or config blob referenced by digest) is already present.
     @discardableResult
-    public func headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    func headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         reference: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+        try await VcrMethods.headByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -61,14 +61,14 @@ extension VcrNamespace {
     ///
     /// GET /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Fetch a manifest by tag or digest.
     @discardableResult
-    public func getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    func getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         reference: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+        try await VcrMethods.getByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,
@@ -82,14 +82,14 @@ extension VcrNamespace {
     /// remove a manifest by digest rather than by tag. Supply the repository components and a digest-form `reference`.
     ///
     /// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Reference must be a digest.
-    public func deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+    func deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
         teamSlug: String,
         projectSlug: String,
         repositoryName: String,
         reference: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> JSONValue {
-        return try await VcrMethods.deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
+        try await VcrMethods.deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(
             config: config,
             teamSlug: teamSlug,
             projectSlug: projectSlug,

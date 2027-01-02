@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiGatewayMethods {
+public extension AiGatewayMethods {
     /// Updates a virtual model configuration. Use `teamId` or `slug` to select the team on whose behalf to make the
     /// request. A 200 response returns the configuration after the update.
     ///
@@ -16,7 +16,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateAiGatewayVirtualModelConfig(
+    static func updateAiGatewayVirtualModelConfig(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -29,7 +29,8 @@ extension AiGatewayMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "updateAiGatewayVirtualModelConfig", options: requestOptions)
+            ], decoder: .json, operationId: "updateAiGatewayVirtualModelConfig", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -41,7 +42,7 @@ extension AiGatewayMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteAiGatewayVirtualModelConfig(
+    static func deleteAiGatewayVirtualModelConfig(
         config: ClientConfig,
         virtualModelSlug: String,
         ownerId: String? = nil,
@@ -64,7 +65,8 @@ extension AiGatewayMethods {
                 SdkQueryParameter("actingUserAgent", value: actingUserAgent),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteAiGatewayVirtualModelConfig", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteAiGatewayVirtualModelConfig", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

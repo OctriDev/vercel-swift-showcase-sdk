@@ -3,9 +3,9 @@
 
 import Foundation
 
-// Mixed scalar unions use this internal bridge so constraints that only apply
-// to numeric JSON instances can inspect their numeric associated value without
-// weakening the public union type.
+/// Mixed scalar unions use this internal bridge so constraints that only apply
+/// to numeric JSON instances can inspect their numeric associated value without
+/// weakening the public union type.
 protocol SdkNumericValueConvertible {
     var sdkNumericValue: Double? { get }
 }
@@ -21,7 +21,9 @@ struct SdkClosestMember<Member> {
 
     /// Nil for a payload that is no object, which has no keys to compare.
     init?(in container: SingleValueDecodingContainer) {
-        guard case let .object(fields)? = try? container.decode(JSONValue.self) else { return nil }
+        guard case let .object(fields)? = try? container.decode(JSONValue.self) else {
+            return nil
+        }
         self.container = container
         payload = fields
     }
@@ -35,7 +37,9 @@ struct SdkClosestMember<Member> {
               let value = try? container.decode(type),
               let data = try? JSONEncoder().encode(value),
               case let .object(kept)? = try? JSONDecoder().decode(JSONValue.self, from: data)
-        else { return }
+        else {
+            return
+        }
         let others = undeclared.map { value[keyPath: $0] } ?? [:]
         let count = payload.keys.filter { kept[$0] != nil && others[$0] == nil }.count
         if count > known || (count == known && undeclared != nil && !keepsAll) {
@@ -119,7 +123,7 @@ extension KeyedDecodingContainer {
     /// Decodes a required model field while letting the assignment target infer
     /// its concrete type. The compact call site keeps large generated model
     /// initializers within the same quality bounds as handwritten code.
-    func sdkDecodeRequired<T>(_ key: Key) throws -> T where T: Decodable {
+    func sdkDecodeRequired<T: Decodable>(_ key: Key) throws -> T {
         guard contains(key) else {
             throw SdkValidationError(
                 field: key.stringValue,
@@ -132,7 +136,7 @@ extension KeyedDecodingContainer {
 
     /// Decodes an optional or nullable model field with target-driven type
     /// inference, avoiding a repeated long `T.self` expression at every field.
-    func sdkDecodeIfPresent<T>(_ key: Key) throws -> T? where T: Decodable {
+    func sdkDecodeIfPresent<T: Decodable>(_ key: Key) throws -> T? {
         try decodeIfPresent(T.self, forKey: key)
     }
 

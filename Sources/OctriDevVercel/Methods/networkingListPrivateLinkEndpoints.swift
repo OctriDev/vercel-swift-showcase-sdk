@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NetworkingMethods {
+public extension NetworkingMethods {
     /// Lists PrivateLink endpoints associated with a project. Supply `projectId` to scope the results, and use the
     /// optional team parameters to make the request on behalf of a team. Each result includes the endpoint's status and
     /// connection details.
@@ -18,7 +18,7 @@ extension NetworkingMethods {
     ///   - projectId: The project ID to list PrivateLink endpoints for.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listPrivateLinkEndpoints(
+    static func listPrivateLinkEndpoints(
         config: ClientConfig,
         projectId: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension NetworkingMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listPrivateLinkEndpoints", options: requestOptions)
+            ], decoder: .json, operationId: "listPrivateLinkEndpoints", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -48,7 +49,7 @@ extension NetworkingMethods {
     ///   - projectId: The project ID the PrivateLink endpoint belongs to.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func readPrivateLinkEndpoint(
+    static func readPrivateLinkEndpoint(
         config: ClientConfig,
         endpointId: String,
         projectId: String,
@@ -64,7 +65,8 @@ extension NetworkingMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "readPrivateLinkEndpoint", options: requestOptions)
+            ], decoder: .json, operationId: "readPrivateLinkEndpoint", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

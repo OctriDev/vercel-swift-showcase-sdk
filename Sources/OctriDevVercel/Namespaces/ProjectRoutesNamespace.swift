@@ -29,7 +29,7 @@ public final class ProjectRoutesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRoutesResponse {
-        return try await ProjectRoutesMethods.getRoutes(
+        try await ProjectRoutesMethods.getRoutes(
             config: config,
             projectId: projectId,
             versionId: versionId,
@@ -56,7 +56,7 @@ public final class ProjectRoutesNamespace: Sendable {
         routes: [StageRoutesRequestBodyRoutesItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StageRoutesResponse {
-        return try await ProjectRoutesMethods.stageRoutes(
+        try await ProjectRoutesMethods.stageRoutes(
             config: config,
             projectId: projectId,
             teamId: teamId,
@@ -81,7 +81,7 @@ public final class ProjectRoutesNamespace: Sendable {
         position: AddRouteRequestBodyPosition? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddRouteResponse {
-        return try await ProjectRoutesMethods.addRoute(
+        try await ProjectRoutesMethods.addRoute(
             config: config,
             projectId: projectId,
             route: route,
@@ -104,7 +104,7 @@ public final class ProjectRoutesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteRoutesResponse {
-        return try await ProjectRoutesMethods.deleteRoutes(
+        try await ProjectRoutesMethods.deleteRoutes(
             config: config,
             projectId: projectId,
             routeIds: routeIds,
@@ -129,7 +129,7 @@ public final class ProjectRoutesNamespace: Sendable {
         restore: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EditRouteResponse {
-        return try await ProjectRoutesMethods.editRoute(
+        try await ProjectRoutesMethods.editRoute(
             config: config,
             projectId: projectId,
             routeId: routeId,
@@ -155,7 +155,7 @@ public final class ProjectRoutesNamespace: Sendable {
         currentRoute: GenerateRouteRequestBodyCurrentRoute? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GenerateRouteResponse {
-        return try await ProjectRoutesMethods.generateRoute(
+        try await ProjectRoutesMethods.generateRoute(
             config: config,
             projectId: projectId,
             prompt: prompt,
@@ -179,7 +179,7 @@ public final class ProjectRoutesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetRouteVersionsResponse {
-        return try await ProjectRoutesMethods.getRouteVersions(
+        try await ProjectRoutesMethods.getRouteVersions(
             config: config,
             projectId: projectId,
             teamId: teamId,
@@ -203,7 +203,7 @@ public final class ProjectRoutesNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateRouteVersionsResponse {
-        return try await ProjectRoutesMethods.updateRouteVersions(
+        try await ProjectRoutesMethods.updateRouteVersions(
             config: config,
             projectId: projectId,
             id: id,

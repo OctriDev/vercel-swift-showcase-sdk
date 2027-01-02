@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConnectMethods {
-    public struct GetConnectorTokenOptions: Codable, Sendable {
+public extension ConnectMethods {
+    struct GetConnectorTokenOptions: Codable, Sendable {
         public var connector: String
         public var subject: GetConnectorTokenRequestSubject?
         public var installationId: String?
@@ -44,7 +44,7 @@ extension ConnectMethods {
     /// `scopes`, `resources`, or `audience`. Use the returned token and expiration details to access the connector.
     ///
     /// Get an access token for a connector identified by the path parameter and scoped to the requester.
-    public static func getConnectorToken(
+    static func getConnectorToken(
         config: ClientConfig,
         options: GetConnectorTokenOptions,
         requestOptions: RequestOptions? = nil
@@ -75,22 +75,22 @@ struct GetConnectorTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.installationId, forKey: SdkCodingKey("installationId"))
-        try keyedContainer.encodeIfPresent(self.audience, forKey: SdkCodingKey("audience"))
-        try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
-        try keyedContainer.encodeIfPresent(self.authorizationDetails, forKey: SdkCodingKey("authorizationDetails"))
-        try keyedContainer.encodeIfPresent(self.validityBufferMs, forKey: SdkCodingKey("validityBufferMs"))
+        try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(installationId, forKey: SdkCodingKey("installationId"))
+        try keyedContainer.encodeIfPresent(audience, forKey: SdkCodingKey("audience"))
+        try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(authorizationDetails, forKey: SdkCodingKey("authorizationDetails"))
+        try keyedContainer.encodeIfPresent(validityBufferMs, forKey: SdkCodingKey("validityBufferMs"))
     }
 
     init(options: ConnectMethods.GetConnectorTokenOptions) {
-        self.subject = options.subject
-        self.installationId = options.installationId
-        self.audience = options.audience
-        self.scopes = options.scopes
-        self.resources = options.resources
-        self.authorizationDetails = options.authorizationDetails
-        self.validityBufferMs = options.validityBufferMs
+        subject = options.subject
+        installationId = options.installationId
+        audience = options.audience
+        scopes = options.scopes
+        resources = options.resources
+        authorizationDetails = options.authorizationDetails
+        validityBufferMs = options.validityBufferMs
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Retrieves the authorization code for a domain registered with the domain registrar. Use this code when
     /// transferring the domain from the registrar to another registrar. The domain must be eligible for transfer out
     /// before its code can be retrieved.
     ///
     /// Get the auth code for a domain. This is required to transfer a domain from Vercel to another registrar.
-    public static func getDomainAuthCode(
+    static func getDomainAuthCode(
         config: ClientConfig,
         domain: DomainName,
         teamId: String? = nil,
@@ -36,8 +36,9 @@ extension DomainsRegistrarMethods {
                 "404": DomainNotFound.self,
                 "409": DomainCannotBeTransferedOutUntil.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

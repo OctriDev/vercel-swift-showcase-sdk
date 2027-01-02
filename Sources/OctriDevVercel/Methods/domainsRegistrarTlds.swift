@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Lists the top-level domains supported for domain registration. Use this operation to discover which TLDs are
     /// available before requesting TLD metadata or checking domain availability. The response is an array of TLD names.
     ///
     /// Get a list of TLDs supported by Vercel
-    public static func getSupportedTlds(
+    static func getSupportedTlds(
         config: ClientConfig,
         teamId: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -32,8 +32,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -41,7 +42,7 @@ extension DomainsRegistrarMethods {
     /// the TLD and their corresponding language names. The response contains a map of supported language codes.
     ///
     /// Get the metadata for a specific TLD.
-    public static func getTld(
+    static func getTld(
         config: ClientConfig,
         tld: TldName,
         teamId: String? = nil,
@@ -62,8 +63,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -77,7 +79,7 @@ extension DomainsRegistrarMethods {
     /// - Parameters:
     ///   - years: The number of years to get the price for. If not provided, the
     ///     minimum number of years for the TLD will be used.
-    public static func getTldPrice(
+    static func getTldPrice(
         config: ClientConfig,
         tld: TldName,
         years: String? = nil,
@@ -100,8 +102,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": NotAuthorizedForScope.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksV2Methods {
+public extension ChecksV2Methods {
     /// Deletes a project check and all of its runs. Use the project and check identifiers to select the check to
     /// remove. The response confirms whether the deletion succeeded.
     ///
@@ -16,7 +16,7 @@ extension ChecksV2Methods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteProjectCheck(
+    static func deleteProjectCheck(
         config: ClientConfig,
         projectIdOrName: String,
         checkId: String,
@@ -30,13 +30,14 @@ extension ChecksV2Methods {
                 "/v2/projects/",
                 sdkPathParameter("projectIdOrName", projectIdOrName),
                 "/checks/",
-                sdkPathParameter("checkId", checkId)
+                sdkPathParameter("checkId", checkId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteProjectCheck", options: requestOptions)
+            ], decoder: .json, operationId: "deleteProjectCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

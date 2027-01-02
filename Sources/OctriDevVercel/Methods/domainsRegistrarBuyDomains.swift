@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsRegistrarMethods {
+public extension DomainsRegistrarMethods {
     /// Purchases multiple domains in one order using shared contact information. Supply `domains` with each domain's
     /// renewal preference, term, and expected price, and provide the registrant details in `contactInformation`.
     /// Include `languageCode` for any punycode domain.
@@ -18,7 +18,7 @@ extension DomainsRegistrarMethods {
     ///   - contactInformation: The contact information for the domain. Some TLDs
     ///     require additional contact information. Use the Get contact info schema
     ///     endpoint to retrieve the required fields.
-    public static func buyDomains(
+    static func buyDomains(
         config: ClientConfig,
         domains: [BuyDomainsRequestBodyDomainsItem],
         contactInformation: BuyDomainsRequestBodyContactInformation,
@@ -45,8 +45,9 @@ extension DomainsRegistrarMethods {
                 "401": Unauthorized.self,
                 "403": BuyDomainsPermissionDeniedError.self,
                 "429": TooManyRequests.self,
-                "500": InternalServerError.self
-            ])
+                "500": InternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -57,7 +58,7 @@ struct BuyDomainsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.domains, forKey: SdkCodingKey("domains"))
-        try keyedContainer.encode(self.contactInformation, forKey: SdkCodingKey("contactInformation"))
+        try keyedContainer.encode(domains, forKey: SdkCodingKey("domains"))
+        try keyedContainer.encode(contactInformation, forKey: SdkCodingKey("contactInformation"))
     }
 }

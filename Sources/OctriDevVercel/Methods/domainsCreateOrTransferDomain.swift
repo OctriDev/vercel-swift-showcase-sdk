@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Adds an apex domain to the authenticated user's account or team. Supply `name` and use the `method` field to
     /// select the add or move-in operation; a move-in request can also include its transfer token. Use the transfer-in
     /// endpoint for transfers from external registrars.
@@ -21,7 +21,7 @@ extension DomainsMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - method: The domain operation to perform. It can be either `add` or
     ///     `move-in`.
-    public static func createOrTransferDomain(
+    static func createOrTransferDomain(
         config: ClientConfig,
         teamId: String? = nil,
         slug: String? = nil,
@@ -37,7 +37,8 @@ extension DomainsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createOrTransferDomain", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createOrTransferDomain", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -51,7 +52,7 @@ extension DomainsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func updateDomains(
+    static func updateDomains(
         config: ClientConfig,
         domain: String,
         body: UpdateDomainsRequestBody,
@@ -67,10 +68,11 @@ extension DomainsMethods {
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
             ],
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "updateDomains",
-            options: requestOptions)
+            options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -80,6 +82,6 @@ struct CreateOrTransferDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.method, forKey: SdkCodingKey("method"))
+        try keyedContainer.encodeIfPresent(method, forKey: SdkCodingKey("method"))
     }
 }

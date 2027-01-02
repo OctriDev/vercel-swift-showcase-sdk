@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AliasesMethods {
-    public struct ListAliasesOptions: Codable, Sendable {
+public extension AliasesMethods {
+    struct ListAliasesOptions: Codable, Sendable {
         public var domain: ListAliasesDomain?
         public var from: Double?
         public var limit: Double?
@@ -60,7 +60,7 @@ extension AliasesMethods {
     ///     deployment
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAliases(
+    static func listAliases(
         config: ClientConfig,
         options: ListAliasesOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,8 @@ extension AliasesMethods {
                 SdkQueryParameter("rollbackDeploymentId", value: options.rollbackDeploymentId),
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listAliases", options: requestOptions)
+            ], decoder: .json, operationId: "listAliases", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -101,7 +102,7 @@ extension AliasesMethods {
     ///     deployment
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAliasesPaginated(
+    static func listAliasesPaginated(
         config: ClientConfig,
         options: ListAliasesOptions,
         requestOptions: RequestOptions? = nil
@@ -109,13 +110,13 @@ extension AliasesMethods {
         sdkItems(listAliasesPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListAliasesPage: Sendable {
+    struct ListAliasesPage: Sendable {
         public let data: ListAliasesResponse
         public let items: [ListAliasesResponseAliasesItem]
         public let hasMore: Bool
     }
 
-    public static func listAliasesPages(
+    static func listAliasesPages(
         config: ClientConfig,
         options: ListAliasesOptions,
         requestOptions: RequestOptions? = nil
@@ -132,11 +133,17 @@ extension AliasesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.aliases
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.pagination.next != nil
                 pageContinuation.yield(ListAliasesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

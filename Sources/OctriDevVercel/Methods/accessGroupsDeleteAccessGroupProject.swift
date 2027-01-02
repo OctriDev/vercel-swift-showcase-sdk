@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccessGroupsMethods {
+public extension AccessGroupsMethods {
     /// Deletes a project association from an access group. Use `accessGroupIdOrName` and `projectId` to identify the
     /// association, and optionally specify the team context with `teamId` or `slug`.
     ///
@@ -16,7 +16,7 @@ extension AccessGroupsMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteAccessGroupProject(
+    static func deleteAccessGroupProject(
         config: ClientConfig,
         accessGroupIdOrName: String,
         projectId: String,
@@ -30,13 +30,14 @@ extension AccessGroupsMethods {
                 "/v1/access-groups/",
                 sdkPathParameter("accessGroupIdOrName", accessGroupIdOrName),
                 "/projects/",
-                sdkPathParameter("projectId", projectId)
+                sdkPathParameter("projectId", projectId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .empty, operationId: "deleteAccessGroupProject", options: requestOptions)
+            ], decoder: .empty, operationId: "deleteAccessGroupProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -29,12 +29,12 @@ public struct CancelDeploymentResponseAttributionCommitMeta: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseAttributionCommitMeta {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseAttributionCommitMeta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.isVerified = try container.sdkDecodeIfPresent(.isVerified)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        isVerified = try container.sdkDecodeIfPresent(.isVerified)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -69,13 +69,13 @@ public struct GetDeploymentsResponseDeploymentsItemPlatform: Codable, Sendable {
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemPlatform {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemPlatform {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.creator = try container.sdkDecodeRequired(.creator)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        creator = try container.sdkDecodeRequired(.creator)
+        origin = try container.sdkDecodeRequired(.origin)
+        source = try container.sdkDecodeRequired(.source)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }
 
@@ -97,11 +97,11 @@ public struct CancelDeploymentResponsePlatformOrigin: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponsePlatformOrigin {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponsePlatformOrigin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -132,11 +132,11 @@ public struct GetDeploymentsResponseDeploymentsItemManualProvisioning: Codable, 
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemManualProvisioning {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemManualProvisioning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        state = try container.sdkDecodeRequired(.state)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
     }
 }
 
@@ -197,16 +197,16 @@ public struct CancelDeploymentResponseDuration: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseDuration {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseDuration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.endTimeCapped = try container.sdkDecodeIfPresent(.endTimeCapped)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.timeForBilling = try container.sdkDecodeIfPresent(.timeForBilling)
-        self.timeToContainerExit = try container.sdkDecodeIfPresent(.timeToContainerExit)
-        self.timeToContainerExitCapped = try container.sdkDecodeIfPresent(.timeToContainerExitCapped)
-        self.timeToReady = try container.sdkDecodeIfPresent(.timeToReady)
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        endTimeCapped = try container.sdkDecodeIfPresent(.endTimeCapped)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        timeForBilling = try container.sdkDecodeIfPresent(.timeForBilling)
+        timeToContainerExit = try container.sdkDecodeIfPresent(.timeToContainerExit)
+        timeToContainerExitCapped = try container.sdkDecodeIfPresent(.timeToContainerExitCapped)
+        timeToReady = try container.sdkDecodeIfPresent(.timeToReady)
     }
 }
 
@@ -224,10 +224,10 @@ public struct CancelDeploymentResponsePlatformSource: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponsePlatformSource {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponsePlatformSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -245,10 +245,10 @@ public struct UploadFileResponseObject: Codable, Sendable {
     }
 }
 
-extension UploadFileResponseObject {
-    public init(from decoder: Decoder) throws {
+public extension UploadFileResponseObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.urls = try container.sdkDecodeRequired(.urls)
+        urls = try container.sdkDecodeRequired(.urls)
     }
 }
 
@@ -300,15 +300,15 @@ public struct GetDeploymentsResponseDeploymentsItemCreator: Codable, Sendable {
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemCreator {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uid = try container.sdkDecodeRequired(.uid)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
-        self.gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.username = try container.sdkDecodeIfPresent(.username)
+        uid = try container.sdkDecodeRequired(.uid)
+        email = try container.sdkDecodeIfPresent(.email)
+        githubLogin = try container.sdkDecodeIfPresent(.githubLogin)
+        gitlabLogin = try container.sdkDecodeIfPresent(.gitlabLogin)
+        type = try container.sdkDecodeIfPresent(.type)
+        username = try container.sdkDecodeIfPresent(.username)
     }
 }
 
@@ -359,15 +359,15 @@ public struct CancelDeploymentResponseIntegrations: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponseIntegrations {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseIntegrations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.claimedAt = try container.sdkDecodeIfPresent(.claimedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.skippedAt = try container.sdkDecodeIfPresent(.skippedAt)
-        self.skippedBy = try container.sdkDecodeIfPresent(.skippedBy)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        status = try container.sdkDecodeRequired(.status)
+        claimedAt = try container.sdkDecodeIfPresent(.claimedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        skippedAt = try container.sdkDecodeIfPresent(.skippedAt)
+        skippedBy = try container.sdkDecodeIfPresent(.skippedBy)
     }
 }
 
@@ -427,28 +427,28 @@ public struct CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueu
         self.maxConcurrency = maxConcurrency
         self.maxDeliveries = maxDeliveries
         self.retryAfterSeconds = retryAfterSeconds
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2betaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2betaType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2beta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
-        self.maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
-        self.retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2betaType.allCases.map(\.rawValue)
-            )
+        topic = try container.sdkDecodeRequired(.topic)
+        type = try container.sdkDecodeRequired(.type)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        maxConcurrency = try container.sdkDecodeIfPresent(.maxConcurrency)
+        maxDeliveries = try container.sdkDecodeIfPresent(.maxDeliveries)
+        retryAfterSeconds = try container.sdkDecodeIfPresent(.retryAfterSeconds)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            CancelDeploymentResponseFunctionsValueExperimentalTriggersItemQueueV2betaType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -487,10 +487,10 @@ public struct GetDeploymentsResponseDeploymentsItemPlatformSource: Codable, Send
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemPlatformSource {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemPlatformSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -510,11 +510,11 @@ public struct GetDeploymentsResponseDeploymentsItemAliasError: Codable, Sendable
     }
 }
 
-extension GetDeploymentsResponseDeploymentsItemAliasError {
-    public init(from decoder: Decoder) throws {
+public extension GetDeploymentsResponseDeploymentsItemAliasError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -536,10 +536,10 @@ public struct CancelDeploymentResponsePlatformCreator: Codable, Sendable {
     }
 }
 
-extension CancelDeploymentResponsePlatformCreator {
-    public init(from decoder: Decoder) throws {
+public extension CancelDeploymentResponsePlatformCreator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
+        name = try container.sdkDecodeRequired(.name)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RollingReleaseMethods {
+public extension RollingReleaseMethods {
     /// Advances a project's active rolling release to a specified stage. Use this operation when the rolling release
     /// requires manual approval, and identify the canary deployment and target stage in the request body. The response
     /// includes the updated rolling release information.
@@ -22,7 +22,7 @@ extension RollingReleaseMethods {
     ///     next stage
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func approveRollingReleaseStage(
+    static func approveRollingReleaseStage(
         config: ClientConfig,
         idOrName: String,
         nextStageIndex: Double,
@@ -43,7 +43,8 @@ extension RollingReleaseMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "approveRollingReleaseStage", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "approveRollingReleaseStage", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -54,7 +55,7 @@ struct ApproveRollingReleaseStageRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.nextStageIndex, forKey: SdkCodingKey("nextStageIndex"))
-        try keyedContainer.encode(self.canaryDeploymentId, forKey: SdkCodingKey("canaryDeploymentId"))
+        try keyedContainer.encode(nextStageIndex, forKey: SdkCodingKey("nextStageIndex"))
+        try keyedContainer.encode(canaryDeploymentId, forKey: SdkCodingKey("canaryDeploymentId"))
     }
 }

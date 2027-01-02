@@ -25,7 +25,7 @@ public final class ChecksNamespace: Sendable {
         options: ChecksMethods.CreateCheckOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateCheckResponse {
-        return try await ChecksMethods.createCheck(config: config, options: options, requestOptions: requestOptions)
+        try await ChecksMethods.createCheck(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists the checks created for a deployment. Use `deploymentId` to select the deployment whose checks you want to
@@ -41,7 +41,7 @@ public final class ChecksNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListChecksResponse {
-        return try await ChecksMethods.listChecks(
+        try await ChecksMethods.listChecks(
             config: config,
             deploymentId: deploymentId,
             teamId: teamId,
@@ -65,7 +65,7 @@ public final class ChecksNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetCheckResponse {
-        return try await ChecksMethods.getCheck(
+        try await ChecksMethods.getCheck(
             config: config,
             deploymentId: deploymentId,
             checkId: checkId,
@@ -87,7 +87,7 @@ public final class ChecksNamespace: Sendable {
         options: ChecksMethods.UpdateCheckOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateCheckResponse {
-        return try await ChecksMethods.updateCheck(config: config, options: options, requestOptions: requestOptions)
+        try await ChecksMethods.updateCheck(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Triggers another run of a selected check that has failed. Use `deploymentId` and `checkId` to identify the
@@ -106,7 +106,7 @@ public final class ChecksNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await ChecksMethods.rerequestCheck(
+        try await ChecksMethods.rerequestCheck(
             config: config,
             deploymentId: deploymentId,
             checkId: checkId,

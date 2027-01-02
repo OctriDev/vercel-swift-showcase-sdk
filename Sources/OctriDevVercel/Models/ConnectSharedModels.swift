@@ -19,7 +19,6 @@ public indirect enum ConnectConnectorCreateData: Sendable {
 }
 
 extension ConnectConnectorCreateData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -58,25 +57,25 @@ extension ConnectConnectorCreateData: Codable {
 
 extension ConnectConnectorCreateData {
     static func offerMembersFromConnectConnectorCreateDataTypeOauth(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ConnectConnectorCreateDataTypeOauth.self, as: Self.connectConnectorCreateDataTypeOauth)
-        closest.offer(ConnectConnectorCreateDataTypeApiKey.self, as: Self.connectConnectorCreateDataTypeApiKey)
-        closest.offer(ConnectConnectorCreateDataTypeGithub.self, as: Self.connectConnectorCreateDataTypeGithub)
-        closest.offer(ConnectConnectorCreateDataTypeLinear.self, as: Self.connectConnectorCreateDataTypeLinear)
-        closest.offer(ConnectConnectorCreateDataTypeLinq.self, as: Self.connectConnectorCreateDataTypeLinq)
-        closest.offer(ConnectConnectorCreateDataTypeSalesforce.self, as: Self.connectConnectorCreateDataTypeSalesforce)
-        closest.offer(ConnectConnectorCreateDataTypeSendblue.self, as: Self.connectConnectorCreateDataTypeSendblue)
-        closest.offer(ConnectConnectorCreateDataTypeSlack.self, as: Self.connectConnectorCreateDataTypeSlack)
+        closest.offer(ConnectConnectorCreateDataTypeOauth.self, as: connectConnectorCreateDataTypeOauth)
+        closest.offer(ConnectConnectorCreateDataTypeApiKey.self, as: connectConnectorCreateDataTypeApiKey)
+        closest.offer(ConnectConnectorCreateDataTypeGithub.self, as: connectConnectorCreateDataTypeGithub)
+        closest.offer(ConnectConnectorCreateDataTypeLinear.self, as: connectConnectorCreateDataTypeLinear)
+        closest.offer(ConnectConnectorCreateDataTypeLinq.self, as: connectConnectorCreateDataTypeLinq)
+        closest.offer(ConnectConnectorCreateDataTypeSalesforce.self, as: connectConnectorCreateDataTypeSalesforce)
+        closest.offer(ConnectConnectorCreateDataTypeSendblue.self, as: connectConnectorCreateDataTypeSendblue)
+        closest.offer(ConnectConnectorCreateDataTypeSlack.self, as: connectConnectorCreateDataTypeSlack)
     }
 }
 
 extension ConnectConnectorCreateData {
     static func offerMembersFromConnectConnectorCreateDataTypeSnowflake(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ConnectConnectorCreateDataTypeSnowflake.self, as: Self.connectConnectorCreateDataTypeSnowflake)
+        closest.offer(ConnectConnectorCreateDataTypeSnowflake.self, as: connectConnectorCreateDataTypeSnowflake)
         closest.offer(
             ConnectConnectorCreateDataTypeSnowflakeWif.self,
-            as: Self.connectConnectorCreateDataTypeSnowflakeWif
+            as: connectConnectorCreateDataTypeSnowflakeWif
         )
-        closest.offer(ConnectConnectorCreateDataTypePhoton.self, as: Self.connectConnectorCreateDataTypePhoton)
+        closest.offer(ConnectConnectorCreateDataTypePhoton.self, as: connectConnectorCreateDataTypePhoton)
     }
 }
 
@@ -85,22 +84,22 @@ extension ConnectConnectorCreateData {
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeOauth.self
         ) {
-            return             .connectConnectorCreateDataTypeOauth(value)
+            return .connectConnectorCreateDataTypeOauth(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeApiKey.self
         ) {
-            return             .connectConnectorCreateDataTypeApiKey(value)
+            return .connectConnectorCreateDataTypeApiKey(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeGithub.self
         ) {
-            return             .connectConnectorCreateDataTypeGithub(value)
+            return .connectConnectorCreateDataTypeGithub(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeLinear.self
         ) {
-            return             .connectConnectorCreateDataTypeLinear(value)
+            return .connectConnectorCreateDataTypeLinear(value)
         }
         if let value = try? container.decode(ConnectConnectorCreateDataTypeLinq.self) {
             return .connectConnectorCreateDataTypeLinq(value)
@@ -108,34 +107,36 @@ extension ConnectConnectorCreateData {
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeSalesforce.self
         ) {
-            return             .connectConnectorCreateDataTypeSalesforce(value)
+            return .connectConnectorCreateDataTypeSalesforce(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeSendblue.self
         ) {
-            return             .connectConnectorCreateDataTypeSendblue(value)
+            return .connectConnectorCreateDataTypeSendblue(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeSlack.self
         ) {
-            return             .connectConnectorCreateDataTypeSlack(value)
+            return .connectConnectorCreateDataTypeSlack(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeSnowflake.self
         ) {
-            return             .connectConnectorCreateDataTypeSnowflake(value)
+            return .connectConnectorCreateDataTypeSnowflake(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypeSnowflakeWif.self
         ) {
-            return             .connectConnectorCreateDataTypeSnowflakeWif(value)
+            return .connectConnectorCreateDataTypeSnowflakeWif(value)
         }
         if let value = try? container.decode(
             ConnectConnectorCreateDataTypePhoton.self
         ) {
-            return             .connectConnectorCreateDataTypePhoton(value)
+            return .connectConnectorCreateDataTypePhoton(value)
         }
-        if let value = try? container.decode([String: JSONValue].self) { return .jsonValue(value) }
+        if let value = try? container.decode([String: JSONValue].self) {
+            return .jsonValue(value)
+        }
         return nil
     }
 }
@@ -146,7 +147,6 @@ public indirect enum ConnectConnectorCreatedBy: Sendable {
 }
 
 extension ConnectConnectorCreatedBy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -174,8 +174,8 @@ extension ConnectConnectorCreatedBy: Codable {
 
 extension ConnectConnectorCreatedBy {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ConnectConnectorCreatedByUser.self, as: Self.connectConnectorCreatedByUser)
-        closest.offer(ConnectConnectorCreatedByProject.self, as: Self.connectConnectorCreatedByProject)
+        closest.offer(ConnectConnectorCreatedByUser.self, as: connectConnectorCreatedByUser)
+        closest.offer(ConnectConnectorCreatedByProject.self, as: connectConnectorCreatedByProject)
     }
 }
 
@@ -207,7 +207,6 @@ public indirect enum ConnectConnectorUpdateData: Sendable {
 }
 
 extension ConnectConnectorUpdateData: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -246,25 +245,25 @@ extension ConnectConnectorUpdateData: Codable {
 
 extension ConnectConnectorUpdateData {
     static func offerMembersFromConnectConnectorUpdateDataTypeOauth(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ConnectConnectorUpdateDataTypeOauth.self, as: Self.connectConnectorUpdateDataTypeOauth)
-        closest.offer(ConnectConnectorUpdateDataTypeApiKey.self, as: Self.connectConnectorUpdateDataTypeApiKey)
-        closest.offer(ConnectConnectorUpdateDataTypeGithub.self, as: Self.connectConnectorUpdateDataTypeGithub)
-        closest.offer(ConnectConnectorUpdateDataTypeLinear.self, as: Self.connectConnectorUpdateDataTypeLinear)
-        closest.offer(ConnectConnectorUpdateDataTypeSalesforce.self, as: Self.connectConnectorUpdateDataTypeSalesforce)
-        closest.offer(ConnectConnectorUpdateDataTypeSlack.self, as: Self.connectConnectorUpdateDataTypeSlack)
-        closest.offer(ConnectConnectorUpdateDataTypeSnowflake.self, as: Self.connectConnectorUpdateDataTypeSnowflake)
+        closest.offer(ConnectConnectorUpdateDataTypeOauth.self, as: connectConnectorUpdateDataTypeOauth)
+        closest.offer(ConnectConnectorUpdateDataTypeApiKey.self, as: connectConnectorUpdateDataTypeApiKey)
+        closest.offer(ConnectConnectorUpdateDataTypeGithub.self, as: connectConnectorUpdateDataTypeGithub)
+        closest.offer(ConnectConnectorUpdateDataTypeLinear.self, as: connectConnectorUpdateDataTypeLinear)
+        closest.offer(ConnectConnectorUpdateDataTypeSalesforce.self, as: connectConnectorUpdateDataTypeSalesforce)
+        closest.offer(ConnectConnectorUpdateDataTypeSlack.self, as: connectConnectorUpdateDataTypeSlack)
+        closest.offer(ConnectConnectorUpdateDataTypeSnowflake.self, as: connectConnectorUpdateDataTypeSnowflake)
         closest.offer(
             ConnectConnectorUpdateDataTypeSnowflakeWif.self,
-            as: Self.connectConnectorUpdateDataTypeSnowflakeWif
+            as: connectConnectorUpdateDataTypeSnowflakeWif
         )
     }
 }
 
 extension ConnectConnectorUpdateData {
     static func offerMembersFromConnectConnectorUpdateDataTypeLinq(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ConnectConnectorUpdateDataTypeLinq.self, as: Self.connectConnectorUpdateDataTypeLinq)
-        closest.offer(ConnectConnectorUpdateDataTypeSendblue.self, as: Self.connectConnectorUpdateDataTypeSendblue)
-        closest.offer(ConnectConnectorUpdateDataTypePhoton.self, as: Self.connectConnectorUpdateDataTypePhoton)
+        closest.offer(ConnectConnectorUpdateDataTypeLinq.self, as: connectConnectorUpdateDataTypeLinq)
+        closest.offer(ConnectConnectorUpdateDataTypeSendblue.self, as: connectConnectorUpdateDataTypeSendblue)
+        closest.offer(ConnectConnectorUpdateDataTypePhoton.self, as: connectConnectorUpdateDataTypePhoton)
     }
 }
 
@@ -273,42 +272,42 @@ extension ConnectConnectorUpdateData {
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeOauth.self
         ) {
-            return             .connectConnectorUpdateDataTypeOauth(value)
+            return .connectConnectorUpdateDataTypeOauth(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeApiKey.self
         ) {
-            return             .connectConnectorUpdateDataTypeApiKey(value)
+            return .connectConnectorUpdateDataTypeApiKey(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeGithub.self
         ) {
-            return             .connectConnectorUpdateDataTypeGithub(value)
+            return .connectConnectorUpdateDataTypeGithub(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeLinear.self
         ) {
-            return             .connectConnectorUpdateDataTypeLinear(value)
+            return .connectConnectorUpdateDataTypeLinear(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeSalesforce.self
         ) {
-            return             .connectConnectorUpdateDataTypeSalesforce(value)
+            return .connectConnectorUpdateDataTypeSalesforce(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeSlack.self
         ) {
-            return             .connectConnectorUpdateDataTypeSlack(value)
+            return .connectConnectorUpdateDataTypeSlack(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeSnowflake.self
         ) {
-            return             .connectConnectorUpdateDataTypeSnowflake(value)
+            return .connectConnectorUpdateDataTypeSnowflake(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeSnowflakeWif.self
         ) {
-            return             .connectConnectorUpdateDataTypeSnowflakeWif(value)
+            return .connectConnectorUpdateDataTypeSnowflakeWif(value)
         }
         if let value = try? container.decode(ConnectConnectorUpdateDataTypeLinq.self) {
             return .connectConnectorUpdateDataTypeLinq(value)
@@ -316,14 +315,16 @@ extension ConnectConnectorUpdateData {
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypeSendblue.self
         ) {
-            return             .connectConnectorUpdateDataTypeSendblue(value)
+            return .connectConnectorUpdateDataTypeSendblue(value)
         }
         if let value = try? container.decode(
             ConnectConnectorUpdateDataTypePhoton.self
         ) {
-            return             .connectConnectorUpdateDataTypePhoton(value)
+            return .connectConnectorUpdateDataTypePhoton(value)
         }
-        if let value = try? container.decode([String: JSONValue].self) { return .jsonValue(value) }
+        if let value = try? container.decode([String: JSONValue].self) {
+            return .jsonValue(value)
+        }
         return nil
     }
 }
@@ -334,7 +335,6 @@ public indirect enum ConnectConnectorUpdatedBy: Sendable {
 }
 
 extension ConnectConnectorUpdatedBy: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -362,8 +362,8 @@ extension ConnectConnectorUpdatedBy: Codable {
 
 extension ConnectConnectorUpdatedBy {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ConnectConnectorUpdatedByUser.self, as: Self.connectConnectorUpdatedByUser)
-        closest.offer(ConnectConnectorUpdatedByProject.self, as: Self.connectConnectorUpdatedByProject)
+        closest.offer(ConnectConnectorUpdatedByUser.self, as: connectConnectorUpdatedByUser)
+        closest.offer(ConnectConnectorUpdatedByProject.self, as: connectConnectorUpdatedByProject)
     }
 }
 
@@ -384,7 +384,6 @@ public indirect enum ConnectEnvironment: Sendable {
 }
 
 extension ConnectEnvironment: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -431,17 +430,17 @@ public struct ConnectConnectorUpdatedByProject: Codable, Sendable {
         self.environment = environment
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ConnectConnectorUpdatedByProjectType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ConnectConnectorUpdatedByProjectType.allCases.map(\.rawValue))
     }
 }
 
-extension ConnectConnectorUpdatedByProject {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdatedByProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.environment = try container.sdkDecodeRequired(.environment)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ConnectConnectorUpdatedByProjectType.allCases.map(\.rawValue))
+        environment = try container.sdkDecodeRequired(.environment)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ConnectConnectorUpdatedByProjectType.allCases.map(\.rawValue))
     }
 }
 
@@ -459,10 +458,10 @@ public struct ConnectConnectorUpdateDataTypeOauthRefreshTokens: Codable, Sendabl
     }
 }
 
-extension ConnectConnectorUpdateDataTypeOauthRefreshTokens {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeOauthRefreshTokens {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -486,17 +485,17 @@ public struct ConnectErrorError: Codable, Sendable {
     }
 }
 
-extension ConnectErrorError {
-    public init(from decoder: Decoder) throws {
+public extension ConnectErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension ConnectErrorError {
-    public func encode(to encoder: Encoder) throws {
+public extension ConnectErrorError {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(code, forKey: .code)
@@ -522,11 +521,11 @@ public struct ConnectConnectorUpdateDataTypeOauthUserAuthorization: Codable, Sen
     }
 }
 
-extension ConnectConnectorUpdateDataTypeOauthUserAuthorization {
-    public init(from decoder: Decoder) throws {
+public extension ConnectConnectorUpdateDataTypeOauthUserAuthorization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
     }
 }
 
@@ -544,9 +543,9 @@ public struct ConnectPagination: Codable, Sendable {
     }
 }
 
-extension ConnectPagination {
-    public init(from decoder: Decoder) throws {
+public extension ConnectPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }

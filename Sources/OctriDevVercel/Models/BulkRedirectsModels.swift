@@ -10,7 +10,6 @@ public indirect enum DeleteRedirectsResponse: Sendable {
 }
 
 extension DeleteRedirectsResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension DeleteRedirectsResponse: Codable {
 
 extension DeleteRedirectsResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DeleteRedirectsResponseWithOptionalAlias.self, as: Self.deleteRedirectsResponseWithOptionalAlias)
-        closest.offer(DeleteRedirectsResponseWithAnyAlias.self, as: Self.deleteRedirectsResponseWithAnyAlias)
+        closest.offer(DeleteRedirectsResponseWithOptionalAlias.self, as: deleteRedirectsResponseWithOptionalAlias)
+        closest.offer(DeleteRedirectsResponseWithAnyAlias.self, as: deleteRedirectsResponseWithAnyAlias)
         closest.offer(
             DeleteRedirectsResponseWithAliasAndStringAlias.self,
-            as: Self.deleteRedirectsResponseWithAliasAndStringAlias
+            as: deleteRedirectsResponseWithAliasAndStringAlias
         )
     }
 }
@@ -53,17 +52,17 @@ extension DeleteRedirectsResponse {
         if let value = try? container.decode(
             DeleteRedirectsResponseWithOptionalAlias.self
         ) {
-            return             .deleteRedirectsResponseWithOptionalAlias(value)
+            return .deleteRedirectsResponseWithOptionalAlias(value)
         }
         if let value = try? container.decode(
             DeleteRedirectsResponseWithAnyAlias.self
         ) {
-            return             .deleteRedirectsResponseWithAnyAlias(value)
+            return .deleteRedirectsResponseWithAnyAlias(value)
         }
         if let value = try? container.decode(
             DeleteRedirectsResponseWithAliasAndStringAlias.self
         ) {
-            return             .deleteRedirectsResponseWithAliasAndStringAlias(value)
+            return .deleteRedirectsResponseWithAliasAndStringAlias(value)
         }
         return nil
     }
@@ -75,7 +74,6 @@ public indirect enum GetRedirectsDiff: Sendable {
 }
 
 extension GetRedirectsDiff: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Bool.self) {
@@ -156,18 +154,18 @@ public struct DeleteRedirectsResponseWithAliasAndStringAliasVersion: Codable, Se
     }
 }
 
-extension DeleteRedirectsResponseWithAliasAndStringAliasVersion {
-    public init(from decoder: Decoder) throws {
+public extension DeleteRedirectsResponseWithAliasAndStringAliasVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
     }
 }
 
@@ -225,18 +223,18 @@ public struct DeleteRedirectsResponseWithAnyAliasVersion: Codable, Sendable {
     }
 }
 
-extension DeleteRedirectsResponseWithAnyAliasVersion {
-    public init(from decoder: Decoder) throws {
+public extension DeleteRedirectsResponseWithAnyAliasVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
     }
 }
 
@@ -294,18 +292,18 @@ public struct DeleteRedirectsResponseWithOptionalAliasVersion: Codable, Sendable
     }
 }
 
-extension DeleteRedirectsResponseWithOptionalAliasVersion {
-    public init(from decoder: Decoder) throws {
+public extension DeleteRedirectsResponseWithOptionalAliasVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.isLive = try container.sdkDecodeIfPresent(.isLive)
-        self.isStaging = try container.sdkDecodeIfPresent(.isStaging)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        isLive = try container.sdkDecodeIfPresent(.isLive)
+        isStaging = try container.sdkDecodeIfPresent(.isStaging)
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectCount = try container.sdkDecodeIfPresent(.redirectCount)
     }
 }
 
@@ -324,11 +322,11 @@ public struct DeleteRedirectsResponseWithOptionalAlias: Codable, Sendable {
     }
 }
 
-extension DeleteRedirectsResponseWithOptionalAlias {
-    public init(from decoder: Decoder) throws {
+public extension DeleteRedirectsResponseWithOptionalAlias {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
+        version = try container.sdkDecodeRequired(.version)
+        alias = try container.sdkDecodeIfPresent(.alias)
     }
 }
 
@@ -347,11 +345,11 @@ public struct DeleteRedirectsResponseWithAliasAndStringAlias: Codable, Sendable 
     }
 }
 
-extension DeleteRedirectsResponseWithAliasAndStringAlias {
-    public init(from decoder: Decoder) throws {
+public extension DeleteRedirectsResponseWithAliasAndStringAlias {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.version = try container.sdkDecodeRequired(.version)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 
@@ -370,11 +368,11 @@ public struct DeleteRedirectsResponseWithAnyAlias: Codable, Sendable {
     }
 }
 
-extension DeleteRedirectsResponseWithAnyAlias {
-    public init(from decoder: Decoder) throws {
+public extension DeleteRedirectsResponseWithAnyAlias {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alias = try container.sdkDecodeIfPresent(.alias)
-        self.version = try container.sdkDecodeRequired(.version)
+        alias = try container.sdkDecodeIfPresent(.alias)
+        version = try container.sdkDecodeRequired(.version)
     }
 }
 

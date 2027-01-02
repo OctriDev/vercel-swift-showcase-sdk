@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SandboxesMethods {
+public extension SandboxesMethods {
     /// Retrieves details for a specific sandbox session, including its status, resource configuration, and exposed
     /// routes. Use `sessionId` to identify the session to inspect. The response includes the session object and its
     /// routes.
@@ -19,7 +19,7 @@ extension SandboxesMethods {
     ///   - sessionId: The unique identifier of the session to retrieve.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func getSession(
+    static func getSession(
         config: ClientConfig,
         sessionId: String,
         teamId: String? = nil,
@@ -33,7 +33,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "getSession", options: requestOptions)
+            ], decoder: .json, operationId: "getSession", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -47,7 +48,7 @@ extension SandboxesMethods {
     ///   - sessionId: The unique identifier of the session to list commands for.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listSessionCommands(
+    static func listSessionCommands(
         config: ClientConfig,
         sessionId: String,
         teamId: String? = nil,
@@ -61,7 +62,8 @@ extension SandboxesMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listSessionCommands", options: requestOptions)
+            ], decoder: .json, operationId: "listSessionCommands", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

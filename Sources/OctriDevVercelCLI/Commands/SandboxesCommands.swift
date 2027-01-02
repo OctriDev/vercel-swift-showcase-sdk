@@ -17,7 +17,7 @@ enum SandboxesCommands: CommandGroup {
                 "--status",
                 "--tags",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListNamedSandboxes
         ),
@@ -43,7 +43,7 @@ enum SandboxesCommands: CommandGroup {
                 "--persistent",
                 "--snapshot-expiration",
                 "--keep-last-snapshots",
-                "--tags"
+                "--tags",
             ],
             run: runCreateSandboxesV2
         ),
@@ -73,7 +73,7 @@ enum SandboxesCommands: CommandGroup {
                 "--env",
                 "--ports",
                 "--current-snapshot-id",
-                "--tags"
+                "--tags",
             ],
             run: runUpdateSandbox
         ),
@@ -103,7 +103,7 @@ enum SandboxesCommands: CommandGroup {
                 "--persistent",
                 "--snapshot-expiration",
                 "--keep-last-snapshots",
-                "--tags"
+                "--tags",
             ],
             run: runCreateSandboxesV3
         ),
@@ -128,7 +128,7 @@ enum SandboxesCommands: CommandGroup {
                 "--persistent",
                 "--snapshot-expiration",
                 "--keep-last-snapshots",
-                "--tags"
+                "--tags",
             ],
             run: runCreateSandboxesV4
         ),

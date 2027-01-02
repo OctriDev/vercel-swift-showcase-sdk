@@ -30,7 +30,7 @@ enum LogDrainsCommands: CommandGroup {
                 "--environments",
                 "--secret",
                 "--sampling-rate",
-                "--name"
+                "--name",
             ],
             run: runCreateConfigurableLogDrain
         ),
@@ -48,7 +48,7 @@ enum LogDrainsCommands: CommandGroup {
                 "--delivery-format",
                 "--sources",
                 "--headers",
-                "--environments"
+                "--environments",
             ],
             run: runCreateLogDrain
         ),

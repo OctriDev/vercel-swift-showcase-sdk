@@ -13,7 +13,6 @@ public indirect enum GetVercelCiInvocationTreeResponseInvocationSource: Sendable
 }
 
 extension GetVercelCiInvocationTreeResponseInvocationSource: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -34,7 +33,8 @@ extension GetVercelCiInvocationTreeResponseInvocationSource: Codable {
         var container = encoder.singleValueContainer()
         switch self {
         case let .getVercelCiInvocationTreeResponseInvocationSourceVercelCi(value): try container.encode(value)
-        case let .getVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks(value): try container.encode(value)
+        case let .getVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks(value): try container
+            .encode(value)
         }
     }
 }
@@ -43,11 +43,11 @@ extension GetVercelCiInvocationTreeResponseInvocationSource {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetVercelCiInvocationTreeResponseInvocationSourceVercelCi.self,
-            as: Self.getVercelCiInvocationTreeResponseInvocationSourceVercelCi
+            as: getVercelCiInvocationTreeResponseInvocationSourceVercelCi
         )
         closest.offer(
             GetVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks.self,
-            as: Self.getVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks
+            as: getVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks
         )
     }
 }
@@ -57,12 +57,12 @@ extension GetVercelCiInvocationTreeResponseInvocationSource {
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseInvocationSourceVercelCi.self
         ) {
-            return             .getVercelCiInvocationTreeResponseInvocationSourceVercelCi(value)
+            return .getVercelCiInvocationTreeResponseInvocationSourceVercelCi(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks.self
         ) {
-            return             .getVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks(value)
+            return .getVercelCiInvocationTreeResponseInvocationSourceVercelNativeChecks(value)
         }
         return nil
     }
@@ -81,7 +81,6 @@ public indirect enum GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclu
 }
 
 extension GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -101,9 +100,12 @@ extension GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion: Codab
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded(value): try container.encode(value)
-        case let .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed(value): try container.encode(value)
-        case let .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped(value): try container.encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded(value): try container
+            .encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed(value): try container
+            .encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped(value): try container
+            .encode(value)
         }
     }
 }
@@ -112,15 +114,15 @@ extension GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded
+            as: getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded
         )
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed
+            as: getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed
         )
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped
+            as: getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped
         )
     }
 }
@@ -130,17 +132,17 @@ extension GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion {
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded(value)
+            return .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSucceeded(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed(value)
+            return .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionFailed(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped(value)
+            return .getVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionSkipped(value)
         }
         return nil
     }
@@ -156,7 +158,6 @@ public indirect enum GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitio
 }
 
 extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -176,8 +177,10 @@ extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation:
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand(value): try container.encode(value)
-        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment(value): try container.encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand(value): try container
+            .encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment(value): try container
+            .encode(value)
         }
     }
 }
@@ -186,11 +189,11 @@ extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation 
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand
+            as: getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand
         )
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment
+            as: getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment
         )
     }
 }
@@ -200,12 +203,12 @@ extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation 
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand(value)
+            return .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment(value)
+            return .getVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment(value)
         }
         return nil
     }
@@ -227,7 +230,6 @@ public indirect enum GetVercelCiInvocationTreeResponseJobsItemTasksItemRunComple
 }
 
 extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -247,10 +249,14 @@ extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusi
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded(value): try container.encode(value)
-        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached(value): try container.encode(value)
-        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed(value): try container.encode(value)
-        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped(value): try container.encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded(value): try container
+            .encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached(value): try container
+            .encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed(value): try container
+            .encode(value)
+        case let .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped(value): try container
+            .encode(value)
         }
     }
 }
@@ -259,19 +265,19 @@ extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusi
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded
+            as: getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded
         )
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached
+            as: getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached
         )
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed
+            as: getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed
         )
         closest.offer(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped.self,
-            as: Self.getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped
+            as: getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped
         )
     }
 }
@@ -281,22 +287,22 @@ extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusi
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded(value)
+            return .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached(value)
+            return .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCached(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed(value)
+            return .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed(value)
         }
         if let value = try? container.decode(
             GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped.self
         ) {
-            return             .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped(value)
+            return .getVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSkipped(value)
         }
         return nil
     }
@@ -317,24 +323,26 @@ public struct GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConc
     ) throws {
         self.result = result
         self.reason = reason
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailedResult.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "result",
+            self.result,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailedResult.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.reason = try container.sdkDecodeRequired(.reason)
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailedResult.allCases.map(\.rawValue)
-            )
+        result = try container.sdkDecodeRequired(.result)
+        reason = try container.sdkDecodeRequired(.reason)
+        try sdkValidateRawEnum(
+            "result",
+            result,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionFailedResult.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -353,11 +361,11 @@ public struct GetVercelCiInvocationTreeInternalServerErrorError: Codable, Sendab
     }
 }
 
-extension GetVercelCiInvocationTreeInternalServerErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeInternalServerErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -372,23 +380,25 @@ public struct GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConc
         result: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceededResult
     ) throws {
         self.result = result
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceededResult.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "result",
+            self.result,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceededResult.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceeded {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
-            try sdkValidateRawEnum(
-                "result",
-                self.result,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceededResult.allCases.map(\.rawValue)
-            )
+        result = try container.sdkDecodeRequired(.result)
+        try sdkValidateRawEnum(
+            "result",
+            result,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionSucceededResult.allCases
+                .map(\.rawValue)
+        )
     }
 }
 
@@ -413,13 +423,13 @@ public struct GetVercelCiInvocationTreeRateLimitErrorError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationTreeRateLimitErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeRateLimitErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.limit = try container.sdkDecodeRequired(.limit)
+        code = try container.sdkDecodeRequired(.code)
+        name = try container.sdkDecodeRequired(.name)
+        message = try container.sdkDecodeRequired(.message)
+        limit = try container.sdkDecodeRequired(.limit)
     }
 }
 
@@ -435,8 +445,8 @@ public struct GetVercelCiInvocationTreeInternalServerError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationTreeInternalServerError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeInternalServerError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -457,11 +467,11 @@ public struct GetVercelCiInvocationTreeUnauthorizedErrorError: Codable, Sendable
     }
 }
 
-extension GetVercelCiInvocationTreeUnauthorizedErrorError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeUnauthorizedErrorError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -477,8 +487,8 @@ public struct GetVercelCiInvocationTreeRateLimitError: Codable, Sendable {
     }
 }
 
-extension GetVercelCiInvocationTreeRateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeRateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
     }
@@ -499,24 +509,24 @@ public struct GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperat
     ) throws {
         self.kind = kind
         self.command = command
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommandKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommandKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.command = try container.sdkDecodeRequired(.command)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommandKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        command = try container.sdkDecodeRequired(.command)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCommandKind.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -539,24 +549,24 @@ public struct GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperat
         self.kind = kind
         self.projectId = projectId
         self.target = target
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeploymentKind.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "kind",
+            self.kind,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeploymentKind.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment {
-    public init(from decoder: Decoder) throws {
+public extension GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.target = try container.sdkDecodeRequired(.target)
-            try sdkValidateRawEnum(
-                "kind",
-                self.kind,
-                GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeploymentKind.allCases.map(\.rawValue)
-            )
+        kind = try container.sdkDecodeRequired(.kind)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        target = try container.sdkDecodeRequired(.target)
+        try sdkValidateRawEnum(
+            "kind",
+            kind,
+            GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationDeploymentKind.allCases.map(\.rawValue)
+        )
     }
 }

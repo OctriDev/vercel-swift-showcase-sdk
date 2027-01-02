@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Grants a team access to a VCR repository, with sharing applied to the entire repository. Supply the repository
     /// and project identifiers, then identify the team using the request body. The response includes the permission
     /// grant and its creation time.
@@ -21,7 +21,7 @@ extension VcrMethods {
     ///   - slug: The Team slug to perform the request on behalf of.
     ///   - teamId2: ID of a team that is granted access to a repository.
     ///   - teamSlug: Slug of a team that is granted access to a repository.
-    public static func addRepositoryPermission(
+    static func addRepositoryPermission(
         config: ClientConfig,
         idOrName: String,
         projectId: String,
@@ -33,12 +33,12 @@ extension VcrMethods {
     ) async throws -> AddRepositoryPermissionResponse {
         try validateLength("idOrName", idOrName, max: 255)
 
-        if let teamId2 = teamId2 {
+        if let teamId2 {
             try validateLength("teamId", teamId2, max: 64)
             try sdkValidatePattern("teamId", teamId2, #"^team_[a-zA-Z0-9]+$"#)
         }
 
-        if let teamSlug = teamSlug {
+        if let teamSlug {
             try validateLength("teamSlug", teamSlug, max: 64)
             try sdkValidatePattern("teamSlug", teamSlug, #"^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$"#)
         }
@@ -53,7 +53,8 @@ extension VcrMethods {
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "addRepositoryPermission", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "addRepositoryPermission", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -64,7 +65,7 @@ struct AddRepositoryPermissionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.teamId2, forKey: SdkCodingKey("teamId"))
-        try keyedContainer.encodeIfPresent(self.teamSlug, forKey: SdkCodingKey("teamSlug"))
+        try keyedContainer.encodeIfPresent(teamId2, forKey: SdkCodingKey("teamId"))
+        try keyedContainer.encodeIfPresent(teamSlug, forKey: SdkCodingKey("teamSlug"))
     }
 }

@@ -9,88 +9,90 @@ extension UserEventPayload {
     ) {
         closest.offer(
             UserEventPayloadAdminWithUsernameWithoutDeletedAt.self,
-            as: Self.userEventPayloadAdminWithUsernameWithoutDeletedAt
+            as: userEventPayloadAdminWithUsernameWithoutDeletedAt
         )
         closest.offer(
             UserEventPayloadWithOnlyProjectIdAndProjectNameAndRepositoryName.self,
-            as: Self.userEventPayloadWithOnlyProjectIdAndProjectNameAndRepositoryName
+            as: userEventPayloadWithOnlyProjectIdAndProjectNameAndRepositoryName
         )
-        closest.offer(UserEventPayloadWithDigest.self, as: Self.userEventPayloadWithDigest)
+        closest.offer(UserEventPayloadWithDigest.self, as: userEventPayloadWithDigest)
         closest.offer(
             UserEventPayloadWithReferenceWithoutDigest.self,
-            as: Self.userEventPayloadWithReferenceWithoutDigest
+            as: userEventPayloadWithReferenceWithoutDigest
         )
-        closest.offer(UserEventPayloadWithSharedWithTeamSlug.self, as: Self.userEventPayloadWithSharedWithTeamSlug)
+        closest.offer(UserEventPayloadWithSharedWithTeamSlug.self, as: userEventPayloadWithSharedWithTeamSlug)
         closest.offer(
             UserEventPayloadWithSharedWithTeamIdWithoutSharedWithTeamSlug.self,
-            as: Self.userEventPayloadWithSharedWithTeamIdWithoutSharedWithTeamSlug
+            as: userEventPayloadWithSharedWithTeamIdWithoutSharedWithTeamSlug
         )
-        closest.offer(UserEventPayloadWithPublic.self, as: Self.userEventPayloadWithPublic)
-        closest.offer(UserEventPayloadWithRemovedTeamIds.self, as: Self.userEventPayloadWithRemovedTeamIds)
+        closest.offer(UserEventPayloadWithPublic.self, as: userEventPayloadWithPublic)
+        closest.offer(UserEventPayloadWithRemovedTeamIds.self, as: userEventPayloadWithRemovedTeamIds)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithStringRuleName(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithStringRuleName.self, as: Self.userEventPayloadWithStringRuleName)
-        closest.offer(UserEventPayloadWithNextProjectCount.self, as: Self.userEventPayloadWithNextProjectCount)
-        closest.offer(UserEventPayloadWithCustomAlertTitle.self, as: Self.userEventPayloadWithCustomAlertTitle)
-        closest.offer(UserEventPayloadWithCiEnabled.self, as: Self.userEventPayloadWithCiEnabled)
+        closest.offer(UserEventPayloadWithStringRuleName.self, as: userEventPayloadWithStringRuleName)
+        closest.offer(UserEventPayloadWithNextProjectCount.self, as: userEventPayloadWithNextProjectCount)
+        closest.offer(UserEventPayloadWithCustomAlertTitle.self, as: userEventPayloadWithCustomAlertTitle)
+        closest.offer(UserEventPayloadWithCiEnabled.self, as: userEventPayloadWithCiEnabled)
         closest.offer(
             UserEventPayloadWithProtectedProjectCount.self,
-            as: Self.userEventPayloadWithProtectedProjectCount
+            as: userEventPayloadWithProtectedProjectCount
         )
-        closest.offer(UserEventPayloadWithPeeringAccountId.self, as: Self.userEventPayloadWithPeeringAccountId)
+        closest.offer(UserEventPayloadWithPeeringAccountId.self, as: userEventPayloadWithPeeringAccountId)
         closest.offer(
             UserEventPayloadWithPeeringNameWithoutNewName.self,
-            as: Self.userEventPayloadWithPeeringNameWithoutNewName
+            as: userEventPayloadWithPeeringNameWithoutNewName
         )
-        closest.offer(UserEventPayloadWithOptionalNewName.self, as: Self.userEventPayloadWithOptionalNewName)
+        closest.offer(UserEventPayloadWithOptionalNewName.self, as: userEventPayloadWithOptionalNewName)
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithTier(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithTier.self, as: Self.userEventPayloadWithTier)
-        closest.offer(UserEventPayloadWithOnlyIdAndUrl.self, as: Self.userEventPayloadWithOnlyIdAndUrl)
+        closest.offer(UserEventPayloadWithTier.self, as: userEventPayloadWithTier)
+        closest.offer(UserEventPayloadWithOnlyIdAndUrl.self, as: userEventPayloadWithOnlyIdAndUrl)
         closest.offer(
             UserEventPayloadWithOnlyChatIdAndChatTitle.self,
-            as: Self.userEventPayloadWithOnlyChatIdAndChatTitle
+            as: userEventPayloadWithOnlyChatIdAndChatTitle
         )
-        closest.offer(UserEventPayloadWithEvents.self, as: Self.userEventPayloadWithEvents)
+        closest.offer(UserEventPayloadWithEvents.self, as: userEventPayloadWithEvents)
         closest.offer(
             UserEventPayloadWithMessageIdAndChatTitle.self,
-            as: Self.userEventPayloadWithMessageIdAndChatTitle
+            as: userEventPayloadWithMessageIdAndChatTitle
         )
-        closest.offer(UserEventPayloadWithRunId.self, as: Self.userEventPayloadWithRunId)
-        closest.offer(UserEventPayloadVcr.self, as: Self.userEventPayloadVcr)
+        closest.offer(UserEventPayloadWithRunId.self, as: userEventPayloadWithRunId)
+        closest.offer(UserEventPayloadVcr.self, as: userEventPayloadVcr)
         closest.offer(
             UserEventPayloadWithOnlyDomainAndProjectId.self,
-            as: Self.userEventPayloadWithOnlyDomainAndProjectId
+            as: userEventPayloadWithOnlyDomainAndProjectId
         )
     }
 }
 
 extension UserEventPayload {
     static func offerMembersFromUserEventPayloadWithPolicy(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(UserEventPayloadWithPolicy.self, as: Self.userEventPayloadWithPolicy)
-        closest.offer(UserEventPayloadWithAfter.self, as: Self.userEventPayloadWithAfter)
-        closest.offer(UserEventPayloadV0.self, as: Self.userEventPayloadV0)
-        closest.offer(UserEventPayloadLogout.self, as: Self.userEventPayloadLogout)
+        closest.offer(UserEventPayloadWithPolicy.self, as: userEventPayloadWithPolicy)
+        closest.offer(UserEventPayloadWithAfter.self, as: userEventPayloadWithAfter)
+        closest.offer(UserEventPayloadV0.self, as: userEventPayloadV0)
+        closest.offer(UserEventPayloadLogout.self, as: userEventPayloadLogout)
         closest.offer(
             UserEventPayloadWithActorTokenIdAndDeletedCount.self,
-            as: Self.userEventPayloadWithActorTokenIdAndDeletedCount
+            as: userEventPayloadWithActorTokenIdAndDeletedCount
         )
     }
 }
 
 extension UserEventPayload {
     static func decodeBranchesFromJsonValue(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode([String: JSONValue].self) { return .jsonValue(value) }
+        if let value = try? container.decode([String: JSONValue].self) {
+            return .jsonValue(value)
+        }
         if let value = try? container.decode(
             UserEventPayloadWithSlackConfigured.self
         ) {
-            return             .userEventPayloadWithSlackConfigured(value)
+            return .userEventPayloadWithSlackConfigured(value)
         }
         if let value = try? container.decode(UserEventPayloadWithActionArchived.self) {
             return .userEventPayloadWithActionArchived(value)
@@ -101,19 +103,21 @@ extension UserEventPayload {
         if let value = try? container.decode(UserEventPayloadWithActionAdded.self) {
             return .userEventPayloadWithActionAdded(value)
         }
-        if let value = try? container.decode(UserEventPayloadRead.self) { return .userEventPayloadRead(value) }
+        if let value = try? container.decode(UserEventPayloadRead.self) {
+            return .userEventPayloadRead(value)
+        }
         if let value = try? container.decode(UserEventPayloadWithPolicyId.self) {
             return .userEventPayloadWithPolicyId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyBoardIdAndOperationId.self
         ) {
-            return             .userEventPayloadWithOnlyBoardIdAndOperationId(value)
+            return .userEventPayloadWithOnlyBoardIdAndOperationId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithSpaceIdWithoutFields.self
         ) {
-            return             .userEventPayloadWithSpaceIdWithoutFields(value)
+            return .userEventPayloadWithSpaceIdWithoutFields(value)
         }
         if let value = try? container.decode(UserEventPayloadWithFields.self) {
             return .userEventPayloadWithFields(value)
@@ -121,7 +125,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithVisibilityPrivate.self
         ) {
-            return             .userEventPayloadWithVisibilityPrivate(value)
+            return .userEventPayloadWithVisibilityPrivate(value)
         }
         if let value = try? container.decode(UserEventPayloadWithSchemaId.self) {
             return .userEventPayloadWithSchemaId(value)
@@ -137,17 +141,19 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithAccountRequestId.self
         ) {
-            return             .userEventPayloadWithAccountRequestId(value)
+            return .userEventPayloadWithAccountRequestId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyTeamIdAndProviderAndProviderAccountAndStripeAccountAndStripeOrganisation.self
         ) {
-            return             .userEventPayloadWithOnlyTeamIdAndProviderAndProviderAccountAndStripeAccountAndStripeOrganisation(value)
+            return .userEventPayloadWithOnlyTeamIdAndProviderAndProviderAccountAndStripeAccountAndStripeOrganisation(
+                value
+            )
         }
         if let value = try? container.decode(
             UserEventPayloadWithTeamSlugAndProvider.self
         ) {
-            return             .userEventPayloadWithTeamSlugAndProvider(value)
+            return .userEventPayloadWithTeamSlugAndProvider(value)
         }
         if let value = try? container.decode(UserEventPayloadWithBlockCode.self) {
             return .userEventPayloadWithBlockCode(value)
@@ -155,21 +161,23 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithResourceIdAndProjectName.self
         ) {
-            return             .userEventPayloadWithResourceIdAndProjectName(value)
+            return .userEventPayloadWithResourceIdAndProjectName(value)
         }
-        if let value = try? container.decode(UserEventPayloadAdmin.self) { return .userEventPayloadAdmin(value) }
+        if let value = try? container.decode(UserEventPayloadAdmin.self) {
+            return .userEventPayloadAdmin(value)
+        }
         if let value = try? container.decode(UserEventPayloadWithFromPlan.self) {
             return .userEventPayloadWithFromPlan(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyAccessPolicy.self
         ) {
-            return             .userEventPayloadWithOnlyAccessPolicy(value)
+            return .userEventPayloadWithOnlyAccessPolicy(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyAccessPolicyAndPreviousName.self
         ) {
-            return             .userEventPayloadWithOnlyAccessPolicyAndPreviousName(value)
+            return .userEventPayloadWithOnlyAccessPolicyAndPreviousName(value)
         }
         if let value = try? container.decode(UserEventPayloadWithMember.self) {
             return .userEventPayloadWithMember(value)
@@ -191,7 +199,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithApiKeyAndChange.self
         ) {
-            return             .userEventPayloadWithApiKeyAndChange(value)
+            return .userEventPayloadWithApiKeyAndChange(value)
         }
         if let value = try? container.decode(UserEventPayloadWithCommitment.self) {
             return .userEventPayloadWithCommitment(value)
@@ -199,7 +207,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithScopeTypeApiKey.self
         ) {
-            return             .userEventPayloadWithScopeTypeApiKey(value)
+            return .userEventPayloadWithScopeTypeApiKey(value)
         }
         if let value = try? container.decode(UserEventPayloadWithUserName.self) {
             return .userEventPayloadWithUserName(value)
@@ -213,32 +221,32 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyEnabledAndEnabledFalse.self
         ) {
-            return             .userEventPayloadWithOnlyEnabledAndEnabledFalse(value)
+            return .userEventPayloadWithOnlyEnabledAndEnabledFalse(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithPurchaseIntentId.self
         ) {
-            return             .userEventPayloadWithPurchaseIntentId(value)
+            return .userEventPayloadWithPurchaseIntentId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyAddedAndRemoved.self
         ) {
-            return             .userEventPayloadWithOnlyAddedAndRemoved(value)
+            return .userEventPayloadWithOnlyAddedAndRemoved(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithPrivateModelProviderSlug.self
         ) {
-            return             .userEventPayloadWithPrivateModelProviderSlug(value)
+            return .userEventPayloadWithPrivateModelProviderSlug(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithPrivateModelWithoutPrivateModelProviderSlug.self
         ) {
-            return             .userEventPayloadWithPrivateModelWithoutPrivateModelProviderSlug(value)
+            return .userEventPayloadWithPrivateModelWithoutPrivateModelProviderSlug(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithPrivateProvider.self
         ) {
-            return             .userEventPayloadWithPrivateProvider(value)
+            return .userEventPayloadWithPrivateProvider(value)
         }
         return nil
     }
@@ -251,7 +259,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithModerationPolicyCount.self
         ) {
-            return             .userEventPayloadWithModerationPolicyCount(value)
+            return .userEventPayloadWithModerationPolicyCount(value)
         }
         if let value = try? container.decode(UserEventPayloadWithRegions.self) {
             return .userEventPayloadWithRegions(value)
@@ -262,32 +270,32 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithRuleRewriteModel.self
         ) {
-            return             .userEventPayloadWithRuleRewriteModel(value)
+            return .userEventPayloadWithRuleRewriteModel(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyRuleWithoutRuleRewriteModel.self
         ) {
-            return             .userEventPayloadWithOnlyRuleWithoutRuleRewriteModel(value)
+            return .userEventPayloadWithOnlyRuleWithoutRuleRewriteModel(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyRuleAndEnabled.self
         ) {
-            return             .userEventPayloadWithOnlyRuleAndEnabled(value)
+            return .userEventPayloadWithOnlyRuleAndEnabled(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyVirtualModelConfig.self
         ) {
-            return             .userEventPayloadWithOnlyVirtualModelConfig(value)
+            return .userEventPayloadWithOnlyVirtualModelConfig(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyVirtualModelConfigAndChangedFields.self
         ) {
-            return             .userEventPayloadWithOnlyVirtualModelConfigAndChangedFields(value)
+            return .userEventPayloadWithOnlyVirtualModelConfigAndChangedFields(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithEntitlementsAndAccessGroup.self
         ) {
-            return             .userEventPayloadWithEntitlementsAndAccessGroup(value)
+            return .userEventPayloadWithEntitlementsAndAccessGroup(value)
         }
         if let value = try? container.decode(UserEventPayloadWithAuthor.self) {
             return .userEventPayloadWithAuthor(value)
@@ -298,7 +306,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithEntitlementsAdded.self
         ) {
-            return             .userEventPayloadWithEntitlementsAdded(value)
+            return .userEventPayloadWithEntitlementsAdded(value)
         }
         return nil
     }
@@ -311,12 +319,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOptionalAccessGroupName.self
         ) {
-            return             .userEventPayloadWithOptionalAccessGroupName(value)
+            return .userEventPayloadWithOptionalAccessGroupName(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyCurrencyAndPrice.self
         ) {
-            return             .userEventPayloadWithOnlyCurrencyAndPrice(value)
+            return .userEventPayloadWithOnlyCurrencyAndPrice(value)
         }
         if let value = try? container.decode(UserEventPayloadWithAliasUpdatedAt.self) {
             return .userEventPayloadWithAliasUpdatedAt(value)
@@ -327,7 +335,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithNewTeamAndAlias.self
         ) {
-            return             .userEventPayloadWithNewTeamAndAlias(value)
+            return .userEventPayloadWithNewTeamAndAlias(value)
         }
         if let value = try? container.decode(UserEventPayloadWithAliasId.self) {
             return .userEventPayloadWithAliasId(value)
@@ -335,7 +343,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOptionalEmailAndUsername.self
         ) {
-            return             .userEventPayloadWithOptionalEmailAndUsername(value)
+            return .userEventPayloadWithOptionalEmailAndUsername(value)
         }
         if let value = try? container.decode(UserEventPayloadWithOnlyAlias.self) {
             return .userEventPayloadWithOnlyAlias(value)
@@ -343,12 +351,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyAliasAndEmail.self
         ) {
-            return             .userEventPayloadWithOnlyAliasAndEmail(value)
+            return .userEventPayloadWithOnlyAliasAndEmail(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOptionalAliasIdAndProjectId.self
         ) {
-            return             .userEventPayloadWithOptionalAliasIdAndProjectId(value)
+            return .userEventPayloadWithOptionalAliasIdAndProjectId(value)
         }
         if let value = try? container.decode(UserEventPayloadWithActionRemoved.self) {
             return .userEventPayloadWithActionRemoved(value)
@@ -356,7 +364,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyAliasAndDeploymentUrl.self
         ) {
-            return             .userEventPayloadWithOnlyAliasAndDeploymentUrl(value)
+            return .userEventPayloadWithOnlyAliasAndDeploymentUrl(value)
         }
         return nil
     }
@@ -369,12 +377,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOptionalUserIdAndAliasWithoutAliasId.self
         ) {
-            return             .userEventPayloadWithOptionalUserIdAndAliasWithoutAliasId(value)
+            return .userEventPayloadWithOptionalUserIdAndAliasWithoutAliasId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOptionalAliasIdAndUserId.self
         ) {
-            return             .userEventPayloadWithOptionalAliasIdAndUserId(value)
+            return .userEventPayloadWithOptionalAliasIdAndUserId(value)
         }
         if let value = try? container.decode(UserEventPayloadWithScopes.self) {
             return .userEventPayloadWithScopes(value)
@@ -382,7 +390,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlyAppNameAndAppId.self
         ) {
-            return             .userEventPayloadWithOnlyAppNameAndAppId(value)
+            return .userEventPayloadWithOnlyAppNameAndAppId(value)
         }
         if let value = try? container.decode(UserEventPayloadWithNextScopes.self) {
             return .userEventPayloadWithNextScopes(value)
@@ -396,7 +404,7 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithSecretLastFourChars.self
         ) {
-            return             .userEventPayloadWithSecretLastFourChars(value)
+            return .userEventPayloadWithSecretLastFourChars(value)
         }
         if let value = try? container.decode(UserEventPayloadWithIssuedBefore.self) {
             return .userEventPayloadWithIssuedBefore(value)
@@ -404,12 +412,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithAttackModeEnabled.self
         ) {
-            return             .userEventPayloadWithAttackModeEnabled(value)
+            return .userEventPayloadWithAttackModeEnabled(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithAutoExposeSystemEnvs.self
         ) {
-            return             .userEventPayloadWithAutoExposeSystemEnvs(value)
+            return .userEventPayloadWithAutoExposeSystemEnvs(value)
         }
         if let value = try? container.decode(UserEventPayloadWithOnlyAvatar.self) {
             return .userEventPayloadWithOnlyAvatar(value)
@@ -431,12 +439,12 @@ extension UserEventPayload {
         if let value = try? container.decode(
             UserEventPayloadWithOnlySubscriptionId.self
         ) {
-            return             .userEventPayloadWithOnlySubscriptionId(value)
+            return .userEventPayloadWithOnlySubscriptionId(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithOnlyPaymentMethodIdAndSubscriptionId.self
         ) {
-            return             .userEventPayloadWithOnlyPaymentMethodIdAndSubscriptionId(value)
+            return .userEventPayloadWithOnlyPaymentMethodIdAndSubscriptionId(value)
         }
         if let value = try? container.decode(UserEventPayloadWithBrand.self) {
             return .userEventPayloadWithBrand(value)
@@ -453,14 +461,16 @@ extension UserEventPayload {
         if let value = try? container.decode(UserEventPayloadResumePlan.self) {
             return .userEventPayloadResumePlan(value)
         }
-        if let value = try? container.decode(UserEventPayloadMutate.self) { return .userEventPayloadMutate(value) }
+        if let value = try? container.decode(UserEventPayloadMutate.self) {
+            return .userEventPayloadMutate(value)
+        }
         if let value = try? container.decode(UserEventPayloadWithProductAliases.self) {
             return .userEventPayloadWithProductAliases(value)
         }
         if let value = try? container.decode(
             UserEventPayloadWithBulkRedirectsLimit.self
         ) {
-            return             .userEventPayloadWithBulkRedirectsLimit(value)
+            return .userEventPayloadWithBulkRedirectsLimit(value)
         }
         return nil
     }

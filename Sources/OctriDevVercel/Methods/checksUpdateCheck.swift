@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ChecksMethods {
-    public struct UpdateCheckOptions: Codable, Sendable {
+public extension ChecksMethods {
+    struct UpdateCheckOptions: Codable, Sendable {
         public var deploymentId: String
         public var checkId: String
         public var teamId: String?
@@ -69,7 +69,7 @@ extension ChecksMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func updateCheck(
+    static func updateCheck(
         config: ClientConfig,
         options: UpdateCheckOptions,
         requestOptions: RequestOptions? = nil
@@ -90,13 +90,14 @@ extension ChecksMethods {
                 "/v1/deployments/",
                 sdkPathParameter("deploymentId", options.deploymentId),
                 "/checks/",
-                sdkPathParameter("checkId", options.checkId)
+                sdkPathParameter("checkId", options.checkId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("teamId", value: options.teamId),
                 SdkQueryParameter("slug", value: options.slug),
-            ], body: requestBody, decoder: .json, operationId: "updateCheck", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "updateCheck", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -135,22 +136,22 @@ struct UpdateCheckRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.conclusion, forKey: SdkCodingKey("conclusion"))
-        try keyedContainer.encodeIfPresent(self.detailsUrl, forKey: SdkCodingKey("detailsUrl"))
-        try keyedContainer.encodeIfPresent(self.output, forKey: SdkCodingKey("output"))
-        try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("externalId"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(conclusion, forKey: SdkCodingKey("conclusion"))
+        try keyedContainer.encodeIfPresent(detailsUrl, forKey: SdkCodingKey("detailsUrl"))
+        try keyedContainer.encodeIfPresent(output, forKey: SdkCodingKey("output"))
+        try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("externalId"))
     }
 
     init(options: ChecksMethods.UpdateCheckOptions) {
-        self.name = options.name
-        self.path = options.path
-        self.status = options.status
-        self.conclusion = options.conclusion
-        self.detailsUrl = options.detailsUrl
-        self.output = options.output
-        self.externalId = options.externalId
+        name = options.name
+        path = options.path
+        status = options.status
+        conclusion = options.conclusion
+        detailsUrl = options.detailsUrl
+        output = options.output
+        externalId = options.externalId
     }
 }

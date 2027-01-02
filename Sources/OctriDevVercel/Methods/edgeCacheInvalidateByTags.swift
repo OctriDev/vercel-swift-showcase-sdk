@@ -9,7 +9,7 @@ import Foundation
 
 public enum EdgeCacheMethods {}
 
-extension EdgeCacheMethods {
+public extension EdgeCacheMethods {
     /// Invalidates cache entries associated with the specified tags, marking them stale for background revalidation on
     /// the next request. Supply `projectIdOrName` to scope the operation and `tags` in the body. You can target
     /// `production` or `preview` with the optional `target` field.
@@ -20,7 +20,7 @@ extension EdgeCacheMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func invalidateByTags(
+    static func invalidateByTags(
         config: ClientConfig,
         projectIdOrName: String,
         tags: InvalidateByTagsRequestBodyTags,
@@ -39,7 +39,8 @@ extension EdgeCacheMethods {
                 SdkQueryParameter("projectIdOrName", value: projectIdOrName),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .empty, operationId: "invalidateByTags", options: requestOptions)
+            ], body: requestBody, decoder: .empty, operationId: "invalidateByTags", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -59,7 +60,7 @@ struct InvalidateByTagsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encode(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
     }
 }

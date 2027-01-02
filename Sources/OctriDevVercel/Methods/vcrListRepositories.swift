@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Lists container registry repositories for a project in the authenticated team. Supply `projectId` to select the
     /// project; use `cursor` to continue through paginated results and `limit` to control the page size.
     ///
@@ -19,7 +19,7 @@ extension VcrMethods {
     ///   - cursor: Opaque pagination cursor returned by a previous list response.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositories(
+    static func listRepositories(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -28,11 +28,11 @@ extension VcrMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VcrRepositoryList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
-        if let cursor = cursor {
+        if let cursor {
             try validateLength("cursor", cursor, max: 1024)
         }
 
@@ -46,7 +46,8 @@ extension VcrMethods {
                 SdkQueryParameter("cursor", value: cursor),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listRepositories", options: requestOptions)
+            ], decoder: .json, operationId: "listRepositories", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension VcrMethods {
     ///   - cursor: Opaque pagination cursor returned by a previous list response.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listRepositoriesPaginated(
+    static func listRepositoriesPaginated(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -83,13 +84,13 @@ extension VcrMethods {
         ) { $0.items }
     }
 
-    public struct ListRepositoriesPage: Sendable {
+    struct ListRepositoriesPage: Sendable {
         public let data: VcrRepositoryList
         public let items: [VcrRepository]
         public let hasMore: Bool
     }
 
-    public static func listRepositoriesPages(
+    static func listRepositoriesPages(
         config: ClientConfig,
         projectId: String,
         limit: Int? = nil,
@@ -98,7 +99,7 @@ extension VcrMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListRepositoriesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listRepositories(
@@ -111,11 +112,17 @@ extension VcrMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.repositories
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(ListRepositoriesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiMethods {
+public extension VercelCiMethods {
     /// Creates a GitHub pull request that adds Vercel CI tags for tasks discovered in a completed analysis. Identify
     /// the analysis with `analysisId` and provide the tasks and configuration paths in the request body. The response
     /// includes the pull request URL and the names of changed tasks.
@@ -17,7 +17,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createVercelCiTaskConfigurationPullRequest(
+    static func createVercelCiTaskConfigurationPullRequest(
         config: ClientConfig,
         analysisId: String,
         tasks: CreateVercelCiTaskConfigurationPullRequestTasksList,
@@ -45,8 +45,9 @@ extension VercelCiMethods {
                 "401": CreateVercelCiTaskConfigurationPullRequestUnauthorizedError.self,
                 "403": CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError.self,
                 "429": CreateVercelCiTaskConfigurationPullRequestRateLimitError.self,
-                "500": CreateVercelCiTaskConfigurationPullRequestInternalServerError.self
-            ])
+                "500": CreateVercelCiTaskConfigurationPullRequestInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -59,7 +60,7 @@ extension VercelCiMethods {
     /// - Parameters:
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listVercelCiTaskAnalysisTasks(
+    static func listVercelCiTaskAnalysisTasks(
         config: ClientConfig,
         analysisId: String,
         cursor: String? = nil,
@@ -85,8 +86,9 @@ extension VercelCiMethods {
                 "401": ListVercelCiTaskAnalysisTasksUnauthorizedError.self,
                 "403": ListVercelCiTaskAnalysisTasksPermissionDeniedError.self,
                 "429": ListVercelCiTaskAnalysisTasksRateLimitError.self,
-                "500": ListVercelCiTaskAnalysisTasksInternalServerError.self
-            ])
+                "500": ListVercelCiTaskAnalysisTasksInternalServerError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -100,6 +102,6 @@ struct CreateVercelCiTaskConfigurationPullRequestRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tasks, forKey: SdkCodingKey("tasks"))
+        try keyedContainer.encode(tasks, forKey: SdkCodingKey("tasks"))
     }
 }

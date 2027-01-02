@@ -9,7 +9,6 @@ public indirect enum ListTeamsResponseTeamsItem: Sendable {
 }
 
 extension ListTeamsResponseTeamsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "limited"
     }
@@ -40,9 +39,9 @@ extension ListTeamsResponseTeamsItem: Codable {
 extension ListTeamsResponseTeamsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "false": return .team(try Team(from: decoder))
-        case "true": return .teamLimited(try TeamLimited(from: decoder))
-        default: return nil
+        case "false": try .team(Team(from: decoder))
+        case "true": try .teamLimited(TeamLimited(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,10 +58,10 @@ public struct TeamLimitedMembershipEntitlementsItem: Codable, Sendable {
     }
 }
 
-extension TeamLimitedMembershipEntitlementsItem {
-    public init(from decoder: Decoder) throws {
+public extension TeamLimitedMembershipEntitlementsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.entitlement = try container.sdkDecodeRequired(.entitlement)
+        entitlement = try container.sdkDecodeRequired(.entitlement)
     }
 }
 
@@ -120,20 +119,20 @@ public struct TeamLimitedMembershipJoinedFrom: Codable, Sendable {
     }
 }
 
-extension TeamLimitedMembershipJoinedFrom {
-    public init(from decoder: Decoder) throws {
+public extension TeamLimitedMembershipJoinedFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.commitId = try container.sdkDecodeIfPresent(.commitId)
-        self.dsyncConnectedAt = try container.sdkDecodeIfPresent(.dsyncConnectedAt)
-        self.dsyncUserId = try container.sdkDecodeIfPresent(.dsyncUserId)
-        self.gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
-        self.gitUserLogin = try container.sdkDecodeIfPresent(.gitUserLogin)
-        self.idpUserId = try container.sdkDecodeIfPresent(.idpUserId)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
-        self.repoPath = try container.sdkDecodeIfPresent(.repoPath)
-        self.ssoConnectedAt = try container.sdkDecodeIfPresent(.ssoConnectedAt)
-        self.ssoUserId = try container.sdkDecodeIfPresent(.ssoUserId)
+        origin = try container.sdkDecodeRequired(.origin)
+        commitId = try container.sdkDecodeIfPresent(.commitId)
+        dsyncConnectedAt = try container.sdkDecodeIfPresent(.dsyncConnectedAt)
+        dsyncUserId = try container.sdkDecodeIfPresent(.dsyncUserId)
+        gitUserId = try container.sdkDecodeIfPresent(.gitUserId)
+        gitUserLogin = try container.sdkDecodeIfPresent(.gitUserLogin)
+        idpUserId = try container.sdkDecodeIfPresent(.idpUserId)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
+        repoPath = try container.sdkDecodeIfPresent(.repoPath)
+        ssoConnectedAt = try container.sdkDecodeIfPresent(.ssoConnectedAt)
+        ssoUserId = try container.sdkDecodeIfPresent(.ssoUserId)
     }
 }
 
@@ -165,12 +164,12 @@ public struct TeamLimitedSaml: Codable, Sendable {
     }
 }
 
-extension TeamLimitedSaml {
-    public init(from decoder: Decoder) throws {
+public extension TeamLimitedSaml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enforced = try container.sdkDecodeRequired(.enforced)
-        self.connection = try container.sdkDecodeIfPresent(.connection)
-        self.directory = try container.sdkDecodeIfPresent(.directory)
+        enforced = try container.sdkDecodeRequired(.enforced)
+        connection = try container.sdkDecodeIfPresent(.connection)
+        directory = try container.sdkDecodeIfPresent(.directory)
     }
 }
 
@@ -254,20 +253,20 @@ public struct TeamLimited: Codable, Sendable {
     }
 }
 
-extension TeamLimited {
-    public init(from decoder: Decoder) throws {
+public extension TeamLimited {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.limited = try container.sdkDecodeRequired(.limited)
-        self.limitedBy = try container.sdkDecodeRequired(.limitedBy)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.membership = try container.sdkDecodeIfPresent(.membership)
-        self.orgRootTeamId = try container.sdkDecodeIfPresent(.orgRootTeamId)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.saml = try container.sdkDecodeIfPresent(.saml)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        limited = try container.sdkDecodeRequired(.limited)
+        limitedBy = try container.sdkDecodeRequired(.limitedBy)
+        name = try container.sdkDecodeIfPresent(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        membership = try container.sdkDecodeIfPresent(.membership)
+        orgRootTeamId = try container.sdkDecodeIfPresent(.orgRootTeamId)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        saml = try container.sdkDecodeIfPresent(.saml)
     }
 }
 
@@ -324,16 +323,16 @@ public struct TeamLimitedSamlConnection: Codable, Sendable {
     }
 }
 
-extension TeamLimitedSamlConnection {
-    public init(from decoder: Decoder) throws {
+public extension TeamLimitedSamlConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectedAt = try container.sdkDecodeRequired(.connectedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.lastReceivedWebhookEvent = try container.sdkDecodeIfPresent(.lastReceivedWebhookEvent)
-        self.lastSyncedAt = try container.sdkDecodeIfPresent(.lastSyncedAt)
-        self.syncState = try container.sdkDecodeIfPresent(.syncState)
+        connectedAt = try container.sdkDecodeRequired(.connectedAt)
+        state = try container.sdkDecodeRequired(.state)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
+        lastReceivedWebhookEvent = try container.sdkDecodeIfPresent(.lastReceivedWebhookEvent)
+        lastSyncedAt = try container.sdkDecodeIfPresent(.lastSyncedAt)
+        syncState = try container.sdkDecodeIfPresent(.syncState)
     }
 }
 
@@ -400,22 +399,22 @@ public struct TeamLimitedMembership: Codable, Sendable {
     }
 }
 
-extension TeamLimitedMembership {
-    public init(from decoder: Decoder) throws {
+public extension TeamLimitedMembership {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.confirmed = try container.sdkDecodeRequired(.confirmed)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.accessRequestedAt = try container.sdkDecodeIfPresent(.accessRequestedAt)
-        self.entitlements = try container.sdkDecodeIfPresent(.entitlements)
-        self.isOrgBackingTeamMembership = try container.sdkDecodeIfPresent(.isOrgBackingTeamMembership)
-        self.joinedFrom = try container.sdkDecodeIfPresent(.joinedFrom)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
-        self.teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
-        self.uid = try container.sdkDecodeIfPresent(.uid)
+        confirmed = try container.sdkDecodeRequired(.confirmed)
+        created = try container.sdkDecodeRequired(.created)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        role = try container.sdkDecodeRequired(.role)
+        accessRequestedAt = try container.sdkDecodeIfPresent(.accessRequestedAt)
+        entitlements = try container.sdkDecodeIfPresent(.entitlements)
+        isOrgBackingTeamMembership = try container.sdkDecodeIfPresent(.isOrgBackingTeamMembership)
+        joinedFrom = try container.sdkDecodeIfPresent(.joinedFrom)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        teamPermissions = try container.sdkDecodeIfPresent(.teamPermissions)
+        teamRoles = try container.sdkDecodeIfPresent(.teamRoles)
+        uid = try container.sdkDecodeIfPresent(.uid)
     }
 }
 
@@ -468,15 +467,15 @@ public struct TeamLimitedSamlDirectory: Codable, Sendable {
     }
 }
 
-extension TeamLimitedSamlDirectory {
-    public init(from decoder: Decoder) throws {
+public extension TeamLimitedSamlDirectory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectedAt = try container.sdkDecodeRequired(.connectedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.lastReceivedWebhookEvent = try container.sdkDecodeIfPresent(.lastReceivedWebhookEvent)
-        self.lastSyncedAt = try container.sdkDecodeIfPresent(.lastSyncedAt)
-        self.syncState = try container.sdkDecodeIfPresent(.syncState)
+        connectedAt = try container.sdkDecodeRequired(.connectedAt)
+        state = try container.sdkDecodeRequired(.state)
+        type = try container.sdkDecodeRequired(.type)
+        lastReceivedWebhookEvent = try container.sdkDecodeIfPresent(.lastReceivedWebhookEvent)
+        lastSyncedAt = try container.sdkDecodeIfPresent(.lastSyncedAt)
+        syncState = try container.sdkDecodeIfPresent(.syncState)
     }
 }
 
@@ -486,7 +485,6 @@ public indirect enum TeamLimitedMembershipJoinedFromGitUserId: Sendable {
 }
 
 extension TeamLimitedMembershipJoinedFromGitUserId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VercelCiNamespace {
+public extension VercelCiNamespace {
     /// Starts an asynchronous Vercel CI task analysis for a repository. Supply the repository `owner` and `repo` in the
     /// request body, and use `teamId` or `slug` to perform the request on behalf of a team. A 202 response confirms
     /// acceptance and provides an `analysisId` to check the analysis status.
     ///
     /// Create task analysis
-    public func createTaskAnalysis(
+    func createTaskAnalysis(
         owner: String,
         repo: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateVercelCiTaskAnalysisResponse {
-        return try await VercelCiMethods.createVercelCiTaskAnalysis(
+        try await VercelCiMethods.createVercelCiTaskAnalysis(
             config: config,
             owner: owner,
             repo: repo,
@@ -35,13 +35,13 @@ extension VercelCiNamespace {
     /// reason when one is available.
     ///
     /// Get task analysis
-    public func getTaskAnalysis(
+    func getTaskAnalysis(
         analysisId: String,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetVercelCiTaskAnalysisResponse {
-        return try await VercelCiMethods.getVercelCiTaskAnalysis(
+        try await VercelCiMethods.getVercelCiTaskAnalysis(
             config: config,
             analysisId: analysisId,
             teamId: teamId,
@@ -55,14 +55,14 @@ extension VercelCiNamespace {
     /// includes the pull request URL and the names of changed tasks.
     ///
     /// Create task configuration pull request
-    public func createTaskConfigurationPullRequest(
+    func createTaskConfigurationPullRequest(
         analysisId: String,
         tasks: CreateVercelCiTaskConfigurationPullRequestTasksList,
         teamId: String? = nil,
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateVercelCiTaskConfigurationPullRequestResponse {
-        return try await VercelCiMethods.createVercelCiTaskConfigurationPullRequest(
+        try await VercelCiMethods.createVercelCiTaskConfigurationPullRequest(
             config: config,
             analysisId: analysisId,
             tasks: tasks,
@@ -77,7 +77,7 @@ extension VercelCiNamespace {
     /// recommendation reasons.
     ///
     /// List task analysis tasks
-    public func listTaskAnalysisTasks(
+    func listTaskAnalysisTasks(
         analysisId: String,
         cursor: String? = nil,
         limit: String? = nil,
@@ -85,7 +85,7 @@ extension VercelCiNamespace {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListVercelCiTaskAnalysisTasksResponse {
-        return try await VercelCiMethods.listVercelCiTaskAnalysisTasks(
+        try await VercelCiMethods.listVercelCiTaskAnalysisTasks(
             config: config,
             analysisId: analysisId,
             cursor: cursor,

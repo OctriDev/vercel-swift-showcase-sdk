@@ -11,7 +11,6 @@ public indirect enum VcrImageLayer: Sendable {
 }
 
 extension VcrImageLayer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,19 +40,27 @@ extension VcrImageLayer: Codable {
 
 extension VcrImageLayer {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(VcrImageLayerFrom.self, as: Self.vcrImageLayerFrom)
-        closest.offer(VcrImageLayerRun.self, as: Self.vcrImageLayerRun)
-        closest.offer(VcrImageLayerEnv.self, as: Self.vcrImageLayerEnv)
-        closest.offer(VcrImageLayerWithValue.self, as: Self.vcrImageLayerWithValue)
+        closest.offer(VcrImageLayerFrom.self, as: vcrImageLayerFrom)
+        closest.offer(VcrImageLayerRun.self, as: vcrImageLayerRun)
+        closest.offer(VcrImageLayerEnv.self, as: vcrImageLayerEnv)
+        closest.offer(VcrImageLayerWithValue.self, as: vcrImageLayerWithValue)
     }
 }
 
 extension VcrImageLayer {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VcrImageLayerFrom.self) { return .vcrImageLayerFrom(value) }
-        if let value = try? container.decode(VcrImageLayerRun.self) { return .vcrImageLayerRun(value) }
-        if let value = try? container.decode(VcrImageLayerEnv.self) { return .vcrImageLayerEnv(value) }
-        if let value = try? container.decode(VcrImageLayerWithValue.self) { return .vcrImageLayerWithValue(value) }
+        if let value = try? container.decode(VcrImageLayerFrom.self) {
+            return .vcrImageLayerFrom(value)
+        }
+        if let value = try? container.decode(VcrImageLayerRun.self) {
+            return .vcrImageLayerRun(value)
+        }
+        if let value = try? container.decode(VcrImageLayerEnv.self) {
+            return .vcrImageLayerEnv(value)
+        }
+        if let value = try? container.decode(VcrImageLayerWithValue.self) {
+            return .vcrImageLayerWithValue(value)
+        }
         return nil
     }
 }
@@ -134,21 +141,21 @@ public struct VcrImageDetail: Codable, Sendable {
     }
 }
 
-extension VcrImageDetail {
-    public init(from decoder: Decoder) throws {
+public extension VcrImageDetail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.layers = try container.sdkDecodeRequired(.layers)
-        self.manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
-        self.repositoryId = try container.sdkDecodeRequired(.repositoryId)
-        self.sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.arch = try container.sdkDecodeIfPresent(.arch)
-        self.platform = try container.sdkDecodeIfPresent(.platform)
-        self.pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        kind = try container.sdkDecodeRequired(.kind)
+        layers = try container.sdkDecodeRequired(.layers)
+        manifestDigest = try container.sdkDecodeRequired(.manifestDigest)
+        repositoryId = try container.sdkDecodeRequired(.repositoryId)
+        sizeInBytes = try container.sdkDecodeRequired(.sizeInBytes)
+        status = try container.sdkDecodeIfPresent(.status)
+        tags = try container.sdkDecodeRequired(.tags)
+        arch = try container.sdkDecodeIfPresent(.arch)
+        platform = try container.sdkDecodeIfPresent(.platform)
+        pushedBy = try container.sdkDecodeIfPresent(.pushedBy)
     }
 }
 
@@ -187,15 +194,15 @@ public struct VcrImageLayerWithValue: Codable, Sendable {
     }
 }
 
-extension VcrImageLayerWithValue {
-    public init(from decoder: Decoder) throws {
+public extension VcrImageLayerWithValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        operation = try container.sdkDecodeRequired(.operation)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -234,15 +241,15 @@ public struct VcrImageLayerEnv: Codable, Sendable {
     }
 }
 
-extension VcrImageLayerEnv {
-    public init(from decoder: Decoder) throws {
+public extension VcrImageLayerEnv {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.type = try container.sdkDecodeRequired(.type)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        operation = try container.sdkDecodeRequired(.operation)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        env = try container.sdkDecodeIfPresent(.env)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -281,15 +288,15 @@ public struct VcrImageLayerRun: Codable, Sendable {
     }
 }
 
-extension VcrImageLayerRun {
-    public init(from decoder: Decoder) throws {
+public extension VcrImageLayerRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-        self.command = try container.sdkDecodeIfPresent(.command)
-        self.type = try container.sdkDecodeRequired(.type)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        operation = try container.sdkDecodeRequired(.operation)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        command = try container.sdkDecodeIfPresent(.command)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -336,17 +343,17 @@ public struct VcrImageLayerFrom: Codable, Sendable {
     }
 }
 
-extension VcrImageLayerFrom {
-    public init(from decoder: Decoder) throws {
+public extension VcrImageLayerFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-        self.baseImage = try container.sdkDecodeIfPresent(.baseImage)
-        self.collapsedDigests = try container.sdkDecodeRequired(.collapsedDigests)
-        self.collapsedLayerCount = try container.sdkDecodeRequired(.collapsedLayerCount)
-        self.type = try container.sdkDecodeRequired(.type)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        operation = try container.sdkDecodeRequired(.operation)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        baseImage = try container.sdkDecodeIfPresent(.baseImage)
+        collapsedDigests = try container.sdkDecodeRequired(.collapsedDigests)
+        collapsedLayerCount = try container.sdkDecodeRequired(.collapsedLayerCount)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

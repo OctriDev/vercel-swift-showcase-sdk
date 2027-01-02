@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AccessGroupsMethods {
+public extension AccessGroupsMethods {
     /// Lists the projects associated with an access group. Use `limit` to control the number of project assignments
     /// returned and `next` to continue through the cursor-based results.
     ///
@@ -19,7 +19,7 @@ extension AccessGroupsMethods {
     ///   - next: Continuation cursor to retrieve the next page of results.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listAccessGroupProjects(
+    static func listAccessGroupProjects(
         config: ClientConfig,
         idOrName: String,
         limit: Int? = nil,
@@ -28,7 +28,7 @@ extension AccessGroupsMethods {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAccessGroupProjectsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -41,7 +41,8 @@ extension AccessGroupsMethods {
                 SdkQueryParameter("next", value: next),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "listAccessGroupProjects", options: requestOptions)
+            ], decoder: .json, operationId: "listAccessGroupProjects", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -55,7 +56,7 @@ extension AccessGroupsMethods {
     ///   - role: The project role that will be added to this Access Group.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func createAccessGroupProject(
+    static func createAccessGroupProject(
         config: ClientConfig,
         accessGroupIdOrName: String,
         projectId: String,
@@ -75,7 +76,8 @@ extension AccessGroupsMethods {
             query: [
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], body: requestBody, decoder: .json, operationId: "createAccessGroupProject", options: requestOptions)
+            ], body: requestBody, decoder: .json, operationId: "createAccessGroupProject", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }
@@ -97,7 +99,7 @@ struct CreateAccessGroupProjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("projectId"))
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("projectId"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VcrMethods {
+public extension VcrMethods {
     /// Schedules a VCR repository image for deletion. The image disappears from list and retrieve results immediately,
     /// while its manifest, blobs, tags, and database record are reclaimed asynchronously. The cleanup is performed
     /// through the `VcrManifestRemoved` event.
@@ -20,7 +20,7 @@ extension VcrMethods {
     ///     take precedence over names. Missing or empty values return HTTP 400.
     ///   - teamId: The Team identifier to perform the request on behalf of.
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func deleteRepositoryImage(
+    static func deleteRepositoryImage(
         config: ClientConfig,
         idOrName: String,
         imageId: String,
@@ -39,14 +39,15 @@ extension VcrMethods {
                 "/v1/vcr/repository/",
                 sdkPathParameter("idOrName", idOrName),
                 "/images/",
-                sdkPathParameter("imageId", imageId)
+                sdkPathParameter("imageId", imageId),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("projectId", value: projectId),
                 SdkQueryParameter("teamId", value: teamId),
                 SdkQueryParameter("slug", value: slug),
-            ], decoder: .json, operationId: "deleteRepositoryImage", options: requestOptions)
+            ], decoder: .json, operationId: "deleteRepositoryImage", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

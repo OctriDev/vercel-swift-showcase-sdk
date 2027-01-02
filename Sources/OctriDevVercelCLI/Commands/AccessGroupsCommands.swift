@@ -35,7 +35,7 @@ enum AccessGroupsCommands: CommandGroup {
                 "--limit",
                 "--next",
                 "--team-id",
-                "--slug"
+                "--slug",
             ],
             run: runListAccessGroups
         ),

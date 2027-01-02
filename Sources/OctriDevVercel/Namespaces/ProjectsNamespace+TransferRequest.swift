@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsNamespace {
+public extension ProjectsNamespace {
     /// Creates a request to transfer a project from one team to another. Use `idOrName` to identify the project, and
     /// optionally provide callback details to receive a signed webhook when the transfer is accepted. The response
     /// includes a transfer code that remains valid for 24 hours and can be used by another team to accept the request.
@@ -18,7 +18,7 @@ extension ProjectsNamespace {
     /// `https://vercel.com/claim-deployment?code= &returnUrl=<returnUrl>`. The `code` parameter specifies the project
     /// transfer request code generated using this endpoint. The `returnUrl` parameter redirects users to a specific
     /// page of the application if the claim URL is invalid or expired.
-    public func createTransferRequest(
+    func createTransferRequest(
         idOrName: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -26,7 +26,7 @@ extension ProjectsNamespace {
         callbackSecret: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateProjectTransferRequestResponse {
-        return try await ProjectsMethods.createProjectTransferRequest(
+        try await ProjectsMethods.createProjectTransferRequest(
             config: config,
             idOrName: idOrName,
             teamId: teamId,
@@ -43,7 +43,7 @@ extension ProjectsNamespace {
     ///
     /// Accept a project transfer request initated by another team. The `code` is generated using the `POST
     /// /projects/:idOrName/transfer-request` endpoint.
-    public func acceptTransferRequest(
+    func acceptTransferRequest(
         code: String,
         teamId: String? = nil,
         slug: String? = nil,
@@ -52,7 +52,7 @@ extension ProjectsNamespace {
         acceptedPolicies: SdkMap<AcceptProjectTransferRequestRequestBodyAcceptedPoliciesValue>? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AcceptProjectTransferRequestResponse {
-        return try await ProjectsMethods.acceptProjectTransferRequest(
+        try await ProjectsMethods.acceptProjectTransferRequest(
             config: config,
             code: code,
             teamId: teamId,

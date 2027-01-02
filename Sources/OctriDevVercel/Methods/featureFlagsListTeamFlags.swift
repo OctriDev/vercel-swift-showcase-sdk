@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FeatureFlagsMethods {
-    public struct ListTeamFlagsOptions: Codable, Sendable {
+public extension FeatureFlagsMethods {
+    struct ListTeamFlagsOptions: Codable, Sendable {
         public var teamId: String
         public var state: ListTeamFlagsState?
         public var withMetadata: Bool?
@@ -63,7 +63,7 @@ extension FeatureFlagsMethods {
     ///   - tags: Filter flags by tag. Repeat the parameter for multiple tags (all
     ///     must match).
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listTeamFlags(
+    static func listTeamFlags(
         config: ClientConfig,
         options: ListTeamFlagsOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,8 @@ extension FeatureFlagsMethods {
                 SdkQueryParameter("kind", value: options.kind),
                 SdkQueryParameter("tags", values: options.tags, style: "form", explode: true),
                 SdkQueryParameter("slug", value: options.slug),
-            ], decoder: .json, operationId: "listTeamFlags", options: requestOptions)
+            ], decoder: .json, operationId: "listTeamFlags", options: requestOptions
+        )
         return responseEnvelope.data
     }
 
@@ -114,7 +115,7 @@ extension FeatureFlagsMethods {
     ///   - tags: Filter flags by tag. Repeat the parameter for multiple tags (all
     ///     must match).
     ///   - slug: The Team slug to perform the request on behalf of.
-    public static func listTeamFlagsPaginated(
+    static func listTeamFlagsPaginated(
         config: ClientConfig,
         options: ListTeamFlagsOptions,
         requestOptions: RequestOptions? = nil
@@ -122,13 +123,13 @@ extension FeatureFlagsMethods {
         sdkItems(listTeamFlagsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListTeamFlagsPage: Sendable {
+    struct ListTeamFlagsPage: Sendable {
         public let data: ListTeamFlagsResponse
         public let items: [Flag]
         public let hasMore: Bool
     }
 
-    public static func listTeamFlagsPages(
+    static func listTeamFlagsPages(
         config: ClientConfig,
         options: ListTeamFlagsOptions,
         requestOptions: RequestOptions? = nil
@@ -145,11 +146,17 @@ extension FeatureFlagsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.pagination.next ?? "").isEmpty
                 pageContinuation.yield(ListTeamFlagsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.pagination.next, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -9,7 +9,6 @@ public indirect enum CreateRecordResponse: Sendable {
 }
 
 extension CreateRecordResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension CreateRecordResponse: Codable {
 
 extension CreateRecordResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CreateRecordResponseWithUpdated.self, as: Self.createRecordResponseWithUpdated)
-        closest.offer(CreateRecordResponseWithUid.self, as: Self.createRecordResponseWithUid)
+        closest.offer(CreateRecordResponseWithUpdated.self, as: createRecordResponseWithUpdated)
+        closest.offer(CreateRecordResponseWithUid.self, as: createRecordResponseWithUid)
     }
 }
 
@@ -69,11 +68,11 @@ public struct CreateRecordResponseWithUpdated: Codable, Sendable {
     }
 }
 
-extension CreateRecordResponseWithUpdated {
-    public init(from decoder: Decoder) throws {
+public extension CreateRecordResponseWithUpdated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.updated = try container.sdkDecodeRequired(.updated)
-        self.uid = try container.sdkDecodeIfPresent(.uid)
+        updated = try container.sdkDecodeRequired(.updated)
+        uid = try container.sdkDecodeIfPresent(.uid)
     }
 }
 
@@ -91,9 +90,9 @@ public struct CreateRecordResponseWithUid: Codable, Sendable {
     }
 }
 
-extension CreateRecordResponseWithUid {
-    public init(from decoder: Decoder) throws {
+public extension CreateRecordResponseWithUid {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uid = try container.sdkDecodeRequired(.uid)
+        uid = try container.sdkDecodeRequired(.uid)
     }
 }
